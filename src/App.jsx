@@ -1,57 +1,92 @@
 import React, { useState, useMemo, useEffect, useCallback, startTransition } from 'react';
 import {
-  Search, Building2, MapPin, ShieldCheck, Plane, Scale, RefreshCw, Plus, X,
-  Wifi, Utensils, Bus, Gauge, HeartPulse, Check, RotateCcw, ArrowRight, Info,
-  LocateFixed, ExternalLink, AlertCircle, Wallet, Coffee, FileText, Calendar
+  ShieldCheck, Plane, Scale, RefreshCw, Plus, X, Wifi, Utensils, Bus,
+  Gauge, HeartPulse, Check, RotateCcw, ArrowRight, ArrowLeft, Info,
+  LocateFixed, ExternalLink, AlertCircle, Wallet, Coffee, FileText,
+  Calendar, Undo2, Redo2, Compass, SlidersHorizontal, ArrowLeftRight
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
 import CURRENCY_DATA from './data/currencies.json';
 import ORIGINS_DATA from './data/origins.json';
 import POLICIES_DATA from './data/policies.json';
+import Logo from './components/Logo';
+import CartographicBg from './components/CartographicBg';
 import CurrencyPicker from './components/CurrencyPicker';
 import OriginPicker from './components/OriginPicker';
-import UniversitySearch from './components/UniversitySearch';
+import DestinationExplorer from './components/DestinationExplorer';
 import CompareView from './components/CompareView';
+import { useHistoryState } from './hooks/useHistoryState';
 import { calculateStipendModel, getUsdRate, getCurrencyMeta, getOriginByCode } from './utils/calculator';
 
-const STORAGE_KEY = 'stipendscope_pinned_v4';
+const STORAGE_KEY = 'stipendscope_pinned_v5';
+
+const INITIAL_PLANNER_STATE = {
+  selectedCountryCode: '',
+  selectedCityId: '',
+  selectedUniId: '',
+  customInstituteName: '',
+  citizenshipCode: 'IN',
+  stipendAmount: 1000,
+  inputCurrency: 'USD',
+  stipendType: 'auto',
+  durationMonths: 6,
+  housingProvided: false,
+  housingType: 'shared',
+  customRentUSD: '',
+  utilitiesIncluded: false,
+  foodStyle: 'balanced',
+  transitMode: 'student_pass',
+  includeHealthInsurance: true,
+  customTelecomUSD: ''
+};
+
+function getBaselineForDestination(countryCode, cityId, uniId, citizenshipCode) {
+  const uni = UNIVERSITIES.find(u => u.id === uniId) || null;
+  const country = COUNTRIES.find(c => c.code === countryCode) || null;
+  const defaultStipend = uni
+    ? uni.defaultStipendMonthly
+    : (countryCode === 'IN' ? 15000 : countryCode === 'JP' ? 130000 : countryCode === 'TW' ? 15000 : countryCode === 'KR' ? 1100000 : 1200);
+  const defaultCurr = uni?.defaultCurrency || country?.currency || 'USD';
+  const defaultHousing = Boolean(uni?.housingIncludedDefault);
+  return {
+    selectedCountryCode: countryCode,
+    selectedCityId: cityId,
+    selectedUniId: uniId,
+    citizenshipCode,
+    stipendAmount: defaultStipend,
+    inputCurrency: defaultCurr,
+    stipendType: 'auto',
+    durationMonths: 6,
+    housingProvided: defaultHousing,
+    housingType: 'shared',
+    customRentUSD: '',
+    utilitiesIncluded: defaultHousing,
+    foodStyle: 'balanced',
+    transitMode: 'student_pass',
+    includeHealthInsurance: true,
+    customTelecomUSD: ''
+  };
+}
 
 export default function App() {
   const [viewMode, setViewMode] = useState('planner'); // 'planner' | 'compare'
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'living' | 'visa' | 'sources'
+  const [switchModalOpen, setSwitchModalOpen] = useState(false);
 
-  // Destination Discovery
-  const [searchMode, setSearchMode] = useState('university');
-  const [regionFilter, setRegionFilter] = useState('ALL');
+  // System-Engineered Undo / Redo / Rollback History State
+  const {
+    state: planner,
+    setState: setPlanner,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+    undoCount,
+    redoCount
+  } = useHistoryState(INITIAL_PLANNER_STATE);
 
-  // Zero default destination on load / refresh
-  const [selectedCountryCode, setSelectedCountryCode] = useState('');
-  const [selectedCityId, setSelectedCityId] = useState('');
-  const [selectedUniId, setSelectedUniId] = useState('');
-  const [customInstituteName, setCustomInstituteName] = useState('');
-
-  // Selected university display label synced to UniversitySearch
-  const [uniDisplayValue, setUniDisplayValue] = useState('');
-
-  // FROM (Any of 198 World Countries) + Stipend + Duration
-  const [citizenshipCode, setCitizenshipCode] = useState('IN');
-  const [stipendAmount, setStipendAmount] = useState(1000);
-  const [inputCurrency, setInputCurrency] = useState('USD');
-  const [stipendType, setStipendType] = useState('auto');
-  const [durationMonths, setDurationMonths] = useState(6);
-
-  // Granular Living Controls
-  const [housingProvided, setHousingProvided] = useState(false);
-  const [housingType, setHousingType] = useState('shared');
-  const [customRentUSD, setCustomRentUSD] = useState('');
-  const [utilitiesIncluded, setUtilitiesIncluded] = useState(false);
-  const [foodStyle, setFoodStyle] = useState('balanced');
-  const [transitMode, setTransitMode] = useState('student_pass');
-  const [includeHealthInsurance, setIncludeHealthInsurance] = useState(true);
-  const [customTelecomUSD, setCustomTelecomUSD] = useState('');
-
-  // Display Currency (114+ World Currencies) & Geo Detection
+  // Display Currency & Geo Detection
   const [displayCurrency, setDisplayCurrency] = useState('USD');
   const [detectedLabel, setDetectedLabel] = useState('');
   const [detectingGPS, setDetectingGPS] = useState(false);
@@ -64,7 +99,7 @@ export default function App() {
   // Persistent Pinned Offers
   const [pinnedOffers, setPinnedOffers] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('stipendscope_pinned_v4');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -76,31 +111,35 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pinnedOffers));
     } catch {
-      // ignore storage errors
+      // ignore storage quota errors
     }
   }, [pinnedOffers]);
 
-  const showToast = (message, showCompareAction = false) => {
+  const showToast = useCallback((message, showCompareAction = false) => {
     setToast({ message, showCompareAction });
     setTimeout(() => setToast(null), 4000);
-  };
+  }, []);
 
-  const applyDetectedCountry = (countryCode, cityLabel) => {
+  const updatePlanner = useCallback((patch, record = true) => {
+    startTransition(() => {
+      setPlanner(prev => ({ ...prev, ...patch }), { record });
+    });
+  }, [setPlanner]);
+
+  const applyDetectedCountry = useCallback((countryCode, cityLabel) => {
     if (!countryCode) return;
     const cc = String(countryCode).trim().toUpperCase();
     const matchedOrigin = ORIGINS_DATA.origins.find(o => o.code === cc);
     if (matchedOrigin) {
-      setCitizenshipCode(matchedOrigin.code);
-      if (matchedOrigin.currency) {
-        setDisplayCurrency(matchedOrigin.currency);
-      }
+      setPlanner(prev => ({ ...prev, citizenshipCode: matchedOrigin.code }), { record: false });
+      if (matchedOrigin.currency) setDisplayCurrency(matchedOrigin.currency);
     } else if (CURRENCY_DATA.countryToCurrency[cc]) {
       setDisplayCurrency(CURRENCY_DATA.countryToCurrency[cc]);
     }
     setDetectedLabel(cityLabel ? `${cityLabel}, ${cc}` : cc);
-  };
+  }, [setPlanner]);
 
-  const fetchLiveRates = async () => {
+  const fetchLiveRates = useCallback(async () => {
     setLoadingRates(true);
     try {
       const res = await fetch('/api/live-rates');
@@ -115,11 +154,11 @@ export default function App() {
         }
       }
     } catch {
-      // fallback seamlessly
+      // seamless fallback
     } finally {
       setLoadingRates(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchLiveRates();
@@ -146,7 +185,7 @@ export default function App() {
         // ignore
       }
     })();
-  }, []);
+  }, [fetchLiveRates, applyDetectedCountry]);
 
   const handleDetectGPS = useCallback(() => {
     if (!navigator.geolocation) {
@@ -164,183 +203,189 @@ export default function App() {
             if (data?.country) {
               applyDetectedCountry(data.country, data.city);
               const origin = getOriginByCode(data.country);
-              showToast(`GPS detected ${data.city || origin.name} — passport & currency updated to ${origin.currency}`);
+              showToast(`GPS located ${data.city || origin.name} — currency set to ${origin.currency}`);
             } else {
               showToast('Could not resolve country from GPS coordinates.');
             }
           }
         } catch {
-          showToast('Location lookup failed. Choose your country or currency manually.');
+          showToast('Location lookup failed. Choose country or currency manually.');
         } finally {
           setDetectingGPS(false);
         }
       },
       () => {
         setDetectingGPS(false);
-        showToast('GPS permission denied. Search any of 198 countries or 114+ currencies manually.');
+        showToast('GPS permission denied. Select any of 198 countries or 114 currencies manually.');
       },
       { timeout: 8000 }
     );
-  }, []);
+  }, [applyDetectedCountry, showToast]);
 
-
+  // Close Switch Destination modal on Escape
+  useEffect(() => {
+    if (!switchModalOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSwitchModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [switchModalOpen]);
 
   // Resolved Destination Entities
   const selectedCountry = useMemo(
-    () => COUNTRIES.find(c => c.code === selectedCountryCode) || null,
-    [selectedCountryCode]
+    () => COUNTRIES.find(c => c.code === planner.selectedCountryCode) || null,
+    [planner.selectedCountryCode]
   );
-
   const selectedCity = useMemo(
-    () => selectedCountry?.cities.find(ct => ct.id === selectedCityId) || null,
-    [selectedCountry, selectedCityId]
+    () => selectedCountry?.cities.find(ct => ct.id === planner.selectedCityId) || null,
+    [selectedCountry, planner.selectedCityId]
   );
-
   const selectedUniversity = useMemo(
-    () => UNIVERSITIES.find(u => u.id === selectedUniId) || null,
-    [selectedUniId]
+    () => UNIVERSITIES.find(u => u.id === planner.selectedUniId) || null,
+    [planner.selectedUniId]
   );
 
   const hasSelection = Boolean(selectedCountry && selectedCity);
-  const activeOrigin = useMemo(() => getOriginByCode(citizenshipCode), [citizenshipCode]);
+  const activeOrigin = useMemo(() => getOriginByCode(planner.citizenshipCode), [planner.citizenshipCode]);
 
+  // Detect if current workspace inputs diverge from official verified baseline (enables "Revert to Defaults" rollback!)
+  const isModifiedFromBaseline = useMemo(() => {
+    if (!hasSelection) return false;
+    const base = getBaselineForDestination(
+      planner.selectedCountryCode,
+      planner.selectedCityId,
+      planner.selectedUniId,
+      planner.citizenshipCode
+    );
+    return (
+      Number(planner.stipendAmount) !== Number(base.stipendAmount) ||
+      planner.inputCurrency !== base.inputCurrency ||
+      planner.stipendType !== base.stipendType ||
+      Number(planner.durationMonths) !== Number(base.durationMonths) ||
+      planner.housingProvided !== base.housingProvided ||
+      planner.housingType !== base.housingType ||
+      planner.customRentUSD !== '' ||
+      planner.utilitiesIncluded !== base.utilitiesIncluded ||
+      planner.foodStyle !== base.foodStyle ||
+      planner.transitMode !== base.transitMode ||
+      planner.includeHealthInsurance !== base.includeHealthInsurance ||
+      planner.customTelecomUSD !== ''
+    );
+  }, [hasSelection, planner]);
 
-
-  const availableCountries = useMemo(() => {
-    if (regionFilter === 'ALL') return COUNTRIES;
-    return COUNTRIES.filter(c => c.region === regionFilter);
-  }, [regionFilter]);
-
-  const universitiesInCity = useMemo(
-    () => (selectedCity ? UNIVERSITIES.filter(u => u.cityId === selectedCity.id) : []),
-    [selectedCity]
-  );
-
-  const universitiesInCountry = useMemo(
-    () => (selectedCountry ? UNIVERSITIES.filter(u => u.countryCode === selectedCountry.code) : []),
-    [selectedCountry]
-  );
-
-  const handleCitizenshipChange = useCallback((code) => {
-    startTransition(() => {
-      setCitizenshipCode(code);
-    });
-  }, []);
-
-  const handleDisplayCurrencyChange = useCallback((code) => {
-    startTransition(() => {
-      setDisplayCurrency(code);
-    });
-  }, []);
-
-  const handleSwitchToLocation = useCallback(() => {
-    setSearchMode('location');
-  }, []);
-
+  // Handlers
   const handleSelectUniversity = useCallback((uni) => {
-    const country = COUNTRIES.find(c => c.code === uni.countryCode);
+    const base = getBaselineForDestination(uni.countryCode, uni.cityId, uni.id, planner.citizenshipCode);
     startTransition(() => {
-      setSelectedUniId(uni.id);
-      setSelectedCountryCode(uni.countryCode);
-      setSelectedCityId(uni.cityId);
-      setUniDisplayValue(uni.name);
-      setCustomInstituteName('');
-      setStipendAmount(uni.defaultStipendMonthly);
-      setInputCurrency(uni.defaultCurrency || country?.currency || 'USD');
-      setHousingProvided(Boolean(uni.housingIncludedDefault));
-      setUtilitiesIncluded(Boolean(uni.housingIncludedDefault));
-      setCustomRentUSD('');
-      setCustomTelecomUSD('');
-      setStipendType('auto');
+      setPlanner(prev => ({
+        ...prev,
+        ...base,
+        customInstituteName: '',
+        durationMonths: prev.durationMonths || 6
+      }));
+      setSwitchModalOpen(false);
       setViewMode('planner');
     });
+  }, [planner.citizenshipCode, setPlanner]);
+
+  const handleSelectCityCustom = useCallback((countryCode, cityId, customName) => {
+    const base = getBaselineForDestination(countryCode, cityId, '', planner.citizenshipCode);
+    startTransition(() => {
+      setPlanner(prev => ({
+        ...prev,
+        ...base,
+        customInstituteName: customName || '',
+        durationMonths: prev.durationMonths || 6
+      }));
+      setSwitchModalOpen(false);
+      setViewMode('planner');
+    });
+  }, [planner.citizenshipCode, setPlanner]);
+
+  const handleBackToAtlas = useCallback(() => {
+    startTransition(() => {
+      setPlanner(prev => ({
+        ...prev,
+        selectedCountryCode: '',
+        selectedCityId: '',
+        selectedUniId: '',
+        customInstituteName: ''
+      }));
+      setActiveTab('overview');
+    });
+  }, [setPlanner]);
+
+  const handleRevertToDefaults = useCallback(() => {
+    if (!hasSelection) return;
+    const base = getBaselineForDestination(
+      planner.selectedCountryCode,
+      planner.selectedCityId,
+      planner.selectedUniId,
+      planner.citizenshipCode
+    );
+    startTransition(() => {
+      setPlanner(prev => ({
+        ...prev,
+        ...base,
+        customInstituteName: prev.customInstituteName
+      }));
+    });
+    showToast('Rolled back all overrides to verified official defaults.');
+  }, [hasSelection, planner.selectedCountryCode, planner.selectedCityId, planner.selectedUniId, planner.citizenshipCode, setPlanner, showToast]);
+
+  const handleCitizenshipChange = useCallback((code) => {
+    updatePlanner({ citizenshipCode: code });
+  }, [updatePlanner]);
+
+  const handleDisplayCurrencyChange = useCallback((code) => {
+    startTransition(() => setDisplayCurrency(code));
   }, []);
 
-  const handleCountryChange = (newCode) => {
-    if (!newCode) {
-      handleResetSelection();
-      return;
-    }
-    const country = COUNTRIES.find(c => c.code === newCode);
-    if (!country) return;
-    setSelectedCountryCode(newCode);
-    const firstCity = country.cities[0];
-    setSelectedCityId(firstCity.id);
-    setSelectedUniId('');
-    setUniDisplayValue('');
-    setCustomInstituteName('');
-    setInputCurrency(country.currency);
-    setStipendAmount(country.code === 'IN' ? 15000 : country.code === 'JP' ? 130000 : country.code === 'TW' ? 15000 : country.code === 'KR' ? 1100000 : 1200);
-    setHousingProvided(false);
-    setUtilitiesIncluded(false);
-    setCustomRentUSD('');
-    setCustomTelecomUSD('');
-  };
+  const handleInputCurrencyChange = useCallback((code) => {
+    updatePlanner({ inputCurrency: code });
+  }, [updatePlanner]);
 
-  const handleCityChange = (newCityId) => {
-    setSelectedCityId(newCityId);
-    setSelectedUniId('');
-    setUniDisplayValue('');
-    setCustomInstituteName('');
-    setCustomRentUSD('');
-  };
-
-  const handleResetSelection = () => {
-    setSelectedCountryCode('');
-    setSelectedCityId('');
-    setSelectedUniId('');
-    setUniDisplayValue('');
-    setCustomInstituteName('');
-    setActiveTab('overview');
-  };
-
+  // Run Financial, PPP, Daily & Visa Model
   const result = useMemo(() => {
     if (!hasSelection) return null;
     return calculateStipendModel({
       country: selectedCountry,
       city: selectedCity,
       university: selectedUniversity,
-      citizenshipCode,
-      stipendMonthlyInput: Number(stipendAmount) || 0,
-      inputCurrency,
-      stipendType,
-      durationMonths: Number(durationMonths) || 1,
-      housingProvided,
-      housingType,
-      customRentMonthlyUSD: customRentUSD,
-      utilitiesIncluded,
-      foodStyle,
-      transitMode,
-      includeHealthInsurance,
-      customTelecomUSD,
+      citizenshipCode: planner.citizenshipCode,
+      stipendMonthlyInput: Number(planner.stipendAmount) || 0,
+      inputCurrency: planner.inputCurrency,
+      stipendType: planner.stipendType,
+      durationMonths: Number(planner.durationMonths) || 1,
+      housingProvided: planner.housingProvided,
+      housingType: planner.housingType,
+      customRentMonthlyUSD: planner.customRentUSD,
+      utilitiesIncluded: planner.utilitiesIncluded,
+      foodStyle: planner.foodStyle,
+      transitMode: planner.transitMode,
+      includeHealthInsurance: planner.includeHealthInsurance,
+      customTelecomUSD: planner.customTelecomUSD,
       liveRates
     });
-  }, [
-    hasSelection, selectedCountry, selectedCity, selectedUniversity, citizenshipCode,
-    stipendAmount, inputCurrency, stipendType, durationMonths,
-    housingProvided, housingType, customRentUSD, utilitiesIncluded,
-    foodStyle, transitMode, includeHealthInsurance, customTelecomUSD, liveRates
-  ]);
+  }, [hasSelection, selectedCountry, selectedCity, selectedUniversity, planner, liveRates]);
 
-  const formatMoney = (amountUSD, targetCurr = displayCurrency, decimals = 0) => {
+  const formatMoney = useCallback((amountUSD, targetCurr = displayCurrency) => {
     const rate = getUsdRate(targetCurr, selectedCountry, liveRates);
     const val = rate > 0 ? amountUSD / rate : amountUSD;
     const meta = getCurrencyMeta(targetCurr);
     const sign = val < 0 ? '-' : '';
-    const rounded = decimals > 0
-      ? Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-      : Math.abs(Math.round(val)).toLocaleString('en-US');
-    return `${sign}${meta.symbol}${rounded}`;
-  };
+    return `${sign}${meta.symbol}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
+  }, [displayCurrency, selectedCountry, liveRates]);
 
   const activeTitle = selectedUniversity
     ? selectedUniversity.name
-    : (customInstituteName.trim()
-        ? `${customInstituteName.trim()} (${selectedCity?.name})`
+    : (planner.customInstituteName.trim()
+        ? `${planner.customInstituteName.trim()} (${selectedCity?.name})`
         : `${selectedCity?.name}, ${selectedCountry?.name}`);
 
   const currentOfferKey = hasSelection
-    ? `${selectedUniId || selectedCityId}|${stipendAmount}|${inputCurrency}|${durationMonths}|${housingProvided}|${citizenshipCode}`
+    ? `${planner.selectedUniId || planner.selectedCityId}|${planner.stipendAmount}|${planner.inputCurrency}|${planner.durationMonths}|${planner.housingProvided}|${planner.citizenshipCode}`
     : '';
 
   const isAlreadyPinned = useMemo(
@@ -352,26 +397,27 @@ export default function App() {
     if (!hasSelection || !result) return;
     if (isAlreadyPinned) {
       setPinnedOffers(prev => prev.filter(p => p.offerKey !== currentOfferKey));
-      showToast('Removed from comparison list.');
+      showToast('Removed from comparison deck.');
       return;
     }
     const shortTitle = selectedUniversity
       ? selectedUniversity.shortName
-      : (customInstituteName.trim() || selectedCity.name);
+      : (planner.customInstituteName.trim() || selectedCity.name);
 
     const entry = {
       id: `${Date.now()}`,
       offerKey: currentOfferKey,
-      uniId: selectedUniId,
+      uniId: planner.selectedUniId,
       countryCode: selectedCountry.code,
       cityId: selectedCity.id,
-      stipendAmount: Number(stipendAmount) || 0,
-      inputCurrency,
+      customInstituteName: planner.customInstituteName,
+      stipendAmount: Number(planner.stipendAmount) || 0,
+      inputCurrency: planner.inputCurrency,
       title: shortTitle,
       countryName: selectedCountry.name,
       cityName: selectedCity.name,
-      durationMonths,
-      housingProvided,
+      durationMonths: planner.durationMonths,
+      housingProvided: planner.housingProvided,
       grossMonthlyUSD: result.grossMonthlyUSD,
       monthlyTaxUSD: result.monthlyTaxUSD,
       effectiveTaxRate: result.effectiveTaxRate,
@@ -388,67 +434,101 @@ export default function App() {
   };
 
   const handleLoadPinnedOffer = (offer) => {
-    if (offer.uniId) {
-      const uni = UNIVERSITIES.find(u => u.id === offer.uniId);
-      if (uni) handleSelectUniversity(uni);
-    } else {
-      setSelectedCountryCode(offer.countryCode);
-      setSelectedCityId(offer.cityId);
-      setSelectedUniId('');
-    }
-    setStipendAmount(offer.stipendAmount);
-    setInputCurrency(offer.inputCurrency);
-    setDurationMonths(offer.durationMonths);
-    setHousingProvided(offer.housingProvided);
-    setViewMode('planner');
+    const base = getBaselineForDestination(offer.countryCode, offer.cityId, offer.uniId || '', planner.citizenshipCode);
+    startTransition(() => {
+      setPlanner(prev => ({
+        ...prev,
+        ...base,
+        customInstituteName: offer.customInstituteName || '',
+        stipendAmount: offer.stipendAmount,
+        inputCurrency: offer.inputCurrency,
+        durationMonths: offer.durationMonths,
+        housingProvided: offer.housingProvided,
+        utilitiesIncluded: offer.housingProvided
+      }));
+      setViewMode('planner');
+    });
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-stone-900 flex flex-col">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-40 bg-[#F8F7F4]/92 backdrop-blur-md border-b border-stone-200/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <button onClick={() => setViewMode('planner')} className="flex items-center gap-2.5 text-left">
-            <div className="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center font-serif-display text-lg">
-              S
-            </div>
+    <div className="min-h-screen atlas-grid-bg text-[#14221D] flex flex-col relative">
+      <CartographicBg />
+
+      {/* Top Navigation with Bespoke Logo + Undo/Redo Rollback Controls */}
+      <header className="sticky top-0 z-40 bg-[#F4F1EA]/90 backdrop-blur-md border-b border-[#DED8CA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+          {/* Brand Logo */}
+          <button
+            onClick={() => setViewMode('planner')}
+            className="flex items-center gap-3 text-left group"
+          >
+            <Logo size={36} />
             <div>
-              <div className="font-semibold text-sm tracking-tight text-stone-900 flex items-center gap-2">
-                StipendScope
-                <span className="hidden md:inline text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600">
-                  Policy v{POLICIES_DATA.version}
+              <div className="font-bold text-sm tracking-tight text-[#0F2922] flex items-center gap-2">
+                <span>StipendScope</span>
+                <span className="hidden lg:inline text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-[#E8E2D5] text-[#44504A]">
+                  ATLAS v{POLICIES_DATA.version}
                 </span>
               </div>
-              <div className="text-[11px] text-stone-500 hidden sm:block">
-                198 Origins → 29 Research Economies
+              <div className="text-[11px] text-[#6B726D] hidden sm:block">
+                Global Research Relocation &amp; Stipend Atlas
               </div>
             </div>
           </button>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Center / Right Controls: Rollback (Undo / Redo) + Compare + Currency */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Proper Rollback Undo / Redo Cluster */}
+            <div className="inline-flex items-center bg-white border border-[#DED8CA] rounded-xl p-0.5 shadow-[0_1px_2px_rgba(20,34,29,0.03)]">
+              <button
+                type="button"
+                onClick={undo}
+                disabled={!canUndo}
+                title={canUndo ? `Undo last change (${undoCount} steps • Ctrl+Z)` : 'Nothing to undo'}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 disabled:hover:bg-transparent transition-colors"
+              >
+                <Undo2 className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Undo</span>
+                {canUndo && <span className="text-[10px] font-mono text-[#7A756A]">{undoCount}</span>}
+              </button>
+              <div className="w-px h-4 bg-[#E7E2D6]" />
+              <button
+                type="button"
+                onClick={redo}
+                disabled={!canRedo}
+                title={canRedo ? `Redo (${redoCount} steps • Ctrl+Y)` : 'Nothing to redo'}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 disabled:hover:bg-transparent transition-colors"
+              >
+                <Redo2 className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Redo</span>
+              </button>
+            </div>
+
+            {/* Compare Button */}
             <button
               onClick={() => setViewMode(v => (v === 'compare' ? 'planner' : 'compare'))}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                 viewMode === 'compare'
-                  ? 'bg-stone-900 text-white border-stone-900'
+                  ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
                   : pinnedOffers.length > 0
-                    ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
-                    : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
+                    ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6] hover:bg-[#DFEDE5]'
+                    : 'bg-white text-[#2D3833] border-[#DED8CA] hover:border-[#0F2922]'
               }`}
             >
               <Scale className="w-3.5 h-3.5" />
-              <span>Compare</span>
+              <span className="hidden sm:inline">Compare</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
                 viewMode === 'compare'
                   ? 'bg-white/20 text-white'
                   : pinnedOffers.length > 0
-                    ? 'bg-emerald-700 text-white'
-                    : 'bg-stone-200 text-stone-600'
+                    ? 'bg-[#14533C] text-white'
+                    : 'bg-[#EFECE4] text-[#55605A]'
               }`}>
                 {pinnedOffers.length}
               </span>
             </button>
 
+            {/* Two-Pane World Currency Picker */}
             <CurrencyPicker
               value={displayCurrency}
               onChange={handleDisplayCurrencyChange}
@@ -460,7 +540,7 @@ export default function App() {
             <button
               onClick={fetchLiveRates}
               title={`FX: ${rateMeta.source} (${rateMeta.updatedAt})`}
-              className="p-2 rounded-lg bg-white border border-stone-200 hover:border-stone-400 text-stone-500 hover:text-stone-900 transition hidden sm:flex"
+              className="p-2 rounded-xl bg-white border border-[#DED8CA] hover:border-[#0F2922] text-[#6B726D] hover:text-[#0F2922] transition-colors hidden sm:flex"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingRates ? 'animate-spin' : ''}`} />
             </button>
@@ -470,7 +550,7 @@ export default function App() {
 
       {/* MAIN CONTENT */}
       {viewMode === 'compare' ? (
-        <main className="flex-1">
+        <main className="flex-1 relative z-10">
           <CompareView
             pinnedOffers={pinnedOffers}
             formatMoney={formatMoney}
@@ -482,165 +562,128 @@ export default function App() {
           />
         </main>
       ) : !hasSelection ? (
-        /* ================= JOURNEY-FIRST LANDING SCREEN (FROM 198 -> TO 29) ================= */
-        <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
-          <div className="max-w-3xl w-full space-y-8">
-            <div className="text-center space-y-3">
-              <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-stone-600 bg-white border border-stone-200 px-3.5 py-1 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <span>From any of {ORIGINS_DATA.origins.length} Countries</span>
-                <span className="text-stone-300">→</span>
-                <span>To {UNIVERSITIES.length} Flagship Universities in {COUNTRIES.length} Major Economies</span>
+        /* ================= CARTOGRAPHIC BOARDING-PASS LANDING STUDIO ================= */
+        <main className="flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+          <div className="max-w-4xl w-full space-y-8">
+            {/* Editorial Headline */}
+            <div className="text-center space-y-3.5">
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#14533C] bg-white/90 border border-[#DED8CA] px-3.5 py-1 rounded-full shadow-[0_1px_2px_rgba(20,34,29,0.04)]">
+                <Compass className="w-3.5 h-3.5 text-[#B4532A]" />
+                <span>{ORIGINS_DATA.origins.length} Origin Passports</span>
+                <span className="text-[#CFC7B8]">•</span>
+                <span>{UNIVERSITIES.length} Flagship Universities</span>
+                <span className="text-[#CFC7B8]">•</span>
+                <span>{COUNTRIES.length} Research Economies</span>
               </div>
-              <h1 className="text-4xl sm:text-5xl font-serif-display text-stone-900 tracking-tight leading-[1.08]">
-                Plan every rupee, dollar, visa &amp; day-1 cost before you fly.
+              <h1 className="text-4xl sm:text-5xl md:text-[54px] font-serif-display text-[#0F2922] tracking-tight leading-[1.05]">
+                Your research stipend, decoded before departure.
               </h1>
-              <p className="text-sm sm:text-base text-stone-500 max-w-xl mx-auto leading-relaxed">
-                Verified 2026 official tax rules, duration-aware visa tracks, daily living budgets, security deposits, country-best SIM plans, and clickable government source documents.
+              <p className="text-sm sm:text-base text-[#525E58] max-w-2xl mx-auto leading-relaxed">
+                Real after-tax stipends, day-1 relocation cash, daily pocket budgets, country-best mobile SIMs, campus shuttle rules, duration-aware visas, and clickable official sources.
               </p>
             </div>
 
-            {/* FROM -> TO Journey Card */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-              {/* Row 1: FROM Passport (198 countries) + Duration */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pb-4 border-b border-stone-100">
+            {/* Tactile Boarding-Pass Journey Builder Card */}
+            <div className="bg-white/95 backdrop-blur-xs border border-[#DED8CA] rounded-3xl shadow-[0_12px_40px_rgba(15,41,34,0.06)] overflow-hidden">
+              {/* Top Ticket Strip: FROM (198 Origins) + STAY DURATION */}
+              <div className="p-5 sm:p-6 bg-[#FAF8F4] grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                 <div className="sm:col-span-7">
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">
-                    From — Your Passport / Origin Country (198 Countries)
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-[#6B726D] mb-1.5">
+                    01 · Departure Passport (198 Countries — Grouped by Region)
                   </label>
-                  <OriginPicker value={citizenshipCode} onChange={handleCitizenshipChange} />
+                  <OriginPicker value={planner.citizenshipCode} onChange={handleCitizenshipChange} />
                 </div>
 
                 <div className="sm:col-span-5">
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">
-                    Planned Stay Duration
-                  </label>
-                  <div className="flex items-center gap-2.5 h-[42px] px-3 bg-stone-50 border border-stone-200 rounded-xl">
-                    <Calendar className="w-4 h-4 text-stone-400 shrink-0" />
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-[#6B726D]">
+                      02 · Stay Duration
+                    </label>
+                    <span className="font-mono text-xs font-bold text-[#0F2922]">
+                      {planner.durationMonths} {planner.durationMonths === 1 ? 'month' : 'months'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5 h-[42px] px-3.5 bg-white border border-[#DED8CA] rounded-xl">
+                    <Calendar className="w-4 h-4 text-[#B4532A] shrink-0" />
                     <input
                       type="range"
                       min="1"
                       max="24"
-                      value={durationMonths}
-                      onChange={(e) => setDurationMonths(Number(e.target.value))}
-                      className="w-full accent-stone-900 cursor-pointer"
+                      value={planner.durationMonths}
+                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) })}
+                      className="w-full accent-[#0F2922] cursor-pointer"
                     />
-                    <span className="font-mono text-xs font-bold text-stone-900 whitespace-nowrap">
-                      {durationMonths} mo
-                    </span>
+                    <div className="flex gap-1 shrink-0">
+                      {[3, 6, 12].map(m => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => updatePlanner({ durationMonths: m })}
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors ${
+                            planner.durationMonths === m
+                              ? 'bg-[#0F2922] text-white'
+                              : 'bg-[#EFECE4] text-[#55605A] hover:bg-[#E2DCCE]'
+                          }`}
+                        >
+                          {m}m
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Row 2: TO Destination (286 Universities OR Country -> City) */}
-              <div className="space-y-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-                    To — Target Research University or City ({COUNTRIES.length} Major Economies)
-                  </label>
+              {/* Perforated Boarding Pass Divider */}
+              <div className="relative h-5 bg-white flex items-center">
+                <div className="w-3 h-5 rounded-r-full bg-[#F4F1EA] border-y border-r border-[#DED8CA] -ml-px" />
+                <div className="flex-1 h-px ticket-divider mx-2" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#8A8478] px-2 flex items-center gap-1.5">
+                  <Plane className="w-3 h-3 text-[#B4532A]" /> Destination Corridor
+                </span>
+                <div className="flex-1 h-px ticket-divider mx-2" />
+                <div className="w-3 h-5 rounded-l-full bg-[#F4F1EA] border-y border-l border-[#DED8CA] -mr-px" />
+              </div>
 
-                  <div className="inline-flex p-0.5 bg-stone-100 rounded-lg border border-stone-200/70">
-                    <button
-                      onClick={() => setSearchMode('university')}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition ${
-                        searchMode === 'university' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500 hover:text-stone-800'
-                      }`}
-                    >
-                      <Building2 className="w-3.5 h-3.5" /> University / Lab
-                    </button>
-                    <button
-                      onClick={() => setSearchMode('location')}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition ${
-                        searchMode === 'location' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500 hover:text-stone-800'
-                      }`}
-                    >
-                      <MapPin className="w-3.5 h-3.5" /> Country → City
-                    </button>
-                  </div>
-                </div>
+              {/* Bottom Ticket Body: Destination Explorer (Quick Search OR 3-Column Atlas) */}
+              <div className="p-5 sm:p-6 pt-3 space-y-4">
+                <DestinationExplorer
+                  onSelectUniversity={handleSelectUniversity}
+                  onSelectCityCustom={handleSelectCityCustom}
+                />
 
-                {/* Region Pills */}
-                <div className="flex flex-wrap gap-1.5">
-                  {['ALL', 'North America', 'Europe', 'Asia-Pacific', 'Middle East', 'Eurasia'].map(reg => (
-                    <button
-                      key={reg}
-                      onClick={() => setRegionFilter(reg)}
-                      className={`text-xs px-2.5 py-1 rounded-full border transition ${
-                        regionFilter === reg
-                          ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
-                      }`}
-                    >
-                      {reg === 'ALL' ? 'All Regions' : reg}
-                    </button>
-                  ))}
-                </div>
-
-                {searchMode === 'university' ? (
-                  <UniversitySearch
-                    value={uniDisplayValue}
-                    onSelectUniversity={handleSelectUniversity}
-                    onSwitchToLocation={handleSwitchToLocation}
-                    regionFilter={regionFilter}
-                  />
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-stone-500 mb-1">1. Destination Country</label>
-                      <select
-                        value={selectedCountryCode}
-                        onChange={(e) => handleCountryChange(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm text-stone-900 focus:outline-none"
-                      >
-                        <option value="">Select destination ({availableCountries.length})...</option>
-                        {availableCountries.map(c => (
-                          <option key={c.code} value={c.code}>{c.name} ({c.currency})</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-stone-500 mb-1">2. City / Hub</label>
-                      <select
-                        disabled={!selectedCountry}
-                        value={selectedCityId}
-                        onChange={(e) => handleCityChange(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 disabled:opacity-50 focus:outline-none"
-                      >
-                        <option value="">Choose country first...</option>
-                      </select>
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-xs text-stone-500">
+                {/* Footer Detection Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EFECE4] text-xs text-[#6B726D]">
                   <span className="flex items-center gap-1.5">
-                    <LocateFixed className="w-3.5 h-3.5 text-stone-400" />
+                    <LocateFixed className="w-3.5 h-3.5 text-[#14533C]" />
                     {detectedLabel
-                      ? `Auto-detected: ${detectedLabel} • Viewing in ${displayCurrency}`
+                      ? `Detected ${detectedLabel} • Viewing in ${displayCurrency}`
                       : `Viewing in ${displayCurrency}`}
                   </span>
                   <button
                     type="button"
                     onClick={handleDetectGPS}
-                    className="text-stone-700 font-medium underline underline-offset-2 hover:text-stone-950"
+                    className="text-[#0F2922] font-semibold underline underline-offset-2 hover:text-[#14533C]"
                   >
-                    {detectingGPS ? 'Detecting GPS...' : 'Use Browser GPS'}
+                    {detectingGPS ? 'Locating via GPS...' : 'Detect via Browser GPS'}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Clean Benchmark Starters */}
+            {/* Clean Deep-Policy Quick Starters */}
             <div className="text-center space-y-2.5">
-              <p className="text-xs text-stone-400">Popular research destinations with deep policy packs:</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7A756A]">
+                Verified Deep-Policy Benchmarks
+              </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {[
-                  { id: 'mit', label: 'MIT (J-1 + Boston Costs)' },
-                  { id: 'nus', label: 'NUS Singapore (TEP vs STP)' },
-                  { id: 'cern', label: 'CERN Geneva (CHF 3,486 Net)' },
-                  { id: 'kaust', label: 'KAUST VSRP ($1k + All Covered)' },
-                  { id: 'tu-darmstadt', label: 'TU Darmstadt (TU9)' },
-                  { id: 'ccu-tw', label: 'CCU Chiayi (Taiwan TEEP)' },
-                  { id: 'isi-kolkata', label: 'ISI Kolkata (NIRF)' }
+                  { id: 'mit', label: 'MIT · Cambridge' },
+                  { id: 'nus', label: 'NUS · Singapore (TEP vs STP)' },
+                  { id: 'cern', label: 'CERN · Geneva (0% Tax)' },
+                  { id: 'kaust', label: 'KAUST · VSRP (0% Tax)' },
+                  { id: 'tu-darmstadt', label: 'TU Darmstadt · TU9' },
+                  { id: 'ccu-tw', label: 'CCU · Chiayi (TEEP)' },
+                  { id: 'isi-kolkata', label: 'ISI Kolkata · NIRF' }
                 ].map(item => (
                   <button
                     key={item.id}
@@ -648,7 +691,7 @@ export default function App() {
                       const u = UNIVERSITIES.find(x => x.id === item.id);
                       if (u) handleSelectUniversity(u);
                     }}
-                    className="text-xs px-3 py-1.5 rounded-full bg-white border border-stone-200 hover:border-stone-900 text-stone-700 transition shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                    className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/90 border border-[#DED8CA] hover:border-[#0F2922] hover:bg-white text-[#14221D] transition-colors shadow-[0_1px_2px_rgba(20,34,29,0.03)]"
                   >
                     {item.label}
                   </button>
@@ -658,904 +701,933 @@ export default function App() {
           </div>
         </main>
       ) : (
-        /* ================= ACTIVE WORKSPACE ================= */
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT SIDEBAR: Structured Controls (4 cols) */}
-          <aside className="lg:col-span-4 space-y-4">
-            {/* Journey: FROM -> TO */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-                  From → To Journey
-                </span>
-                <button
-                  onClick={handleResetSelection}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-stone-900 transition"
-                >
-                  <RotateCcw className="w-3 h-3" /> Reset
-                </button>
-              </div>
+        /* ================= ACTIVE WORKSPACE DOSSIER ================= */
+        <main className="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+          {/* Workspace Rollback & Corridor Command Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleBackToAtlas}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#DED8CA] hover:border-[#0F2922] text-xs font-semibold text-[#14221D] transition-colors shadow-[0_1px_2px_rgba(20,34,29,0.03)]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Back to Atlas
+              </button>
 
-              <div>
-                <label className="block text-[11px] text-stone-500 mb-1">From (Any of 198 Passports)</label>
-                <OriginPicker value={citizenshipCode} onChange={handleCitizenshipChange} compact />
-              </div>
-
-              <div className="pt-2 border-t border-stone-100 space-y-2.5">
-                <div className="grid grid-cols-2 gap-1 p-1 bg-stone-100 rounded-lg">
-                  <button
-                    onClick={() => setSearchMode('university')}
-                    className={`py-1.5 text-xs font-semibold rounded-md transition ${
-                      searchMode === 'university' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
-                    }`}
-                  >
-                    University Search
-                  </button>
-                  <button
-                    onClick={() => setSearchMode('location')}
-                    className={`py-1.5 text-xs font-semibold rounded-md transition ${
-                      searchMode === 'location' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
-                    }`}
-                  >
-                    Country → City
-                  </button>
-                </div>
-
-                {searchMode === 'university' ? (
-                  <UniversitySearch
-                    value={uniDisplayValue}
-                    onSelectUniversity={handleSelectUniversity}
-                    onSwitchToLocation={handleSwitchToLocation}
-                    regionFilter="ALL"
-                    compact
-                    placeholder="Switch university or lab..."
-                  />
-                ) : (
-                  <div className="space-y-2">
-                    <select
-                      value={selectedCountryCode}
-                      onChange={(e) => handleCountryChange(e.target.value)}
-                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900"
-                    >
-                      {COUNTRIES.map(c => (
-                        <option key={c.code} value={c.code}>{c.name} ({c.currency})</option>
-                      ))}
-                    </select>
-                    <select
-                      value={selectedCityId}
-                      onChange={(e) => handleCityChange(e.target.value)}
-                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900"
-                    >
-                      {selectedCountry.cities.map(city => (
-                        <option key={city.id} value={city.id}>{city.name}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={selectedUniId}
-                      onChange={(e) => {
-                        const u = UNIVERSITIES.find(x => x.id === e.target.value);
-                        if (u) handleSelectUniversity(u);
-                        else setSelectedUniId('');
-                      }}
-                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900"
-                    >
-                      <option value="">General City / Custom Institute ({selectedCity.name})</option>
-                      {universitiesInCity.map(u => (
-                        <option key={u.id} value={u.id}>{u.name}</option>
-                      ))}
-                    </select>
-                    {!selectedUniId && (
-                      <input
-                        type="text"
-                        value={customInstituteName}
-                        onChange={(e) => setCustomInstituteName(e.target.value)}
-                        placeholder="Optional custom university/lab name..."
-                        className="w-full px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs text-stone-900"
-                      />
-                    )}
-                    <select
-                      value={selectedUniId}
-                      onChange={(e) => {
-                        const u = UNIVERSITIES.find(x => x.id === e.target.value);
-                        if (u) handleSelectUniversity(u);
-                      }}
-                      className="w-full px-3 py-1.5 bg-white border border-stone-200 rounded-lg text-xs text-stone-600"
-                    >
-                      <option value="">Browse all {universitiesInCountry.length} hubs in {selectedCountry.name}...</option>
-                      {universitiesInCountry.map(u => (
-                        <option key={u.id} value={u.id}>{u.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={() => setSwitchModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#DED8CA] hover:border-[#0F2922] text-xs font-semibold text-[#14533C] transition-colors shadow-[0_1px_2px_rgba(20,34,29,0.03)]"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5" /> Switch Destination
+              </button>
             </div>
 
-            {/* Stipend, Housing & Duration Card */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 block">
-                Stipend, Housing &amp; Duration
-              </span>
-
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-medium text-stone-600">Monthly Gross Stipend</label>
-                  {selectedUniversity && (
-                    <button
-                      onClick={() => {
-                        setStipendAmount(selectedUniversity.defaultStipendMonthly);
-                        setInputCurrency(selectedUniversity.defaultCurrency);
-                        setHousingProvided(Boolean(selectedUniversity.housingIncludedDefault));
-                        setUtilitiesIncluded(Boolean(selectedUniversity.housingIncludedDefault));
-                      }}
-                      className="text-[11px] text-stone-500 hover:text-stone-900 underline underline-offset-2"
-                    >
-                      Auto-fill typical
-                    </button>
-                  )}
-                </div>
-                <div className="flex gap-2">
-                  <select
-                    value={inputCurrency}
-                    onChange={(e) => setInputCurrency(e.target.value)}
-                    className="w-24 px-2.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-semibold text-stone-900"
-                  >
-                    {CURRENCY_DATA.currencies.map(c => (
-                      <option key={c.code} value={c.code}>{c.code}</option>
-                    ))}
-                  </select>
-                  <input
-                    type="number"
-                    min="0"
-                    step="50"
-                    value={stipendAmount}
-                    onChange={(e) => setStipendAmount(e.target.value)}
-                    className="flex-1 px-3 py-2 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm font-mono font-semibold text-stone-900 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-stone-600 mb-1">
-                  Stay Duration: <span className="font-mono font-bold text-stone-900">{durationMonths} {durationMonths === 1 ? 'month' : 'months'}</span>
-                </label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="range"
-                    min="1"
-                    max="24"
-                    value={durationMonths}
-                    onChange={(e) => setDurationMonths(Number(e.target.value))}
-                    className="w-full accent-stone-900 cursor-pointer"
-                  />
-                  <input
-                    type="number"
-                    min="1"
-                    max="36"
-                    value={durationMonths}
-                    onChange={(e) => setDurationMonths(Math.max(1, Number(e.target.value)))}
-                    className="w-14 px-2 py-1 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-center"
-                  />
-                </div>
-                <div className="flex gap-1.5 mt-2">
-                  {[2, 3, 6, 9, 12].map(m => (
-                    <button
-                      key={m}
-                      onClick={() => setDurationMonths(m)}
-                      className={`flex-1 py-1 text-[11px] font-mono rounded-lg border transition ${
-                        durationMonths === m
-                          ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-stone-50 text-stone-600 border-stone-200 hover:border-stone-400'
-                      }`}
-                    >
-                      {m}m
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-stone-600 mb-1">Stipend Tax Classification</label>
-                <select
-                  value={stipendType}
-                  onChange={(e) => setStipendType(e.target.value)}
-                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-800"
+            {/* Dedicated Rollback to Official Defaults Button */}
+            <div className="flex items-center gap-2">
+              {isModifiedFromBaseline && (
+                <button
+                  type="button"
+                  onClick={handleRevertToDefaults}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FDF6EA] hover:bg-[#F8EAD2] border border-[#EBD2A7] text-xs font-semibold text-[#9A5B13] transition-colors"
                 >
-                  <option value="auto">
-                    Auto-Detect ({selectedUniversity?.stipendType === 'international_org' ? 'International Org (CERN)' : selectedUniversity?.stipendType === 'employment' ? 'Salaried Research Contract' : 'Academic Scholarship'})
-                  </option>
-                  <option value="scholarship">Academic Scholarship / Fellowship / Grant</option>
-                  <option value="employment">Salaried Employment / Paid Research Assistant</option>
-                  <option value="international_org">International Organization Treaty (CERN / UN)</option>
-                </select>
-              </div>
+                  <RotateCcw className="w-3.5 h-3.5" /> Revert Overrides to Official Defaults
+                </button>
+              )}
+            </div>
+          </div>
 
-              {/* Accommodation Toggle */}
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2.5">
-                <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={housingProvided}
-                    onChange={(e) => {
-                      setHousingProvided(e.target.checked);
-                      if (e.target.checked) setUtilitiesIncluded(true);
-                    }}
-                    className="mt-0.5 w-4 h-4 rounded accent-stone-900"
-                  />
-                  <div>
-                    <span className="text-xs font-semibold text-stone-900 block">
-                      Accommodation Provided by Institute
-                    </span>
-                    <span className="text-[11px] text-stone-500">
-                      {housingProvided
-                        ? 'Zero rent, utilities & security deposit deducted.'
-                        : `Deducting ${selectedCity.name} student market rent.`}
-                    </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* LEFT CONTROLS RAIL (4 cols) */}
+            <aside className="lg:col-span-4 space-y-4">
+              {/* Route & Offer Controls Card */}
+              <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A756A] flex items-center gap-1.5">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#B4532A]" />
+                    Corridor &amp; Stipend Parameters
+                  </span>
+                </div>
+
+                {/* FROM Passport (Two-Pane Modal Picker) */}
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#5A655F] mb-1">
+                    Departure Passport (198 Countries)
+                  </label>
+                  <OriginPicker value={planner.citizenshipCode} onChange={handleCitizenshipChange} compact />
+                </div>
+
+                {/* Gross Stipend + Two-Pane Currency Picker (No 114-item <select>!) */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-semibold text-[#5A655F]">Monthly Gross Stipend</label>
+                    {selectedUniversity && Number(planner.stipendAmount) !== selectedUniversity.defaultStipendMonthly && (
+                      <button
+                        type="button"
+                        onClick={() => updatePlanner({
+                          stipendAmount: selectedUniversity.defaultStipendMonthly,
+                          inputCurrency: selectedUniversity.defaultCurrency
+                        })}
+                        className="text-[11px] font-semibold text-[#B4532A] hover:underline"
+                      >
+                        Reset ({selectedUniversity.defaultCurrency} {selectedUniversity.defaultStipendMonthly.toLocaleString()})
+                      </button>
+                    )}
                   </div>
-                </label>
-
-                {!housingProvided && (
-                  <div className="pt-2 border-t border-stone-200/80 grid grid-cols-2 gap-2">
-                    <select
-                      value={housingType}
-                      onChange={(e) => { setHousingType(e.target.value); setCustomRentUSD(''); }}
-                      className="px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-[11px] text-stone-800"
-                    >
-                      <option value="shared">Shared (~${selectedCity.rentSharedUSD})</option>
-                      <option value="studio">Studio (~${selectedCity.rentStudioUSD})</option>
-                    </select>
+                  <div className="flex gap-2 items-stretch">
+                    <CurrencyPicker
+                      value={planner.inputCurrency}
+                      onChange={handleInputCurrencyChange}
+                      onDetectGPS={handleDetectGPS}
+                      detectingGPS={detectingGPS}
+                      detectedLabel={detectedLabel}
+                      compactTrigger
+                      title="Select Stipend Offer Currency"
+                    />
                     <input
                       type="number"
                       min="0"
-                      placeholder={`Rent USD ($${result.breakdown.defaultRentUSD})`}
-                      value={customRentUSD}
-                      onChange={(e) => setCustomRentUSD(e.target.value)}
-                      className="px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-[11px] font-mono text-stone-900"
+                      step="50"
+                      value={planner.stipendAmount}
+                      onChange={(e) => updatePlanner({ stipendAmount: e.target.value })}
+                      className="flex-1 min-w-0 px-3 py-2 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-sm font-mono font-bold text-[#14221D] focus:outline-none"
                     />
                   </div>
-                )}
-              </div>
-            </div>
-          </aside>
-
-          {/* RIGHT WORKSPACE (8 cols) */}
-          <section className="lg:col-span-8 space-y-5">
-            {/* Top Summary Header Card */}
-            <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-                    <span className="font-medium text-stone-700">
-                      {activeOrigin.flag} {activeOrigin.name} → {selectedCity.name}, {selectedCountry.name}
-                    </span>
-                    {selectedUniversity?.nationalBadge && (
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
-                        {selectedUniversity.nationalBadge}
-                      </span>
-                    )}
-                    {selectedUniversity?.qsRank > 0 && selectedUniversity.qsRank <= 1000 && (
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
-                        QS #{selectedUniversity.qsRank}
-                      </span>
-                    )}
-                  </div>
-                  <h1 className="text-xl sm:text-2xl font-serif-display text-stone-900 tracking-tight">
-                    {activeTitle}
-                  </h1>
-                  {selectedUniversity?.programNote && (
-                    <p className="text-xs text-stone-500">{selectedUniversity.programNote}</p>
-                  )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleTogglePin}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition shrink-0 ${
-                    isAlreadyPinned
-                      ? 'bg-emerald-700 text-white border-emerald-700 hover:bg-emerald-800'
-                      : 'bg-stone-900 text-white border-stone-900 hover:bg-stone-800'
-                  }`}
-                >
-                  {isAlreadyPinned ? (
-                    <><Check className="w-3.5 h-3.5" /> Pinned to Compare</>
-                  ) : (
-                    <><Plus className="w-3.5 h-3.5" /> Pin to Compare</>
-                  )}
-                </button>
-              </div>
-
-              {/* 4 Clean KPI Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-stone-100">
-                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                  <div className="text-[11px] text-stone-500">After-Tax / Month</div>
-                  <div className="text-lg font-bold font-mono text-stone-900 mt-1">
-                    {formatMoney(result.netAfterTaxMonthlyUSD)}
-                  </div>
-                  <div className="text-[11px] text-stone-500 mt-0.5">
-                    Tax: <span className="text-rose-700 font-mono">{result.effectiveTaxRate.toFixed(1)}%</span>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                  <div className="text-[11px] text-stone-500">Monthly Surplus</div>
-                  <div className={`text-lg font-bold font-mono mt-1 ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
-                    {formatMoney(result.monthlyNetSavingsUSD)}
-                  </div>
-                  <div className="text-[11px] text-stone-500 mt-0.5">
-                    Costs: {formatMoney(result.breakdown.totalMonthlyLivingExpensesUSD)}
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                  <div className="text-[11px] text-stone-500">Day-1 Cash Needed</div>
-                  <div className="text-lg font-bold font-mono text-stone-900 mt-1">
-                    {formatMoney(result.upfront.totalDay1CashUSD)}
-                  </div>
-                  <div className="text-[11px] text-stone-500 mt-0.5">
-                    Flight + Visa + Deposit
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                  <div className="text-[11px] text-stone-500">PPP Affordability</div>
-                  <div className={`text-lg font-bold font-mono mt-1 ${
-                    result.ppp.stipendAdequacyRatio >= 1.25
-                      ? 'text-emerald-700'
-                      : result.ppp.stipendAdequacyRatio >= 0.95
-                        ? 'text-amber-700'
-                        : 'text-rose-700'
-                  }`}>
-                    {result.ppp.stipendAdequacyRatio.toFixed(2)}×
-                  </div>
-                  <div className="text-[11px] text-stone-500 mt-0.5">
-                    {result.ppp.stipendAdequacyRatio >= 1.25 ? 'Comfortable' : result.ppp.stipendAdequacyRatio >= 0.95 ? 'Tight / Break-even' : 'Underfunded'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 4 Focused Workspace Tabs */}
-            <div className="flex items-center gap-1 border-b border-stone-200 overflow-x-auto">
-              {[
-                { id: 'overview', label: 'Overview & Daily Budget' },
-                { id: 'living', label: 'Living, SIM & Transit' },
-                { id: 'visa', label: `Visa, Duration & Tax (${formatMoney(result.upfront.visaUSD)})` },
-                { id: 'sources', label: `Official Sources (${result.sources.length})` }
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition whitespace-nowrap -mb-[1px] ${
-                    activeTab === tab.id
-                      ? 'border-stone-900 text-stone-900'
-                      : 'border-transparent text-stone-500 hover:text-stone-800'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {/* ==================== TAB 1: OVERVIEW, DAY-1 CASH & DAILY BUDGET ==================== */}
-            {activeTab === 'overview' && (
-              <div className="space-y-4">
-                {/* Upfront Day-1 Cash + Daily Pocket Budget Side-by-Side */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* Day-1 Upfront Cash Required Before First Paycheck */}
-                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                        <Wallet className="w-4 h-4 text-stone-700" />
-                        Upfront Cash Before Payday
-                      </h2>
-                      <span className="text-xs font-mono font-bold text-stone-900">
-                        {formatMoney(result.upfront.totalDay1CashUSD)}
-                      </span>
-                    </div>
-                    <div className="space-y-2 text-xs font-mono">
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">
-                          Round-Trip Flight ({activeOrigin.code} ↔ {selectedCountry.code})
-                        </span>
-                        <span className={result.upfront.flightsCoveredByUni ? 'text-emerald-700 font-semibold' : 'text-stone-900'}>
-                          {result.upfront.flightsCoveredByUni ? 'Covered (0)' : formatMoney(result.upfront.flightUSD)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">Visa, SEVIS/IHS &amp; Medical</span>
-                        <span className={result.upfront.visaCoveredByUni ? 'text-emerald-700 font-semibold' : 'text-stone-900'}>
-                          {result.upfront.visaCoveredByUni ? 'Covered (0)' : formatMoney(result.upfront.visaUSD)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">
-                          Housing Deposit ({result.upfront.depositMonths}× rent, refundable)
-                        </span>
-                        <span className="text-stone-900">
-                          {result.upfront.depositUSD === 0 ? '0' : formatMoney(result.upfront.depositUSD)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between py-1">
-                        <span className="font-sans text-stone-600">
-                          Month-1 Buffer (~{result.upfront.firstPaydayLagDays}d payday lag)
-                        </span>
-                        <span className="text-stone-900">{formatMoney(result.upfront.firstMonthBufferUSD)}</span>
-                      </div>
-                    </div>
-                    <p className="text-[11px] text-stone-500 leading-relaxed pt-1 border-t border-stone-100">
-                      {result.upfront.depositNote}
-                    </p>
-                  </div>
-
-                  {/* Daily Pocket Expenses (Real Day-to-Day Spend) */}
-                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                        <Coffee className="w-4 h-4 text-stone-700" />
-                        Daily Out-of-Pocket Budget
-                      </h2>
-                      <span className="text-xs font-mono font-bold text-stone-900">
-                        {formatMoney(result.daily.totalDailyPocketUSD)}/day
-                      </span>
-                    </div>
-                    <div className="space-y-2 text-xs font-mono">
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">Breakfast &amp; Coffee</span>
-                        <span className="text-stone-900">{formatMoney(result.daily.breakfastUSD)}</span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">Campus Canteen / Lunch</span>
-                        <span className="text-stone-900">{formatMoney(result.daily.lunchUSD)}</span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">Dinner &amp; Groceries Share</span>
-                        <span className="text-stone-900">{formatMoney(result.daily.dinnerUSD)}</span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-stone-100">
-                        <span className="font-sans text-stone-600">Local Commute / Day</span>
-                        <span className="text-stone-900">{formatMoney(result.daily.commuteUSD)}</span>
-                      </div>
-                      <div className="flex justify-between py-1">
-                        <span className="font-sans text-stone-600">SIM, Laundry &amp; Essentials / Day</span>
-                        <span className="text-stone-900">{formatMoney(result.daily.miscUSD)}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] text-stone-500 pt-1 border-t border-stone-100">
-                      <span>Weekly Grocery Basket: <strong className="font-mono text-stone-800">{formatMoney(result.daily.weeklyGroceriesUSD)}/wk</strong></span>
-                      <span>Local: <strong className="font-mono text-stone-800">{formatMoney(result.daily.totalDailyPocketUSD, selectedCountry.currency)}/day</strong></span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Itemized Monthly & Full-Stay Ledger */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-sm font-bold text-stone-900">Itemized Monthly &amp; {durationMonths}-Month Cashflow Ledger</h2>
-                    <span className="text-xs font-mono text-stone-500">
-                      Local gross: {selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo
+                {/* Duration Slider + Quick Pills */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-semibold text-[#5A655F]">Stay Duration</label>
+                    <span className="font-mono text-xs font-bold text-[#0F2922]">
+                      {planner.durationMonths} {planner.durationMonths === 1 ? 'month' : 'months'}
                     </span>
                   </div>
-
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left border-collapse">
-                      <thead>
-                        <tr className="border-b border-stone-200 text-stone-400">
-                          <th className="py-2 font-medium">Component</th>
-                          <th className="py-2 font-medium text-right">Monthly ({displayCurrency})</th>
-                          <th className="py-2 font-medium text-right">{durationMonths}-Mo Total ({displayCurrency})</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-stone-100 font-mono">
-                        <tr>
-                          <td className="py-2.5 font-sans font-medium text-stone-900">Gross Stipend</td>
-                          <td className="py-2.5 text-right text-stone-900">{formatMoney(result.grossMonthlyUSD)}</td>
-                          <td className="py-2.5 text-right text-stone-900">{formatMoney(result.totals.totalGrossUSD)}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">Income / Withholding Tax ({result.effectiveTaxRate.toFixed(1)}%)</td>
-                          <td className="py-2.5 text-right text-rose-700">{result.monthlyTaxUSD === 0 ? '0' : `-${formatMoney(result.monthlyTaxUSD)}`}</td>
-                          <td className="py-2.5 text-right text-rose-700">{result.totals.totalTaxUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTaxUSD)}`}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">
-                            Accommodation ({housingProvided ? 'Institute Provided' : housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'})
-                          </td>
-                          <td className="py-2.5 text-right text-stone-700">{housingProvided ? '0' : `-${formatMoney(result.breakdown.rentUSD)}`}</td>
-                          <td className="py-2.5 text-right text-stone-700">{housingProvided ? '0' : `-${formatMoney(result.totals.totalRentUSD)}`}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">Utilities (Electricity, Water, Heat, Wi-Fi)</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.breakdown.utilitiesUSD === 0 ? '0' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.totals.totalUtilitiesUSD === 0 ? '0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">Fooding ({foodStyle === 'frugal' ? 'Self-Cook' : foodStyle === 'dining' ? 'Dining Out' : 'Canteen + Cook'})</td>
-                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.breakdown.foodUSD)}</td>
-                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.totals.totalFoodUSD)}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">Mobile SIM ({selectedCountry.telecom?.operator})</td>
-                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.breakdown.telecomUSD)}</td>
-                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.totals.totalTelecomUSD)}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">External Public Transport</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.breakdown.transitUSD === 0 ? '0' : `-${formatMoney(result.breakdown.transitUSD)}`}</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.totals.totalTransitUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTransitUSD)}`}</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">Local Health Insurance</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.breakdown.healthUSD === 0 ? '0' : `-${formatMoney(result.breakdown.healthUSD)}`}</td>
-                          <td className="py-2.5 text-right text-stone-700">{result.totals.totalHealthUSD === 0 ? '0' : `-${formatMoney(result.totals.totalHealthUSD)}`}</td>
-                        </tr>
-                        {result.breakdown.monthlyMiscAndFeesUSD > 0 && (
-                          <tr>
-                            <td className="py-2.5 font-sans text-stone-600">Mandatory Local / University Fees (e.g. GEZ / SERAFE / MSF)</td>
-                            <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.breakdown.monthlyMiscAndFeesUSD)}</td>
-                            <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.totals.totalMiscFeesUSD)}</td>
-                          </tr>
-                        )}
-                        <tr>
-                          <td className="py-2.5 font-sans text-stone-600">One-Time Visa &amp; Permit Fees</td>
-                          <td className="py-2.5 text-right text-stone-400">—</td>
-                          <td className="py-2.5 text-right text-rose-700">
-                            {result.upfront.visaUSD === 0 ? '0 (Exempt / Covered)' : `-${formatMoney(result.upfront.visaUSD)}`}
-                          </td>
-                        </tr>
-                        <tr className="bg-stone-50 font-bold">
-                          <td className="py-3 px-2 font-sans text-stone-900 rounded-l-lg">Net Surplus / Deficit</td>
-                          <td className={`py-3 text-right ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
-                            {formatMoney(result.monthlyNetSavingsUSD)}/mo
-                          </td>
-                          <td className={`py-3 px-2 text-right rounded-r-lg ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
-                            {formatMoney(result.totals.totalNetAfterEverythingUSD)}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="range"
+                      min="1"
+                      max="24"
+                      value={planner.durationMonths}
+                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) })}
+                      className="w-full accent-[#0F2922] cursor-pointer"
+                    />
+                    <input
+                      type="number"
+                      min="1"
+                      max="36"
+                      value={planner.durationMonths}
+                      onChange={(e) => updatePlanner({ durationMonths: Math.max(1, Number(e.target.value)) })}
+                      className="w-14 px-2 py-1 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-xs font-mono text-center font-bold"
+                    />
+                  </div>
+                  <div className="flex gap-1.5 mt-2">
+                    {[2, 3, 6, 9, 12].map(m => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => updatePlanner({ durationMonths: m })}
+                        className={`flex-1 py-1 text-[11px] font-mono font-semibold rounded-lg border transition-colors ${
+                          planner.durationMonths === m
+                            ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                            : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
+                        }`}
+                      >
+                        {m}m
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* PPP Reality Check Strip */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                      <Gauge className="w-4 h-4 text-stone-700" />
-                      Purchasing Power Parity (World Bank ICP, US = 100)
-                    </h3>
-                    <span className="text-xs font-mono text-stone-500">
-                      {selectedCountry.name} ({result.ppp.destPpp}) vs {activeOrigin.name} ({result.ppp.homePpp})
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">Price Level vs {activeOrigin.name}</div>
-                      <div className="text-base font-bold font-mono text-stone-900 mt-0.5">
-                        {result.ppp.costMultiplierVsHome.toFixed(2)}×
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">Local Purchasing Power</div>
-                      <div className="text-base font-bold font-mono text-stone-900 mt-0.5">
-                        ${Math.round(result.ppp.stipendInPppIntlUSD).toLocaleString()} PPP-$
-                      </div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">Monthly Savings in {activeOrigin.currency}</div>
-                      <div className={`text-base font-bold font-mono mt-0.5 ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
-                        {formatMoney(result.monthlyNetSavingsUSD, activeOrigin.currency)}/mo
-                      </div>
-                    </div>
+                {/* Legal Stipend Classification (Segmented Pills — No Dropdown!) */}
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#5A655F] mb-1.5">
+                    Stipend Legal Classification
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {[
+                      { id: 'auto', label: 'Auto-Detect' },
+                      { id: 'scholarship', label: 'Scholarship / Grant' },
+                      { id: 'employment', label: 'Salaried Contract' },
+                      { id: 'international_org', label: 'Int\'l Org (CERN)' }
+                    ].map(opt => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => updatePlanner({ stipendType: opt.id })}
+                        className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border text-center transition-colors ${
+                          planner.stipendType === opt.id
+                            ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                            : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              </div>
-            )}
 
-            {/* ==================== TAB 2: LIVING, SIM, TRANSIT & INSIDER ALERTS ==================== */}
-            {activeTab === 'living' && (
-              <div className="space-y-4">
-                {/* University Insider Policy Alerts & Hidden Fees */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
-                  <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-amber-700" />
-                    Hidden Costs &amp; {selectedUniversity ? selectedUniversity.shortName : selectedCountry.name} Insider Notes
-                  </h2>
-                  <p className="text-xs text-stone-600 leading-relaxed bg-[#F8F7F4] p-3 rounded-xl border border-stone-200/70">
-                    <strong>Country Note ({selectedCountry.name}):</strong> {result.policyMeta.hiddenFeeSummary}
-                  </p>
-                  {result.policyMeta.insiderAlerts.length > 0 && (
-                    <ul className="space-y-2 text-xs text-stone-700">
-                      {result.policyMeta.insiderAlerts.map((alert, i) => (
-                        <li key={i} className="flex items-start gap-2 leading-relaxed">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-stone-900 shrink-0" />
-                          <span>{alert}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                {/* Accommodation Block */}
+                <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-2.5">
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={planner.housingProvided}
+                      onChange={(e) => updatePlanner({
+                        housingProvided: e.target.checked,
+                        utilitiesIncluded: e.target.checked ? true : planner.utilitiesIncluded
+                      })}
+                      className="mt-0.5 w-4 h-4 rounded accent-[#0F2922]"
+                    />
+                    <div>
+                      <span className="text-xs font-bold text-[#14221D] block">
+                        Accommodation Provided by Institute
+                      </span>
+                      <span className="text-[11px] text-[#6B726D]">
+                        {planner.housingProvided
+                          ? 'Zero rent, utilities & security deposit deducted.'
+                          : `Deducting ${selectedCity.name} student rent.`}
+                      </span>
+                    </div>
+                  </label>
 
-                {/* Campus Mobility & External Transit */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                      <Bus className="w-4 h-4 text-stone-700" />
-                      Institute Transport — Internal vs. External
-                    </h2>
-                    <div className="inline-flex p-0.5 bg-stone-100 rounded-lg border border-stone-200/70">
-                      {[
-                        { id: 'student_pass', label: `Student ($${result.breakdown.studentTransitUSD})` },
-                        { id: 'standard', label: `Standard ($${result.breakdown.standardTransitUSD})` },
-                        { id: 'campus_only', label: 'Campus/Bike ($0)' }
-                      ].map(opt => (
+                  {!planner.housingProvided && (
+                    <div className="pt-2.5 border-t border-[#E4DFD3] space-y-2">
+                      <div className="grid grid-cols-2 gap-1.5">
                         <button
-                          key={opt.id}
-                          onClick={() => setTransitMode(opt.id)}
-                          className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-                            transitMode === opt.id ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                          type="button"
+                          onClick={() => updatePlanner({ housingType: 'shared', customRentUSD: '' })}
+                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors ${
+                            planner.housingType === 'shared'
+                              ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                              : 'bg-white text-[#55605A] border-[#DED8CA]'
                           }`}
                         >
-                          {opt.label}
+                          Shared (${selectedCity.rentSharedUSD})
                         </button>
-                      ))}
+                        <button
+                          type="button"
+                          onClick={() => updatePlanner({ housingType: 'studio', customRentUSD: '' })}
+                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors ${
+                            planner.housingType === 'studio'
+                              ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                              : 'bg-white text-[#55605A] border-[#DED8CA]'
+                          }`}
+                        >
+                          Studio (${selectedCity.rentStudioUSD})
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          min="0"
+                          placeholder={`Custom rent USD ($${result.breakdown.defaultRentUSD})`}
+                          value={planner.customRentUSD}
+                          onChange={(e) => updatePlanner({ customRentUSD: e.target.value })}
+                          className="flex-1 px-2.5 py-1.5 bg-white border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
+                        />
+                        {planner.customRentUSD !== '' && (
+                          <button
+                            type="button"
+                            onClick={() => updatePlanner({ customRentUSD: '' })}
+                            className="text-[11px] font-semibold text-[#B4532A] hover:underline shrink-0"
+                          >
+                            Reset
+                          </button>
+                        )}
+                      </div>
                     </div>
+                  )}
+                </div>
+              </div>
+            </aside>
+
+            {/* RIGHT DOSSIER & ANALYTICS CANVAS (8 cols) */}
+            <section className="lg:col-span-8 space-y-5">
+              {/* Boarding-Pass Dossier Header Card */}
+              <div className="bg-white/95 border border-[#DED8CA] rounded-2xl shadow-xs overflow-hidden">
+                {/* Corridor Route Ribbon */}
+                <div className="px-5 py-3 bg-[#0F2922] text-[#F4F1EA] flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-xs font-mono">
+                    <span className="px-2 py-0.5 rounded bg-white/15 font-bold">{activeOrigin.code}</span>
+                    <span className="font-sans text-[#D5E2DC] hidden sm:inline">{activeOrigin.name}</span>
+                    <span className="text-[#E07A47] flex items-center gap-1">
+                      ─── <Plane className="w-3.5 h-3.5" /> ───
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[#E07A47] text-white font-bold">{selectedCountry.code}</span>
+                    <span className="font-sans font-semibold">{selectedCity.name}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
-                      <div className="font-semibold text-stone-900">Internal University Shuttle / Campus</div>
-                      <p className="text-stone-600 leading-relaxed">
-                        {selectedUniversity?.transit?.internalShuttle || `City-level model for ${selectedCity.name}. Check host department for internal campus shuttles.`}
-                      </p>
+
+                  <button
+                    type="button"
+                    onClick={handleTogglePin}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                      isAlreadyPinned
+                        ? 'bg-[#217052] text-white hover:bg-[#195A41]'
+                        : 'bg-[#F4F1EA] text-[#0F2922] hover:bg-white'
+                    }`}
+                  >
+                    {isAlreadyPinned ? (
+                      <><Check className="w-3.5 h-3.5" /> Pinned</>
+                    ) : (
+                      <><Plus className="w-3.5 h-3.5" /> Pin to Compare</>
+                    )}
+                  </button>
+                </div>
+
+                {/* Title & 4 Headline KPIs */}
+                <div className="p-5 space-y-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {selectedUniversity?.nationalBadge && (
+                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#EDF5F0] text-[#14533C] border border-[#C6E0D1]">
+                          {selectedUniversity.nationalBadge}
+                        </span>
+                      )}
+                      {selectedUniversity?.qsRank > 0 && selectedUniversity.qsRank <= 1000 && (
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
+                          QS #{selectedUniversity.qsRank}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-mono text-[#7A756A]">
+                        {planner.durationMonths} mo stay • {selectedCountry.currency}
+                      </span>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
-                      <div className="font-semibold text-stone-900">External City &amp; Regional Transit</div>
-                      <p className="text-stone-600 leading-relaxed">
-                        {selectedUniversity?.transit?.externalTransit || `Standard public transit pass in ${selectedCity.name} averages ~$${selectedCity.transitUSD}/mo.`}
-                      </p>
+                    <h1 className="text-2xl sm:text-3xl font-serif-display text-[#0F2922] tracking-tight">
+                      {activeTitle}
+                    </h1>
+                    {selectedUniversity?.programNote && (
+                      <p className="text-xs text-[#5A655F]">{selectedUniversity.programNote}</p>
+                    )}
+                  </div>
+
+                  {/* 4 Key Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#EFECE4]">
+                    <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                      <div className="text-[11px] text-[#6B726D]">After-Tax / Month</div>
+                      <div className="text-lg font-bold font-mono text-[#14221D] mt-1">
+                        {formatMoney(result.netAfterTaxMonthlyUSD)}
+                      </div>
+                      <div className="text-[11px] text-[#6B726D] mt-0.5">
+                        Tax: <span className="text-[#9F2B2B] font-mono font-semibold">{result.effectiveTaxRate.toFixed(1)}%</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                      <div className="text-[11px] text-[#6B726D]">Monthly Surplus</div>
+                      <div className={`text-lg font-bold font-mono mt-1 ${result.monthlyNetSavingsUSD >= 0 ? 'text-[#14533C]' : 'text-[#9F2B2B]'}`}>
+                        {formatMoney(result.monthlyNetSavingsUSD)}
+                      </div>
+                      <div className="text-[11px] text-[#6B726D] mt-0.5">
+                        Costs: {formatMoney(result.breakdown.totalMonthlyLivingExpensesUSD)}
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                      <div className="text-[11px] text-[#6B726D]">Day-1 Cash Needed</div>
+                      <div className="text-lg font-bold font-mono text-[#14221D] mt-1">
+                        {formatMoney(result.upfront.totalDay1CashUSD)}
+                      </div>
+                      <div className="text-[11px] text-[#6B726D] mt-0.5">
+                        Flight + Visa + Deposit
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                      <div className="text-[11px] text-[#6B726D]">PPP Affordability</div>
+                      <div className={`text-lg font-bold font-mono mt-1 ${
+                        result.ppp.stipendAdequacyRatio >= 1.25
+                          ? 'text-[#14533C]'
+                          : result.ppp.stipendAdequacyRatio >= 0.95
+                            ? 'text-[#9A5B13]'
+                            : 'text-[#9F2B2B]'
+                      }`}>
+                        {result.ppp.stipendAdequacyRatio.toFixed(2)}×
+                      </div>
+                      <div className="text-[11px] text-[#6B726D] mt-0.5">
+                        {result.ppp.stipendAdequacyRatio >= 1.25 ? 'Comfortable' : result.ppp.stipendAdequacyRatio >= 0.95 ? 'Tight / Break-even' : 'Underfunded'}
+                      </div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {/* Fooding, Utilities, SIM & Health */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-                    <div>
-                      <label className="text-xs font-bold text-stone-900 flex items-center gap-1.5 mb-2">
-                        <Utensils className="w-3.5 h-3.5 text-stone-600" />
-                        Fooding Style (Base: ${selectedCity.foodUSD}/mo)
-                      </label>
-                      <div className="grid grid-cols-3 gap-1.5">
+              {/* Clean Tab Navigation */}
+              <div className="flex items-center gap-1 border-b border-[#DED8CA] overflow-x-auto">
+                {[
+                  { id: 'overview', label: 'Overview & Daily Budget' },
+                  { id: 'living', label: 'Living, SIM & Transit' },
+                  { id: 'visa', label: `Visa, Duration & Tax (${formatMoney(result.upfront.visaUSD)})` },
+                  { id: 'sources', label: `Official Sources (${result.sources.length})` }
+                ].map(tab => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap -mb-[1px] ${
+                      activeTab === tab.id
+                        ? 'border-[#0F2922] text-[#0F2922]'
+                        : 'border-transparent text-[#6B726D] hover:text-[#14221D]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* TAB 1: OVERVIEW, DAY-1 CASH & DAILY BUDGET */}
+              {activeTab === 'overview' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Upfront Cash Before Payday */}
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                          <Wallet className="w-4 h-4 text-[#B4532A]" />
+                          Upfront Cash Before Payday
+                        </h2>
+                        <span className="text-xs font-mono font-bold text-[#0F2922]">
+                          {formatMoney(result.upfront.totalDay1CashUSD)}
+                        </span>
+                      </div>
+                      <div className="space-y-2 text-xs font-mono">
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Round-Trip Flight ({activeOrigin.code} ↔ {selectedCountry.code})</span>
+                          <span className={result.upfront.flightsCoveredByUni ? 'text-[#14533C] font-semibold' : 'text-[#14221D]'}>
+                            {result.upfront.flightsCoveredByUni ? 'Covered (0)' : formatMoney(result.upfront.flightUSD)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Visa, SEVIS/IHS &amp; Medical</span>
+                          <span className={result.upfront.visaCoveredByUni ? 'text-[#14533C] font-semibold' : 'text-[#14221D]'}>
+                            {result.upfront.visaCoveredByUni ? 'Covered (0)' : formatMoney(result.upfront.visaUSD)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Housing Deposit ({result.upfront.depositMonths}× rent)</span>
+                          <span className="text-[#14221D]">{result.upfront.depositUSD === 0 ? '0' : formatMoney(result.upfront.depositUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1">
+                          <span className="font-sans text-[#55605A]">Month-1 Buffer (~{result.upfront.firstPaydayLagDays}d lag)</span>
+                          <span className="text-[#14221D]">{formatMoney(result.upfront.firstMonthBufferUSD)}</span>
+                        </div>
+                      </div>
+                      <p className="text-[11px] text-[#6B726D] leading-relaxed pt-1 border-t border-[#F3F0E8]">
+                        {result.upfront.depositNote}
+                      </p>
+                    </div>
+
+                    {/* Daily Pocket Expenses */}
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                          <Coffee className="w-4 h-4 text-[#14533C]" />
+                          Daily Out-of-Pocket Budget
+                        </h2>
+                        <span className="text-xs font-mono font-bold text-[#0F2922]">
+                          {formatMoney(result.daily.totalDailyPocketUSD)}/day
+                        </span>
+                      </div>
+                      <div className="space-y-2 text-xs font-mono">
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Breakfast &amp; Coffee</span>
+                          <span className="text-[#14221D]">{formatMoney(result.daily.breakfastUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Campus Canteen / Lunch</span>
+                          <span className="text-[#14221D]">{formatMoney(result.daily.lunchUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Dinner &amp; Groceries Share</span>
+                          <span className="text-[#14221D]">{formatMoney(result.daily.dinnerUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Local Commute / Day</span>
+                          <span className="text-[#14221D]">{formatMoney(result.daily.commuteUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1">
+                          <span className="font-sans text-[#55605A]">SIM, Laundry &amp; Essentials / Day</span>
+                          <span className="text-[#14221D]">{formatMoney(result.daily.miscUSD)}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] text-[#6B726D] pt-1 border-t border-[#F3F0E8]">
+                        <span>Weekly Groceries: <strong className="font-mono text-[#14221D]">{formatMoney(result.daily.weeklyGroceriesUSD)}/wk</strong></span>
+                        <span>Local: <strong className="font-mono text-[#14221D]">{formatMoney(result.daily.totalDailyPocketUSD, selectedCountry.currency)}/day</strong></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Full Itemized Cashflow Ledger */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold text-[#0F2922]">Itemized Monthly &amp; {planner.durationMonths}-Month Ledger</h2>
+                      <span className="text-xs font-mono text-[#6B726D]">
+                        Local gross: {selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo
+                      </span>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs text-left border-collapse">
+                        <thead>
+                          <tr className="border-b border-[#E4DFD3] text-[#7A756A]">
+                            <th className="py-2 font-semibold">Component</th>
+                            <th className="py-2 font-semibold text-right">Monthly ({displayCurrency})</th>
+                            <th className="py-2 font-semibold text-right">{planner.durationMonths}-Mo Total ({displayCurrency})</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F3F0E8] font-mono">
+                          <tr>
+                            <td className="py-2.5 font-sans font-semibold text-[#14221D]">Gross Stipend</td>
+                            <td className="py-2.5 text-right text-[#14221D]">{formatMoney(result.grossMonthlyUSD)}</td>
+                            <td className="py-2.5 text-right text-[#14221D]">{formatMoney(result.totals.totalGrossUSD)}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Income / Withholding Tax ({result.effectiveTaxRate.toFixed(1)}%)</td>
+                            <td className="py-2.5 text-right text-[#9F2B2B]">{result.monthlyTaxUSD === 0 ? '0' : `-${formatMoney(result.monthlyTaxUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#9F2B2B]">{result.totals.totalTaxUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTaxUSD)}`}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Accommodation ({planner.housingProvided ? 'Institute Provided' : planner.housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'})</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{planner.housingProvided ? '0' : `-${formatMoney(result.breakdown.rentUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{planner.housingProvided ? '0' : `-${formatMoney(result.totals.totalRentUSD)}`}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Utilities (Electricity, Water, Heat, Wi-Fi)</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.utilitiesUSD === 0 ? '0' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalUtilitiesUSD === 0 ? '0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Fooding ({planner.foodStyle === 'frugal' ? 'Self-Cook' : planner.foodStyle === 'dining' ? 'Dining Out' : 'Canteen + Cook'})</td>
+                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.foodUSD)}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalFoodUSD)}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Mobile SIM ({selectedCountry.telecom?.operator})</td>
+                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.telecomUSD)}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalTelecomUSD)}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">External Public Transport</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.transitUSD === 0 ? '0' : `-${formatMoney(result.breakdown.transitUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalTransitUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTransitUSD)}`}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">Local Health Insurance</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.healthUSD === 0 ? '0' : `-${formatMoney(result.breakdown.healthUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalHealthUSD === 0 ? '0' : `-${formatMoney(result.totals.totalHealthUSD)}`}</td>
+                          </tr>
+                          {result.breakdown.monthlyMiscAndFeesUSD > 0 && (
+                            <tr>
+                              <td className="py-2.5 font-sans text-[#55605A]">Mandatory Local / University Fees (GEZ / SERAFE / MSF)</td>
+                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.monthlyMiscAndFeesUSD)}</td>
+                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalMiscFeesUSD)}</td>
+                            </tr>
+                          )}
+                          <tr>
+                            <td className="py-2.5 font-sans text-[#55605A]">One-Time Visa &amp; Permit Fees</td>
+                            <td className="py-2.5 text-right text-[#8A8478]">—</td>
+                            <td className="py-2.5 text-right text-[#9F2B2B]">
+                              {result.upfront.visaUSD === 0 ? '0 (Exempt / Covered)' : `-${formatMoney(result.upfront.visaUSD)}`}
+                            </td>
+                          </tr>
+                          <tr className="bg-[#FAF8F4] font-bold">
+                            <td className="py-3 px-2 font-sans text-[#0F2922] rounded-l-lg">Net Surplus / Deficit</td>
+                            <td className={`py-3 text-right ${result.monthlyNetSavingsUSD >= 0 ? 'text-[#14533C]' : 'text-[#9F2B2B]'}`}>
+                              {formatMoney(result.monthlyNetSavingsUSD)}/mo
+                            </td>
+                            <td className={`py-3 px-2 text-right rounded-r-lg ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-[#14533C]' : 'text-[#9F2B2B]'}`}>
+                              {formatMoney(result.totals.totalNetAfterEverythingUSD)}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* PPP Reality Strip */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                        <Gauge className="w-4 h-4 text-[#14533C]" />
+                        Purchasing Power Parity (World Bank ICP, US = 100)
+                      </h3>
+                      <span className="text-xs font-mono text-[#6B726D]">
+                        {selectedCountry.name} ({result.ppp.destPpp}) vs {activeOrigin.name} ({result.ppp.homePpp})
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">Price Level vs {activeOrigin.name}</div>
+                        <div className="text-base font-bold font-mono text-[#0F2922] mt-0.5">{result.ppp.costMultiplierVsHome.toFixed(2)}×</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">Local Purchasing Power</div>
+                        <div className="text-base font-bold font-mono text-[#0F2922] mt-0.5">${Math.round(result.ppp.stipendInPppIntlUSD).toLocaleString()} PPP-$</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">Monthly Savings in {activeOrigin.currency}</div>
+                        <div className={`text-base font-bold font-mono mt-0.5 ${result.monthlyNetSavingsUSD >= 0 ? 'text-[#14533C]' : 'text-[#9F2B2B]'}`}>
+                          {formatMoney(result.monthlyNetSavingsUSD, activeOrigin.currency)}/mo
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: LIVING, SIM & TRANSIT */}
+              {activeTab === 'living' && (
+                <div className="space-y-4">
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                    <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-[#B4532A]" />
+                      Hidden Costs &amp; {selectedUniversity ? selectedUniversity.shortName : selectedCountry.name} Insider Notes
+                    </h2>
+                    <p className="text-xs text-[#44504A] leading-relaxed bg-[#FAF8F4] p-3.5 rounded-xl border border-[#E7E2D6]">
+                      <strong>Country Note ({selectedCountry.name}):</strong> {result.policyMeta.hiddenFeeSummary}
+                    </p>
+                    {result.policyMeta.insiderAlerts.length > 0 && (
+                      <ul className="space-y-2 text-xs text-[#2D3833]">
+                        {result.policyMeta.insiderAlerts.map((alert, i) => (
+                          <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B4532A] shrink-0" />
+                            <span>{alert}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {/* Institute Transport */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                        <Bus className="w-4 h-4 text-[#14533C]" />
+                        Institute Transport — Internal vs. External
+                      </h2>
+                      <div className="inline-flex p-0.5 bg-[#EFECE4] rounded-lg border border-[#E2DCCE]">
                         {[
-                          { id: 'frugal', label: 'Self-Cook', sub: '0.8×' },
-                          { id: 'balanced', label: 'Canteen + Cook', sub: '1.0×' },
-                          { id: 'dining', label: 'Dining Out', sub: '1.45×' }
+                          { id: 'student_pass', label: `Student ($${result.breakdown.studentTransitUSD})` },
+                          { id: 'standard', label: `Standard ($${result.breakdown.standardTransitUSD})` },
+                          { id: 'campus_only', label: 'Campus/Bike ($0)' }
                         ].map(opt => (
                           <button
                             key={opt.id}
-                            onClick={() => setFoodStyle(opt.id)}
-                            className={`py-2 px-2 rounded-xl border text-center transition ${
-                              foodStyle === opt.id
-                                ? 'bg-stone-900 text-white border-stone-900'
-                                : 'bg-[#F8F7F4] border-stone-200 text-stone-600 hover:border-stone-400'
+                            type="button"
+                            onClick={() => updatePlanner({ transitMode: opt.id })}
+                            className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                              planner.transitMode === opt.id ? 'bg-white text-[#0F2922] shadow-xs' : 'text-[#5A655F]'
                             }`}
                           >
-                            <div className="text-xs font-semibold">{opt.label}</div>
-                            <div className="text-[10px] opacity-75">{opt.sub}</div>
+                            {opt.label}
                           </button>
                         ))}
                       </div>
                     </div>
-
-                    <div className="pt-3 border-t border-stone-100 space-y-2.5 text-xs">
-                      <label className="flex items-center justify-between cursor-pointer">
-                        <span className="text-stone-700">Utilities included in rent (~${selectedCity.utilitiesUSD}/mo)</span>
-                        <input
-                          type="checkbox"
-                          disabled={housingProvided}
-                          checked={housingProvided || utilitiesIncluded}
-                          onChange={(e) => setUtilitiesIncluded(e.target.checked)}
-                          className="w-4 h-4 accent-stone-900"
-                        />
-                      </label>
-                      <label className="flex items-center justify-between cursor-pointer">
-                        <span className="text-stone-700 flex items-center gap-1.5">
-                          <HeartPulse className="w-3.5 h-3.5 text-stone-500" />
-                          Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
-                        </span>
-                        <input
-                          type="checkbox"
-                          checked={includeHealthInsurance}
-                          onChange={(e) => setIncludeHealthInsurance(e.target.checked)}
-                          className="w-4 h-4 accent-stone-900"
-                        />
-                      </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                        <div className="font-bold text-[#0F2922]">Internal University Shuttle / Campus</div>
+                        <p className="text-[#4B5751] leading-relaxed">
+                          {selectedUniversity?.transit?.internalShuttle || `City-level model for ${selectedCity.name}. Check host department for internal campus shuttles.`}
+                        </p>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                        <div className="font-bold text-[#0F2922]">External City &amp; Regional Transit</div>
+                        <p className="text-[#4B5751] leading-relaxed">
+                          {selectedUniversity?.transit?.externalTransit || `Standard public transit pass in ${selectedCity.name} averages ~$${selectedCity.transitUSD}/mo.`}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                        <Wifi className="w-3.5 h-3.5 text-stone-600" />
-                        Best-Value SIM ({selectedCountry.name})
-                      </h3>
-                      <span className="text-xs font-mono font-bold text-stone-900">
-                        {selectedCountry.symbol}{selectedCountry.telecom?.localMonthly}/mo
+                  {/* Fooding, Utilities, SIM & Health */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                      <div>
+                        <label className="text-xs font-bold text-[#0F2922] flex items-center gap-1.5 mb-2">
+                          <Utensils className="w-3.5 h-3.5 text-[#14533C]" />
+                          Fooding Style (Base: ${selectedCity.foodUSD}/mo)
+                        </label>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {[
+                            { id: 'frugal', label: 'Self-Cook', sub: '0.8×' },
+                            { id: 'balanced', label: 'Canteen + Cook', sub: '1.0×' },
+                            { id: 'dining', label: 'Dining Out', sub: '1.45×' }
+                          ].map(opt => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => updatePlanner({ foodStyle: opt.id })}
+                              className={`py-2 px-2 rounded-xl border text-center transition-colors ${
+                                planner.foodStyle === opt.id
+                                  ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                                  : 'bg-[#FAF8F4] border-[#DED8CA] text-[#55605A] hover:border-[#0F2922]'
+                              }`}
+                            >
+                              <div className="text-xs font-semibold">{opt.label}</div>
+                              <div className="text-[10px] opacity-75">{opt.sub}</div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#EFECE4] space-y-2.5 text-xs">
+                        <label className="flex items-center justify-between cursor-pointer">
+                          <span className="text-[#44504A]">Utilities included in rent (~${selectedCity.utilitiesUSD}/mo)</span>
+                          <input
+                            type="checkbox"
+                            disabled={planner.housingProvided}
+                            checked={planner.housingProvided || planner.utilitiesIncluded}
+                            onChange={(e) => updatePlanner({ utilitiesIncluded: e.target.checked })}
+                            className="w-4 h-4 accent-[#0F2922]"
+                          />
+                        </label>
+                        <label className="flex items-center justify-between cursor-pointer">
+                          <span className="text-[#44504A] flex items-center gap-1.5">
+                            <HeartPulse className="w-3.5 h-3.5 text-[#B4532A]" />
+                            Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
+                          </span>
+                          <input
+                            type="checkbox"
+                            checked={planner.includeHealthInsurance}
+                            onChange={(e) => updatePlanner({ includeHealthInsurance: e.target.checked })}
+                            className="w-4 h-4 accent-[#0F2922]"
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-xs font-bold text-[#0F2922] flex items-center gap-1.5">
+                          <Wifi className="w-3.5 h-3.5 text-[#14533C]" />
+                          Best-Value SIM ({selectedCountry.name})
+                        </h3>
+                        <span className="text-xs font-mono font-bold text-[#0F2922]">
+                          {selectedCountry.symbol}{selectedCountry.telecom?.localMonthly}/mo
+                        </span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                        <div className="text-xs font-bold text-[#14221D]">{selectedCountry.telecom?.operator}</div>
+                        <div className="text-[11px] text-[#4B5751]">{selectedCountry.telecom?.plan}</div>
+                        <div className="text-[11px] text-[#7A756A]">Alt: {selectedCountry.telecom?.alt}</div>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-xs pt-1">
+                        <span className="text-[#6B726D]">Override SIM (USD/mo):</span>
+                        <div className="flex items-center gap-1.5">
+                          <input
+                            type="number"
+                            min="0"
+                            placeholder={`$${selectedCountry.telecom?.usdMonthly}`}
+                            value={planner.customTelecomUSD}
+                            onChange={(e) => updatePlanner({ customTelecomUSD: e.target.value })}
+                            className="w-24 px-2.5 py-1 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-xs font-mono text-[#14221D]"
+                          />
+                          {planner.customTelecomUSD !== '' && (
+                            <button
+                              type="button"
+                              onClick={() => updatePlanner({ customTelecomUSD: '' })}
+                              className="text-[11px] font-semibold text-[#B4532A] hover:underline"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 3: VISA, DURATION & TAX */}
+              {activeTab === 'visa' && (
+                <div className="space-y-4">
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-xs text-[#6B726D]">
+                          [{activeOrigin.code}] {activeOrigin.name} Passport → {selectedCountry.name} ({planner.durationMonths} months)
+                        </div>
+                        <h2 className="text-base font-bold text-[#0F2922] mt-0.5">{result.visaInfo.visaName}</h2>
+                      </div>
+                      <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EDF5F0] text-[#14533C] border border-[#C6E0D1]">
+                        {result.visaInfo.citizenshipImpact}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
-                      <div className="text-xs font-semibold text-stone-900">{selectedCountry.telecom?.operator}</div>
-                      <div className="text-[11px] text-stone-600">{selectedCountry.telecom?.plan}</div>
-                      <div className="text-[11px] text-stone-500">Alt: {selectedCountry.telecom?.alt}</div>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 text-xs pt-1">
-                      <span className="text-stone-500">Override monthly SIM (USD):</span>
-                      <input
-                        type="number"
-                        min="0"
-                        placeholder={`$${selectedCountry.telecom?.usdMonthly}`}
-                        value={customTelecomUSD}
-                        onChange={(e) => setCustomTelecomUSD(e.target.value)}
-                        className="w-24 px-2.5 py-1 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-stone-900"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
 
-            {/* ==================== TAB 3: VISA, DURATION SPLIT & TAX LAW ==================== */}
-            {activeTab === 'visa' && (
-              <div className="space-y-4">
-                {/* Active Visa Track */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="text-xs text-stone-500">
-                        {activeOrigin.flag} {activeOrigin.name} Passport → {selectedCountry.name} ({durationMonths} months)
-                      </div>
-                      <h2 className="text-base font-bold text-stone-900 mt-0.5">{result.visaInfo.visaName}</h2>
-                    </div>
-                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
-                      {result.visaInfo.citizenshipImpact}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">Total Visa &amp; Permit Cost</div>
-                      <div className="text-lg font-bold font-mono text-stone-900 mt-1">
-                        {result.upfront.visaCoveredByUni ? 'Covered (0)' : formatMoney(result.visaInfo.totalFeeUSD)}
-                      </div>
-                      {displayCurrency !== 'USD' && !result.upfront.visaCoveredByUni && (
-                        <div className="text-[11px] font-mono text-stone-500">${result.visaInfo.totalFeeUSD} USD</div>
-                      )}
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">Consular / Gov Fee</div>
-                      <div className="text-lg font-bold font-mono text-stone-900 mt-1">
-                        {formatMoney(result.visaInfo.govFeeUSD)}
-                      </div>
-                      <div className="text-[11px] text-stone-500">Processing: {result.visaInfo.processingDays}</div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
-                      <div className="text-stone-500">SEVIS / IHS / Biometrics / TB</div>
-                      <div className="text-lg font-bold font-mono text-stone-900 mt-1">
-                        {formatMoney(result.visaInfo.extraFeeUSD)}
-                      </div>
-                      <div className="text-[11px] text-stone-500">{result.visaInfo.extraFeeLabel}</div>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed flex items-start gap-2.5">
-                    <Info className="w-4 h-4 text-stone-500 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-stone-900 mb-0.5">{result.visaInfo.tierLabel || 'Visa Guidance'}</div>
-                      <p>{result.visaInfo.notes}</p>
-                    </div>
-                  </div>
-
-                  {/* Opposite Duration Threshold Comparison (e.g., NUS <=3 mo MOM TEP vs >3 mo ICA Student Pass!) */}
-                  {result.visaInfo.altTrack && (
-                    <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex flex-wrap items-center justify-between gap-3 text-xs">
-                      <div className="space-y-0.5">
-                        <div className="font-semibold text-amber-950">
-                          Duration Threshold Notice — {result.visaInfo.altTrack.label}:
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">Total Visa &amp; Permit Cost</div>
+                        <div className="text-lg font-bold font-mono text-[#0F2922] mt-1">
+                          {result.upfront.visaCoveredByUni ? 'Covered (0)' : formatMoney(result.visaInfo.totalFeeUSD)}
                         </div>
-                        <div className="text-amber-900">
-                          Switches to <strong>{result.visaInfo.altTrack.name}</strong> (~{formatMoney(result.visaInfo.altTrack.estFeeUSD)})
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => setDurationMonths(
-                          durationMonths <= result.visaInfo.shortTermMonths
-                            ? result.visaInfo.shortTermMonths + 3
-                            : Math.max(1, result.visaInfo.shortTermMonths)
+                        {displayCurrency !== 'USD' && !result.upfront.visaCoveredByUni && (
+                          <div className="text-[11px] font-mono text-[#7A756A]">${result.visaInfo.totalFeeUSD} USD</div>
                         )}
-                        className="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-950 font-semibold hover:bg-amber-100 transition"
-                      >
-                        Preview {durationMonths <= result.visaInfo.shortTermMonths ? `${result.visaInfo.shortTermMonths + 3} mo` : `${result.visaInfo.shortTermMonths} mo`}
-                      </button>
-                    </div>
-                  )}
-                </div>
+                      </div>
 
-                {/* Statutory Tax & Treaty Card */}
-                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-700" /> Statutory Tax Rule ({selectedCountry.name})
-                    </h3>
-                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                      result.monthlyTaxUSD === 0
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200'
-                    }`}>
-                      {result.taxStatusBadge}
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">Consular / Gov Fee</div>
+                        <div className="text-lg font-bold font-mono text-[#0F2922] mt-1">
+                          {formatMoney(result.visaInfo.govFeeUSD)}
+                        </div>
+                        <div className="text-[11px] text-[#6B726D]">Processing: {result.visaInfo.processingDays}</div>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                        <div className="text-[#6B726D]">SEVIS / IHS / Biometrics / TB</div>
+                        <div className="text-lg font-bold font-mono text-[#0F2922] mt-1">
+                          {formatMoney(result.visaInfo.extraFeeUSD)}
+                        </div>
+                        <div className="text-[11px] text-[#6B726D]">{result.visaInfo.extraFeeLabel}</div>
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] text-xs text-[#44504A] leading-relaxed flex items-start gap-2.5">
+                      <Info className="w-4 h-4 text-[#14533C] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold text-[#0F2922] mb-0.5">{result.visaInfo.tierLabel || 'Visa Guidance'}</div>
+                        <p>{result.visaInfo.notes}</p>
+                      </div>
+                    </div>
+
+                    {result.visaInfo.altTrack && (
+                      <div className="p-3.5 rounded-xl bg-[#FDF6EA] border border-[#EBD2A7] flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div className="space-y-0.5">
+                          <div className="font-bold text-[#7C450B]">
+                            Duration Threshold Notice — {result.visaInfo.altTrack.label}:
+                          </div>
+                          <div className="text-[#8E5313]">
+                            Switches to <strong>{result.visaInfo.altTrack.name}</strong> (~{formatMoney(result.visaInfo.altTrack.estFeeUSD)})
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => updatePlanner({
+                            durationMonths: planner.durationMonths <= result.visaInfo.shortTermMonths
+                              ? result.visaInfo.shortTermMonths + 3
+                              : Math.max(1, result.visaInfo.shortTermMonths)
+                          })}
+                          className="px-3 py-1.5 rounded-lg bg-white border border-[#DFB97C] text-[#7C450B] font-semibold hover:bg-[#FAF0DF] transition-colors"
+                        >
+                          Preview {planner.durationMonths <= result.visaInfo.shortTermMonths ? `${result.visaInfo.shortTermMonths + 3} mo` : `${result.visaInfo.shortTermMonths} mo`}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Statutory Tax Card */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-[#14533C]" /> Statutory Tax Rule ({selectedCountry.name})
+                      </h3>
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                        result.monthlyTaxUSD === 0
+                          ? 'bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]'
+                          : 'bg-[#FDF6EA] text-[#9A5B13] border border-[#EBD2A7]'
+                      }`}>
+                        {result.taxStatusBadge}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#44504A] leading-relaxed">{result.taxExplanation}</p>
+                    {result.treatyNote && (
+                      <p className="text-xs text-[#14221D] bg-[#FAF8F4] border border-[#E4DFD3] rounded-xl p-3">
+                        <strong>Tax Treaty ({activeOrigin.name} → {selectedCountry.name}):</strong> {result.treatyNote}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 4: OFFICIAL SOURCES */}
+              {activeTab === 'sources' && (
+                <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE4] pb-3">
+                    <div>
+                      <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-[#14533C]" />
+                        Verified Official Sources &amp; Policy Documents
+                      </h2>
+                      <p className="text-xs text-[#6B726D] mt-0.5">
+                        Direct government, tax authority, immigration, and university references backing {selectedCountry.name}.
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
+                      Verified {result.policyMeta.lastVerified}
                     </span>
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed">{result.taxExplanation}</p>
-                  {result.treatyNote && (
-                    <p className="text-xs text-stone-800 bg-stone-50 border border-stone-200 rounded-lg p-2.5">
-                      <strong>Tax Treaty ({activeOrigin.name} → {selectedCountry.name}):</strong> {result.treatyNote}
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
 
-            {/* ==================== TAB 4: OFFICIAL SOURCES & POLICY CITATIONS ==================== */}
-            {activeTab === 'sources' && (
-              <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-                  <div>
-                    <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-stone-700" />
-                      Verified Official Sources &amp; Policy Documents
-                    </h2>
-                    <p className="text-xs text-stone-500 mt-0.5">
-                      Every tax rule, visa fee, duration threshold, and benefit for {selectedCountry.name} is backed by official government or university portals.
-                    </p>
+                  <div className="divide-y divide-[#F3F0E8]">
+                    {result.sources.map((src, idx) => (
+                      <a
+                        key={idx}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-3 flex items-center justify-between gap-4 hover:bg-[#FAF8F4] -mx-2 px-2 rounded-xl transition-colors group"
+                      >
+                        <div className="min-w-0">
+                          <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFECE4] text-[#44504A] mb-1">
+                            {src.category}
+                          </span>
+                          <div className="text-xs font-semibold text-[#14221D] group-hover:text-[#14533C] group-hover:underline">
+                            {src.title}
+                          </div>
+                          <div className="text-[11px] font-mono text-[#8A8478] truncate mt-0.5">
+                            {src.url}
+                          </div>
+                        </div>
+                        <ExternalLink className="w-4 h-4 text-[#8A8478] group-hover:text-[#0F2922] shrink-0" />
+                      </a>
+                    ))}
                   </div>
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 border border-stone-200">
-                    Verified: {result.policyMeta.lastVerified}
-                  </span>
                 </div>
-
-                <div className="divide-y divide-stone-100">
-                  {result.sources.map((src, idx) => (
-                    <a
-                      key={idx}
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-3 flex items-center justify-between gap-4 hover:bg-stone-50 -mx-2 px-2 rounded-lg transition group"
-                    >
-                      <div className="min-w-0">
-                        <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-600 mb-1">
-                          {src.category}
-                        </span>
-                        <div className="text-xs font-semibold text-stone-900 group-hover:underline">
-                          {src.title}
-                        </div>
-                        <div className="text-[11px] font-mono text-stone-400 truncate mt-0.5">
-                          {src.url}
-                        </div>
-                      </div>
-                      <ExternalLink className="w-4 h-4 text-stone-400 group-hover:text-stone-900 shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
+              )}
+            </section>
+          </div>
         </main>
       )}
 
-      {/* Toast Feedback */}
+      {/* Switch Destination Spacious Modal (Full Quick Search + 3-Column Cascading Atlas) */}
+      {switchModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14221D]/45 backdrop-blur-[2px]"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setSwitchModalOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-label="Switch Research Destination"
+            className="w-full max-w-4xl bg-white border border-[#DED8CA] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+          >
+            <div className="px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E7E2D6] flex items-center justify-between">
+              <div>
+                <div className="text-sm font-bold text-[#0F2922]">Switch Research Destination</div>
+                <div className="text-[11px] text-[#6B726D]">Search 286 universities or browse the 3-column Country → City → Institute Atlas</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSwitchModalOpen(false)}
+                className="p-1.5 rounded-lg text-[#6B726D] hover:text-[#14221D] hover:bg-[#EAE5DA]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 overflow-y-auto">
+              <DestinationExplorer
+                onSelectUniversity={handleSelectUniversity}
+                onSelectCityCustom={handleSelectCityCustom}
+                autoFocusSearch
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-stone-700 flex items-center gap-3 text-xs">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#0F2922] text-[#F4F1EA] px-4 py-3 rounded-xl shadow-2xl border border-[#24473D] flex items-center gap-3 text-xs">
           <span>{toast.message}</span>
           {toast.showCompareAction && (
             <button
@@ -1563,19 +1635,19 @@ export default function App() {
                 setViewMode('compare');
                 setToast(null);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-stone-900 font-semibold hover:bg-stone-100 transition"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E07A47] text-white font-semibold hover:bg-[#C96838] transition-colors"
             >
-              View ({pinnedOffers.length}) <ArrowRight className="w-3 h-3" />
+              Compare ({pinnedOffers.length}) <ArrowRight className="w-3 h-3" />
             </button>
           )}
         </div>
       )}
 
       {/* Footer */}
-      <footer className="border-t border-stone-200/80 bg-[#F8F7F4] py-4 px-4 sm:px-6 text-[11px] text-stone-500">
+      <footer className="relative z-10 border-t border-[#DED8CA] bg-[#F4F1EA]/90 py-4 px-4 sm:px-6 text-[11px] text-[#6B726D]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            StipendScope • {ORIGINS_DATA.origins.length} Origin Countries → {UNIVERSITIES.length} Universities in {COUNTRIES.length} Major Economies • {CURRENCY_DATA.currencies.length} World Currencies
+            StipendScope Atlas • {ORIGINS_DATA.origins.length} Origin Passports → {UNIVERSITIES.length} Flagship Universities in {COUNTRIES.length} Major Economies
           </div>
           <div>
             Policy Registry v{POLICIES_DATA.version} • FX: {rateMeta.source} ({rateMeta.updatedAt})
