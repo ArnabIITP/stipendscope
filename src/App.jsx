@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, startTransition } from 'react';
 import {
   Search, Building2, MapPin, ShieldCheck, Plane, Scale, RefreshCw, Plus, X,
   Wifi, Utensils, Bus, Gauge, HeartPulse, Check, RotateCcw, ArrowRight, Info,
@@ -11,6 +11,7 @@ import ORIGINS_DATA from './data/origins.json';
 import POLICIES_DATA from './data/policies.json';
 import CurrencyPicker from './components/CurrencyPicker';
 import OriginPicker from './components/OriginPicker';
+import UniversitySearch from './components/UniversitySearch';
 import CompareView from './components/CompareView';
 import { calculateStipendModel, getUsdRate, getCurrencyMeta, getOriginByCode } from './utils/calculator';
 
@@ -30,10 +31,8 @@ export default function App() {
   const [selectedUniId, setSelectedUniId] = useState('');
   const [customInstituteName, setCustomInstituteName] = useState('');
 
-  // Autocomplete Search Input
-  const [uniQuery, setUniQuery] = useState('');
-  const [showUniDropdown, setShowUniDropdown] = useState(false);
-  const uniDropdownRef = useRef(null);
+  // Selected university display label synced to UniversitySearch
+  const [uniDisplayValue, setUniDisplayValue] = useState('');
 
   // FROM (Any of 198 World Countries) + Stipend + Duration
   const [citizenshipCode, setCitizenshipCode] = useState('IN');
@@ -149,7 +148,7 @@ export default function App() {
     })();
   }, []);
 
-  const handleDetectGPS = () => {
+  const handleDetectGPS = useCallback(() => {
     if (!navigator.geolocation) {
       showToast('Browser GPS is unavailable on this device.');
       return;
@@ -182,17 +181,9 @@ export default function App() {
       },
       { timeout: 8000 }
     );
-  };
-
-  useEffect(() => {
-    const handler = (e) => {
-      if (uniDropdownRef.current && !uniDropdownRef.current.contains(e.target)) {
-        setShowUniDropdown(false);
-      }
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
   }, []);
+
+
 
   // Resolved Destination Entities
   const selectedCountry = useMemo(
@@ -213,17 +204,7 @@ export default function App() {
   const hasSelection = Boolean(selectedCountry && selectedCity);
   const activeOrigin = useMemo(() => getOriginByCode(citizenshipCode), [citizenshipCode]);
 
-  const filteredUniversities = useMemo(() => {
-    const q = uniQuery.trim().toLowerCase();
-    return UNIVERSITIES.filter(u => {
-      const country = COUNTRIES.find(c => c.code === u.countryCode);
-      if (regionFilter !== 'ALL' && country?.region !== regionFilter) return false;
-      if (!q) return true;
-      const city = country?.cities.find(ct => ct.id === u.cityId);
-      const hay = `${u.name} ${u.shortName} ${u.nationalBadge || ''} ${u.aliases || ''} ${u.programNote} ${country?.name || ''} ${city?.name || ''}`.toLowerCase();
-      return q.split(/\s+/).every(tok => hay.includes(tok));
-    }).sort((a, b) => (a.qsRank || 9999) - (b.qsRank || 9999));
-  }, [uniQuery, regionFilter]);
+
 
   const availableCountries = useMemo(() => {
     if (regionFilter === 'ALL') return COUNTRIES;
@@ -240,23 +221,40 @@ export default function App() {
     [selectedCountry]
   );
 
-  const handleSelectUniversity = (uni) => {
+  const handleCitizenshipChange = useCallback((code) => {
+    startTransition(() => {
+      setCitizenshipCode(code);
+    });
+  }, []);
+
+  const handleDisplayCurrencyChange = useCallback((code) => {
+    startTransition(() => {
+      setDisplayCurrency(code);
+    });
+  }, []);
+
+  const handleSwitchToLocation = useCallback(() => {
+    setSearchMode('location');
+  }, []);
+
+  const handleSelectUniversity = useCallback((uni) => {
     const country = COUNTRIES.find(c => c.code === uni.countryCode);
-    setSelectedUniId(uni.id);
-    setSelectedCountryCode(uni.countryCode);
-    setSelectedCityId(uni.cityId);
-    setUniQuery(uni.name);
-    setCustomInstituteName('');
-    setShowUniDropdown(false);
-    setStipendAmount(uni.defaultStipendMonthly);
-    setInputCurrency(uni.defaultCurrency || country?.currency || 'USD');
-    setHousingProvided(Boolean(uni.housingIncludedDefault));
-    setUtilitiesIncluded(Boolean(uni.housingIncludedDefault));
-    setCustomRentUSD('');
-    setCustomTelecomUSD('');
-    setStipendType('auto');
-    setViewMode('planner');
-  };
+    startTransition(() => {
+      setSelectedUniId(uni.id);
+      setSelectedCountryCode(uni.countryCode);
+      setSelectedCityId(uni.cityId);
+      setUniDisplayValue(uni.name);
+      setCustomInstituteName('');
+      setStipendAmount(uni.defaultStipendMonthly);
+      setInputCurrency(uni.defaultCurrency || country?.currency || 'USD');
+      setHousingProvided(Boolean(uni.housingIncludedDefault));
+      setUtilitiesIncluded(Boolean(uni.housingIncludedDefault));
+      setCustomRentUSD('');
+      setCustomTelecomUSD('');
+      setStipendType('auto');
+      setViewMode('planner');
+    });
+  }, []);
 
   const handleCountryChange = (newCode) => {
     if (!newCode) {
@@ -269,7 +267,7 @@ export default function App() {
     const firstCity = country.cities[0];
     setSelectedCityId(firstCity.id);
     setSelectedUniId('');
-    setUniQuery('');
+    setUniDisplayValue('');
     setCustomInstituteName('');
     setInputCurrency(country.currency);
     setStipendAmount(country.code === 'IN' ? 15000 : country.code === 'JP' ? 130000 : country.code === 'TW' ? 15000 : country.code === 'KR' ? 1100000 : 1200);
@@ -282,7 +280,7 @@ export default function App() {
   const handleCityChange = (newCityId) => {
     setSelectedCityId(newCityId);
     setSelectedUniId('');
-    setUniQuery('');
+    setUniDisplayValue('');
     setCustomInstituteName('');
     setCustomRentUSD('');
   };
@@ -291,7 +289,7 @@ export default function App() {
     setSelectedCountryCode('');
     setSelectedCityId('');
     setSelectedUniId('');
-    setUniQuery('');
+    setUniDisplayValue('');
     setCustomInstituteName('');
     setActiveTab('overview');
   };
@@ -453,7 +451,7 @@ export default function App() {
 
             <CurrencyPicker
               value={displayCurrency}
-              onChange={setDisplayCurrency}
+              onChange={handleDisplayCurrencyChange}
               onDetectGPS={handleDetectGPS}
               detectingGPS={detectingGPS}
               detectedLabel={detectedLabel}
@@ -509,7 +507,7 @@ export default function App() {
                   <label className="block text-[11px] font-semibold uppercase tracking-wider text-stone-400 mb-1.5">
                     From — Your Passport / Origin Country (198 Countries)
                   </label>
-                  <OriginPicker value={citizenshipCode} onChange={setCitizenshipCode} />
+                  <OriginPicker value={citizenshipCode} onChange={handleCitizenshipChange} />
                 </div>
 
                 <div className="sm:col-span-5">
@@ -578,73 +576,12 @@ export default function App() {
                 </div>
 
                 {searchMode === 'university' ? (
-                  <div className="relative" ref={uniDropdownRef}>
-                    <Search className="w-4 h-4 text-stone-400 absolute left-4 top-3.5" />
-                    <input
-                      type="text"
-                      value={uniQuery}
-                      onFocus={() => setShowUniDropdown(true)}
-                      onChange={(e) => {
-                        setUniQuery(e.target.value);
-                        setShowUniDropdown(true);
-                      }}
-                      placeholder="Search MIT, NUS, CERN, KAUST, TU Darmstadt, CCU Chiayi, Minnesota, ISI Kolkata, CMI..."
-                      className="w-full pl-11 pr-10 py-3 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none transition"
-                    />
-                    {uniQuery && (
-                      <button
-                        onClick={() => setUniQuery('')}
-                        className="absolute right-3.5 top-3.5 text-stone-400 hover:text-stone-700"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {showUniDropdown && (
-                      <div className="absolute z-40 mt-2 w-full max-h-80 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl divide-y divide-stone-100">
-                        {filteredUniversities.length === 0 ? (
-                          <div className="p-5 text-center space-y-2">
-                            <p className="text-xs text-stone-500">
-                              Not in our {UNIVERSITIES.length} pre-mapped hubs? Switch to <strong>Country → City</strong> to model any city or custom lab.
-                            </p>
-                            <button
-                              onClick={() => {
-                                setShowUniDropdown(false);
-                                setSearchMode('location');
-                              }}
-                              className="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold"
-                            >
-                              Switch to Country → City
-                            </button>
-                          </div>
-                        ) : (
-                          filteredUniversities.slice(0, 60).map(u => {
-                            const c = COUNTRIES.find(ct => ct.code === u.countryCode);
-                            const city = c?.cities.find(ct => ct.id === u.cityId);
-                            return (
-                              <button
-                                key={u.id}
-                                onClick={() => handleSelectUniversity(u)}
-                                className="w-full text-left px-4 py-3 hover:bg-stone-50 transition flex items-start justify-between gap-3"
-                              >
-                                <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-stone-900 truncate">{u.name}</div>
-                                  <div className="text-xs text-stone-500 mt-0.5">
-                                    {city?.name}, {c?.name} • <span className="text-stone-600">{u.programNote}</span>
-                                  </div>
-                                </div>
-                                {u.nationalBadge && (
-                                  <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
-                                    {u.nationalBadge}
-                                  </span>
-                                )}
-                              </button>
-                            );
-                          })
-                        )}
-                      </div>
-                    )}
-                  </div>
+                  <UniversitySearch
+                    value={uniDisplayValue}
+                    onSelectUniversity={handleSelectUniversity}
+                    onSwitchToLocation={handleSwitchToLocation}
+                    regionFilter={regionFilter}
+                  />
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -741,7 +678,7 @@ export default function App() {
 
               <div>
                 <label className="block text-[11px] text-stone-500 mb-1">From (Any of 198 Passports)</label>
-                <OriginPicker value={citizenshipCode} onChange={setCitizenshipCode} compact />
+                <OriginPicker value={citizenshipCode} onChange={handleCitizenshipChange} compact />
               </div>
 
               <div className="pt-2 border-t border-stone-100 space-y-2.5">
@@ -765,47 +702,14 @@ export default function App() {
                 </div>
 
                 {searchMode === 'university' ? (
-                  <div className="relative" ref={uniDropdownRef}>
-                    <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-3" />
-                    <input
-                      type="text"
-                      value={uniQuery}
-                      onFocus={() => setShowUniDropdown(true)}
-                      onChange={(e) => {
-                        setUniQuery(e.target.value);
-                        setShowUniDropdown(true);
-                      }}
-                      placeholder="Switch university or lab..."
-                      className="w-full pl-9 pr-8 py-2 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-xs font-medium text-stone-900 focus:outline-none"
-                    />
-                    {uniQuery && (
-                      <button
-                        onClick={() => { setUniQuery(''); setShowUniDropdown(true); }}
-                        className="absolute right-2.5 top-2.5 text-stone-400 hover:text-stone-700"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-
-                    {showUniDropdown && (
-                      <div className="absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl divide-y divide-stone-100">
-                        {filteredUniversities.slice(0, 50).map(u => {
-                          const c = COUNTRIES.find(ct => ct.code === u.countryCode);
-                          const ctObj = c?.cities.find(x => x.id === u.cityId);
-                          return (
-                            <button
-                              key={u.id}
-                              onClick={() => handleSelectUniversity(u)}
-                              className="w-full text-left px-3.5 py-2.5 hover:bg-stone-50 transition"
-                            >
-                              <div className="text-xs font-semibold text-stone-900">{u.name}</div>
-                              <div className="text-[11px] text-stone-500">{ctObj?.name}, {c?.name} • {u.nationalBadge}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                  <UniversitySearch
+                    value={uniDisplayValue}
+                    onSelectUniversity={handleSelectUniversity}
+                    onSwitchToLocation={handleSwitchToLocation}
+                    regionFilter="ALL"
+                    compact
+                    placeholder="Switch university or lab..."
+                  />
                 ) : (
                   <div className="space-y-2">
                     <select
