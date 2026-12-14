@@ -67,7 +67,9 @@
         "foodUSD": 480,
         "utilitiesUSD": 155,
         "transitUSD": 90,
-        "healthInsUSD": 165
+        "healthInsUSD": 165,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 970
       },
       {
         "id": "stanford-ca",
@@ -78,7 +80,9 @@
         "foodUSD": 520,
         "utilitiesUSD": 165,
         "transitUSD": 95,
-        "healthInsUSD": 175
+        "healthInsUSD": 175,
+        "climateZone": "mild",
+        "rentDormUSD": 1115
       },
       {
         "id": "berkeley-ca",
@@ -89,7 +93,9 @@
         "foodUSD": 500,
         "utilitiesUSD": 160,
         "transitUSD": 95,
-        "healthInsUSD": 170
+        "healthInsUSD": 170,
+        "climateZone": "mild",
+        "rentDormUSD": 970
       },
       {
         "id": "nyc-ny",
@@ -100,7 +106,9 @@
         "foodUSD": 540,
         "utilitiesUSD": 170,
         "transitUSD": 132,
-        "healthInsUSD": 175
+        "healthInsUSD": 175,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 1080
       },
       {
         "id": "philadelphia-pa",
@@ -111,7 +119,9 @@
         "foodUSD": 410,
         "utilitiesUSD": 140,
         "transitUSD": 96,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 650
       },
       {
         "id": "pittsburgh-pa",
@@ -122,7 +132,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 135,
         "transitUSD": 97,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 540
       },
       {
         "id": "pasadena-ca",
@@ -133,7 +145,9 @@
         "foodUSD": 470,
         "utilitiesUSD": 155,
         "transitUSD": 72,
-        "healthInsUSD": 165
+        "healthInsUSD": 165,
+        "climateZone": "mild",
+        "rentDormUSD": 900
       },
       {
         "id": "san-diego-ca",
@@ -144,7 +158,9 @@
         "foodUSD": 460,
         "utilitiesUSD": 150,
         "transitUSD": 72,
-        "healthInsUSD": 165
+        "healthInsUSD": 165,
+        "climateZone": "mild",
+        "rentDormUSD": 865
       },
       {
         "id": "seattle-wa",
@@ -155,7 +171,9 @@
         "foodUSD": 450,
         "utilitiesUSD": 145,
         "transitUSD": 99,
-        "healthInsUSD": 160
+        "healthInsUSD": 160,
+        "climateZone": "mild",
+        "rentDormUSD": 830
       },
       {
         "id": "ann-arbor-mi",
@@ -166,7 +184,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 130,
         "transitUSD": 58,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 610
       },
       {
         "id": "urbana-il",
@@ -177,7 +197,9 @@
         "foodUSD": 340,
         "utilitiesUSD": 120,
         "transitUSD": 45,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 445
       },
       {
         "id": "chicago-il",
@@ -188,7 +210,9 @@
         "foodUSD": 430,
         "utilitiesUSD": 145,
         "transitUSD": 75,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 735
       },
       {
         "id": "austin-tx",
@@ -199,7 +223,9 @@
         "foodUSD": 400,
         "utilitiesUSD": 145,
         "transitUSD": 42,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 635
       },
       {
         "id": "atlanta-ga",
@@ -210,7 +236,9 @@
         "foodUSD": 400,
         "utilitiesUSD": 140,
         "transitUSD": 95,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "mild",
+        "rentDormUSD": 650
       },
       {
         "id": "ithaca-ny",
@@ -221,7 +249,9 @@
         "foodUSD": 390,
         "utilitiesUSD": 135,
         "transitUSD": 45,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 610
       },
       {
         "id": "new-haven-ct",
@@ -232,7 +262,9 @@
         "foodUSD": 420,
         "utilitiesUSD": 145,
         "transitUSD": 63,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 685
       },
       {
         "id": "princeton-nj",
@@ -243,7 +275,9 @@
         "foodUSD": 440,
         "utilitiesUSD": 150,
         "transitUSD": 80,
-        "healthInsUSD": 160
+        "healthInsUSD": 160,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 790
       },
       {
         "id": "minneapolis-mn",
@@ -254,7 +288,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 130,
         "transitUSD": 68,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 560
       },
       {
         "id": "madison-wi",
@@ -265,7 +301,9 @@
         "foodUSD": 370,
         "utilitiesUSD": 125,
         "transitUSD": 55,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 545
       },
       {
         "id": "west-lafayette-in",
@@ -276,7 +314,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 115,
         "transitUSD": 28,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 430
       },
       {
         "id": "columbus-oh",
@@ -287,7 +327,9 @@
         "foodUSD": 360,
         "utilitiesUSD": 125,
         "transitUSD": 62,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 505
       },
       {
         "id": "baltimore-md",
@@ -298,7 +340,9 @@
         "foodUSD": 400,
         "utilitiesUSD": 140,
         "transitUSD": 77,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 635
       },
       {
         "id": "durham-nc",
@@ -309,7 +353,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 130,
         "transitUSD": 40,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "mild",
+        "rentDormUSD": 590
       },
       {
         "id": "santa-barbara-ca",
@@ -320,7 +366,9 @@
         "foodUSD": 450,
         "utilitiesUSD": 145,
         "transitUSD": 60,
-        "healthInsUSD": 165
+        "healthInsUSD": 165,
+        "climateZone": "mild",
+        "rentDormUSD": 850
       },
       {
         "id": "boulder-co",
@@ -331,7 +379,9 @@
         "foodUSD": 410,
         "utilitiesUSD": 135,
         "transitUSD": 72,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 690
       },
       {
         "id": "st-louis-mo",
@@ -342,7 +392,9 @@
         "foodUSD": 360,
         "utilitiesUSD": 125,
         "transitUSD": 78,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 490
       },
       {
         "id": "houston-tx",
@@ -353,7 +405,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 140,
         "transitUSD": 45,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 560
       },
       {
         "id": "providence-ri",
@@ -364,7 +418,9 @@
         "foodUSD": 410,
         "utilitiesUSD": 145,
         "transitUSD": 70,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 675
       },
       {
         "id": "tempe-az",
@@ -375,7 +431,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 145,
         "transitUSD": 64,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 575
       },
       {
         "id": "blacksburg-va",
@@ -386,7 +444,9 @@
         "foodUSD": 350,
         "utilitiesUSD": 120,
         "transitUSD": 30,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 480
       },
       {
         "id": "amherst-ma",
@@ -397,9 +457,12 @@
         "foodUSD": 380,
         "utilitiesUSD": 135,
         "transitUSD": 35,
-        "healthInsUSD": 155
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 590
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "CA",
@@ -443,7 +506,9 @@
         "foodUSD": 360,
         "utilitiesUSD": 115,
         "transitUSD": 92,
-        "healthInsUSD": 65
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 645
       },
       {
         "id": "vancouver-bc",
@@ -454,7 +519,9 @@
         "foodUSD": 370,
         "utilitiesUSD": 105,
         "transitUSD": 82,
-        "healthInsUSD": 60
+        "healthInsUSD": 60,
+        "climateZone": "mild",
+        "rentDormUSD": 685
       },
       {
         "id": "montreal-qc",
@@ -465,7 +532,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 95,
         "transitUSD": 44,
-        "healthInsUSD": 65
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 460
       },
       {
         "id": "waterloo-on",
@@ -476,7 +545,9 @@
         "foodUSD": 320,
         "utilitiesUSD": 105,
         "transitUSD": 65,
-        "healthInsUSD": 65
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 495
       },
       {
         "id": "edmonton-ab",
@@ -487,7 +558,9 @@
         "foodUSD": 320,
         "utilitiesUSD": 110,
         "transitUSD": 72,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 415
       },
       {
         "id": "ottawa-on",
@@ -498,7 +571,9 @@
         "foodUSD": 335,
         "utilitiesUSD": 110,
         "transitUSD": 90,
-        "healthInsUSD": 65
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 530
       },
       {
         "id": "hamilton-on",
@@ -509,7 +584,9 @@
         "foodUSD": 320,
         "utilitiesUSD": 105,
         "transitUSD": 72,
-        "healthInsUSD": 65
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 475
       },
       {
         "id": "calgary-ab",
@@ -520,7 +597,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 110,
         "transitUSD": 82,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 470
       },
       {
         "id": "halifax-ns",
@@ -531,9 +610,12 @@
         "foodUSD": 335,
         "utilitiesUSD": 105,
         "transitUSD": 65,
-        "healthInsUSD": 60
+        "healthInsUSD": 60,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 510
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "DE",
@@ -577,7 +659,9 @@
         "foodUSD": 320,
         "utilitiesUSD": 135,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 460
       },
       {
         "id": "berlin-de",
@@ -588,7 +672,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 125,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 380
       },
       {
         "id": "darmstadt-de",
@@ -599,7 +685,9 @@
         "foodUSD": 290,
         "utilitiesUSD": 125,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 340
       },
       {
         "id": "aachen-de",
@@ -610,7 +698,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 270
       },
       {
         "id": "karlsruhe-de",
@@ -621,7 +711,9 @@
         "foodUSD": 280,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 290
       },
       {
         "id": "stuttgart-de",
@@ -632,7 +724,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 125,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 345
       },
       {
         "id": "dresden-de",
@@ -643,7 +737,9 @@
         "foodUSD": 260,
         "utilitiesUSD": 110,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 235
       },
       {
         "id": "hannover-de",
@@ -654,7 +750,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 265
       },
       {
         "id": "braunschweig-de",
@@ -665,7 +763,9 @@
         "foodUSD": 265,
         "utilitiesUSD": 110,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 245
       },
       {
         "id": "heidelberg-de",
@@ -676,7 +776,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 120,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 320
       },
       {
         "id": "tuebingen-de",
@@ -687,7 +789,9 @@
         "foodUSD": 280,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 300
       },
       {
         "id": "saarbruecken-de",
@@ -698,7 +802,9 @@
         "foodUSD": 260,
         "utilitiesUSD": 110,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 230
       },
       {
         "id": "freiburg-de",
@@ -709,7 +815,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 120,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 315
       },
       {
         "id": "bonn-de",
@@ -720,7 +828,9 @@
         "foodUSD": 280,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 295
       },
       {
         "id": "erlangen-de",
@@ -731,7 +841,9 @@
         "foodUSD": 275,
         "utilitiesUSD": 115,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 275
       },
       {
         "id": "hamburg-de",
@@ -742,7 +854,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 125,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 360
       },
       {
         "id": "goettingen-de",
@@ -753,7 +867,9 @@
         "foodUSD": 265,
         "utilitiesUSD": 110,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 245
       },
       {
         "id": "cologne-de",
@@ -764,7 +880,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 120,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 320
       },
       {
         "id": "potsdam-de",
@@ -775,9 +893,12 @@
         "foodUSD": 280,
         "utilitiesUSD": 120,
         "transitUSD": 68,
-        "healthInsUSD": 145
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 315
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.72
   },
   {
     "code": "CH",
@@ -821,7 +942,9 @@
         "foodUSD": 560,
         "utilitiesUSD": 145,
         "transitUSD": 95,
-        "healthInsUSD": 120
+        "healthInsUSD": 120,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 695
       },
       {
         "id": "geneva-ch",
@@ -832,7 +955,9 @@
         "foodUSD": 540,
         "utilitiesUSD": 140,
         "transitUSD": 78,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 670
       },
       {
         "id": "lausanne-ch",
@@ -843,7 +968,9 @@
         "foodUSD": 510,
         "utilitiesUSD": 135,
         "transitUSD": 74,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 590
       },
       {
         "id": "basel-ch",
@@ -854,7 +981,9 @@
         "foodUSD": 500,
         "utilitiesUSD": 135,
         "transitUSD": 85,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 550
       },
       {
         "id": "lugano-ch",
@@ -865,7 +994,9 @@
         "foodUSD": 470,
         "utilitiesUSD": 130,
         "transitUSD": 70,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "mild",
+        "rentDormUSD": 490
       },
       {
         "id": "bern-ch",
@@ -876,7 +1007,9 @@
         "foodUSD": 495,
         "utilitiesUSD": 135,
         "transitUSD": 78,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 540
       },
       {
         "id": "st-gallen-ch",
@@ -887,9 +1020,12 @@
         "foodUSD": 480,
         "utilitiesUSD": 130,
         "transitUSD": 72,
-        "healthInsUSD": 115
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 490
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "GB",
@@ -933,7 +1069,9 @@
         "foodUSD": 390,
         "utilitiesUSD": 165,
         "transitUSD": 150,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 920
       },
       {
         "id": "oxford-uk",
@@ -944,7 +1082,9 @@
         "foodUSD": 350,
         "utilitiesUSD": 150,
         "transitUSD": 75,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 735
       },
       {
         "id": "cambridge-uk",
@@ -955,7 +1095,9 @@
         "foodUSD": 345,
         "utilitiesUSD": 150,
         "transitUSD": 72,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 720
       },
       {
         "id": "edinburgh-uk",
@@ -966,7 +1108,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 145,
         "transitUSD": 72,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 595
       },
       {
         "id": "manchester-uk",
@@ -977,7 +1121,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 140,
         "transitUSD": 78,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 540
       },
       {
         "id": "bristol-uk",
@@ -988,7 +1134,9 @@
         "foodUSD": 325,
         "utilitiesUSD": 145,
         "transitUSD": 78,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 610
       },
       {
         "id": "bath-uk",
@@ -999,7 +1147,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 145,
         "transitUSD": 70,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 640
       },
       {
         "id": "lancaster-uk",
@@ -1010,7 +1160,9 @@
         "foodUSD": 290,
         "utilitiesUSD": 135,
         "transitUSD": 62,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 435
       },
       {
         "id": "coventry-uk",
@@ -1021,7 +1173,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 135,
         "transitUSD": 65,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 485
       },
       {
         "id": "glasgow-uk",
@@ -1032,7 +1186,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 140,
         "transitUSD": 70,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 500
       },
       {
         "id": "durham-uk",
@@ -1043,7 +1199,9 @@
         "foodUSD": 290,
         "utilitiesUSD": 135,
         "transitUSD": 64,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 445
       },
       {
         "id": "birmingham-uk",
@@ -1054,7 +1212,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 135,
         "transitUSD": 70,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 490
       },
       {
         "id": "leeds-uk",
@@ -1065,7 +1225,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 135,
         "transitUSD": 68,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 475
       },
       {
         "id": "southampton-uk",
@@ -1076,7 +1238,9 @@
         "foodUSD": 305,
         "utilitiesUSD": 140,
         "transitUSD": 65,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 515
       },
       {
         "id": "cardiff-uk",
@@ -1087,9 +1251,12 @@
         "foodUSD": 290,
         "utilitiesUSD": 135,
         "transitUSD": 62,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 450
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "FR",
@@ -1133,7 +1300,9 @@
         "foodUSD": 340,
         "utilitiesUSD": 115,
         "transitUSD": 42,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 405
       },
       {
         "id": "lyon-fr",
@@ -1144,7 +1313,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 105,
         "transitUSD": 30,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 275
       },
       {
         "id": "grenoble-fr",
@@ -1155,7 +1326,9 @@
         "foodUSD": 280,
         "utilitiesUSD": 100,
         "transitUSD": 25,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 240
       },
       {
         "id": "toulouse-fr",
@@ -1166,7 +1339,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 100,
         "transitUSD": 20,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "mild",
+        "rentDormUSD": 245
       },
       {
         "id": "nice-fr",
@@ -1177,7 +1352,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 105,
         "transitUSD": 25,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "mild",
+        "rentDormUSD": 290
       },
       {
         "id": "strasbourg-fr",
@@ -1188,9 +1365,12 @@
         "foodUSD": 285,
         "utilitiesUSD": 100,
         "transitUSD": 28,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 255
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.68
   },
   {
     "code": "NL",
@@ -1234,7 +1414,9 @@
         "foodUSD": 335,
         "utilitiesUSD": 145,
         "transitUSD": 75,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 605
       },
       {
         "id": "delft-nl",
@@ -1245,7 +1427,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 135,
         "transitUSD": 65,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 485
       },
       {
         "id": "eindhoven-nl",
@@ -1256,7 +1440,9 @@
         "foodUSD": 305,
         "utilitiesUSD": 130,
         "transitUSD": 60,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 455
       },
       {
         "id": "utrecht-nl",
@@ -1267,7 +1453,9 @@
         "foodUSD": 315,
         "utilitiesUSD": 135,
         "transitUSD": 65,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 515
       },
       {
         "id": "enschede-nl",
@@ -1278,7 +1466,9 @@
         "foodUSD": 295,
         "utilitiesUSD": 125,
         "transitUSD": 50,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 360
       },
       {
         "id": "leiden-nl",
@@ -1289,7 +1479,9 @@
         "foodUSD": 315,
         "utilitiesUSD": 135,
         "transitUSD": 65,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 505
       },
       {
         "id": "groningen-nl",
@@ -1300,9 +1492,12 @@
         "foodUSD": 300,
         "utilitiesUSD": 125,
         "transitUSD": 55,
-        "healthInsUSD": 150
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 390
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "SE",
@@ -1333,7 +1528,9 @@
         "foodUSD": 345,
         "utilitiesUSD": 100,
         "transitUSD": 62,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 460
       },
       {
         "id": "gothenburg-se",
@@ -1344,7 +1541,9 @@
         "foodUSD": 325,
         "utilitiesUSD": 95,
         "transitUSD": 58,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 385
       },
       {
         "id": "lund-se",
@@ -1355,7 +1554,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 90,
         "transitUSD": 50,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 330
       },
       {
         "id": "uppsala-se",
@@ -1366,7 +1567,9 @@
         "foodUSD": 315,
         "utilitiesUSD": 90,
         "transitUSD": 55,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 345
       },
       {
         "id": "linkoping-se",
@@ -1377,9 +1580,12 @@
         "foodUSD": 300,
         "utilitiesUSD": 85,
         "transitUSD": 48,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 305
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "DK",
@@ -1419,7 +1625,9 @@
         "foodUSD": 370,
         "utilitiesUSD": 120,
         "transitUSD": 65,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 525
       },
       {
         "id": "aarhus-dk",
@@ -1430,7 +1638,9 @@
         "foodUSD": 345,
         "utilitiesUSD": 110,
         "transitUSD": 55,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 415
       },
       {
         "id": "aalborg-dk",
@@ -1441,9 +1651,12 @@
         "foodUSD": 330,
         "utilitiesUSD": 105,
         "transitUSD": 50,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 340
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "NO",
@@ -1474,7 +1687,9 @@
         "foodUSD": 410,
         "utilitiesUSD": 110,
         "transitUSD": 50,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 490
       },
       {
         "id": "trondheim-no",
@@ -1485,7 +1700,9 @@
         "foodUSD": 385,
         "utilitiesUSD": 100,
         "transitUSD": 48,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 395
       },
       {
         "id": "bergen-no",
@@ -1496,9 +1713,12 @@
         "foodUSD": 390,
         "utilitiesUSD": 100,
         "transitUSD": 48,
-        "healthInsUSD": 0
+        "healthInsUSD": 0,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 405
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "FI",
@@ -1538,7 +1758,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 90,
         "transitUSD": 44,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 355
       },
       {
         "id": "tampere-fi",
@@ -1549,7 +1771,9 @@
         "foodUSD": 305,
         "utilitiesUSD": 85,
         "transitUSD": 42,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 280
       },
       {
         "id": "oulu-fi",
@@ -1560,9 +1784,12 @@
         "foodUSD": 295,
         "utilitiesUSD": 80,
         "transitUSD": 40,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 260
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "BE",
@@ -1606,7 +1833,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 120,
         "transitUSD": 22,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 335
       },
       {
         "id": "brussels-be",
@@ -1617,7 +1846,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 130,
         "transitUSD": 15,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 385
       },
       {
         "id": "ghent-be",
@@ -1628,9 +1859,12 @@
         "foodUSD": 305,
         "utilitiesUSD": 120,
         "transitUSD": 22,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 315
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "AT",
@@ -1674,7 +1908,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 125,
         "transitUSD": 33,
-        "healthInsUSD": 75
+        "healthInsUSD": 75,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 340
       },
       {
         "id": "graz-at",
@@ -1685,7 +1921,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 115,
         "transitUSD": 32,
-        "healthInsUSD": 75
+        "healthInsUSD": 75,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 270
       },
       {
         "id": "innsbruck-at",
@@ -1696,9 +1934,12 @@
         "foodUSD": 295,
         "utilitiesUSD": 115,
         "transitUSD": 32,
-        "healthInsUSD": 75
+        "healthInsUSD": 75,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 305
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.75
   },
   {
     "code": "IE",
@@ -1738,7 +1979,9 @@
         "foodUSD": 350,
         "utilitiesUSD": 145,
         "transitUSD": 65,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 730
       },
       {
         "id": "galway-ie",
@@ -1749,9 +1992,12 @@
         "foodUSD": 325,
         "utilitiesUSD": 135,
         "transitUSD": 55,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 570
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "IT",
@@ -1795,7 +2041,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 120,
         "transitUSD": 24,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 400
       },
       {
         "id": "bologna-it",
@@ -1806,7 +2054,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 110,
         "transitUSD": 26,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 305
       },
       {
         "id": "turin-it",
@@ -1817,7 +2067,9 @@
         "foodUSD": 260,
         "utilitiesUSD": 105,
         "transitUSD": 26,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 265
       },
       {
         "id": "rome-it",
@@ -1828,7 +2080,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 115,
         "transitUSD": 38,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "mild",
+        "rentDormUSD": 355
       },
       {
         "id": "padua-it",
@@ -1839,9 +2093,12 @@
         "foodUSD": 265,
         "utilitiesUSD": 105,
         "transitUSD": 26,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 280
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.72
   },
   {
     "code": "ES",
@@ -1872,7 +2129,9 @@
         "foodUSD": 275,
         "utilitiesUSD": 110,
         "transitUSD": 24,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 385
       },
       {
         "id": "madrid-es",
@@ -1883,7 +2142,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 110,
         "transitUSD": 22,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 370
       },
       {
         "id": "valencia-es",
@@ -1894,9 +2155,12 @@
         "foodUSD": 245,
         "utilitiesUSD": 100,
         "transitUSD": 20,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 290
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "LU",
@@ -1940,9 +2204,12 @@
         "foodUSD": 380,
         "utilitiesUSD": 140,
         "transitUSD": 0,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 550
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "SG",
@@ -1973,9 +2240,12 @@
         "foodUSD": 340,
         "utilitiesUSD": 105,
         "transitUSD": 68,
-        "healthInsUSD": 60
+        "healthInsUSD": 60,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 480
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.75
   },
   {
     "code": "JP",
@@ -2006,7 +2276,9 @@
         "foodUSD": 310,
         "utilitiesUSD": 95,
         "transitUSD": 65,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "mild",
+        "rentDormUSD": 230
       },
       {
         "id": "kyoto-jp",
@@ -2017,7 +2289,9 @@
         "foodUSD": 280,
         "utilitiesUSD": 85,
         "transitUSD": 52,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "mild",
+        "rentDormUSD": 185
       },
       {
         "id": "osaka-jp",
@@ -2028,7 +2302,9 @@
         "foodUSD": 285,
         "utilitiesUSD": 85,
         "transitUSD": 55,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "mild",
+        "rentDormUSD": 190
       },
       {
         "id": "sendai-jp",
@@ -2039,7 +2315,9 @@
         "foodUSD": 265,
         "utilitiesUSD": 80,
         "transitUSD": 45,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 160
       },
       {
         "id": "tsukuba-jp",
@@ -2050,7 +2328,9 @@
         "foodUSD": 260,
         "utilitiesUSD": 80,
         "transitUSD": 40,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "mild",
+        "rentDormUSD": 155
       },
       {
         "id": "okinawa-jp",
@@ -2061,7 +2341,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 80,
         "transitUSD": 42,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 165
       },
       {
         "id": "nagoya-jp",
@@ -2072,7 +2354,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 82,
         "transitUSD": 50,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "mild",
+        "rentDormUSD": 175
       },
       {
         "id": "fukuoka-jp",
@@ -2083,9 +2367,12 @@
         "foodUSD": 260,
         "utilitiesUSD": 80,
         "transitUSD": 45,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 155
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.75
   },
   {
     "code": "TW",
@@ -2116,7 +2403,9 @@
         "foodUSD": 240,
         "utilitiesUSD": 60,
         "transitUSD": 37,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "mild",
+        "rentDormUSD": 145
       },
       {
         "id": "hsinchu-tw",
@@ -2127,7 +2416,9 @@
         "foodUSD": 215,
         "utilitiesUSD": 55,
         "transitUSD": 28,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "mild",
+        "rentDormUSD": 115
       },
       {
         "id": "tainan-tw",
@@ -2138,7 +2429,9 @@
         "foodUSD": 195,
         "utilitiesUSD": 50,
         "transitUSD": 22,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 90
       },
       {
         "id": "chiayi-tw",
@@ -2149,7 +2442,9 @@
         "foodUSD": 180,
         "utilitiesUSD": 48,
         "transitUSD": 20,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 80
       },
       {
         "id": "kaohsiung-tw",
@@ -2160,7 +2455,9 @@
         "foodUSD": 200,
         "utilitiesUSD": 52,
         "transitUSD": 24,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 95
       },
       {
         "id": "taichung-tw",
@@ -2171,9 +2468,12 @@
         "foodUSD": 205,
         "utilitiesUSD": 52,
         "transitUSD": 24,
-        "healthInsUSD": 26
+        "healthInsUSD": 26,
+        "climateZone": "mild",
+        "rentDormUSD": 100
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.7
   },
   {
     "code": "KR",
@@ -2217,7 +2517,9 @@
         "foodUSD": 300,
         "utilitiesUSD": 90,
         "transitUSD": 45,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 200
       },
       {
         "id": "daejeon-kr",
@@ -2228,7 +2530,9 @@
         "foodUSD": 255,
         "utilitiesUSD": 75,
         "transitUSD": 38,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 140
       },
       {
         "id": "pohang-kr",
@@ -2239,7 +2543,9 @@
         "foodUSD": 245,
         "utilitiesUSD": 70,
         "transitUSD": 35,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 125
       },
       {
         "id": "ulsan-kr",
@@ -2250,9 +2556,12 @@
         "foodUSD": 245,
         "utilitiesUSD": 72,
         "transitUSD": 35,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter",
+        "rentDormUSD": 130
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.7
   },
   {
     "code": "CN",
@@ -2296,7 +2605,9 @@
         "foodUSD": 220,
         "utilitiesUSD": 55,
         "transitUSD": 25,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 165
       },
       {
         "id": "shanghai-cn",
@@ -2307,7 +2618,9 @@
         "foodUSD": 235,
         "utilitiesUSD": 58,
         "transitUSD": 28,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "mild",
+        "rentDormUSD": 175
       },
       {
         "id": "hong-kong-cn",
@@ -2318,7 +2631,9 @@
         "foodUSD": 380,
         "utilitiesUSD": 110,
         "transitUSD": 55,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 340
       },
       {
         "id": "shenzhen-cn",
@@ -2329,7 +2644,9 @@
         "foodUSD": 215,
         "utilitiesUSD": 52,
         "transitUSD": 25,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 150
       },
       {
         "id": "hangzhou-cn",
@@ -2340,7 +2657,9 @@
         "foodUSD": 205,
         "utilitiesUSD": 50,
         "transitUSD": 22,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "mild",
+        "rentDormUSD": 135
       },
       {
         "id": "hefei-cn",
@@ -2351,7 +2670,9 @@
         "foodUSD": 190,
         "utilitiesUSD": 45,
         "transitUSD": 20,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "mild",
+        "rentDormUSD": 110
       },
       {
         "id": "xian-cn",
@@ -2362,9 +2683,12 @@
         "foodUSD": 180,
         "utilitiesUSD": 45,
         "transitUSD": 18,
-        "healthInsUSD": 28
+        "healthInsUSD": 28,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 100
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.65
   },
   {
     "code": "AU",
@@ -2395,7 +2719,9 @@
         "foodUSD": 370,
         "utilitiesUSD": 135,
         "transitUSD": 110,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 700
       },
       {
         "id": "melbourne-au",
@@ -2406,7 +2732,9 @@
         "foodUSD": 350,
         "utilitiesUSD": 130,
         "transitUSD": 100,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 610
       },
       {
         "id": "canberra-au",
@@ -2417,7 +2745,9 @@
         "foodUSD": 340,
         "utilitiesUSD": 125,
         "transitUSD": 72,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "mild",
+        "rentDormUSD": 560
       },
       {
         "id": "brisbane-au",
@@ -2428,7 +2758,9 @@
         "foodUSD": 340,
         "utilitiesUSD": 120,
         "transitUSD": 45,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 570
       },
       {
         "id": "perth-au",
@@ -2439,9 +2771,12 @@
         "foodUSD": 335,
         "utilitiesUSD": 120,
         "transitUSD": 75,
-        "healthInsUSD": 55
+        "healthInsUSD": 55,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 530
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "NZ",
@@ -2485,7 +2820,9 @@
         "foodUSD": 340,
         "utilitiesUSD": 125,
         "transitUSD": 88,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "mild",
+        "rentDormUSD": 550
       },
       {
         "id": "wellington-nz",
@@ -2496,7 +2833,9 @@
         "foodUSD": 330,
         "utilitiesUSD": 120,
         "transitUSD": 78,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "mild",
+        "rentDormUSD": 505
       },
       {
         "id": "dunedin-nz",
@@ -2507,9 +2846,12 @@
         "foodUSD": 315,
         "utilitiesUSD": 115,
         "transitUSD": 60,
-        "healthInsUSD": 45
+        "healthInsUSD": 45,
+        "climateZone": "mild",
+        "rentDormUSD": 430
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.78
   },
   {
     "code": "SA",
@@ -2539,7 +2881,9 @@
         "foodUSD": 270,
         "utilitiesUSD": 75,
         "transitUSD": 30,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 200
       },
       {
         "id": "dhahran-sa",
@@ -2550,7 +2894,9 @@
         "foodUSD": 265,
         "utilitiesUSD": 75,
         "transitUSD": 35,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 190
       },
       {
         "id": "riyadh-sa",
@@ -2561,9 +2907,12 @@
         "foodUSD": 295,
         "utilitiesUSD": 85,
         "transitUSD": 42,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 230
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.7
   },
   {
     "code": "AE",
@@ -2593,7 +2942,9 @@
         "foodUSD": 320,
         "utilitiesUSD": 105,
         "transitUSD": 38,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 335
       },
       {
         "id": "dubai-ae",
@@ -2604,7 +2955,9 @@
         "foodUSD": 350,
         "utilitiesUSD": 115,
         "transitUSD": 65,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 385
       },
       {
         "id": "sharjah-ae",
@@ -2615,9 +2968,12 @@
         "foodUSD": 290,
         "utilitiesUSD": 95,
         "transitUSD": 35,
-        "healthInsUSD": 50
+        "healthInsUSD": 50,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 250
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.75
   },
   {
     "code": "QA",
@@ -2647,9 +3003,12 @@
         "foodUSD": 310,
         "utilitiesUSD": 95,
         "transitUSD": 35,
-        "healthInsUSD": 40
+        "healthInsUSD": 40,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 305
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.75
   },
   {
     "code": "IN",
@@ -2693,7 +3052,9 @@
         "foodUSD": 115,
         "utilitiesUSD": 32,
         "transitUSD": 22,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 45
       },
       {
         "id": "mumbai-in",
@@ -2704,7 +3065,9 @@
         "foodUSD": 125,
         "utilitiesUSD": 36,
         "transitUSD": 20,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 60
       },
       {
         "id": "delhi-in",
@@ -2715,7 +3078,9 @@
         "foodUSD": 110,
         "utilitiesUSD": 32,
         "transitUSD": 18,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 45
       },
       {
         "id": "chennai-in",
@@ -2726,7 +3091,9 @@
         "foodUSD": 100,
         "utilitiesUSD": 30,
         "transitUSD": 16,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 40
       },
       {
         "id": "kanpur-in",
@@ -2737,7 +3104,9 @@
         "foodUSD": 85,
         "utilitiesUSD": 24,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 25
       },
       {
         "id": "hyderabad-in",
@@ -2748,7 +3117,9 @@
         "foodUSD": 105,
         "utilitiesUSD": 28,
         "transitUSD": 18,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 40
       },
       {
         "id": "kharagpur-in",
@@ -2759,7 +3130,9 @@
         "foodUSD": 85,
         "utilitiesUSD": 24,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 25
       },
       {
         "id": "kolkata-in",
@@ -2770,7 +3143,9 @@
         "foodUSD": 90,
         "utilitiesUSD": 26,
         "transitUSD": 14,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 30
       },
       {
         "id": "pune-in",
@@ -2781,7 +3156,9 @@
         "foodUSD": 105,
         "utilitiesUSD": 28,
         "transitUSD": 16,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 40
       },
       {
         "id": "roorkee-in",
@@ -2792,7 +3169,9 @@
         "foodUSD": 80,
         "utilitiesUSD": 22,
         "transitUSD": 10,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "mild",
+        "rentDormUSD": 25
       },
       {
         "id": "guwahati-in",
@@ -2803,7 +3182,9 @@
         "foodUSD": 85,
         "utilitiesUSD": 24,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 25
       },
       {
         "id": "varanasi-in",
@@ -2814,7 +3195,9 @@
         "foodUSD": 80,
         "utilitiesUSD": 22,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "mild",
+        "rentDormUSD": 25
       },
       {
         "id": "indore-in",
@@ -2825,7 +3208,9 @@
         "foodUSD": 92,
         "utilitiesUSD": 26,
         "transitUSD": 14,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 30
       },
       {
         "id": "mohali-in",
@@ -2836,7 +3221,9 @@
         "foodUSD": 88,
         "utilitiesUSD": 24,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "mild",
+        "rentDormUSD": 30
       },
       {
         "id": "bhubaneswar-in",
@@ -2847,9 +3234,12 @@
         "foodUSD": 82,
         "utilitiesUSD": 24,
         "transitUSD": 12,
-        "healthInsUSD": 12
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical",
+        "rentDormUSD": 25
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.55
   },
   {
     "code": "RU",
@@ -2880,7 +3270,9 @@
         "foodUSD": 215,
         "utilitiesUSD": 65,
         "transitUSD": 24,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 90
       },
       {
         "id": "st-petersburg-ru",
@@ -2891,7 +3283,9 @@
         "foodUSD": 190,
         "utilitiesUSD": 55,
         "transitUSD": 20,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 70
       },
       {
         "id": "novosibirsk-ru",
@@ -2902,7 +3296,9 @@
         "foodUSD": 170,
         "utilitiesUSD": 48,
         "transitUSD": 16,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 50
       },
       {
         "id": "kazan-ru",
@@ -2913,8 +3309,11 @@
         "foodUSD": 165,
         "utilitiesUSD": 48,
         "transitUSD": 16,
-        "healthInsUSD": 22
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter",
+        "rentDormUSD": 50
       }
-    ]
+    ],
+    "mealSubsidyFactor": 0.65
   }
 ]

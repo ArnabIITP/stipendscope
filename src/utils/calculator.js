@@ -7,8 +7,6 @@ import POLICIES_DATA from '../data/policies.json';
 const VISA_RULES = VISA_DATA.visaRules;
 const WORLD_CURRENCIES = CURRENCY_DATA.currencies;
 const ORIGINS = ORIGINS_DATA.origins;
-const FLIGHT_MATRIX = ORIGINS_DATA.flightMatrixUSD;
-const DEST_REGION_MAP = ORIGINS_DATA.destRegionMap;
 const COUNTRY_POLICIES = POLICIES_DATA.countryPolicies;
 const UNIVERSITY_POLICIES = POLICIES_DATA.universityPolicies;
 const GLOBAL_SOURCES = POLICIES_DATA.globalSources;
@@ -34,6 +32,87 @@ export function getCurrencyMeta(code) {
   return WORLD_CURRENCIES.find(c => c.code === code) || { code, name: code, symbol: code + ' ', usdRate: 1.0 };
 }
 
+function computeProgressive(taxableAmount, brackets) {
+  let tax = 0;
+  let prevCap = 0;
+  for (const b of brackets) {
+    if (taxableAmount <= prevCap) break;
+    const slice = Math.min(taxableAmount, b.upTo) - prevCap;
+    tax += slice * b.rate;
+    prevCap = b.upTo;
+  }
+  return tax;
+}
+
+// Compute annualized tax liability for a given annual local income (reused by both monthly withholding & actual calendar-year refund calculation!)
+function computeAnnualTaxLocal({ country, city, university, origin, annualLocal, effectiveType, durationMonths }) {
+  let annualTaxLocal = 0;
+  let taxStatusBadge = '';
+  let taxExplanation = country.stipendTaxRule;
+
+  if (effectiveType === 'international_org' || university?.id === 'cern') {
+    annualTaxLocal = 0;
+    taxStatusBadge = '0% Tax — International Organization Privilege (CERN)';
+    taxExplanation = 'CERN and treaty-backed international organizations grant full exemption from Swiss and French national income taxation on subsistence allowances.';
+  } else if (country.taxModel === 'zero_tax') {
+    annualTaxLocal = 0;
+    taxStatusBadge = '0% Tax — Zero Personal Income Tax Jurisdiction';
+  } else if (
+    effectiveType === 'scholarship' &&
+    ['CA', 'CH', 'GB', 'DE', 'FR', 'SE', 'DK', 'NO', 'FI', 'BE', 'AT', 'IE', 'IT', 'ES', 'SG', 'JP', 'KR', 'CN', 'TW', 'AU', 'NZ', 'IN', 'RU'].includes(country.code)
+  ) {
+    if (country.code === 'FI' && annualLocal > 26671) {
+      annualTaxLocal = computeProgressive(annualLocal - 26671, country.federalBracketsAnnual);
+      taxStatusBadge = 'Exempt up to €26,671/yr (Excess Taxed)';
+    } else if (country.code === 'FR' && annualLocal > 21600) {
+      annualTaxLocal = computeProgressive(annualLocal - 21600, country.federalBracketsAnnual);
+      taxStatusBadge = 'Exempt up to SMIC Cap (Excess Taxed)';
+    } else {
+      annualTaxLocal = 0;
+      taxStatusBadge = '0% Tax — Exempt Academic Scholarship / Fellowship';
+    }
+  } else {
+    let taxableLocal = annualLocal;
+    const treatyExempt = country.treatyExemption?.[origin.code]?.exemptAnnual || 0;
+    if (treatyExempt > 0) {
+      taxableLocal = Math.max(0, taxableLocal - treatyExempt);
+    }
+
+    if (country.taxModel === 'flat_nonresident') {
+      let rate = country.flatRate || 0;
+      if (country.code === 'RU' && durationMonths >= 7) {
+        rate = 0.13;
+        taxStatusBadge = '13% Tax Resident NDFL Rate (≥183 Days)';
+      } else if (country.code === 'SG' && durationMonths >= 7) {
+        rate = annualLocal <= 20000 ? 0 : 0.035;
+        taxStatusBadge = 'Resident Progressive Rate (≥183 Days — 0% up to S$20k)';
+      } else {
+        taxStatusBadge = `${(rate * 100).toFixed(1)}% Flat Non-Resident Withholding`;
+      }
+      annualTaxLocal = taxableLocal * rate;
+    } else {
+      const deduction = country.standardDeductionAnnual || 0;
+      const netTaxable = Math.max(0, taxableLocal - deduction);
+      const fedTax = computeProgressive(netTaxable, country.federalBracketsAnnual || []);
+      const stateTax = netTaxable * (city.stateTaxRate || 0);
+      annualTaxLocal = fedTax + stateTax;
+
+      if (country.code === 'US' && effectiveType === 'scholarship') {
+        const usTaxable = Math.max(0, annualLocal - treatyExempt);
+        annualTaxLocal = usTaxable * (0.14 + (city.stateTaxRate || 0));
+        taxStatusBadge = `14% Fed + ${(city.stateTaxRate * 100).toFixed(1)}% State (US Non-Resident Stipend)`;
+      } else {
+        const effPct = annualLocal > 0 ? (annualTaxLocal / annualLocal) * 100 : 0;
+        taxStatusBadge = effPct === 0
+          ? '0% Effective Tax (Below Tax-Free Threshold)'
+          : `${effPct.toFixed(1)}% Effective Progressive Tax`;
+      }
+    }
+  }
+
+  return { annualTaxLocal, taxStatusBadge, taxExplanation };
+}
+
 export function calculateStipendModel({
   country,
   city,
@@ -41,17 +120,26 @@ export function calculateStipendModel({
   citizenshipCode,
   stipendMonthlyInput,
   inputCurrency,
-  stipendType,
-  durationMonths,
-  housingProvided,
-  housingType,
-  customRentMonthlyUSD,
-  utilitiesIncluded,
-  foodStyle,
-  transitMode,
-  includeHealthInsurance,
-  customTelecomUSD,
-  liveRates
+  stipendType = 'auto',
+  durationMonths = 6,
+  // 3-Tier Housing: 'provided' | 'subsidized' | 'private'
+  housingTier = 'private',
+  housingType = 'shared', // 'shared' | 'studio' (when housingTier === 'private')
+  customRentMonthlyUSD = '',
+  utilitiesIncluded = false,
+  // Offer Perks Matrix
+  insuranceCovered = false,
+  benchFeeCovered = true,
+  customBenchFeeUSD = '',
+  mealPerk = 'self_funded', // 'included' | 'subsidized_mess' | 'self_funded'
+  foodStyle = 'balanced', // 'frugal' | 'balanced' | 'dining'
+  transitMode = 'student_pass', // 'student_pass' | 'standard' | 'campus_only'
+  includeHealthInsurance = true,
+  customTelecomUSD = '',
+  // Seasonality & Winter Gear
+  arrivalSeason = 'summer', // 'winter' | 'spring' | 'summer' | 'autumn'
+  ownsWinterGear = false,
+  liveRates = null
 }) {
   const origin = getOriginByCode(citizenshipCode);
   const countryPolicy = COUNTRY_POLICIES[country.code] || {
@@ -61,6 +149,8 @@ export function calculateStipendModel({
     firstPaydayLagDays: 30,
     hiddenMandatoryMonthlyUSD: 0,
     hiddenFeeSummary: 'Confirm local registration and university student fees.',
+    proofOfFunds: null,
+    taxRefundRule: { eligible: false, form: 'N/A', note: 'Consult local tax office.' },
     sources: []
   };
   const uniPolicy = university ? (UNIVERSITY_POLICIES[university.id] || null) : null;
@@ -77,97 +167,127 @@ export function calculateStipendModel({
     effectiveType = university?.stipendType || 'scholarship';
   }
 
-  let annualTaxLocal = 0;
-  let taxStatusBadge = '';
-  let taxExplanation = country.stipendTaxRule;
-  let treatyNote = country.treatyExemption?.[origin.code]?.note || null;
-
-  if (effectiveType === 'international_org' || university?.id === 'cern') {
-    annualTaxLocal = 0;
-    taxStatusBadge = '0% Tax — International Organization Privilege (CERN)';
-    taxExplanation = 'CERN and treaty-backed international organizations grant full exemption from Swiss and French national income taxation on subsistence allowances.';
-  } else if (country.taxModel === 'zero_tax') {
-    annualTaxLocal = 0;
-    taxStatusBadge = '0% Tax — Zero Personal Income Tax Jurisdiction';
-  } else if (
-    effectiveType === 'scholarship' &&
-    ['CA', 'CH', 'GB', 'DE', 'FR', 'SE', 'DK', 'NO', 'FI', 'BE', 'AT', 'IE', 'IT', 'ES', 'SG', 'JP', 'KR', 'CN', 'TW', 'AU', 'NZ', 'IN', 'RU'].includes(country.code)
-  ) {
-    if (country.code === 'FI' && annualizedLocal > 26671) {
-      annualTaxLocal = computeProgressive(annualizedLocal - 26671, country.federalBracketsAnnual);
-      taxStatusBadge = 'Exempt up to €26,671/yr (Excess Taxed)';
-    } else if (country.code === 'FR' && annualizedLocal > 21600) {
-      annualTaxLocal = computeProgressive(annualizedLocal - 21600, country.federalBracketsAnnual);
-      taxStatusBadge = 'Exempt up to SMIC Cap (Excess Taxed)';
-    } else {
-      annualTaxLocal = 0;
-      taxStatusBadge = '0% Tax — Exempt Academic Scholarship / Fellowship';
-    }
-  } else {
-    let taxableLocal = annualizedLocal;
-    const treatyExempt = country.treatyExemption?.[origin.code]?.exemptAnnual || 0;
-    if (treatyExempt > 0) {
-      taxableLocal = Math.max(0, taxableLocal - treatyExempt);
-    }
-
-    if (country.taxModel === 'flat_nonresident') {
-      let rate = country.flatRate || 0;
-      if (country.code === 'RU' && durationMonths >= 7) {
-        rate = 0.13;
-        taxStatusBadge = '13% Tax Resident NDFL Rate (≥183 Days)';
-      } else if (country.code === 'SG' && durationMonths >= 7) {
-        rate = annualizedLocal <= 20000 ? 0 : 0.035;
-        taxStatusBadge = 'Resident Progressive Rate (≥183 Days — 0% up to S$20k)';
-      } else {
-        taxStatusBadge = `${(rate * 100).toFixed(1)}% Flat Non-Resident Withholding`;
-      }
-      annualTaxLocal = taxableLocal * rate;
-    } else {
-      const deduction = country.standardDeductionAnnual || 0;
-      const netTaxable = Math.max(0, taxableLocal - deduction);
-      const fedTax = computeProgressive(netTaxable, country.federalBracketsAnnual || []);
-      const stateTax = netTaxable * (city.stateTaxRate || 0);
-      annualTaxLocal = fedTax + stateTax;
-
-      if (country.code === 'US' && effectiveType === 'scholarship') {
-        const usTaxable = Math.max(0, annualizedLocal - treatyExempt);
-        annualTaxLocal = usTaxable * (0.14 + (city.stateTaxRate || 0));
-        taxStatusBadge = `14% Fed + ${(city.stateTaxRate * 100).toFixed(1)}% State (US Non-Resident Stipend)`;
-      } else {
-        const effPct = annualizedLocal > 0 ? (annualTaxLocal / annualizedLocal) * 100 : 0;
-        taxStatusBadge = effPct === 0
-          ? '0% Effective Tax (Below Tax-Free Threshold)'
-          : `${effPct.toFixed(1)}% Effective Progressive Tax`;
-      }
-    }
-  }
+  // Monthly Payroll Withholding Tax (based on annualized 12-month payroll rate)
+  const { annualTaxLocal, taxStatusBadge, taxExplanation } = computeAnnualTaxLocal({
+    country, city, university, origin, annualLocal: annualizedLocal, effectiveType, durationMonths
+  });
+  const treatyNote = country.treatyExemption?.[origin.code]?.note || null;
 
   const monthlyTaxLocal = annualTaxLocal / 12;
   const monthlyTaxUSD = monthlyTaxLocal * localUsdRate;
   const effectiveTaxRate = grossMonthlyUSD > 0 ? (monthlyTaxUSD / grossMonthlyUSD) * 100 : 0;
   const netAfterTaxMonthlyUSD = Math.max(0, grossMonthlyUSD - monthlyTaxUSD);
 
-  // 1. Accommodation & Utilities
-  const defaultRentUSD = housingType === 'studio' ? city.rentStudioUSD : city.rentSharedUSD;
-  const monthlyRentUSD = housingProvided
+  // Country-Specific End-of-Year Tax Refund Estimator (<12 month stays in progressive allowance countries)
+  const refundRule = countryPolicy.taxRefundRule || { eligible: false, form: 'N/A', note: '' };
+  const totalWithheldLocal = monthlyTaxLocal * durationMonths;
+  const totalWithheldUSD = monthlyTaxUSD * durationMonths;
+  let estimatedTaxRefundLocal = 0;
+  let taxRefundStatus = 'None';
+
+  if (totalWithheldLocal <= 0) {
+    taxRefundStatus = 'No tax withheld (0% tax)';
+  } else if (!refundRule.eligible) {
+    taxRefundStatus = 'Non-refundable final withholding';
+  } else if (country.code === 'US' && effectiveType === 'scholarship') {
+    taxRefundStatus = '14% scholarship withholding generally non-refundable unless treaty applies';
+  } else if (durationMonths < 12) {
+    // Actual calendar-year income earned in host country (capped to max 12 months)
+    const actualStayLocal = grossMonthlyLocal * Math.min(12, durationMonths);
+    const { annualTaxLocal: actualAnnualTaxLocal } = computeAnnualTaxLocal({
+      country, city, university, origin, annualLocal: actualStayLocal, effectiveType, durationMonths
+    });
+    estimatedTaxRefundLocal = Math.max(0, totalWithheldLocal - actualAnnualTaxLocal);
+    taxRefundStatus = estimatedTaxRefundLocal > 0
+      ? `Likely recoverable via ${refundRule.form}`
+      : 'Withholding matches actual annual tax liability';
+  } else {
+    taxRefundStatus = 'Full 12-month stay — withholding aligns with annual liability';
+  }
+  const estimatedTaxRefundUSD = estimatedTaxRefundLocal * localUsdRate;
+
+  // 1. 3-Tier Accommodation
+  const dormRentUSD = city.rentDormUSD || Math.round(city.rentSharedUSD * 0.6);
+  const privateDefaultRentUSD = housingType === 'studio' ? city.rentStudioUSD : city.rentSharedUSD;
+  const defaultRentUSD = housingTier === 'provided'
+    ? 0
+    : housingTier === 'subsidized'
+      ? dormRentUSD
+      : privateDefaultRentUSD;
+
+  const monthlyRentUSD = housingTier === 'provided'
     ? 0
     : (customRentMonthlyUSD !== '' && customRentMonthlyUSD !== null && !Number.isNaN(Number(customRentMonthlyUSD))
         ? Number(customRentMonthlyUSD)
         : defaultRentUSD);
 
-  const monthlyUtilitiesUSD = (housingProvided || utilitiesIncluded) ? 0 : (city.utilitiesUSD || 0);
+  // 2. City-Specific Seasonality: Utilities + One-Time Winter Gear
+  const climateZone = city.climateZone || 'cold_winter';
+  let seasonalUtilityMultiplier = 1.0;
+  let seasonalUtilityLabel = 'Standard seasonal utilities';
+  if ((arrivalSeason === 'winter' || arrivalSeason === 'autumn') && climateZone === 'severe_winter') {
+    seasonalUtilityMultiplier = 1.35;
+    seasonalUtilityLabel = '+35% severe winter heating surge';
+  } else if (arrivalSeason === 'winter' && climateZone === 'cold_winter') {
+    seasonalUtilityMultiplier = 1.20;
+    seasonalUtilityLabel = '+20% winter heating surge';
+  } else if (arrivalSeason === 'summer' && climateZone === 'hot_tropical') {
+    seasonalUtilityMultiplier = 1.20;
+    seasonalUtilityLabel = '+20% summer air-conditioning surge';
+  }
 
-  // 2. Fooding
+  const baseUtilitiesUSD = Math.round((city.utilitiesUSD || 0) * seasonalUtilityMultiplier);
+  const monthlyUtilitiesUSD = (housingTier === 'provided' || housingTier === 'subsidized' || utilitiesIncluded)
+    ? 0
+    : baseUtilitiesUSD;
+
+  // Winter Gear One-Time Kit (ONLY when arriving in autumn/winter to severe_winter or cold_winter city, unless user already owns winter gear)
+  let recommendedWinterGearUSD = 0;
+  let winterGearItems = [];
+  if (arrivalSeason === 'winter' || arrivalSeason === 'autumn') {
+    if (climateZone === 'severe_winter') {
+      recommendedWinterGearUSD = 360;
+      winterGearItems = [
+        { item: 'Down / Insulated Sub-Zero Parka (-15°C)', usd: 155 },
+        { item: 'Waterproof Insulated Snow Boots', usd: 105 },
+        { item: 'Thermal Base Layers (2 Sets) & Wool Socks', usd: 65 },
+        { item: 'Insulated Gloves, Scarf & Beanie', usd: 35 }
+      ];
+    } else if (climateZone === 'cold_winter') {
+      recommendedWinterGearUSD = 210;
+      winterGearItems = [
+        { item: 'Warm Waterproof Winter Coat', usd: 105 },
+        { item: 'Water-Resistant Winter Boots', usd: 60 },
+        { item: 'Thermal Layers, Gloves & Beanie', usd: 45 }
+      ];
+    }
+  }
+  const winterGearOutOfPocketUSD = ownsWinterGear ? 0 : recommendedWinterGearUSD;
+
+  // 3. Institutional Bench / Visiting Student Fees (Verified MIT $625/mo, Oxford £1,243/mo, Cambridge £345/mo, NUS $40/mo)
+  const defaultBenchFeeUSD = uniPolicy?.benchFeeMonthlyUSD || 0;
+  const resolvedBenchFeeUSD = (customBenchFeeUSD !== '' && customBenchFeeUSD !== null && !Number.isNaN(Number(customBenchFeeUSD)))
+    ? Number(customBenchFeeUSD)
+    : defaultBenchFeeUSD;
+  const monthlyBenchFeeUSD = benchFeeCovered ? 0 : resolvedBenchFeeUSD;
+  const benchBundlesInsurance = Boolean(!benchFeeCovered && monthlyBenchFeeUSD > 0 && uniPolicy?.benchFeeBundlesHealthIns);
+
+  // 4. Meals / Fooding Perk Matrix
   const foodMultiplier = foodStyle === 'frugal' ? 0.8 : foodStyle === 'dining' ? 1.45 : 1.0;
-  const monthlyFoodUSD = Math.round((city.foodUSD || 0) * foodMultiplier);
+  const mealSubsidyFactor = country.mealSubsidyFactor || 0.78;
+  const monthlyFoodUSD = mealPerk === 'included'
+    ? 0
+    : mealPerk === 'subsidized_mess'
+      ? Math.round((city.foodUSD || 0) * mealSubsidyFactor)
+      : Math.round((city.foodUSD || 0) * foodMultiplier);
 
-  // 3. Mobile SIM Recharge
+  // 5. Mobile SIM Recharge
   const defaultTelecomUSD = country.telecom?.usdMonthly || 15;
   const monthlyTelecomUSD = (customTelecomUSD !== '' && customTelecomUSD !== null && !Number.isNaN(Number(customTelecomUSD)))
     ? Number(customTelecomUSD)
     : defaultTelecomUSD;
 
-  // 4. External Public Transport
+  // 6. External Public Transport
   const studentTransitUSD = university?.transit?.studentPassMonthlyUSD ?? Math.round((city.transitUSD || 0) * 0.8);
   const standardTransitUSD = city.transitUSD || 0;
   const monthlyTransitUSD = transitMode === 'campus_only'
@@ -176,13 +296,15 @@ export function calculateStipendModel({
       ? studentTransitUSD
       : standardTransitUSD;
 
-  // 5. Health Insurance
-  const monthlyHealthUSD = includeHealthInsurance ? (city.healthInsUSD || 0) : 0;
+  // 7. Health Insurance (Prevent double-counting if bundled in MIT Visiting Fee or Covered by Host!)
+  const monthlyHealthUSD = (insuranceCovered || benchBundlesInsurance || !includeHealthInsurance)
+    ? 0
+    : (city.healthInsUSD || 0);
 
-  // 6. Mandatory Hidden Local / University Fees (e.g., Germany GEZ €18.36/mo split, NUS MSF, Swiss SERAFE)
-  const hiddenLocalMonthlyUSD = housingProvided ? 0 : (countryPolicy.hiddenMandatoryMonthlyUSD || 0);
-  const uniMandatoryMonthlyUSD = uniPolicy?.mandatoryUniFeeMonthlyUSD || 0;
-  const monthlyMiscAndFeesUSD = hiddenLocalMonthlyUSD + uniMandatoryMonthlyUSD;
+  // 8. Mandatory Hidden Local Fees (e.g., Germany GEZ, Swiss SERAFE — $0 if in free/dorm housing)
+  const hiddenLocalMonthlyUSD = (housingTier === 'provided' || housingTier === 'subsidized')
+    ? 0
+    : (countryPolicy.hiddenMandatoryMonthlyUSD || 0);
 
   const totalMonthlyLivingExpensesUSD =
     monthlyRentUSD +
@@ -191,41 +313,86 @@ export function calculateStipendModel({
     monthlyTelecomUSD +
     monthlyTransitUSD +
     monthlyHealthUSD +
-    monthlyMiscAndFeesUSD;
+    monthlyBenchFeeUSD +
+    hiddenLocalMonthlyUSD;
 
   const monthlyNetSavingsUSD = netAfterTaxMonthlyUSD - totalMonthlyLivingExpensesUSD;
 
-  // Daily & Weekly Pocket Budget Breakdown (Real Day-to-Day Feel!)
+  // Daily & Weekly Pocket Budget Breakdown
   const dailyFoodUSD = monthlyFoodUSD / 30;
   const dailyBreakfastUSD = dailyFoodUSD * 0.22;
   const dailyLunchUSD = dailyFoodUSD * 0.38;
   const dailyDinnerUSD = dailyFoodUSD * 0.40;
   const dailyCommuteUSD = monthlyTransitUSD / 30;
-  const dailyMiscUSD = (monthlyTelecomUSD + monthlyMiscAndFeesUSD + (city.foodUSD * 0.12)) / 30;
+  const dailyMiscUSD = (monthlyTelecomUSD + hiddenLocalMonthlyUSD + (mealPerk === 'included' ? 0 : (city.foodUSD * 0.10))) / 30;
   const totalDailyPocketUSD = dailyFoodUSD + dailyCommuteUSD + dailyMiscUSD;
-  const weeklyGroceriesUSD = (monthlyFoodUSD / 4.33);
+  const weeklyGroceriesUSD = monthlyFoodUSD / 4.33;
 
-  // Visa breakdown (All 198 Origins -> 29 Destinations, Duration-Aware!)
+  // Visa breakdown (198 Origins -> 29 Destinations)
   const visaInfo = getVisaBreakdown(origin, country.code, durationMonths, effectiveType, uniPolicy);
 
-  // Upfront "Day-1 Cash Needed Before First Paycheck" Calculator
-  const originRegion = origin.region || 'SA';
-  const destRegion = DEST_REGION_MAP[country.code] || 'EU';
-  const rawFlightUSD = origin.code === country.code ? 80 : (FLIGHT_MATRIX[originRegion]?.[destRegion] || 850);
+  // Upfront "Day-1 Cash Needed Before First Paycheck" — NO TENTATIVE AIRFARE GUESS!
   const flightsCoveredByUni = Boolean(uniPolicy?.flightsCovered);
   const visaCoveredByUni = Boolean(uniPolicy?.visaCovered);
-
-  const upfrontFlightUSD = flightsCoveredByUni ? 0 : rawFlightUSD;
   const upfrontVisaUSD = visaCoveredByUni ? 0 : visaInfo.totalFeeUSD;
-  const depositMonths = housingProvided ? 0 : (countryPolicy.depositMonths || 1.5);
+
+  const depositMonths = housingTier === 'provided'
+    ? 0
+    : housingTier === 'subsidized'
+      ? Math.min(0.5, countryPolicy.depositMonths || 0.5)
+      : (countryPolicy.depositMonths || 1.5);
   const upfrontDepositUSD = Math.round(monthlyRentUSD * depositMonths);
-  // First-month survival cash before first stipend disbursement (CERN summer gets Day-1 advance)
+
   const firstMonthBufferUSD = university?.id === 'cern'
     ? Math.round((monthlyFoodUSD + monthlyTransitUSD) * 0.35)
-    : Math.round(monthlyFoodUSD + monthlyTransitUSD + monthlyTelecomUSD + (housingProvided ? 0 : monthlyRentUSD));
-  const totalDay1CashUSD = upfrontFlightUSD + upfrontVisaUSD + upfrontDepositUSD + firstMonthBufferUSD;
+    : Math.round(monthlyFoodUSD + monthlyTransitUSD + monthlyTelecomUSD + monthlyRentUSD + monthlyBenchFeeUSD);
 
-  // Purchasing Power Parity (PPP) Analytics
+  const totalDay1CashUSD = upfrontVisaUSD + upfrontDepositUSD + firstMonthBufferUSD + winterGearOutOfPocketUSD;
+
+  // Embassy Proof-of-Funds / Blocked Account Gap Checker (Verified Late-2026 Rules)
+  const pof = countryPolicy.proofOfFunds;
+  let proofOfFunds = null;
+  if (pof) {
+    const pofUsdRate = getUsdRate(pof.currency, country, liveRates);
+    const isLondon = city.id === 'london-uk';
+    let requiredMonthlyLocal = (isLondon && pof.londonMonthlyLocal) ? pof.londonMonthlyLocal : pof.monthlyLocal;
+    // Apply statutory housing reduction (e.g. Finland halves €800 -> €400 if free housing provided!)
+    if (housingTier === 'provided' && pof.housingReductionPct > 0) {
+      requiredMonthlyLocal = requiredMonthlyLocal * (1 - pof.housingReductionPct);
+    }
+    const cappedMonths = Math.min(durationMonths, pof.maxMonths || 12);
+    // Ireland special rule: €833/mo for <=8 mo (max €6,665), or €10,000 flat for >8 mo
+    let requiredTotalLocal = requiredMonthlyLocal * cappedMonths;
+    if (country.code === 'IE') {
+      requiredTotalLocal = durationMonths > 8 ? 10000 : Math.min(6665, 833 * durationMonths);
+    }
+    const requiredMonthlyUSD = requiredMonthlyLocal * pofUsdRate;
+    const requiredTotalUSD = requiredTotalLocal * pofUsdRate;
+    const isVisaExemptCitizen = visaInfo.isExempt;
+
+    const stipendTotalForPofUSD = grossMonthlyUSD * cappedMonths;
+    const gapMonthlyUSD = isVisaExemptCitizen ? 0 : Math.max(0, requiredMonthlyUSD - grossMonthlyUSD);
+    const gapTotalUSD = isVisaExemptCitizen ? 0 : Math.max(0, requiredTotalUSD - stipendTotalForPofUSD);
+
+    proofOfFunds = {
+      isExempt: isVisaExemptCitizen,
+      currency: pof.currency,
+      mechanism: pof.mechanism,
+      notes: pof.notes,
+      cappedMonths,
+      requiredMonthlyLocal,
+      requiredTotalLocal,
+      requiredMonthlyUSD,
+      requiredTotalUSD,
+      stipendCoversPct: requiredTotalUSD > 0 ? Math.min(100, (stipendTotalForPofUSD / requiredTotalUSD) * 100) : 100,
+      gapMonthlyUSD,
+      gapTotalUSD,
+      passes: isVisaExemptCitizen || gapTotalUSD <= 1,
+      housingDiscountApplied: housingTier === 'provided' && pof.housingReductionPct > 0
+    };
+  }
+
+  // Purchasing Power Parity (PPP)
   const destPpp = country.pppIndex || 80;
   const homePpp = origin.pppIndex || 27;
   const costMultiplierVsHome = destPpp / homePpp;
@@ -235,7 +402,7 @@ export function calculateStipendModel({
     ? netAfterTaxMonthlyUSD / totalMonthlyLivingExpensesUSD
     : 9.99;
 
-  // Totals over Stay Duration
+  // Stay Totals
   const totalGrossUSD = grossMonthlyUSD * durationMonths;
   const totalTaxUSD = monthlyTaxUSD * durationMonths;
   const totalRentUSD = monthlyRentUSD * durationMonths;
@@ -244,11 +411,13 @@ export function calculateStipendModel({
   const totalTelecomUSD = monthlyTelecomUSD * durationMonths;
   const totalTransitUSD = monthlyTransitUSD * durationMonths;
   const totalHealthUSD = monthlyHealthUSD * durationMonths;
-  const totalMiscFeesUSD = monthlyMiscAndFeesUSD * durationMonths;
+  const totalBenchFeesUSD = monthlyBenchFeeUSD * durationMonths;
+  const totalHiddenFeesUSD = hiddenLocalMonthlyUSD * durationMonths;
   const totalAllExpensesUSD = totalMonthlyLivingExpensesUSD * durationMonths;
-  const totalNetAfterEverythingUSD = (monthlyNetSavingsUSD * durationMonths) - upfrontVisaUSD;
+  const totalNetAfterEverythingUSD = (monthlyNetSavingsUSD * durationMonths) - upfrontVisaUSD - winterGearOutOfPocketUSD;
+  const totalNetIncludingRefundUSD = totalNetAfterEverythingUSD + estimatedTaxRefundUSD;
 
-  // Assemble Official Sources List (University -> Country -> Global)
+  // Assemble Clickable Official Sources
   const sources = [];
   if (uniPolicy?.officialUrl) {
     sources.push({
@@ -277,21 +446,45 @@ export function calculateStipendModel({
     taxExplanation,
     treatyNote,
     netAfterTaxMonthlyUSD,
+    taxRefund: {
+      eligible: refundRule.eligible && estimatedTaxRefundUSD > 5,
+      form: refundRule.form,
+      note: refundRule.note,
+      status: taxRefundStatus,
+      totalWithheldUSD,
+      estimatedRefundUSD: estimatedTaxRefundUSD,
+      estimatedRefundLocal: estimatedTaxRefundLocal
+    },
     breakdown: {
       rentUSD: monthlyRentUSD,
+      dormRentUSD,
+      privateDefaultRentUSD,
       defaultRentUSD,
       utilitiesUSD: monthlyUtilitiesUSD,
-      defaultUtilitiesUSD: city.utilitiesUSD || 0,
+      baseUtilitiesUSD,
+      seasonalUtilityLabel,
       foodUSD: monthlyFoodUSD,
       telecomUSD: monthlyTelecomUSD,
       transitUSD: monthlyTransitUSD,
       studentTransitUSD,
       standardTransitUSD,
       healthUSD: monthlyHealthUSD,
+      benchFeeUSD: monthlyBenchFeeUSD,
+      defaultBenchFeeUSD,
+      benchBundlesInsurance,
+      benchFeeNote: uniPolicy?.benchFeeNote || null,
       hiddenLocalMonthlyUSD,
-      uniMandatoryMonthlyUSD,
-      monthlyMiscAndFeesUSD,
       totalMonthlyLivingExpensesUSD
+    },
+    seasonality: {
+      climateZone,
+      arrivalSeason,
+      seasonalUtilityMultiplier,
+      seasonalUtilityLabel,
+      recommendedWinterGearUSD,
+      winterGearOutOfPocketUSD,
+      winterGearItems,
+      warmOriginToColdDest: origin.originClimate === 'warm_tropical' && (climateZone === 'severe_winter' || climateZone === 'cold_winter')
     },
     daily: {
       breakfastUSD: dailyBreakfastUSD,
@@ -303,8 +496,6 @@ export function calculateStipendModel({
       weeklyGroceriesUSD
     },
     upfront: {
-      flightUSD: upfrontFlightUSD,
-      rawFlightUSD,
       flightsCoveredByUni,
       visaUSD: upfrontVisaUSD,
       visaCoveredByUni,
@@ -313,8 +504,10 @@ export function calculateStipendModel({
       depositNote: countryPolicy.depositNote,
       firstMonthBufferUSD,
       firstPaydayLagDays: countryPolicy.firstPaydayLagDays || 30,
+      winterGearUSD: winterGearOutOfPocketUSD,
       totalDay1CashUSD
     },
+    proofOfFunds,
     monthlyNetSavingsUSD,
     ppp: {
       destPpp,
@@ -342,24 +535,73 @@ export function calculateStipendModel({
       totalTelecomUSD,
       totalTransitUSD,
       totalHealthUSD,
-      totalMiscFeesUSD,
+      totalBenchFeesUSD,
+      totalHiddenFeesUSD,
       totalAllExpensesUSD,
       totalVisaUSD: upfrontVisaUSD,
-      totalNetAfterEverythingUSD
+      totalWinterGearUSD: winterGearOutOfPocketUSD,
+      totalNetAfterEverythingUSD,
+      totalNetIncludingRefundUSD
     }
   };
 }
 
-function computeProgressive(taxableAmount, brackets) {
-  let tax = 0;
-  let prevCap = 0;
-  for (const b of brackets) {
-    if (taxableAmount <= prevCap) break;
-    const slice = Math.min(taxableAmount, b.upTo) - prevCap;
-    tax += slice * b.rate;
-    prevCap = b.upTo;
+// Reverse Break-Even Stipend Solver:
+// Given current living expenses + desired monthly net savings target (USD), binary-search exact gross monthly stipend needed AFTER tax!
+export function solveRequiredGrossStipend({
+  country,
+  city,
+  university,
+  citizenshipCode,
+  stipendType,
+  durationMonths,
+  totalMonthlyLivingExpensesUSD,
+  targetMonthlySavingsUSD = 0,
+  amortizeVisaUSD = 0,
+  liveRates = null
+}) {
+  const origin = getOriginByCode(citizenshipCode);
+  const localUsdRate = getUsdRate(country.currency, country, liveRates);
+  const requiredNetMonthlyUSD = Math.max(0, totalMonthlyLivingExpensesUSD + targetMonthlySavingsUSD + (amortizeVisaUSD / Math.max(1, durationMonths)));
+
+  if (requiredNetMonthlyUSD <= 0) {
+    return { requiredGrossUSD: 0, requiredGrossLocal: 0, effectiveTaxRateAtTarget: 0, requiredNetMonthlyUSD: 0 };
   }
-  return tax;
+
+  let effectiveType = stipendType;
+  if (effectiveType === 'auto') {
+    effectiveType = university?.stipendType || 'scholarship';
+  }
+
+  let lo = requiredNetMonthlyUSD;
+  let hi = requiredNetMonthlyUSD * 2.5 + 500;
+
+  for (let i = 0; i < 36; i++) {
+    const midUSD = (lo + hi) / 2;
+    const midAnnualLocal = (midUSD / localUsdRate) * 12;
+    const { annualTaxLocal } = computeAnnualTaxLocal({
+      country, city, university, origin, annualLocal: midAnnualLocal, effectiveType, durationMonths
+    });
+    const netUSD = midUSD - (annualTaxLocal / 12) * localUsdRate;
+    if (netUSD < requiredNetMonthlyUSD) {
+      lo = midUSD;
+    } else {
+      hi = midUSD;
+    }
+  }
+
+  const requiredGrossUSD = hi;
+  const requiredGrossLocal = localUsdRate > 0 ? requiredGrossUSD / localUsdRate : requiredGrossUSD;
+  const effectiveTaxRateAtTarget = requiredGrossUSD > 0
+    ? Math.max(0, ((requiredGrossUSD - requiredNetMonthlyUSD) / requiredGrossUSD) * 100)
+    : 0;
+
+  return {
+    requiredGrossUSD,
+    requiredGrossLocal,
+    requiredNetMonthlyUSD,
+    effectiveTaxRateAtTarget
+  };
 }
 
 export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipendType = 'scholarship', uniPolicy = null) {
@@ -401,7 +643,6 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
     };
   }
 
-  // EU/EEA/CH Freedom of Movement into EU/CH destinations
   const isEuOrigin = visaGroup === 'eu_eea';
   if (
     (isEuOrigin && EU_DESTS.has(destCountryCode)) ||
@@ -423,7 +664,6 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
     };
   }
 
-  // Special Bilateral Override (e.g., Canadians entering US on J-1 skip $185 DS-160 stamp)
   if (rule.specialOverrides && rule.specialOverrides[citizenshipCode]) {
     const ov = rule.specialOverrides[citizenshipCode];
     return {
@@ -445,7 +685,6 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
 
   const isShort = durationMonths <= rule.shortTermMonths;
 
-  // Check if short-term waiver / ETA applies based on origin's visaGroup (supports all 198 countries!)
   const qualifiesForShortWaiver = (() => {
     if (!isShort || stipendType === 'employment' || !rule.shortWaiverVisa) return false;
     if (rule.shortWaiverVisa.citizens?.includes(citizenshipCode)) return true;
@@ -456,7 +695,6 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
     return false;
   })();
 
-  // Always compute the opposite duration track so users can see the exact threshold split (e.g. NUS <=3m TEP vs >3m ICA STP!)
   const altTrackObj = isShort ? rule.longVisa : rule.shortVisa;
   const altTrack = altTrackObj ? {
     label: isShort ? `If staying >${rule.shortTermMonths} months` : `If staying ≤${rule.shortTermMonths} months`,
@@ -488,7 +726,6 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
   let extraLabel = tier.extraFeeLabel;
   let tbTestUSD = 0;
 
-  // UK IHS exact 6-month block rounding + TB Test for TB-listed origin countries when >6 months
   if (destCountryCode === 'GB' && !isShort && tier.ihsAnnualUSD) {
     const halfYears = Math.ceil(durationMonths / 6);
     extraFee = Math.round((tier.ihsAnnualUSD / 2) * halfYears);
@@ -521,5 +758,80 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
     notes: tier.notes,
     shortTermMonths: rule.shortTermMonths,
     altTrack
+  };
+}
+
+// Shareable Offer URL Helpers
+export function buildShareableUrl(planner, displayCurrency) {
+  const params = new URLSearchParams();
+  if (planner.citizenshipCode) params.set('from', planner.citizenshipCode);
+  if (planner.selectedUniId) {
+    params.set('to', planner.selectedUniId);
+  } else if (planner.selectedCountryCode && planner.selectedCityId) {
+    params.set('cc', planner.selectedCountryCode);
+    params.set('city', planner.selectedCityId);
+    if (planner.customInstituteName) params.set('lab', planner.customInstituteName);
+  }
+  params.set('s', String(planner.stipendAmount));
+  params.set('c', planner.inputCurrency);
+  params.set('m', String(planner.durationMonths));
+  params.set('ht', planner.housingTier);
+  if (planner.housingTier === 'private') params.set('htype', planner.housingType);
+  if (planner.customRentUSD !== '') params.set('rent', String(planner.customRentUSD));
+  params.set('ins', planner.insuranceCovered ? '1' : '0');
+  params.set('bench', planner.benchFeeCovered ? '1' : '0');
+  if (planner.customBenchFeeUSD !== '') params.set('bfee', String(planner.customBenchFeeUSD));
+  params.set('meal', planner.mealPerk);
+  params.set('season', planner.arrivalSeason);
+  if (planner.ownsWinterGear) params.set('gear', '1');
+  if (planner.stipendType && planner.stipendType !== 'auto') params.set('stype', planner.stipendType);
+  if (displayCurrency) params.set('vc', displayCurrency);
+  return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+}
+
+export function parseShareableUrl(searchString, universities, countries) {
+  const params = new URLSearchParams(searchString || '');
+  const toId = params.get('to');
+  const cc = params.get('cc');
+  const cityId = params.get('city');
+  if (!toId && (!cc || !cityId)) return null;
+
+  let countryCode = cc || '';
+  let resolvedCityId = cityId || '';
+  let uniId = '';
+
+  if (toId) {
+    const uni = universities.find(u => u.id === toId);
+    if (!uni) return null;
+    uniId = uni.id;
+    countryCode = uni.countryCode;
+    resolvedCityId = uni.cityId;
+  } else {
+    const country = countries.find(c => c.code === cc);
+    if (!country || !country.cities.some(ct => ct.id === cityId)) return null;
+  }
+
+  return {
+    patch: {
+      selectedCountryCode: countryCode,
+      selectedCityId: resolvedCityId,
+      selectedUniId: uniId,
+      customInstituteName: params.get('lab') || '',
+      citizenshipCode: params.get('from') || 'IN',
+      stipendAmount: params.get('s') !== null ? Number(params.get('s')) : 1000,
+      inputCurrency: params.get('c') || 'USD',
+      durationMonths: params.get('m') ? Math.max(1, Number(params.get('m'))) : 6,
+      housingTier: ['provided', 'subsidized', 'private'].includes(params.get('ht')) ? params.get('ht') : 'private',
+      housingType: params.get('htype') === 'studio' ? 'studio' : 'shared',
+      customRentUSD: params.get('rent') || '',
+      insuranceCovered: params.get('ins') === '1',
+      benchFeeCovered: params.get('bench') !== '0',
+      customBenchFeeUSD: params.get('bfee') || '',
+      mealPerk: ['included', 'subsidized_mess', 'self_funded'].includes(params.get('meal')) ? params.get('meal') : 'self_funded',
+      arrivalSeason: ['winter', 'spring', 'summer', 'autumn'].includes(params.get('season')) ? params.get('season') : 'summer',
+      ownsWinterGear: params.get('gear') === '1',
+      stipendType: params.get('stype') || 'auto'
+    },
+    viewCurrency: params.get('vc') || null
   };
 }

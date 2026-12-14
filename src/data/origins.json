@@ -8,7 +8,8 @@
       "pppIndex": 22,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AL",
@@ -18,7 +19,8 @@
       "pppIndex": 45,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "DZ",
@@ -28,7 +30,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AD",
@@ -38,7 +41,8 @@
       "pppIndex": 88,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "AO",
@@ -48,7 +52,8 @@
       "pppIndex": 34,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AG",
@@ -58,7 +63,8 @@
       "pppIndex": 66,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AR",
@@ -68,7 +74,8 @@
       "pppIndex": 54,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AM",
@@ -78,7 +85,8 @@
       "pppIndex": 38,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "AU",
@@ -88,7 +96,8 @@
       "pppIndex": 95,
       "region": "OC",
       "visaGroup": "five_eyes",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "AT",
@@ -98,7 +107,8 @@
       "pppIndex": 85,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "AZ",
@@ -108,7 +118,8 @@
       "pppIndex": 34,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "BS",
@@ -118,7 +129,8 @@
       "pppIndex": 82,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BH",
@@ -128,7 +140,8 @@
       "pppIndex": 56,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BD",
@@ -138,7 +151,8 @@
       "pppIndex": 26,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BB",
@@ -148,7 +162,8 @@
       "pppIndex": 74,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BY",
@@ -158,7 +173,8 @@
       "pppIndex": 33,
       "region": "EU",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "BE",
@@ -168,7 +184,8 @@
       "pppIndex": 85,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "BZ",
@@ -178,7 +195,8 @@
       "pppIndex": 55,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BJ",
@@ -188,7 +206,8 @@
       "pppIndex": 32,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BT",
@@ -198,7 +217,8 @@
       "pppIndex": 29,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BO",
@@ -208,7 +228,8 @@
       "pppIndex": 35,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BA",
@@ -218,7 +239,8 @@
       "pppIndex": 44,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "BW",
@@ -228,7 +250,8 @@
       "pppIndex": 44,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BR",
@@ -238,7 +261,8 @@
       "pppIndex": 46,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BN",
@@ -248,7 +272,8 @@
       "pppIndex": 52,
       "region": "SEA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BG",
@@ -258,7 +283,8 @@
       "pppIndex": 48,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "BF",
@@ -268,7 +294,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "BI",
@@ -278,7 +305,8 @@
       "pppIndex": 24,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CV",
@@ -288,7 +316,8 @@
       "pppIndex": 45,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KH",
@@ -298,7 +327,8 @@
       "pppIndex": 32,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CM",
@@ -308,7 +338,8 @@
       "pppIndex": 36,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CA",
@@ -318,7 +349,8 @@
       "pppIndex": 89,
       "region": "NA",
       "visaGroup": "five_eyes",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "CF",
@@ -328,7 +360,8 @@
       "pppIndex": 33,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TD",
@@ -338,7 +371,8 @@
       "pppIndex": 32,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CL",
@@ -348,7 +382,8 @@
       "pppIndex": 56,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CN",
@@ -358,7 +393,8 @@
       "pppIndex": 52,
       "region": "EA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "CO",
@@ -368,7 +404,8 @@
       "pppIndex": 37,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KM",
@@ -378,7 +415,8 @@
       "pppIndex": 35,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CG",
@@ -388,7 +426,8 @@
       "pppIndex": 38,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CD",
@@ -398,7 +437,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CR",
@@ -408,7 +448,8 @@
       "pppIndex": 60,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CI",
@@ -418,7 +459,8 @@
       "pppIndex": 37,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "HR",
@@ -428,7 +470,8 @@
       "pppIndex": 60,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "CU",
@@ -438,7 +481,8 @@
       "pppIndex": 42,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "CY",
@@ -448,7 +492,8 @@
       "pppIndex": 74,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "CZ",
@@ -458,7 +503,8 @@
       "pppIndex": 64,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "DK",
@@ -468,7 +514,8 @@
       "pppIndex": 101,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "DJ",
@@ -478,7 +525,8 @@
       "pppIndex": 48,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "DM",
@@ -488,7 +536,8 @@
       "pppIndex": 62,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "DO",
@@ -498,7 +547,8 @@
       "pppIndex": 45,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "EC",
@@ -508,7 +558,8 @@
       "pppIndex": 47,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "EG",
@@ -518,7 +569,8 @@
       "pppIndex": 22,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SV",
@@ -528,7 +580,8 @@
       "pppIndex": 48,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GQ",
@@ -538,7 +591,8 @@
       "pppIndex": 44,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ER",
@@ -548,7 +602,8 @@
       "pppIndex": 28,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "EE",
@@ -558,7 +613,8 @@
       "pppIndex": 72,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "SZ",
@@ -568,7 +624,8 @@
       "pppIndex": 37,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ET",
@@ -578,7 +635,8 @@
       "pppIndex": 26,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "FJ",
@@ -588,7 +646,8 @@
       "pppIndex": 46,
       "region": "OC",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "FI",
@@ -598,7 +657,8 @@
       "pppIndex": 89,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "FR",
@@ -608,7 +668,8 @@
       "pppIndex": 84,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "GA",
@@ -618,7 +679,8 @@
       "pppIndex": 46,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GM",
@@ -628,7 +690,8 @@
       "pppIndex": 30,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GE",
@@ -638,7 +701,8 @@
       "pppIndex": 38,
       "region": "CA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "DE",
@@ -648,7 +712,8 @@
       "pppIndex": 82,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "GH",
@@ -658,7 +723,8 @@
       "pppIndex": 29,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GR",
@@ -668,7 +734,8 @@
       "pppIndex": 65,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "GD",
@@ -678,7 +745,8 @@
       "pppIndex": 62,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GT",
@@ -688,7 +756,8 @@
       "pppIndex": 47,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GN",
@@ -698,7 +767,8 @@
       "pppIndex": 33,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GW",
@@ -708,7 +778,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GY",
@@ -718,7 +789,8 @@
       "pppIndex": 50,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "HT",
@@ -728,7 +800,8 @@
       "pppIndex": 42,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "HN",
@@ -738,7 +811,8 @@
       "pppIndex": 43,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "HK",
@@ -748,7 +822,8 @@
       "pppIndex": 78,
       "region": "EA",
       "visaGroup": "western_waiver",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "HU",
@@ -758,7 +833,8 @@
       "pppIndex": 56,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "IS",
@@ -768,7 +844,8 @@
       "pppIndex": 112,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "IN",
@@ -778,7 +855,8 @@
       "pppIndex": 27,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ID",
@@ -788,7 +866,8 @@
       "pppIndex": 34,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "IR",
@@ -798,7 +877,8 @@
       "pppIndex": 25,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "IQ",
@@ -808,7 +888,8 @@
       "pppIndex": 38,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "IE",
@@ -818,7 +899,8 @@
       "pppIndex": 96,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "IL",
@@ -828,7 +910,8 @@
       "pppIndex": 94,
       "region": "ME",
       "visaGroup": "western_waiver",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "IT",
@@ -838,7 +921,8 @@
       "pppIndex": 74,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "JM",
@@ -848,7 +932,8 @@
       "pppIndex": 55,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "JP",
@@ -858,7 +943,8 @@
       "pppIndex": 64,
       "region": "EA",
       "visaGroup": "western_waiver",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "JO",
@@ -868,7 +954,8 @@
       "pppIndex": 46,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KZ",
@@ -878,7 +965,8 @@
       "pppIndex": 36,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "KE",
@@ -888,7 +976,8 @@
       "pppIndex": 32,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KI",
@@ -898,7 +987,8 @@
       "pppIndex": 45,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KP",
@@ -908,7 +998,8 @@
       "pppIndex": 28,
       "region": "EA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "KR",
@@ -918,7 +1009,8 @@
       "pppIndex": 68,
       "region": "EA",
       "visaGroup": "western_waiver",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "KW",
@@ -928,7 +1020,8 @@
       "pppIndex": 60,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KG",
@@ -938,7 +1031,8 @@
       "pppIndex": 28,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "LA",
@@ -948,7 +1042,8 @@
       "pppIndex": 26,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LV",
@@ -958,7 +1053,8 @@
       "pppIndex": 65,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "LB",
@@ -968,7 +1064,8 @@
       "pppIndex": 42,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LS",
@@ -978,7 +1075,8 @@
       "pppIndex": 34,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LR",
@@ -988,7 +1086,8 @@
       "pppIndex": 35,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LY",
@@ -998,7 +1097,8 @@
       "pppIndex": 34,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LI",
@@ -1008,7 +1108,8 @@
       "pppIndex": 130,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "LT",
@@ -1018,7 +1119,8 @@
       "pppIndex": 63,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "LU",
@@ -1028,7 +1130,8 @@
       "pppIndex": 106,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "MO",
@@ -1038,7 +1141,8 @@
       "pppIndex": 68,
       "region": "EA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "MG",
@@ -1048,7 +1152,8 @@
       "pppIndex": 25,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MW",
@@ -1058,7 +1163,8 @@
       "pppIndex": 26,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MY",
@@ -1068,7 +1174,8 @@
       "pppIndex": 38,
       "region": "SEA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MV",
@@ -1078,7 +1185,8 @@
       "pppIndex": 58,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ML",
@@ -1088,7 +1196,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MT",
@@ -1098,7 +1207,8 @@
       "pppIndex": 73,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "MH",
@@ -1108,7 +1218,8 @@
       "pppIndex": 58,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MR",
@@ -1118,7 +1229,8 @@
       "pppIndex": 33,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MU",
@@ -1128,7 +1240,8 @@
       "pppIndex": 44,
       "region": "AF",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MX",
@@ -1138,7 +1251,8 @@
       "pppIndex": 54,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "FM",
@@ -1148,7 +1262,8 @@
       "pppIndex": 56,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MD",
@@ -1158,7 +1273,8 @@
       "pppIndex": 39,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "MC",
@@ -1168,7 +1284,8 @@
       "pppIndex": 110,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "MN",
@@ -1178,7 +1295,8 @@
       "pppIndex": 32,
       "region": "EA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "ME",
@@ -1188,7 +1306,8 @@
       "pppIndex": 48,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "MA",
@@ -1198,7 +1317,8 @@
       "pppIndex": 38,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MZ",
@@ -1208,7 +1328,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MM",
@@ -1218,7 +1339,8 @@
       "pppIndex": 24,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NA",
@@ -1228,7 +1350,8 @@
       "pppIndex": 42,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NR",
@@ -1238,7 +1361,8 @@
       "pppIndex": 55,
       "region": "OC",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NP",
@@ -1248,7 +1372,8 @@
       "pppIndex": 26,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NL",
@@ -1258,7 +1383,8 @@
       "pppIndex": 88,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "NZ",
@@ -1268,7 +1394,8 @@
       "pppIndex": 89,
       "region": "OC",
       "visaGroup": "five_eyes",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NI",
@@ -1278,7 +1405,8 @@
       "pppIndex": 41,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NE",
@@ -1288,7 +1416,8 @@
       "pppIndex": 30,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "NG",
@@ -1298,7 +1427,8 @@
       "pppIndex": 18,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "MK",
@@ -1308,7 +1438,8 @@
       "pppIndex": 43,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "NO",
@@ -1318,7 +1449,8 @@
       "pppIndex": 104,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "OM",
@@ -1328,7 +1460,8 @@
       "pppIndex": 54,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PK",
@@ -1338,7 +1471,8 @@
       "pppIndex": 24,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PW",
@@ -1348,7 +1482,8 @@
       "pppIndex": 62,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PS",
@@ -1358,7 +1493,8 @@
       "pppIndex": 48,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PA",
@@ -1368,7 +1504,8 @@
       "pppIndex": 52,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PG",
@@ -1378,7 +1515,8 @@
       "pppIndex": 48,
       "region": "OC",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PY",
@@ -1388,7 +1526,8 @@
       "pppIndex": 39,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PE",
@@ -1398,7 +1537,8 @@
       "pppIndex": 45,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PH",
@@ -1408,7 +1548,8 @@
       "pppIndex": 36,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "PL",
@@ -1418,7 +1559,8 @@
       "pppIndex": 55,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "PT",
@@ -1428,7 +1570,8 @@
       "pppIndex": 69,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "QA",
@@ -1438,7 +1581,8 @@
       "pppIndex": 64,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "RO",
@@ -1448,7 +1592,8 @@
       "pppIndex": 49,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "RU",
@@ -1458,7 +1603,8 @@
       "pppIndex": 36,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "RW",
@@ -1468,7 +1614,8 @@
       "pppIndex": 27,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "KN",
@@ -1478,7 +1625,8 @@
       "pppIndex": 66,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "LC",
@@ -1488,7 +1636,8 @@
       "pppIndex": 62,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "VC",
@@ -1498,7 +1647,8 @@
       "pppIndex": 60,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "WS",
@@ -1508,7 +1658,8 @@
       "pppIndex": 52,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SM",
@@ -1518,7 +1669,8 @@
       "pppIndex": 80,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "ST",
@@ -1528,7 +1680,8 @@
       "pppIndex": 40,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SA",
@@ -1538,7 +1691,8 @@
       "pppIndex": 54,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SN",
@@ -1548,7 +1702,8 @@
       "pppIndex": 36,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "RS",
@@ -1558,7 +1713,8 @@
       "pppIndex": 49,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "SC",
@@ -1568,7 +1724,8 @@
       "pppIndex": 66,
       "region": "AF",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SL",
@@ -1578,7 +1735,8 @@
       "pppIndex": 29,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SG",
@@ -1588,7 +1746,8 @@
       "pppIndex": 86,
       "region": "SEA",
       "visaGroup": "western_waiver",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SK",
@@ -1598,7 +1757,8 @@
       "pppIndex": 62,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "SI",
@@ -1608,7 +1768,8 @@
       "pppIndex": 68,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "SB",
@@ -1618,7 +1779,8 @@
       "pppIndex": 48,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SO",
@@ -1628,7 +1790,8 @@
       "pppIndex": 28,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ZA",
@@ -1638,7 +1801,8 @@
       "pppIndex": 41,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SS",
@@ -1648,7 +1812,8 @@
       "pppIndex": 28,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ES",
@@ -1658,7 +1823,8 @@
       "pppIndex": 70,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "LK",
@@ -1668,7 +1834,8 @@
       "pppIndex": 29,
       "region": "SA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SD",
@@ -1678,7 +1845,8 @@
       "pppIndex": 25,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SR",
@@ -1688,7 +1856,8 @@
       "pppIndex": 42,
       "region": "LA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "SE",
@@ -1698,7 +1867,8 @@
       "pppIndex": 91,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "CH",
@@ -1708,7 +1878,8 @@
       "pppIndex": 135,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "SY",
@@ -1718,7 +1889,8 @@
       "pppIndex": 24,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TW",
@@ -1728,7 +1900,8 @@
       "pppIndex": 49,
       "region": "EA",
       "visaGroup": "western_waiver",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "TJ",
@@ -1738,7 +1911,8 @@
       "pppIndex": 26,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "TZ",
@@ -1748,7 +1922,8 @@
       "pppIndex": 30,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TH",
@@ -1758,7 +1933,8 @@
       "pppIndex": 37,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TL",
@@ -1768,7 +1944,8 @@
       "pppIndex": 40,
       "region": "SEA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TG",
@@ -1778,7 +1955,8 @@
       "pppIndex": 32,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TO",
@@ -1788,7 +1966,8 @@
       "pppIndex": 50,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TT",
@@ -1798,7 +1977,8 @@
       "pppIndex": 56,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TN",
@@ -1808,7 +1988,8 @@
       "pppIndex": 31,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TR",
@@ -1818,7 +1999,8 @@
       "pppIndex": 36,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "TM",
@@ -1828,7 +2010,8 @@
       "pppIndex": 35,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "TV",
@@ -1838,7 +2021,8 @@
       "pppIndex": 52,
       "region": "OC",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "UG",
@@ -1848,7 +2032,8 @@
       "pppIndex": 29,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "UA",
@@ -1858,7 +2043,8 @@
       "pppIndex": 34,
       "region": "EU",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "AE",
@@ -1868,7 +2054,8 @@
       "pppIndex": 68,
       "region": "ME",
       "visaGroup": "uk_eta_only",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "GB",
@@ -1878,7 +2065,8 @@
       "pppIndex": 92,
       "region": "EU",
       "visaGroup": "five_eyes",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "US",
@@ -1888,7 +2076,8 @@
       "pppIndex": 100,
       "region": "NA",
       "visaGroup": "five_eyes",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "cold_temperate"
     },
     {
       "code": "UY",
@@ -1898,7 +2087,8 @@
       "pppIndex": 70,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "UZ",
@@ -1908,7 +2098,8 @@
       "pppIndex": 29,
       "region": "CA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "temperate"
     },
     {
       "code": "VU",
@@ -1918,7 +2109,8 @@
       "pppIndex": 52,
       "region": "OC",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "VA",
@@ -1928,7 +2120,8 @@
       "pppIndex": 80,
       "region": "EU",
       "visaGroup": "eu_eea",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "temperate"
     },
     {
       "code": "VE",
@@ -1938,7 +2131,8 @@
       "pppIndex": 38,
       "region": "LA",
       "visaGroup": "schengen_annex2",
-      "tbUkRequired": false
+      "tbUkRequired": false,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "VN",
@@ -1948,7 +2142,8 @@
       "pppIndex": 32,
       "region": "SEA",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "YE",
@@ -1958,7 +2153,8 @@
       "pppIndex": 24,
       "region": "ME",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ZM",
@@ -1968,7 +2164,8 @@
       "pppIndex": 29,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     },
     {
       "code": "ZW",
@@ -1978,7 +2175,8 @@
       "pppIndex": 38,
       "region": "AF",
       "visaGroup": "standard",
-      "tbUkRequired": true
+      "tbUkRequired": true,
+      "originClimate": "warm_tropical"
     }
   ],
   "flightMatrixUSD": {

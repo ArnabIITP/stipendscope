@@ -1,5 +1,5 @@
 {
-  "version": "2026.12",
+  "version": "2026.12.2",
   "countryPolicies": {
     "US": {
       "lastVerified": "2026-12",
@@ -29,7 +29,22 @@
           "title": "U.S. Dept. of State \u2014 Official Nonimmigrant Visa Portal",
           "url": "https://travel.state.gov"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "USD",
+        "monthlyLocal": 2500,
+        "maxMonths": 12,
+        "housingReductionPct": 0.35,
+        "mechanism": "University DS-2019 Financial Certification (J-1 Exchange Visitor)",
+        "notes": "US universities set DS-2019 minimums ($2,200\u2013$3,500/mo depending on city). MIT additionally enforces the 51% non-personal funding rule (majority must come from university/grant, not personal savings).",
+        "sourceTitle": "MIT ISO & US Dept. of State \u2014 DS-2019 J-1 Financial Certification",
+        "sourceUrl": "https://iso.mit.edu/getting-started/visiting-students-faq/"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "IRS Form 1040-NR + Form 8843 (Filed by April 15)",
+        "note": "Salaried J-1/F-1 interns staying <12 months often get over-withheld because payroll annualizes each paycheck into higher 12%\u201322% brackets. Filing Form 1040-NR recovers excess progressive withholding (note: flat 14% non-treaty scholarship withholding is generally not reduced unless treaty-exempt)."
+      }
     },
     "SG": {
       "lastVerified": "2026-12",
@@ -64,7 +79,22 @@
           "title": "IRAS Singapore \u2014 Individual Income Tax Portal",
           "url": "https://www.iras.gov.sg"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "SGD",
+        "monthlyLocal": 1400,
+        "maxMonths": 6,
+        "housingReductionPct": 0.3,
+        "mechanism": "NUS/NTU Financial Guarantee / ICA SOLAR Declaration",
+        "notes": "ICA Student's Pass & NUS/NTU require proof of ~S$1,200\u2013S$1,500/mo living support (via lab stipend letter or bank statement). MOM TEP requires acceptable university enrollment or \u2265S$3,000/mo fixed salary.",
+        "sourceTitle": "ICA Singapore & NUS Registrar \u2014 Financial Support",
+        "sourceUrl": "https://www.ica.gov.sg/reside/STP/apply"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "IRAS Non-Resident 15% (<183 Days)",
+        "note": "Short-term non-resident employment (<183 days) is taxed at flat 15% without resident reliefs (student scholarships are 0% taxed)."
+      }
     },
     "DE": {
       "lastVerified": "2026-12",
@@ -94,7 +124,22 @@
           "title": "Rundfunkbeitrag \u2014 Official \u20ac18.36/mo Broadcasting Contribution",
           "url": "https://www.rundfunkbeitrag.de"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 992,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "German Blocked Account (Sperrkonto \u2014 Expatrio / Fintiba) or Official Scholarship Letter",
+        "notes": "Confirmed 2026 German Federal Foreign Office floor: \u20ac992/month (\u20ac11,904/year). A signed university/DAAD/MPI stipend letter offsets this euro-for-euro; only the gap must sit in a Sperrkonto.",
+        "sourceTitle": "Germany 2026 Sperrkonto Floor (\u20ac992/mo / \u20ac11,904/yr)",
+        "sourceUrl": "https://www.daad.de"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "ELSTER Einkommensteuererkl\u00e4rung (German Income Tax Return)",
+        "note": "German monthly payroll withholds as if you earn that salary for all 12 months. If your actual calendar-year German taxable income stays below \u20ac12,096 (Grundfreibetrag), you can file ELSTER next spring and recover up to 100% of withheld Lohnsteuer!"
+      }
     },
     "GB": {
       "lastVerified": "2026-12",
@@ -123,8 +168,29 @@
           "category": "TB Test",
           "title": "GOV.UK \u2014 Tuberculosis (TB) Test Countries (>6 Months)",
           "url": "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk"
+        },
+        {
+          "category": "Proof of Funds (2026)",
+          "title": "GOV.UK \u2014 Student Visa Money You Need (\u00a31,570 London / \u00a31,203 Outside, Nov 2026)",
+          "url": "https://www.gov.uk/student-visa/money"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "GBP",
+        "monthlyLocal": 1203,
+        "londonMonthlyLocal": 1570,
+        "maxMonths": 9,
+        "housingReductionPct": 0.0,
+        "mechanism": "UKVI 28-Day Consecutive Bank Statement or Official Financial Sponsorship Letter",
+        "notes": "Effective 30 Nov 2026 (GOV.UK): \u00a31,570/mo in London or \u00a31,203/mo outside London (capped at 9 months). Personal funds must be held for 28 consecutive days ending within 31 days of application.",
+        "sourceTitle": "GOV.UK \u2014 Student Visa Money You Need (\u00a31,570 London / \u00a31,203 Outside, Nov 2026)",
+        "sourceUrl": "https://www.gov.uk/student-visa/money"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "HMRC Form P85 (Leaving the UK) / Self Assessment",
+        "note": "UK PAYE splits your \u00a312,570 annual Personal Allowance across 12 months. Short-term interns leaving mid-tax-year (before 5 April) can file Form P85 online with HMRC to reclaim over-withheld Income Tax (National Insurance is non-refundable)."
+      }
     },
     "CH": {
       "lastVerified": "2026-12",
@@ -154,7 +220,22 @@
           "title": "ETH Zurich \u2014 Official Research & Visiting Portal",
           "url": "https://ethz.ch"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "CHF",
+        "monthlyLocal": 1750,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Cantonal Proof of Means (Own Bank Account or ETH/EPFL/CERN Stipend Letter)",
+        "notes": "Canton of Zurich (ETH) requires CHF 21,000/year (CHF 1,750/mo) in an approved bank or guaranteed Swiss institutional stipend contract (CERN/ETH/EPFL letters satisfy this directly).",
+        "sourceTitle": "ETH Zurich \u2014 Immigration & CHF 21,000 Financial Means",
+        "sourceUrl": "https://ethz.ch"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "Cantonal Quellensteuer (Withholding at Source)",
+        "note": "Swiss cantonal withholding for short stays is generally final (CERN and academic scholarships are already 0% taxed)."
+      }
     },
     "CA": {
       "lastVerified": "2026-12",
@@ -174,7 +255,22 @@
           "title": "Mitacs Globalink Research Internship Portal",
           "url": "https://www.mitacs.ca"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "CAD",
+        "monthlyLocal": 1954,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "IRCC Financial Proof (GIC, 6-Month Bank Statements, or Stipend Award Letter)",
+        "notes": "Effective 1 Sept 2026 (IRCC): CA$23,448/year (~CA$1,954/month) for 1 applicant outside Quebec (excluding tuition & travel). Verified university/Mitacs stipend letters count toward this requirement.",
+        "sourceTitle": "IRCC Canada \u2014 Proof of Financial Support (CA$23,448/yr, Sept 2026)",
+        "sourceUrl": "https://www.canada.ca"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "CRA T1 Non-Resident Income Tax Return",
+        "note": "If Canadian payroll withheld tax assuming a full year of earnings, filing a CRA T1 return in spring recovers excess federal/provincial tax under the Basic Personal Amount (subject to 90% Canadian-source income rule for non-residents)."
+      }
     },
     "TW": {
       "lastVerified": "2026-12",
@@ -194,7 +290,22 @@
           "title": "Bureau of Consular Affairs (BOCA) Taiwan \u2014 Official Visa Portal",
           "url": "https://www.boca.gov.tw"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "TWD",
+        "monthlyLocal": 15000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.25,
+        "mechanism": "TEEP / NSTC Official Award Letter or Bank Statement",
+        "notes": "An official MOE TEEP or NSTC scholarship letter (typically NT$15,000/mo) generally satisfies BOCA Taiwan visa financial proof.",
+        "sourceTitle": "Taiwan MOE TEEP Portal",
+        "sourceUrl": "https://teep.studyintaiwan.org"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "NTBT Non-Resident Withholding (<183 Days)",
+        "note": "Flat 6%/18% withholding under 183 days is final; staying \u2265183 days in a calendar year switches you to progressive resident filing with a refund!"
+      }
     },
     "JP": {
       "lastVerified": "2026-12",
@@ -214,7 +325,22 @@
           "title": "OIST \u2014 Official Research Internship Program",
           "url": "https://admissions.oist.jp"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "JPY",
+        "monthlyLocal": 120000,
+        "maxMonths": 12,
+        "housingReductionPct": 0.3,
+        "mechanism": "Certificate of Eligibility (CoE) Financial Sponsor / Bank Balance",
+        "notes": "Japanese universities typically verify ~\u00a5100,000\u2013\u00a5120,000/month (bank statement or scholarship letter like OIST/NII/MEXT) before filing the CoE.",
+        "sourceTitle": "MOFA Japan \u2014 CoE Documentation",
+        "sourceUrl": "https://www.mofa.go.jp"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "NTA Art. 212 Non-Resident Withholding (20.42% Final)",
+        "note": "Japan's 20.42% flat non-resident withholding (<1 year) is generally final with no standard personal deduction refund (MEXT/OIST/NII fellowships are already 0% taxed)."
+      }
     },
     "SA": {
       "lastVerified": "2026-12",
@@ -234,7 +360,22 @@
           "title": "ZATCA Saudi Arabia \u2014 Zero Personal Income Tax Framework",
           "url": "https://zatca.gov.sa"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "SAR",
+        "monthlyLocal": 2500,
+        "maxMonths": 6,
+        "housingReductionPct": 0.5,
+        "mechanism": "Saudi University MOFA Sponsorship Letter (e.g., KAUST VSRP)",
+        "notes": "KAUST VSRP / KFUPM sponsorship letters cover housing and stipend, eliminating personal blocked-account requirements.",
+        "sourceTitle": "KAUST Admissions \u2014 VSRP Sponsorship",
+        "sourceUrl": "https://admissions.kaust.edu.sa/study/internships"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "0% Personal Income Tax",
+        "note": "Saudi Arabia levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
+      }
     },
     "AE": {
       "lastVerified": "2026-12",
@@ -254,7 +395,22 @@
           "title": "ICP UAE \u2014 Official Entry Permits & Residence Visas",
           "url": "https://icp.gov.ae"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "AED",
+        "monthlyLocal": 3000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.5,
+        "mechanism": "UAE University ICP Sponsorship (MBZUAI / NYUAD)",
+        "notes": "University-sponsored entry permits (MBZUAI, NYUAD, Khalifa) handle financial sponsorship directly \u2014 no blocked account required.",
+        "sourceTitle": "ICP UAE \u2014 University Sponsored Permits",
+        "sourceUrl": "https://icp.gov.ae"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "0% Personal Income Tax",
+        "note": "UAE levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
+      }
     },
     "QA": {
       "lastVerified": "2026-12",
@@ -274,12 +430,27 @@
           "title": "Hamad Bin Khalifa University / QCRI",
           "url": "https://www.hbku.edu.qa"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "QAR",
+        "monthlyLocal": 3000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.5,
+        "mechanism": "Qatar Foundation / HBKU Institutional Sponsorship",
+        "notes": "Host institution sponsorship letter satisfies MOI Qatar entry permit requirements without a blocked account.",
+        "sourceTitle": "Hukoomi Qatar \u2014 Educational Permits",
+        "sourceUrl": "https://hukoomi.gov.qa"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "0% Personal Income Tax",
+        "note": "Qatar levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
+      }
     },
     "FR": {
       "lastVerified": "2026-12",
       "depositMonths": 1.5,
-      "depositNote": "French furnished rentals require up to 2 months deposit (unfurnished 1 mo). Eligible interns in France can claim CAF APL housing subsidy (~\u20ac100\u2013\u20ac200/mo back).",
+      "depositNote": "French furnished rentals require up to 2 months deposit (unfurnished 1 mo). Note: From 1 July 2026, non-EU students without employment/work-study/needs grant are no longer eligible for CAF APL housing aid.",
       "firstPaydayLagDays": 30,
       "hiddenMandatoryMonthlyUSD": 0,
       "hiddenFeeSummary": "French law mandates minimum internship gratification (~\u20ac670+/mo) for stages >2 months (100% tax-free up to annual SMIC) PLUS mandatory 50% employer reimbursement of your monthly public transit pass.",
@@ -294,7 +465,22 @@
           "title": "France-Visas \u2014 Official Internship (Stagiaire) & Researcher Visas",
           "url": "https://france-visas.gouv.fr"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 877.5,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "France-Visas Income Proof (47% Gross SMIC \u2014 No Blocked Account Required)",
+        "notes": "Effective 1 Aug 2026 (Decree No. 2026-526): Raised from \u20ac615/mo to \u20ac877.50/mo (\u20ac10,530/yr). Note: Non-EU students without employment/work-study/needs grant also lost CAF APL housing aid from 1 July 2026.",
+        "sourceTitle": "France-Visas \u2014 \u20ac877.50/mo Financial Threshold (Effective Aug 1, 2026)",
+        "sourceUrl": "https://france-visas.gouv.fr"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Impots.gouv Non-Resident Annual Return",
+        "note": "Only applies if paid above the tax-free SMIC internship cap and monthly withholding exceeded actual calendar-year bracket."
+      }
     },
     "NL": {
       "lastVerified": "2026-12",
@@ -313,8 +499,28 @@
           "category": "Tax Law",
           "title": "Belastingdienst \u2014 Dutch Payroll Tax & Allowances",
           "url": "https://www.belastingdienst.nl"
+        },
+        {
+          "category": "Proof of Funds (2026)",
+          "title": "IND Netherlands \u2014 2026 Required Income Amounts (\u20ac1,130.77/mo)",
+          "url": "https://ind.nl/en/required-amounts-income-requirements"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 1130.77,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "IND Study Norm (Recognized University Sponsor Escrow / Bank Proof)",
+        "notes": "Verified Jul\u2013Dec 2026 IND norm: \u20ac1,130.77/month for university students. Paid traineeships have a separate SV-salary threshold; verified stipend letters reduce the bank balance required.",
+        "sourceTitle": "IND Netherlands \u2014 2026 Required Income Amounts (\u20ac1,130.77/mo)",
+        "sourceUrl": "https://ind.nl/en/required-amounts-income-requirements"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Belastingdienst M-Form (Migration Year Return)",
+        "note": "Interns working part of a calendar year in the Netherlands frequently qualify for a significant payroll tax refund by filing the Belastingdienst M-form next year."
+      }
     },
     "AU": {
       "lastVerified": "2026-12",
@@ -334,7 +540,22 @@
           "title": "ATO Australia \u2014 Scholarship Tax Exemption & Foreign Resident Rates",
           "url": "https://www.ato.gov.au"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "AUD",
+        "monthlyLocal": 2476,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Home Affairs Financial Capacity Proof or Host University Sponsorship",
+        "notes": "Verified 2026 Australian living cost benchmark: AUD 29,710/year (~AUD 2,476/month) for a single student/visitor.",
+        "sourceTitle": "Home Affairs Australia \u2014 2026 Financial Capacity (AUD 29,710/yr)",
+        "sourceUrl": "https://immi.homeaffairs.gov.au"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "ATO Foreign Resident Tax (No $18,200 Threshold)",
+        "note": "Foreign residents (<6 months) do not receive Australia's A$18,200 tax-free threshold, so 30% withholding is final (full-time student scholarships are already 0% taxed)."
+      }
     },
     "IN": {
       "lastVerified": "2026-12",
@@ -359,7 +580,22 @@
           "title": "Income Tax Dept. India \u2014 Sec. 10(16) Scholarship Exemption",
           "url": "https://www.incometax.gov.in"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "INR",
+        "monthlyLocal": 15000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.3,
+        "mechanism": "IIT/IISc Offer Letter or Bank Statement",
+        "notes": "Indian Student/Research visas accept the host IIT/IISc/ISI stipend letter or modest personal bank statement (~\u20b915,000/mo).",
+        "sourceTitle": "e-FRRO / Indian Visa Financial Requirements",
+        "sourceUrl": "https://indianfrro.gov.in"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Income Tax Portal ITR-1 / ITR-2",
+        "note": "Any TDS deducted on paid internships below the \u20b94L/\u20b912L New Regime limit is 100% refundable by filing an ITR in July."
+      }
     },
     "RU": {
       "lastVerified": "2026-12",
@@ -379,7 +615,22 @@
           "title": "Federal Tax Service of Russia \u2014 NDFL 13% / 30% Rules",
           "url": "https://www.nalog.gov.ru"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "RUB",
+        "monthlyLocal": 30000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.3,
+        "mechanism": "Russian University MVD Invitation + Stipend / Bank Proof",
+        "notes": "MVD electronic invitation from MSU/MIPT/Skoltech/RUDN covers entry; embassies may ask for modest living funds (~\u20bd30,000/mo).",
+        "sourceTitle": "Skoltech International Visa Guide",
+        "sourceUrl": "https://www.skoltech.ru"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "FTS 30% Non-Resident NDFL (<183 Days)",
+        "note": "30% non-resident NDFL is non-refundable unless you stay \u2265183 days in a 12-month window (at which point rate recalculates to 13%!)."
+      }
     },
     "KR": {
       "lastVerified": "2026-12",
@@ -399,7 +650,22 @@
           "title": "NTS Korea Tax Portal",
           "url": "https://www.nts.go.kr"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "KRW",
+        "monthlyLocal": 1300000,
+        "maxMonths": 6,
+        "housingReductionPct": 0.25,
+        "mechanism": "Korean Consulate / University Financial Statement (D-2-6)",
+        "notes": "Visiting student visas typically verify ~KRW 1.2M\u20131.4M/month (~$900\u2013$1,000/mo) via KAIST/SNU stipend letter or bank balance.",
+        "sourceTitle": "Korea Visa Portal \u2014 D-2 Financial Documentation",
+        "sourceUrl": "https://www.visa.go.kr"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Hometax Year-End Settlement (\uc5f0\ub9d0\uc815\uc0b0)",
+        "note": "Paid research wages over-withheld during part-year stays can be reconciled in February/May via NTS Hometax."
+      }
     },
     "CN": {
       "lastVerified": "2026-12",
@@ -419,7 +685,22 @@
           "title": "STA China Individual Income Tax",
           "url": "https://www.chinatax.gov.cn"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "CNY",
+        "monthlyLocal": 3500,
+        "maxMonths": 6,
+        "housingReductionPct": 0.3,
+        "mechanism": "JW202 / DQ Form + Scholarship or Bank Statement",
+        "notes": "CSC / Tsinghua / PKU / USTC scholarship letters satisfy X1/X2 financial proof directly; self-funded visitors show ~$500/mo equivalent.",
+        "sourceTitle": "CVASC China \u2014 X1/X2 Visa Documentation",
+        "sourceUrl": "https://www.visaforchina.cn"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "China IIT App Annual Reconciliation",
+        "note": "Excess monthly withholding above the \u00a55,000/mo deduction can be reconciled if resident >183 days; CSC scholarships are already 0% taxed."
+      }
     },
     "NZ": {
       "lastVerified": "2026-12",
@@ -439,7 +720,22 @@
           "title": "Inland Revenue NZ Tax Rates",
           "url": "https://www.ird.govt.nz"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "NZD",
+        "monthlyLocal": 1667,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Immigration NZ Financial Maintenance (NZ$20,000/yr or NZ$1,667/mo)",
+        "notes": "Immigration NZ requires NZ$20,000/year (or NZ$1,667/month for courses under 36 weeks) via bank proof or scholarship letter.",
+        "sourceTitle": "Immigration New Zealand \u2014 Funds Required",
+        "sourceUrl": "https://www.immigration.govt.nz"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "IRD myIR End-of-Year Auto-Assessment",
+        "note": "Part-year paid interns in New Zealand often receive automatic PAYE over-withholding refunds after 31 March via myIR."
+      }
     },
     "SE": {
       "lastVerified": "2026-12",
@@ -459,7 +755,22 @@
           "title": "Skatteverket \u2014 Tax-Free Stipends & 25% SINK Tax",
           "url": "https://www.skatteverket.se"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "SEK",
+        "monthlyLocal": 10656,
+        "maxMonths": 10,
+        "housingReductionPct": 0.0,
+        "mechanism": "Migrationsverket Bank Statement (Own Name) or Official Scholarship Certificate",
+        "notes": "Verified 2026 Migrationsverket maintenance floor: SEK 10,656/month for higher-education stays (capped at 10 months per academic year).",
+        "sourceTitle": "Migrationsverket Sweden \u2014 2026 Maintenance Requirement (SEK 10,656/mo)",
+        "sourceUrl": "https://www.migrationsverket.se"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "Skatteverket SINK (Final 25% Tax)",
+        "note": "Sweden's 25% SINK non-resident tax (<6 months) is a final flat tax with zero deductions and no end-of-year refund (pure scholarships are already 0% taxed)."
+      }
     },
     "DK": {
       "lastVerified": "2026-12",
@@ -479,7 +790,22 @@
           "title": "Skattestyrelsen Denmark Tax Portal",
           "url": "https://skat.dk"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "DKK",
+        "monthlyLocal": 7086,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "SIRI Proof of Support (SU Grant Equivalent)",
+        "notes": "Denmark SIRI requires proof equal to the Danish SU grant (~DKK 7,086/mo in 2026) via bank account or official grant letter.",
+        "sourceTitle": "SIRI New to Denmark \u2014 Financial Support Rules",
+        "sourceUrl": "https://www.nyidanmark.dk"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Skat.dk Annual Assessment (\u00c5rsopg\u00f8relse)",
+        "note": "Salaried interns can reconcile unused personal allowance (DKK 51,600/yr) on Skat.dk after year-end."
+      }
     },
     "NO": {
       "lastVerified": "2026-12",
@@ -499,7 +825,22 @@
           "title": "Skatteetaten \u2014 25% PAYE Scheme for Foreign Workers",
           "url": "https://www.skatteetaten.no"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "NOK",
+        "monthlyLocal": 15488,
+        "maxMonths": 11,
+        "housingReductionPct": 0.0,
+        "mechanism": "UDI Subsistence Deposit (University Deposit Account or Stipend Contract)",
+        "notes": "Verified 2026/27 UDI floor: NOK 15,488/month (NOK 170,368/academic year). Funds are transferred to the host Norwegian university's deposit account unless covered by an official grant.",
+        "sourceTitle": "UDI Norway \u2014 2026/27 Subsistence Requirement (NOK 15,488/mo)",
+        "sourceUrl": "https://www.udi.no"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "Skatteetaten 25% PAYE Scheme (Final Tax)",
+        "note": "Norway's simplified 25% PAYE scheme is final with no tax return or refund \u2014 though you can opt out to ordinary tax if total annual income is very low."
+      }
     },
     "FI": {
       "lastVerified": "2026-12",
@@ -519,7 +860,22 @@
           "title": "Vero Finland \u2014 Tax-Free Grant Cap (\u20ac26,671/yr)",
           "url": "https://www.vero.fi"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 800,
+        "maxMonths": 12,
+        "housingReductionPct": 0.5,
+        "mechanism": "Migri Personal Bank Account (6-Month History) or University Grant Letter",
+        "notes": "Verified 2026 Migri floor: \u20ac800/month (\u20ac9,600/year) in your OWN bank account. Officially HALVED to \u20ac400/month if the Finnish university provides free accommodation!",
+        "sourceTitle": "Migri Finland \u2014 2026 Financial Requirement (\u20ac800/mo; \u20ac400 with Free Housing)",
+        "sourceUrl": "https://migri.fi"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "Vero Tax-at-Source Card (<6 Mo Final Tax)",
+        "note": "For stays under 6 months, Finland's 35% tax-at-source is normally final unless you explicitly apply for progressive non-resident taxation at Vero."
+      }
     },
     "BE": {
       "lastVerified": "2026-12",
@@ -539,7 +895,22 @@
           "title": "FPS Finance Belgium \u2014 Research Fellowship Exemption",
           "url": "https://finance.belgium.be"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 1062,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Belgian University Blocked Account, Scholarship Letter, or Annex 32 Guarantor",
+        "notes": "Verified 2026\u20132027 IBZ solvency threshold: \u20ac1,062 net/month. University blocked accounts (KU Leuven, UGent) are the fastest route if your stipend is below \u20ac1,062/mo.",
+        "sourceTitle": "IBZ Belgium \u2014 2026/27 Sufficient Means of Subsistence (\u20ac1,062/mo)",
+        "sourceUrl": "https://dofi.ibz.be"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Tax-on-Web Non-Resident Return (BNI)",
+        "note": "Excess withholding on paid internships under \u20ac10,910/yr may be recovered if qualifying for Belgian personal allowance."
+      }
     },
     "AT": {
       "lastVerified": "2026-12",
@@ -559,7 +930,22 @@
           "title": "Austrian Ministry of Finance \u2014 Tax-Free Stipendien",
           "url": "https://www.bmf.gv.at"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 703,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "OeAD / Austrian Authority Bank Proof (<24 yrs ~\u20ac703/mo; \u226524 yrs ~\u20ac1,274/mo)",
+        "notes": "Austria pegs proof of funds to the Ausgleichszulagenrichtsatz (~\u20ac703/mo under age 24, or ~\u20ac1,274/mo for age 24+) plus rent above \u20ac376/mo.",
+        "sourceTitle": "OeAD Austria \u2014 Financial Proof Guidelines",
+        "sourceUrl": "https://oead.at"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "FinanzOnline Arbeitnehmerveranlagung (L1)",
+        "note": "Paid contracts taxed monthly can reclaim over-withheld Lohnsteuer via FinanzOnline if total Austrian calendar-year income falls below \u20ac13,308."
+      }
     },
     "IE": {
       "lastVerified": "2026-12",
@@ -579,7 +965,22 @@
           "title": "Revenue Ireland \u2014 s.193 Scholarship Exemption",
           "url": "https://www.revenue.ie"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 833,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Irish ISD 6-Month Bank Statement or Accredited Hosting Agreement",
+        "notes": "Verified 2026 ISD rule: \u20ac833/month for stays \u22648 months (up to \u20ac6,665) or \u20ac10,000 flat for stays >8 months.",
+        "sourceTitle": "Irish Immigration (ISD) \u2014 2026 Student Finances (\u20ac833/mo / \u20ac10,000)",
+        "sourceUrl": "https://www.irishimmigration.ie"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Revenue myAccount \u2014 Form P50 (Leaving Ireland)",
+        "note": "Unused annual tax credits (\u20ac4,000 personal + employee credit) create an automatic refund when you claim Form P50 on Revenue myAccount."
+      }
     },
     "IT": {
       "lastVerified": "2026-12",
@@ -599,7 +1000,22 @@
           "title": "Agenzia delle Entrate \u2014 Tax-Exempt Borse di Studio",
           "url": "https://www.agenziaentrate.gov.it"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 539,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Italian Consulate Bank Proof (Assegno Sociale Benchmark)",
+        "notes": "Italy requires ~\u20ac539/month (~\u20ac6,950/yr) in available funds or an official university borsa di studio / invitation guarantee.",
+        "sourceTitle": "Italian MFA \u2014 Visa Financial Means",
+        "sourceUrl": "https://vistoperitalia.esteri.it"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Agenzia delle Entrate Modello 730 / Redditi",
+        "note": "Paid non-exempt contracts below \u20ac8,500/yr can recover withheld IRPEF (borse di studio are already 0% taxed)."
+      }
     },
     "ES": {
       "lastVerified": "2026-12",
@@ -619,7 +1035,22 @@
           "title": "Agencia Tributaria \u2014 Art. 7.j Exempt Research Grants",
           "url": "https://sede.agenciatributaria.gob.es"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 600,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Spanish Consulate Financial Proof (100% IPREM = \u20ac600/mo)",
+        "notes": "Spain requires 100% of IPREM (\u20ac600/month) in bank statements or scholarship award letter for student/researcher stays.",
+        "sourceTitle": "Spain MAEC \u2014 100% IPREM Financial Means",
+        "sourceUrl": "https://www.exteriores.gob.es"
+      },
+      "taxRefundRule": {
+        "eligible": false,
+        "form": "AEAT Form 210 (IRNR 24% Final)",
+        "note": "Spain's 24% non-resident IRNR (<183 days) has no personal allowance refund (academic becas are already 0% taxed)."
+      }
     },
     "LU": {
       "lastVerified": "2026-12",
@@ -639,13 +1070,28 @@
           "title": "ACD Luxembourg \u2014 Income Tax Tables",
           "url": "https://impotsdirects.public.lu"
         }
-      ]
+      ],
+      "proofOfFunds": {
+        "currency": "EUR",
+        "monthlyLocal": 1150,
+        "maxMonths": 12,
+        "housingReductionPct": 0.0,
+        "mechanism": "Luxembourg MAEE 80% Social Inclusion Income Proof",
+        "notes": "Luxembourg requires proof of ~80% of the social inclusion income (~\u20ac1,150/mo) via stipend contract, scholarship, or bank deposit.",
+        "sourceTitle": "Guichet.lu \u2014 Luxembourg Student & Researcher Proof of Means",
+        "sourceUrl": "https://guichet.public.lu"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "ACD Luxembourg Annual Tax Adjustment",
+        "note": "Part-year paid interns can file Form 163 (D\u00e9compte annuel) to recover excess withholding below \u20ac13,230/yr."
+      }
     }
   },
   "universityPolicies": {
     "mit": {
-      "officialUrl": "https://iso.mit.edu/getting-started/visiting-students-faq/",
-      "officialLabel": "MIT ISO \u2014 Visiting Students FAQ & DS-2019 Rules",
+      "officialUrl": "https://registrar.mit.edu/registration-academics/tuition-fees/visiting-student",
+      "officialLabel": "MIT Registrar \u2014 Official 2026\u20132027 Visiting Student Fees ($625/mo incl. SEIP)",
       "mandatoryUniFeeMonthlyUSD": 0,
       "flightsCovered": false,
       "visaCovered": false,
@@ -654,7 +1100,10 @@
         "51% Non-Personal Funding Rule: At least 51% of total cost of attendance must come from non-personal/non-family sources (grant, home uni, or MIT lab).",
         "MIT invoices a monthly Visiting Student Fee (bundling MIT Student Health Insurance meeting J-1 + Massachusetts rules); verify whether your host lab covers this fee directly.",
         "Cambridge/Boston off-campus leases frequently require First + Last + Security + Broker Fee (up to 3\u20134x rent upfront) \u2014 check MIT summer dorm/fraternity sublets first."
-      ]
+      ],
+      "benchFeeMonthlyUSD": 625,
+      "benchFeeBundlesHealthIns": true,
+      "benchFeeNote": "Official MIT Registrar 2026\u20132027 schedule: $625/month Visiting Student Fee (includes registration, MIT SEIP health insurance, and student life fees; chargeable to Student, PI, or DLC funds) + $1,000 one-time processing fee paid by PI funds."
     },
     "nus": {
       "officialUrl": "https://www.nus.edu.sg/registrar/prospective-students/non-graduating/research",
@@ -666,7 +1115,10 @@
         "Exact Duration Split: MOM Training Employment Pass (TEP) is strictly capped at <=3 months and is NOT renewable (S$105 application + S$225 issuance). Stays >3 months (e.g., 6-month NUS research) require enrolling as a Non-Graduating (NG) Research student on an ICA Student's Pass (STP via SOLAR, S$90\u2013S$120).",
         "All NUS Non-Graduating students pay Mandatory Miscellaneous Student Fees (MSF ~S$190\u2013S$260/sem covering Student & Health Service fees, which also funds the free NUS Internal Shuttle Bus).",
         "Fee-paying Non-Exchange visitors (no MOU between home university and NUS) may owe semester Research Fees unless explicitly waived or sponsored by the NUS lab."
-      ]
+      ],
+      "benchFeeMonthlyUSD": 40,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "NUS Non-Graduating Research students pay Mandatory Miscellaneous Student Fees (MSF ~S$190\u2013S$260/sem \u2248 $40/mo). Non-MOU fee-paying visitors may owe semester Research Fees unless waived by the lab."
     },
     "cern": {
       "officialUrl": "https://careers.cern/pay-benefits-and-support/",
@@ -731,6 +1183,34 @@
       "visaCovered": true,
       "insiderAlerts": [
         "0% personal income tax in Abu Dhabi + UGRIP/visiting fellows receive Masdar City on-campus housing, visa sponsorship, and airfare support."
+      ]
+    },
+    "oxford": {
+      "officialUrl": "https://www.ox.ac.uk/students/fees-funding/fees/visiting-recognised",
+      "officialLabel": "University of Oxford \u2014 Official 2026/27 Recognised Student Fees",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "benchFeeMonthlyUSD": 1580,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Official Oxford 2026/27 Recognised Student fee for Computer Science / Engineering / Physics is \u00a314,920/year (~\u00a34,973 per term \u2248 $1,580/mo) unless formally waived or funded by your host college/lab!",
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "Oxford Recognised Students pay 1/3 of the annual departmental fee per term (\u00a314,920/yr -> \u00a34,973/term for CS/Engg/Physics in 2026/27) unless waived or funded by a grant.",
+        "Outside London UKVI financial requirement (effective Nov 30, 2026): \u00a31,203/month held for 28 consecutive days."
+      ]
+    },
+    "cambridge-uk": {
+      "officialUrl": "https://www.hps.cam.ac.uk/about/visitors",
+      "officialLabel": "University of Cambridge \u2014 Visiting Student Departmental Bench Fees",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "benchFeeMonthlyUSD": 440,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Cambridge departments commonly charge visiting student bench fees (~\u00a380/week during full term \u2248 \u00a3345/mo / $440/mo; \u00a320/wk during vacation) unless covered by your host PI.",
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "Confirm upfront in writing whether your Cambridge department/PI waives or covers the weekly visiting student bench fee.",
+        "Universal 'U' bus costs just \u00a31 per ride with a Cambridge University card, and cycling is the fastest way across town."
       ]
     }
   },

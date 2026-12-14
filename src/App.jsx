@@ -3,7 +3,8 @@ import {
   ShieldCheck, Plane, Scale, RefreshCw, Plus, X, Wifi, Utensils, Bus,
   Gauge, HeartPulse, Check, RotateCcw, ArrowRight, ArrowLeft, Info,
   LocateFixed, ExternalLink, AlertCircle, Wallet, Coffee, FileText,
-  Calendar, Undo2, Redo2, Compass, SlidersHorizontal, ArrowLeftRight
+  Calendar, Undo2, Redo2, Compass, SlidersHorizontal, ArrowLeftRight,
+  Share2, Printer, Snowflake, Sun, Landmark, ReceiptText, Building2
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
@@ -16,10 +17,20 @@ import CurrencyPicker from './components/CurrencyPicker';
 import OriginPicker from './components/OriginPicker';
 import DestinationExplorer from './components/DestinationExplorer';
 import CompareView from './components/CompareView';
+import ReverseCalculatorCard from './components/ReverseCalculatorCard';
+import PrintDossier from './components/PrintDossier';
 import { useHistoryState } from './hooks/useHistoryState';
-import { calculateStipendModel, getUsdRate, getCurrencyMeta, getOriginByCode } from './utils/calculator';
+import {
+  calculateStipendModel,
+  solveRequiredGrossStipend,
+  getUsdRate,
+  getCurrencyMeta,
+  getOriginByCode,
+  buildShareableUrl,
+  parseShareableUrl
+} from './utils/calculator';
 
-const STORAGE_KEY = 'stipendscope_pinned_v5';
+const STORAGE_KEY = 'stipendscope_pinned_v6';
 
 const INITIAL_PLANNER_STATE = {
   selectedCountryCode: '',
@@ -31,24 +42,34 @@ const INITIAL_PLANNER_STATE = {
   inputCurrency: 'USD',
   stipendType: 'auto',
   durationMonths: 6,
-  housingProvided: false,
-  housingType: 'shared',
+  // Full Offer Perks Matrix
+  housingTier: 'private', // 'provided' | 'subsidized' | 'private'
+  housingType: 'shared', // 'shared' | 'studio'
   customRentUSD: '',
   utilitiesIncluded: false,
+  insuranceCovered: false,
+  benchFeeCovered: true,
+  customBenchFeeUSD: '',
+  mealPerk: 'self_funded', // 'included' | 'subsidized_mess' | 'self_funded'
   foodStyle: 'balanced',
   transitMode: 'student_pass',
   includeHealthInsurance: true,
-  customTelecomUSD: ''
+  customTelecomUSD: '',
+  // Seasonality & Winter Gear
+  arrivalSeason: 'summer', // 'winter' | 'spring' | 'summer' | 'autumn'
+  ownsWinterGear: false
 };
 
 function getBaselineForDestination(countryCode, cityId, uniId, citizenshipCode) {
   const uni = UNIVERSITIES.find(u => u.id === uniId) || null;
   const country = COUNTRIES.find(c => c.code === countryCode) || null;
+  const origin = getOriginByCode(citizenshipCode);
   const defaultStipend = uni
     ? uni.defaultStipendMonthly
     : (countryCode === 'IN' ? 15000 : countryCode === 'JP' ? 130000 : countryCode === 'TW' ? 15000 : countryCode === 'KR' ? 1100000 : 1200);
   const defaultCurr = uni?.defaultCurrency || country?.currency || 'USD';
-  const defaultHousing = Boolean(uni?.housingIncludedDefault);
+  const defaultHousingTier = uni?.housingIncludedDefault ? 'provided' : 'private';
+  const defaultInsCovered = ['kaust', 'cern', 'oist', 'mbzuai'].includes(uniId);
   return {
     selectedCountryCode: countryCode,
     selectedCityId: cityId,
@@ -58,14 +79,20 @@ function getBaselineForDestination(countryCode, cityId, uniId, citizenshipCode) 
     inputCurrency: defaultCurr,
     stipendType: 'auto',
     durationMonths: 6,
-    housingProvided: defaultHousing,
+    housingTier: defaultHousingTier,
     housingType: 'shared',
     customRentUSD: '',
-    utilitiesIncluded: defaultHousing,
+    utilitiesIncluded: defaultHousingTier !== 'private',
+    insuranceCovered: defaultInsCovered,
+    benchFeeCovered: true,
+    customBenchFeeUSD: '',
+    mealPerk: 'self_funded',
     foodStyle: 'balanced',
     transitMode: 'student_pass',
     includeHealthInsurance: true,
-    customTelecomUSD: ''
+    customTelecomUSD: '',
+    arrivalSeason: 'summer',
+    ownsWinterGear: origin?.originClimate === 'cold_temperate'
   };
 }
 
@@ -74,7 +101,12 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'living' | 'visa' | 'sources'
   const [switchModalOpen, setSwitchModalOpen] = useState(false);
 
-  // System-Engineered Undo / Redo / Rollback History State
+  // Hydrate initial state from Shareable URL if query parameters are present
+  const urlBootstrap = useMemo(
+    () => parseShareableUrl(window.location.search, UNIVERSITIES, COUNTRIES),
+    []
+  );
+
   const {
     state: planner,
     setState: setPlanner,
@@ -84,10 +116,11 @@ export default function App() {
     canRedo,
     undoCount,
     redoCount
-  } = useHistoryState(INITIAL_PLANNER_STATE);
+  } = useHistoryState(
+    urlBootstrap ? { ...INITIAL_PLANNER_STATE, ...urlBootstrap.patch } : INITIAL_PLANNER_STATE
+  );
 
-  // Display Currency & Geo Detection
-  const [displayCurrency, setDisplayCurrency] = useState('USD');
+  const [displayCurrency, setDisplayCurrency] = useState(urlBootstrap?.viewCurrency || 'USD');
   const [detectedLabel, setDetectedLabel] = useState('');
   const [detectingGPS, setDetectingGPS] = useState(false);
 
@@ -96,10 +129,10 @@ export default function App() {
   const [rateMeta, setRateMeta] = useState({ source: 'Dec 2026 Reference', updatedAt: 'Dec 2026' });
   const [loadingRates, setLoadingRates] = useState(false);
 
-  // Persistent Pinned Offers
+  // Persistent Pinned Comparison Deck
   const [pinnedOffers, setPinnedOffers] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('stipendscope_pinned_v4');
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('stipendscope_pinned_v5');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -131,7 +164,11 @@ export default function App() {
     const cc = String(countryCode).trim().toUpperCase();
     const matchedOrigin = ORIGINS_DATA.origins.find(o => o.code === cc);
     if (matchedOrigin) {
-      setPlanner(prev => ({ ...prev, citizenshipCode: matchedOrigin.code }), { record: false });
+      setPlanner(prev => ({
+        ...prev,
+        citizenshipCode: matchedOrigin.code,
+        ownsWinterGear: matchedOrigin.originClimate === 'cold_temperate'
+      }), { record: false });
       if (matchedOrigin.currency) setDisplayCurrency(matchedOrigin.currency);
     } else if (CURRENCY_DATA.countryToCurrency[cc]) {
       setDisplayCurrency(CURRENCY_DATA.countryToCurrency[cc]);
@@ -154,7 +191,7 @@ export default function App() {
         }
       }
     } catch {
-      // seamless fallback
+      // fallback
     } finally {
       setLoadingRates(false);
     }
@@ -162,6 +199,8 @@ export default function App() {
 
   useEffect(() => {
     fetchLiveRates();
+    // Skip IP auto-overwrite if user opened a specific shared offer URL!
+    if (urlBootstrap) return;
     (async () => {
       try {
         const res = await fetch('/api/geo');
@@ -185,7 +224,7 @@ export default function App() {
         // ignore
       }
     })();
-  }, [fetchLiveRates, applyDetectedCountry]);
+  }, [fetchLiveRates, applyDetectedCountry, urlBootstrap]);
 
   const handleDetectGPS = useCallback(() => {
     if (!navigator.geolocation) {
@@ -222,7 +261,6 @@ export default function App() {
     );
   }, [applyDetectedCountry, showToast]);
 
-  // Close Switch Destination modal on Escape
   useEffect(() => {
     if (!switchModalOpen) return;
     const onKey = (e) => {
@@ -232,7 +270,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [switchModalOpen]);
 
-  // Resolved Destination Entities
   const selectedCountry = useMemo(
     () => COUNTRIES.find(c => c.code === planner.selectedCountryCode) || null,
     [planner.selectedCountryCode]
@@ -249,7 +286,6 @@ export default function App() {
   const hasSelection = Boolean(selectedCountry && selectedCity);
   const activeOrigin = useMemo(() => getOriginByCode(planner.citizenshipCode), [planner.citizenshipCode]);
 
-  // Detect if current workspace inputs diverge from official verified baseline (enables "Revert to Defaults" rollback!)
   const isModifiedFromBaseline = useMemo(() => {
     if (!hasSelection) return false;
     const base = getBaselineForDestination(
@@ -263,13 +299,16 @@ export default function App() {
       planner.inputCurrency !== base.inputCurrency ||
       planner.stipendType !== base.stipendType ||
       Number(planner.durationMonths) !== Number(base.durationMonths) ||
-      planner.housingProvided !== base.housingProvided ||
+      planner.housingTier !== base.housingTier ||
       planner.housingType !== base.housingType ||
       planner.customRentUSD !== '' ||
-      planner.utilitiesIncluded !== base.utilitiesIncluded ||
+      planner.insuranceCovered !== base.insuranceCovered ||
+      planner.benchFeeCovered !== base.benchFeeCovered ||
+      planner.customBenchFeeUSD !== '' ||
+      planner.mealPerk !== base.mealPerk ||
       planner.foodStyle !== base.foodStyle ||
       planner.transitMode !== base.transitMode ||
-      planner.includeHealthInsurance !== base.includeHealthInsurance ||
+      planner.arrivalSeason !== base.arrivalSeason ||
       planner.customTelecomUSD !== ''
     );
   }, [hasSelection, planner]);
@@ -282,7 +321,8 @@ export default function App() {
         ...prev,
         ...base,
         customInstituteName: '',
-        durationMonths: prev.durationMonths || 6
+        durationMonths: prev.durationMonths || 6,
+        arrivalSeason: prev.arrivalSeason || 'summer'
       }));
       setSwitchModalOpen(false);
       setViewMode('planner');
@@ -296,7 +336,8 @@ export default function App() {
         ...prev,
         ...base,
         customInstituteName: customName || '',
-        durationMonths: prev.durationMonths || 6
+        durationMonths: prev.durationMonths || 6,
+        arrivalSeason: prev.arrivalSeason || 'summer'
       }));
       setSwitchModalOpen(false);
       setViewMode('planner');
@@ -304,6 +345,10 @@ export default function App() {
   }, [planner.citizenshipCode, setPlanner]);
 
   const handleBackToAtlas = useCallback(() => {
+    // Clean URL params when returning to Atlas
+    if (window.location.search) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
     startTransition(() => {
       setPlanner(prev => ({
         ...prev,
@@ -335,7 +380,11 @@ export default function App() {
   }, [hasSelection, planner.selectedCountryCode, planner.selectedCityId, planner.selectedUniId, planner.citizenshipCode, setPlanner, showToast]);
 
   const handleCitizenshipChange = useCallback((code) => {
-    updatePlanner({ citizenshipCode: code });
+    const origin = getOriginByCode(code);
+    updatePlanner({
+      citizenshipCode: code,
+      ownsWinterGear: origin?.originClimate === 'cold_temperate'
+    });
   }, [updatePlanner]);
 
   const handleDisplayCurrencyChange = useCallback((code) => {
@@ -346,7 +395,23 @@ export default function App() {
     updatePlanner({ inputCurrency: code });
   }, [updatePlanner]);
 
-  // Run Financial, PPP, Daily & Visa Model
+  const handleCopyShareUrl = useCallback(async () => {
+    if (!hasSelection) return;
+    const url = buildShareableUrl(planner, displayCurrency);
+    window.history.replaceState({}, '', url);
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Shareable offer link copied to clipboard!');
+    } catch {
+      showToast('Offer link updated in browser address bar — copy to share.');
+    }
+  }, [hasSelection, planner, displayCurrency, showToast]);
+
+  const handlePrintPdf = useCallback(() => {
+    window.print();
+  }, []);
+
+  // Core v6 Calculation
   const result = useMemo(() => {
     if (!hasSelection) return null;
     return calculateStipendModel({
@@ -358,17 +423,40 @@ export default function App() {
       inputCurrency: planner.inputCurrency,
       stipendType: planner.stipendType,
       durationMonths: Number(planner.durationMonths) || 1,
-      housingProvided: planner.housingProvided,
+      housingTier: planner.housingTier,
       housingType: planner.housingType,
       customRentMonthlyUSD: planner.customRentUSD,
       utilitiesIncluded: planner.utilitiesIncluded,
+      insuranceCovered: planner.insuranceCovered,
+      benchFeeCovered: planner.benchFeeCovered,
+      customBenchFeeUSD: planner.customBenchFeeUSD,
+      mealPerk: planner.mealPerk,
       foodStyle: planner.foodStyle,
       transitMode: planner.transitMode,
       includeHealthInsurance: planner.includeHealthInsurance,
       customTelecomUSD: planner.customTelecomUSD,
+      arrivalSeason: planner.arrivalSeason,
+      ownsWinterGear: planner.ownsWinterGear,
       liveRates
     });
   }, [hasSelection, selectedCountry, selectedCity, selectedUniversity, planner, liveRates]);
+
+  // Baseline Break-Even (for PDF Dossier)
+  const baselineBreakEven = useMemo(() => {
+    if (!hasSelection || !result) return { requiredGrossUSD: 0, requiredGrossLocal: 0 };
+    return solveRequiredGrossStipend({
+      country: selectedCountry,
+      city: selectedCity,
+      university: selectedUniversity,
+      citizenshipCode: planner.citizenshipCode,
+      stipendType: planner.stipendType,
+      durationMonths: Number(planner.durationMonths) || 1,
+      totalMonthlyLivingExpensesUSD: result.breakdown.totalMonthlyLivingExpensesUSD,
+      targetMonthlySavingsUSD: 0,
+      amortizeVisaUSD: result.upfront.visaUSD + result.upfront.winterGearUSD,
+      liveRates
+    });
+  }, [hasSelection, result, selectedCountry, selectedCity, selectedUniversity, planner, liveRates]);
 
   const formatMoney = useCallback((amountUSD, targetCurr = displayCurrency) => {
     const rate = getUsdRate(targetCurr, selectedCountry, liveRates);
@@ -385,7 +473,7 @@ export default function App() {
         : `${selectedCity?.name}, ${selectedCountry?.name}`);
 
   const currentOfferKey = hasSelection
-    ? `${planner.selectedUniId || planner.selectedCityId}|${planner.stipendAmount}|${planner.inputCurrency}|${planner.durationMonths}|${planner.housingProvided}|${planner.citizenshipCode}`
+    ? `${planner.selectedUniId || planner.selectedCityId}|${planner.stipendAmount}|${planner.inputCurrency}|${planner.durationMonths}|${planner.housingTier}|${planner.benchFeeCovered}|${planner.citizenshipCode}`
     : '';
 
   const isAlreadyPinned = useMemo(
@@ -417,12 +505,13 @@ export default function App() {
       countryName: selectedCountry.name,
       cityName: selectedCity.name,
       durationMonths: planner.durationMonths,
-      housingProvided: planner.housingProvided,
+      housingProvided: planner.housingTier === 'provided',
+      housingTier: planner.housingTier,
       grossMonthlyUSD: result.grossMonthlyUSD,
       monthlyTaxUSD: result.monthlyTaxUSD,
       effectiveTaxRate: result.effectiveTaxRate,
       rentAndUtilUSD: result.breakdown.rentUSD + result.breakdown.utilitiesUSD,
-      otherLivingUSD: result.breakdown.foodUSD + result.breakdown.telecomUSD + result.breakdown.transitUSD + result.breakdown.healthUSD + result.breakdown.monthlyMiscAndFeesUSD,
+      otherLivingUSD: result.breakdown.foodUSD + result.breakdown.telecomUSD + result.breakdown.transitUSD + result.breakdown.healthUSD + result.breakdown.benchFeeUSD + result.breakdown.hiddenLocalMonthlyUSD,
       monthlyNetSavingsUSD: result.monthlyNetSavingsUSD,
       visaName: result.visaInfo.visaName,
       visaFeeUSD: result.upfront.visaUSD,
@@ -435,6 +524,7 @@ export default function App() {
 
   const handleLoadPinnedOffer = (offer) => {
     const base = getBaselineForDestination(offer.countryCode, offer.cityId, offer.uniId || '', planner.citizenshipCode);
+    const tier = offer.housingTier || (offer.housingProvided ? 'provided' : 'private');
     startTransition(() => {
       setPlanner(prev => ({
         ...prev,
@@ -443,8 +533,8 @@ export default function App() {
         stipendAmount: offer.stipendAmount,
         inputCurrency: offer.inputCurrency,
         durationMonths: offer.durationMonths,
-        housingProvided: offer.housingProvided,
-        utilitiesIncluded: offer.housingProvided
+        housingTier: tier,
+        utilitiesIncluded: tier !== 'private'
       }));
       setViewMode('planner');
     });
@@ -452,16 +542,28 @@ export default function App() {
 
   return (
     <div className="min-h-screen atlas-grid-bg text-[#14221D] flex flex-col relative">
-      <CartographicBg />
+      <div className="no-print"><CartographicBg /></div>
 
-      {/* Top Navigation with Bespoke Logo + Undo/Redo Rollback Controls */}
-      <header className="sticky top-0 z-40 bg-[#F4F1EA]/90 backdrop-blur-md border-b border-[#DED8CA]">
+      {/* Printable 1-Page Executive PDF Dossier (Visible ONLY when printing / saving PDF) */}
+      {hasSelection && result && (
+        <PrintDossier
+          activeTitle={activeTitle}
+          selectedCountry={selectedCountry}
+          selectedCity={selectedCity}
+          activeOrigin={activeOrigin}
+          planner={planner}
+          result={result}
+          breakEven={baselineBreakEven}
+          displayCurrency={displayCurrency}
+          formatMoney={formatMoney}
+          policyVersion={POLICIES_DATA.version}
+        />
+      )}
+
+      {/* Top Navigation */}
+      <header className="no-print sticky top-0 z-40 bg-[#F4F1EA]/90 backdrop-blur-md border-b border-[#DED8CA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
-          {/* Brand Logo */}
-          <button
-            onClick={() => setViewMode('planner')}
-            className="flex items-center gap-3 text-left group"
-          >
+          <button onClick={() => setViewMode('planner')} className="flex items-center gap-3 text-left">
             <Logo size={36} />
             <div>
               <div className="font-bold text-sm tracking-tight text-[#0F2922] flex items-center gap-2">
@@ -476,16 +578,15 @@ export default function App() {
             </div>
           </button>
 
-          {/* Center / Right Controls: Rollback (Undo / Redo) + Compare + Currency */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Proper Rollback Undo / Redo Cluster */}
+            {/* Rollback Undo / Redo Cluster */}
             <div className="inline-flex items-center bg-white border border-[#DED8CA] rounded-xl p-0.5 shadow-[0_1px_2px_rgba(20,34,29,0.03)]">
               <button
                 type="button"
                 onClick={undo}
                 disabled={!canUndo}
-                title={canUndo ? `Undo last change (${undoCount} steps • Ctrl+Z)` : 'Nothing to undo'}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 disabled:hover:bg-transparent transition-colors"
+                title={canUndo ? `Undo (${undoCount} steps • Ctrl+Z)` : 'Nothing to undo'}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 transition-colors"
               >
                 <Undo2 className="w-3.5 h-3.5" />
                 <span className="hidden md:inline">Undo</span>
@@ -497,7 +598,7 @@ export default function App() {
                 onClick={redo}
                 disabled={!canRedo}
                 title={canRedo ? `Redo (${redoCount} steps • Ctrl+Y)` : 'Nothing to redo'}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 disabled:hover:bg-transparent transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 transition-colors"
               >
                 <Redo2 className="w-3.5 h-3.5" />
                 <span className="hidden md:inline">Redo</span>
@@ -528,7 +629,6 @@ export default function App() {
               </span>
             </button>
 
-            {/* Two-Pane World Currency Picker */}
             <CurrencyPicker
               value={displayCurrency}
               onChange={handleDisplayCurrencyChange}
@@ -548,9 +648,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
+      {/* MAIN CONTENT (Hidden in Print Mode since PrintDossier renders!) */}
       {viewMode === 'compare' ? (
-        <main className="flex-1 relative z-10">
+        <main className="no-print flex-1 relative z-10">
           <CompareView
             pinnedOffers={pinnedOffers}
             formatMoney={formatMoney}
@@ -562,10 +662,9 @@ export default function App() {
           />
         </main>
       ) : !hasSelection ? (
-        /* ================= CARTOGRAPHIC BOARDING-PASS LANDING STUDIO ================= */
-        <main className="flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+        /* ================= LANDING BOARDING-PASS STUDIO ================= */
+        <main className="no-print flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
           <div className="max-w-4xl w-full space-y-8">
-            {/* Editorial Headline */}
             <div className="text-center space-y-3.5">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#14533C] bg-white/90 border border-[#DED8CA] px-3.5 py-1 rounded-full shadow-[0_1px_2px_rgba(20,34,29,0.04)]">
                 <Compass className="w-3.5 h-3.5 text-[#B4532A]" />
@@ -573,38 +672,37 @@ export default function App() {
                 <span className="text-[#CFC7B8]">•</span>
                 <span>{UNIVERSITIES.length} Flagship Universities</span>
                 <span className="text-[#CFC7B8]">•</span>
-                <span>{COUNTRIES.length} Research Economies</span>
+                <span>2026 Proof-of-Funds, Tax Refund &amp; Perks Engine</span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-[54px] font-serif-display text-[#0F2922] tracking-tight leading-[1.05]">
                 Your research stipend, decoded before departure.
               </h1>
               <p className="text-sm sm:text-base text-[#525E58] max-w-2xl mx-auto leading-relaxed">
-                Real after-tax stipends, day-1 relocation cash, daily pocket budgets, country-best mobile SIMs, campus shuttle rules, duration-aware visas, and clickable official sources.
+                3-tier housing, bench fees, embassy proof-of-funds gap checks, end-of-year tax refund estimates, seasonal winter gear, reverse break-even stipend targets, and printable PDF dossiers.
               </p>
             </div>
 
-            {/* Tactile Boarding-Pass Journey Builder Card */}
+            {/* Boarding-Pass Journey Builder */}
             <div className="bg-white/95 backdrop-blur-xs border border-[#DED8CA] rounded-3xl shadow-[0_12px_40px_rgba(15,41,34,0.06)] overflow-hidden">
-              {/* Top Ticket Strip: FROM (198 Origins) + STAY DURATION */}
               <div className="p-5 sm:p-6 bg-[#FAF8F4] grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-                <div className="sm:col-span-7">
+                <div className="sm:col-span-5">
                   <label className="block text-[10px] font-bold uppercase tracking-widest text-[#6B726D] mb-1.5">
-                    01 · Departure Passport (198 Countries — Grouped by Region)
+                    01 · Departure Passport (198 Countries)
                   </label>
                   <OriginPicker value={planner.citizenshipCode} onChange={handleCitizenshipChange} />
                 </div>
 
-                <div className="sm:col-span-5">
+                <div className="sm:col-span-4">
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#6B726D]">
-                      02 · Stay Duration
+                      02 · Duration
                     </label>
                     <span className="font-mono text-xs font-bold text-[#0F2922]">
-                      {planner.durationMonths} {planner.durationMonths === 1 ? 'month' : 'months'}
+                      {planner.durationMonths} mo
                     </span>
                   </div>
-                  <div className="flex items-center gap-2.5 h-[42px] px-3.5 bg-white border border-[#DED8CA] rounded-xl">
-                    <Calendar className="w-4 h-4 text-[#B4532A] shrink-0" />
+                  <div className="flex items-center gap-2 h-[42px] px-3 bg-white border border-[#DED8CA] rounded-xl">
+                    <Calendar className="w-3.5 h-3.5 text-[#B4532A] shrink-0" />
                     <input
                       type="range"
                       min="1"
@@ -613,27 +711,36 @@ export default function App() {
                       onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) })}
                       className="w-full accent-[#0F2922] cursor-pointer"
                     />
-                    <div className="flex gap-1 shrink-0">
-                      {[3, 6, 12].map(m => (
-                        <button
-                          key={m}
-                          type="button"
-                          onClick={() => updatePlanner({ durationMonths: m })}
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors ${
-                            planner.durationMonths === m
-                              ? 'bg-[#0F2922] text-white'
-                              : 'bg-[#EFECE4] text-[#55605A] hover:bg-[#E2DCCE]'
-                          }`}
-                        >
-                          {m}m
-                        </button>
-                      ))}
-                    </div>
+                  </div>
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-[#6B726D] mb-1.5">
+                    03 · Arrival Season
+                  </label>
+                  <div className="grid grid-cols-2 gap-1 h-[42px] p-1 bg-white border border-[#DED8CA] rounded-xl">
+                    {[
+                      { id: 'winter', label: 'Winter' },
+                      { id: 'summer', label: 'Summer' }
+                    ].map(s => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => updatePlanner({ arrivalSeason: s.id })}
+                        className={`rounded-lg text-xs font-semibold transition-colors ${
+                          planner.arrivalSeason === s.id
+                            ? 'bg-[#0F2922] text-[#F4F1EA]'
+                            : 'text-[#55605A] hover:bg-[#FAF8F4]'
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
 
-              {/* Perforated Boarding Pass Divider */}
+              {/* Perforated Divider */}
               <div className="relative h-5 bg-white flex items-center">
                 <div className="w-3 h-5 rounded-r-full bg-[#F4F1EA] border-y border-r border-[#DED8CA] -ml-px" />
                 <div className="flex-1 h-px ticket-divider mx-2" />
@@ -644,14 +751,12 @@ export default function App() {
                 <div className="w-3 h-5 rounded-l-full bg-[#F4F1EA] border-y border-l border-[#DED8CA] -mr-px" />
               </div>
 
-              {/* Bottom Ticket Body: Destination Explorer (Quick Search OR 3-Column Atlas) */}
               <div className="p-5 sm:p-6 pt-3 space-y-4">
                 <DestinationExplorer
                   onSelectUniversity={handleSelectUniversity}
                   onSelectCityCustom={handleSelectCityCustom}
                 />
 
-                {/* Footer Detection Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EFECE4] text-xs text-[#6B726D]">
                   <span className="flex items-center gap-1.5">
                     <LocateFixed className="w-3.5 h-3.5 text-[#14533C]" />
@@ -670,20 +775,20 @@ export default function App() {
               </div>
             </div>
 
-            {/* Clean Deep-Policy Quick Starters */}
+            {/* Deep Policy Benchmark Starters */}
             <div className="text-center space-y-2.5">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#7A756A]">
                 Verified Deep-Policy Benchmarks
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {[
-                  { id: 'mit', label: 'MIT · Cambridge' },
-                  { id: 'nus', label: 'NUS · Singapore (TEP vs STP)' },
-                  { id: 'cern', label: 'CERN · Geneva (0% Tax)' },
-                  { id: 'kaust', label: 'KAUST · VSRP (0% Tax)' },
-                  { id: 'tu-darmstadt', label: 'TU Darmstadt · TU9' },
-                  { id: 'ccu-tw', label: 'CCU · Chiayi (TEEP)' },
-                  { id: 'isi-kolkata', label: 'ISI Kolkata · NIRF' }
+                  { id: 'mit', label: 'MIT · $625 Bench + J-1' },
+                  { id: 'oxford', label: 'Oxford · UKVI Nov 2026' },
+                  { id: 'nus', label: 'NUS · TEP vs STP' },
+                  { id: 'cern', label: 'CERN · CHF 3,486 Net' },
+                  { id: 'tu-darmstadt', label: 'TU Darmstadt · €992 Sperrkonto' },
+                  { id: 'kaust', label: 'KAUST · VSRP 0% Tax' },
+                  { id: 'ccu-tw', label: 'CCU · Chiayi TEEP' }
                 ].map(item => (
                   <button
                     key={item.id}
@@ -702,9 +807,9 @@ export default function App() {
         </main>
       ) : (
         /* ================= ACTIVE WORKSPACE DOSSIER ================= */
-        <main className="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
-          {/* Workspace Rollback & Corridor Command Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <main className="no-print flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+          {/* Workspace Command Bar: Rollback + Share URL + Export PDF */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -723,33 +828,45 @@ export default function App() {
               </button>
             </div>
 
-            {/* Dedicated Rollback to Official Defaults Button */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {isModifiedFromBaseline && (
                 <button
                   type="button"
                   onClick={handleRevertToDefaults}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FDF6EA] hover:bg-[#F8EAD2] border border-[#EBD2A7] text-xs font-semibold text-[#9A5B13] transition-colors"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Revert Overrides to Official Defaults
+                  <RotateCcw className="w-3.5 h-3.5" /> Revert Overrides
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={handleCopyShareUrl}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#DED8CA] hover:border-[#0F2922] text-xs font-semibold text-[#14221D] transition-colors shadow-[0_1px_2px_rgba(20,34,29,0.03)]"
+              >
+                <Share2 className="w-3.5 h-3.5 text-[#14533C]" /> Copy Share Link
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePrintPdf}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F2922] hover:bg-[#173D33] text-[#F4F1EA] text-xs font-semibold transition-colors shadow-xs"
+              >
+                <Printer className="w-3.5 h-3.5" /> Export PDF Dossier
+              </button>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* LEFT CONTROLS RAIL (4 cols) */}
+            {/* LEFT RAIL: Corridor + Full Offer Perks Matrix (4 cols) */}
             <aside className="lg:col-span-4 space-y-4">
-              {/* Route & Offer Controls Card */}
+              {/* Card 1: Corridor, Stipend, Duration & Season */}
               <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A756A] flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#B4532A]" />
-                    Corridor &amp; Stipend Parameters
-                  </span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A756A] flex items-center gap-1.5">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#B4532A]" />
+                  Corridor, Stipend &amp; Season
+                </span>
 
-                {/* FROM Passport (Two-Pane Modal Picker) */}
                 <div>
                   <label className="block text-[11px] font-semibold text-[#5A655F] mb-1">
                     Departure Passport (198 Countries)
@@ -757,7 +874,6 @@ export default function App() {
                   <OriginPicker value={planner.citizenshipCode} onChange={handleCitizenshipChange} compact />
                 </div>
 
-                {/* Gross Stipend + Two-Pane Currency Picker (No 114-item <select>!) */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-[11px] font-semibold text-[#5A655F]">Monthly Gross Stipend</label>
@@ -795,7 +911,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Duration Slider + Quick Pills */}
+                {/* Duration */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-[11px] font-semibold text-[#5A655F]">Stay Duration</label>
@@ -839,7 +955,35 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Legal Stipend Classification (Segmented Pills — No Dropdown!) */}
+                {/* Arrival Season Selector */}
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#5A655F] mb-1.5">
+                    Arrival Season (Affects Heating/AC &amp; Winter Gear)
+                  </label>
+                  <div className="grid grid-cols-4 gap-1">
+                    {[
+                      { id: 'winter', label: 'Winter' },
+                      { id: 'spring', label: 'Spring' },
+                      { id: 'summer', label: 'Summer' },
+                      { id: 'autumn', label: 'Autumn' }
+                    ].map(s => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => updatePlanner({ arrivalSeason: s.id })}
+                        className={`py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          planner.arrivalSeason === s.id
+                            ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                            : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stipend Tax Classification */}
                 <div>
                   <label className="block text-[11px] font-semibold text-[#5A655F] mb-1.5">
                     Stipend Legal Classification
@@ -866,40 +1010,55 @@ export default function App() {
                     ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Accommodation Block */}
-                <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-2.5">
-                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={planner.housingProvided}
-                      onChange={(e) => updatePlanner({
-                        housingProvided: e.target.checked,
-                        utilitiesIncluded: e.target.checked ? true : planner.utilitiesIncluded
-                      })}
-                      className="mt-0.5 w-4 h-4 rounded accent-[#0F2922]"
-                    />
-                    <div>
-                      <span className="text-xs font-bold text-[#14221D] block">
-                        Accommodation Provided by Institute
-                      </span>
-                      <span className="text-[11px] text-[#6B726D]">
-                        {planner.housingProvided
-                          ? 'Zero rent, utilities & security deposit deducted.'
-                          : `Deducting ${selectedCity.name} student rent.`}
-                      </span>
-                    </div>
+              {/* Card 2: Full Offer Perks Matrix (3-Tier Housing, Insurance, Bench Fees, Meals) */}
+              <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A756A] flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#14533C]" />
+                  Offer Perks Matrix
+                </span>
+
+                {/* 3-Tier Housing */}
+                <div className="space-y-2">
+                  <label className="block text-[11px] font-semibold text-[#5A655F]">
+                    Housing Tier
                   </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                      { id: 'provided', label: 'Free', sub: '$0' },
+                      { id: 'subsidized', label: 'Uni Dorm', sub: `~$${result.breakdown.dormRentUSD}` },
+                      { id: 'private', label: 'Private', sub: `~$${selectedCity.rentSharedUSD}` }
+                    ].map(t => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => updatePlanner({
+                          housingTier: t.id,
+                          customRentUSD: '',
+                          utilitiesIncluded: t.id !== 'private'
+                        })}
+                        className={`py-2 px-1.5 rounded-xl border text-center transition-colors ${
+                          planner.housingTier === t.id
+                            ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                            : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
+                        }`}
+                      >
+                        <div className="text-[11px] font-bold">{t.label}</div>
+                        <div className="text-[10px] font-mono opacity-80">{t.sub}</div>
+                      </button>
+                    ))}
+                  </div>
 
-                  {!planner.housingProvided && (
-                    <div className="pt-2.5 border-t border-[#E4DFD3] space-y-2">
+                  {planner.housingTier === 'private' && (
+                    <div className="pt-1 space-y-2">
                       <div className="grid grid-cols-2 gap-1.5">
                         <button
                           type="button"
                           onClick={() => updatePlanner({ housingType: 'shared', customRentUSD: '' })}
-                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          className={`py-1.5 rounded-lg text-[11px] font-semibold border ${
                             planner.housingType === 'shared'
-                              ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                              ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6]'
                               : 'bg-white text-[#55605A] border-[#DED8CA]'
                           }`}
                         >
@@ -908,45 +1067,149 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => updatePlanner({ housingType: 'studio', customRentUSD: '' })}
-                          className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          className={`py-1.5 rounded-lg text-[11px] font-semibold border ${
                             planner.housingType === 'studio'
-                              ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                              ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6]'
                               : 'bg-white text-[#55605A] border-[#DED8CA]'
                           }`}
                         >
                           Studio (${selectedCity.rentStudioUSD})
                         </button>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="number"
-                          min="0"
-                          placeholder={`Custom rent USD ($${result.breakdown.defaultRentUSD})`}
-                          value={planner.customRentUSD}
-                          onChange={(e) => updatePlanner({ customRentUSD: e.target.value })}
-                          className="flex-1 px-2.5 py-1.5 bg-white border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
-                        />
-                        {planner.customRentUSD !== '' && (
-                          <button
-                            type="button"
-                            onClick={() => updatePlanner({ customRentUSD: '' })}
-                            className="text-[11px] font-semibold text-[#B4532A] hover:underline shrink-0"
-                          >
-                            Reset
-                          </button>
-                        )}
-                      </div>
                     </div>
                   )}
+
+                  {planner.housingTier !== 'provided' && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder={`Custom rent USD ($${result.breakdown.defaultRentUSD})`}
+                        value={planner.customRentUSD}
+                        onChange={(e) => updatePlanner({ customRentUSD: e.target.value })}
+                        className="flex-1 px-2.5 py-1.5 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
+                      />
+                      {planner.customRentUSD !== '' && (
+                        <button
+                          type="button"
+                          onClick={() => updatePlanner({ customRentUSD: '' })}
+                          className="text-[11px] font-semibold text-[#B4532A] hover:underline"
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Meals / Dining Perk */}
+                <div className="space-y-1.5 pt-2 border-t border-[#EFECE4]">
+                  <label className="block text-[11px] font-semibold text-[#5A655F]">
+                    Meals / Dining Support
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                      { id: 'included', label: 'Included', sub: '$0' },
+                      { id: 'subsidized_mess', label: 'Sub. Mess', sub: `${Math.round((selectedCountry.mealSubsidyFactor || 0.78) * 100)}%` },
+                      { id: 'self_funded', label: 'Self-Paid', sub: '100%' }
+                    ].map(m => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => updatePlanner({ mealPerk: m.id })}
+                        className={`py-1.5 px-1.5 rounded-xl border text-center transition-colors ${
+                          planner.mealPerk === m.id
+                            ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
+                            : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
+                        }`}
+                      >
+                        <div className="text-[11px] font-bold">{m.label}</div>
+                        <div className="text-[10px] font-mono opacity-80">{m.sub}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Health Insurance Sponsorship + Institutional Bench Fee Perks */}
+                <div className="space-y-2.5 pt-2 border-t border-[#EFECE4] text-xs">
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={planner.insuranceCovered}
+                      onChange={(e) => updatePlanner({ insuranceCovered: e.target.checked })}
+                      className="mt-0.5 w-4 h-4 accent-[#0F2922]"
+                    />
+                    <div>
+                      <span className="font-semibold text-[#14221D] block">Health Insurance Sponsored by Host</span>
+                      <span className="text-[11px] text-[#6B726D]">
+                        {planner.insuranceCovered
+                          ? 'Covered ($0 out-of-pocket health plan).'
+                          : result.breakdown.benchBundlesInsurance
+                            ? 'Already bundled inside MIT Visiting Fee ($0 extra).'
+                            : `Self-paid local plan (~$${selectedCity.healthInsUSD}/mo).`}
+                      </span>
+                    </div>
+                  </label>
+
+                  <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-2">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={planner.benchFeeCovered}
+                        onChange={(e) => updatePlanner({ benchFeeCovered: e.target.checked })}
+                        className="mt-0.5 w-4 h-4 accent-[#0F2922]"
+                      />
+                      <div>
+                        <span className="font-semibold text-[#14221D] block">
+                          Bench / Visiting Student Fees Waived or Lab-Paid
+                        </span>
+                        <span className="text-[11px] text-[#6B726D]">
+                          {planner.benchFeeCovered
+                            ? (result.breakdown.defaultBenchFeeUSD > 0
+                                ? `Assumes host lab pays ~$${result.breakdown.defaultBenchFeeUSD}/mo institutional fee.`
+                                : 'No institutional visiting fee deducted.')
+                            : `Deducting $${result.breakdown.benchFeeUSD}/mo visiting/bench fee.`}
+                        </span>
+                      </div>
+                    </label>
+
+                    {!planner.benchFeeCovered && (
+                      <div className="space-y-1.5 pt-1.5 border-t border-[#E4DFD3]">
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min="0"
+                            placeholder={`Fee USD/mo ($${result.breakdown.defaultBenchFeeUSD})`}
+                            value={planner.customBenchFeeUSD}
+                            onChange={(e) => updatePlanner({ customBenchFeeUSD: e.target.value })}
+                            className="flex-1 px-2.5 py-1 bg-white border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
+                          />
+                          {planner.customBenchFeeUSD !== '' && (
+                            <button
+                              type="button"
+                              onClick={() => updatePlanner({ customBenchFeeUSD: '' })}
+                              className="text-[11px] font-semibold text-[#B4532A] hover:underline"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                        {result.breakdown.benchFeeNote && (
+                          <p className="text-[10px] text-[#5A655F] leading-relaxed">
+                            {result.breakdown.benchFeeNote}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </aside>
 
             {/* RIGHT DOSSIER & ANALYTICS CANVAS (8 cols) */}
             <section className="lg:col-span-8 space-y-5">
-              {/* Boarding-Pass Dossier Header Card */}
+              {/* Boarding-Pass Dossier Header */}
               <div className="bg-white/95 border border-[#DED8CA] rounded-2xl shadow-xs overflow-hidden">
-                {/* Corridor Route Ribbon */}
                 <div className="px-5 py-3 bg-[#0F2922] text-[#F4F1EA] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 text-xs font-mono">
                     <span className="px-2 py-0.5 rounded bg-white/15 font-bold">{activeOrigin.code}</span>
@@ -975,7 +1238,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Title & 4 Headline KPIs */}
                 <div className="p-5 space-y-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -984,13 +1246,19 @@ export default function App() {
                           {selectedUniversity.nationalBadge}
                         </span>
                       )}
-                      {selectedUniversity?.qsRank > 0 && selectedUniversity.qsRank <= 1000 && (
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
-                          QS #{selectedUniversity.qsRank}
+                      {result.proofOfFunds && (
+                        <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
+                          result.proofOfFunds.passes
+                            ? 'bg-[#EDF5F0] text-[#14533C] border-[#C6E0D1]'
+                            : 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7]'
+                        }`}>
+                          {result.proofOfFunds.passes
+                            ? 'Embassy Funds: PASS'
+                            : `Embassy Funds Gap: ${formatMoney(result.proofOfFunds.gapTotalUSD)}`}
                         </span>
                       )}
-                      <span className="text-[11px] font-mono text-[#7A756A]">
-                        {planner.durationMonths} mo stay • {selectedCountry.currency}
+                      <span className="text-[11px] font-mono text-[#7A756A] capitalize">
+                        {planner.durationMonths}m · {planner.arrivalSeason} arrival
                       </span>
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif-display text-[#0F2922] tracking-tight">
@@ -1001,7 +1269,7 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* 4 Key Metrics */}
+                  {/* 4 Headline KPIs */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#EFECE4]">
                     <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
                       <div className="text-[11px] text-[#6B726D]">After-Tax / Month</div>
@@ -1024,12 +1292,12 @@ export default function App() {
                     </div>
 
                     <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
-                      <div className="text-[11px] text-[#6B726D]">Day-1 Cash Needed</div>
+                      <div className="text-[11px] text-[#6B726D]">Day-1 Cash (No Airfare)</div>
                       <div className="text-lg font-bold font-mono text-[#14221D] mt-1">
                         {formatMoney(result.upfront.totalDay1CashUSD)}
                       </div>
                       <div className="text-[11px] text-[#6B726D] mt-0.5">
-                        Flight + Visa + Deposit
+                        Visa + Deposit + M1{result.upfront.winterGearUSD > 0 ? ' + Gear' : ''}
                       </div>
                     </div>
 
@@ -1052,12 +1320,12 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean Tab Navigation */}
+              {/* Tab Navigation */}
               <div className="flex items-center gap-1 border-b border-[#DED8CA] overflow-x-auto">
                 {[
-                  { id: 'overview', label: 'Overview & Daily Budget' },
-                  { id: 'living', label: 'Living, SIM & Transit' },
-                  { id: 'visa', label: `Visa, Duration & Tax (${formatMoney(result.upfront.visaUSD)})` },
+                  { id: 'overview', label: 'Overview, Break-Even & Daily' },
+                  { id: 'living', label: 'Living, Season, SIM & Transit' },
+                  { id: 'visa', label: 'Visa, Proof-of-Funds & Tax Refund' },
                   { id: 'sources', label: `Official Sources (${result.sources.length})` }
                 ].map(tab => (
                   <button
@@ -1075,28 +1343,40 @@ export default function App() {
                 ))}
               </div>
 
-              {/* TAB 1: OVERVIEW, DAY-1 CASH & DAILY BUDGET */}
+              {/* ==================== TAB 1: OVERVIEW, REVERSE BREAK-EVEN & DAILY ==================== */}
               {activeTab === 'overview' && (
                 <div className="space-y-4">
+                  {/* Reverse Break-Even Stipend Calculator */}
+                  <ReverseCalculatorCard
+                    country={selectedCountry}
+                    city={selectedCity}
+                    university={selectedUniversity}
+                    citizenshipCode={planner.citizenshipCode}
+                    stipendType={planner.stipendType}
+                    durationMonths={Number(planner.durationMonths) || 1}
+                    result={result}
+                    displayCurrency={displayCurrency}
+                    formatMoney={formatMoney}
+                    liveRates={liveRates}
+                    onApplyStipend={(amt, curr) => {
+                      updatePlanner({ stipendAmount: amt, inputCurrency: curr });
+                      showToast(`Applied break-even target: ${curr} ${amt.toLocaleString()}/mo`);
+                    }}
+                  />
+
+                  {/* Upfront Day-1 Cash (NO TENTATIVE AIRFARE) + Daily Pocket Budget */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Upfront Cash Before Payday */}
                     <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
                       <div className="flex items-center justify-between">
                         <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
                           <Wallet className="w-4 h-4 text-[#B4532A]" />
-                          Upfront Cash Before Payday
+                          Day-1 Cash Needed (Excl. Airfare)
                         </h2>
                         <span className="text-xs font-mono font-bold text-[#0F2922]">
                           {formatMoney(result.upfront.totalDay1CashUSD)}
                         </span>
                       </div>
                       <div className="space-y-2 text-xs font-mono">
-                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
-                          <span className="font-sans text-[#55605A]">Round-Trip Flight ({activeOrigin.code} ↔ {selectedCountry.code})</span>
-                          <span className={result.upfront.flightsCoveredByUni ? 'text-[#14533C] font-semibold' : 'text-[#14221D]'}>
-                            {result.upfront.flightsCoveredByUni ? 'Covered (0)' : formatMoney(result.upfront.flightUSD)}
-                          </span>
-                        </div>
                         <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
                           <span className="font-sans text-[#55605A]">Visa, SEVIS/IHS &amp; Medical</span>
                           <span className={result.upfront.visaCoveredByUni ? 'text-[#14533C] font-semibold' : 'text-[#14221D]'}>
@@ -1107,9 +1387,21 @@ export default function App() {
                           <span className="font-sans text-[#55605A]">Housing Deposit ({result.upfront.depositMonths}× rent)</span>
                           <span className="text-[#14221D]">{result.upfront.depositUSD === 0 ? '0' : formatMoney(result.upfront.depositUSD)}</span>
                         </div>
-                        <div className="flex justify-between py-1">
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
                           <span className="font-sans text-[#55605A]">Month-1 Buffer (~{result.upfront.firstPaydayLagDays}d lag)</span>
                           <span className="text-[#14221D]">{formatMoney(result.upfront.firstMonthBufferUSD)}</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#F3F0E8]">
+                          <span className="font-sans text-[#55605A]">Winter Gear Kit ({planner.arrivalSeason})</span>
+                          <span className="text-[#14221D]">
+                            {result.upfront.winterGearUSD === 0 ? '0' : formatMoney(result.upfront.winterGearUSD)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-1">
+                          <span className="font-sans text-[#7A756A]">International Airfare</span>
+                          <span className="font-sans text-[11px] font-semibold text-[#6B726D]">
+                            {result.upfront.flightsCoveredByUni ? 'Covered by Program' : 'Excluded (tentative)'}
+                          </span>
                         </div>
                       </div>
                       <p className="text-[11px] text-[#6B726D] leading-relaxed pt-1 border-t border-[#F3F0E8]">
@@ -1117,7 +1409,6 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Daily Pocket Expenses */}
                     <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
                       <div className="flex items-center justify-between">
                         <h2 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
@@ -1157,7 +1448,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Full Itemized Cashflow Ledger */}
+                  {/* Full Itemized Ledger */}
                   <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="text-sm font-bold text-[#0F2922]">Itemized Monthly &amp; {planner.durationMonths}-Month Ledger</h2>
@@ -1186,19 +1477,23 @@ export default function App() {
                             <td className="py-2.5 text-right text-[#9F2B2B]">{result.totals.totalTaxUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTaxUSD)}`}</td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 font-sans text-[#55605A]">Accommodation ({planner.housingProvided ? 'Institute Provided' : planner.housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'})</td>
-                            <td className="py-2.5 text-right text-[#44504A]">{planner.housingProvided ? '0' : `-${formatMoney(result.breakdown.rentUSD)}`}</td>
-                            <td className="py-2.5 text-right text-[#44504A]">{planner.housingProvided ? '0' : `-${formatMoney(result.totals.totalRentUSD)}`}</td>
+                            <td className="py-2.5 font-sans text-[#55605A]">
+                              Accommodation ({planner.housingTier === 'provided' ? 'Free Institute' : planner.housingTier === 'subsidized' ? 'Subsidized Uni Dorm' : `Private ${planner.housingType}`})
+                            </td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.rentUSD === 0 ? '0' : `-${formatMoney(result.breakdown.rentUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalRentUSD === 0 ? '0' : `-${formatMoney(result.totals.totalRentUSD)}`}</td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 font-sans text-[#55605A]">Utilities (Electricity, Water, Heat, Wi-Fi)</td>
+                            <td className="py-2.5 font-sans text-[#55605A]">Utilities ({result.seasonality.seasonalUtilityLabel})</td>
                             <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.utilitiesUSD === 0 ? '0' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}</td>
                             <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalUtilitiesUSD === 0 ? '0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}</td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 font-sans text-[#55605A]">Fooding ({planner.foodStyle === 'frugal' ? 'Self-Cook' : planner.foodStyle === 'dining' ? 'Dining Out' : 'Canteen + Cook'})</td>
-                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.foodUSD)}</td>
-                            <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalFoodUSD)}</td>
+                            <td className="py-2.5 font-sans text-[#55605A]">
+                              Meals ({planner.mealPerk === 'included' ? 'Included' : planner.mealPerk === 'subsidized_mess' ? 'Subsidized Mess' : planner.foodStyle})
+                            </td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.foodUSD === 0 ? '0' : `-${formatMoney(result.breakdown.foodUSD)}`}</td>
+                            <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalFoodUSD === 0 ? '0' : `-${formatMoney(result.totals.totalFoodUSD)}`}</td>
                           </tr>
                           <tr>
                             <td className="py-2.5 font-sans text-[#55605A]">Mobile SIM ({selectedCountry.telecom?.operator})</td>
@@ -1211,22 +1506,31 @@ export default function App() {
                             <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalTransitUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTransitUSD)}`}</td>
                           </tr>
                           <tr>
-                            <td className="py-2.5 font-sans text-[#55605A]">Local Health Insurance</td>
+                            <td className="py-2.5 font-sans text-[#55605A]">
+                              Health Insurance {result.breakdown.benchBundlesInsurance ? '(Bundled in Bench Fee)' : planner.insuranceCovered ? '(Host Sponsored)' : ''}
+                            </td>
                             <td className="py-2.5 text-right text-[#44504A]">{result.breakdown.healthUSD === 0 ? '0' : `-${formatMoney(result.breakdown.healthUSD)}`}</td>
                             <td className="py-2.5 text-right text-[#44504A]">{result.totals.totalHealthUSD === 0 ? '0' : `-${formatMoney(result.totals.totalHealthUSD)}`}</td>
                           </tr>
-                          {result.breakdown.monthlyMiscAndFeesUSD > 0 && (
+                          {result.breakdown.benchFeeUSD > 0 && (
                             <tr>
-                              <td className="py-2.5 font-sans text-[#55605A]">Mandatory Local / University Fees (GEZ / SERAFE / MSF)</td>
-                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.monthlyMiscAndFeesUSD)}</td>
-                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalMiscFeesUSD)}</td>
+                              <td className="py-2.5 font-sans text-[#55605A]">Institutional Bench / Visiting Student Fee</td>
+                              <td className="py-2.5 text-right text-[#9F2B2B]">-{formatMoney(result.breakdown.benchFeeUSD)}</td>
+                              <td className="py-2.5 text-right text-[#9F2B2B]">-{formatMoney(result.totals.totalBenchFeesUSD)}</td>
+                            </tr>
+                          )}
+                          {result.breakdown.hiddenLocalMonthlyUSD > 0 && (
+                            <tr>
+                              <td className="py-2.5 font-sans text-[#55605A]">Mandatory Local Fee (e.g., GEZ / SERAFE)</td>
+                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.breakdown.hiddenLocalMonthlyUSD)}</td>
+                              <td className="py-2.5 text-right text-[#44504A]">-{formatMoney(result.totals.totalHiddenFeesUSD)}</td>
                             </tr>
                           )}
                           <tr>
-                            <td className="py-2.5 font-sans text-[#55605A]">One-Time Visa &amp; Permit Fees</td>
+                            <td className="py-2.5 font-sans text-[#55605A]">One-Time Visa &amp; Winter Gear (Excl. Airfare)</td>
                             <td className="py-2.5 text-right text-[#8A8478]">—</td>
                             <td className="py-2.5 text-right text-[#9F2B2B]">
-                              {result.upfront.visaUSD === 0 ? '0 (Exempt / Covered)' : `-${formatMoney(result.upfront.visaUSD)}`}
+                              {(result.upfront.visaUSD + result.upfront.winterGearUSD) === 0 ? '0' : `-${formatMoney(result.upfront.visaUSD + result.upfront.winterGearUSD)}`}
                             </td>
                           </tr>
                           <tr className="bg-[#FAF8F4] font-bold">
@@ -1238,6 +1542,17 @@ export default function App() {
                               {formatMoney(result.totals.totalNetAfterEverythingUSD)}
                             </td>
                           </tr>
+                          {result.taxRefund.eligible && (
+                            <tr className="bg-[#EDF5F0] font-semibold">
+                              <td className="py-2.5 px-2 font-sans text-[#14533C] rounded-l-lg">
+                                Est. Net Including End-of-Year Tax Refund (+{formatMoney(result.taxRefund.estimatedRefundUSD)})
+                              </td>
+                              <td className="py-2.5 text-right text-[#14533C]">—</td>
+                              <td className="py-2.5 px-2 text-right text-[#14533C] rounded-r-lg">
+                                {formatMoney(result.totals.totalNetIncludingRefundUSD)}
+                              </td>
+                            </tr>
+                          )}
                         </tbody>
                       </table>
                     </div>
@@ -1274,9 +1589,71 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 2: LIVING, SIM & TRANSIT */}
+              {/* ==================== TAB 2: LIVING, SEASONALITY, WINTER GEAR, SIM & TRANSIT ==================== */}
               {activeTab === 'living' && (
                 <div className="space-y-4">
+                  {/* City-Specific Seasonality & Winter Gear Kit Card */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                        {result.seasonality.climateZone === 'hot_tropical' || result.seasonality.climateZone === 'mild'
+                          ? <Sun className="w-4 h-4 text-[#B4532A]" />
+                          : <Snowflake className="w-4 h-4 text-[#14533C]" />}
+                        City Climate &amp; Seasonal Gear ({selectedCity.name})
+                      </h2>
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#FAF8F4] border border-[#E4DFD3] text-[#44504A] capitalize">
+                        Climate: {result.seasonality.climateZone.replace('_', ' ')} · {planner.arrivalSeason} arrival
+                      </span>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] text-xs space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-[#14221D]">
+                          Utility Seasonality: <span className="text-[#B4532A]">{result.seasonality.seasonalUtilityLabel}</span>
+                        </span>
+                        <span className="font-mono text-[#44504A]">
+                          Base ${selectedCity.utilitiesUSD}/mo → Adjusted ${result.breakdown.baseUtilitiesUSD}/mo
+                        </span>
+                      </div>
+
+                      {result.seasonality.recommendedWinterGearUSD > 0 ? (
+                        <div className="pt-2 border-t border-[#E7E2D6] space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-semibold text-[#0F2922]">
+                              One-Time Winter Clothing Kit ({result.seasonality.warmOriginToColdDest ? `Essential for ${activeOrigin.name} → ${selectedCity.name}` : 'Recommended'}):
+                              {' '}<span className="font-mono">{formatMoney(result.seasonality.winterGearOutOfPocketUSD)}</span>
+                            </span>
+                            <label className="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold text-[#14533C]">
+                              <input
+                                type="checkbox"
+                                checked={planner.ownsWinterGear}
+                                onChange={(e) => updatePlanner({ ownsWinterGear: e.target.checked })}
+                                className="w-3.5 h-3.5 accent-[#0F2922]"
+                              />
+                              <span>I already own winter gear ($0)</span>
+                            </label>
+                          </div>
+
+                          {!planner.ownsWinterGear && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                              {result.seasonality.winterGearItems.map((g, i) => (
+                                <div key={i} className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white border border-[#EAE5DA]">
+                                  <span className="text-[#44504A]">{g.item}</span>
+                                  <span className="font-mono font-semibold text-[#14221D]">{formatMoney(g.usd)}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-[#5A655F]">
+                          No heavy winter gear purchase required for a <strong>{planner.arrivalSeason}</strong> arrival in {selectedCity.name} ($0 one-time gear cost).
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Hidden Fees & Insider Alerts */}
                   <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
                     <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-[#B4532A]" />
@@ -1327,7 +1704,7 @@ export default function App() {
                       <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
                         <div className="font-bold text-[#0F2922]">Internal University Shuttle / Campus</div>
                         <p className="text-[#4B5751] leading-relaxed">
-                          {selectedUniversity?.transit?.internalShuttle || `City-level model for ${selectedCity.name}. Check host department for internal campus shuttles.`}
+                          {selectedUniversity?.transit?.internalShuttle || `City-level model for ${selectedCity.name}. Check host department for internal shuttles.`}
                         </p>
                       </div>
                       <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
@@ -1339,13 +1716,13 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Fooding, Utilities, SIM & Health */}
+                  {/* Fooding Style, Utilities & Telecom */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                       <div>
                         <label className="text-xs font-bold text-[#0F2922] flex items-center gap-1.5 mb-2">
                           <Utensils className="w-3.5 h-3.5 text-[#14533C]" />
-                          Fooding Style (Base: ${selectedCity.foodUSD}/mo)
+                          Self-Funded Fooding Style (Base: ${selectedCity.foodUSD}/mo)
                         </label>
                         <div className="grid grid-cols-3 gap-1.5">
                           {[
@@ -1356,8 +1733,9 @@ export default function App() {
                             <button
                               key={opt.id}
                               type="button"
+                              disabled={planner.mealPerk !== 'self_funded'}
                               onClick={() => updatePlanner({ foodStyle: opt.id })}
-                              className={`py-2 px-2 rounded-xl border text-center transition-colors ${
+                              className={`py-2 px-2 rounded-xl border text-center transition-colors disabled:opacity-45 ${
                                 planner.foodStyle === opt.id
                                   ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
                                   : 'bg-[#FAF8F4] border-[#DED8CA] text-[#55605A] hover:border-[#0F2922]'
@@ -1372,11 +1750,11 @@ export default function App() {
 
                       <div className="pt-3 border-t border-[#EFECE4] space-y-2.5 text-xs">
                         <label className="flex items-center justify-between cursor-pointer">
-                          <span className="text-[#44504A]">Utilities included in rent (~${selectedCity.utilitiesUSD}/mo)</span>
+                          <span className="text-[#44504A]">Utilities included in rent (~${result.breakdown.baseUtilitiesUSD}/mo)</span>
                           <input
                             type="checkbox"
-                            disabled={planner.housingProvided}
-                            checked={planner.housingProvided || planner.utilitiesIncluded}
+                            disabled={planner.housingTier !== 'private'}
+                            checked={planner.housingTier !== 'private' || planner.utilitiesIncluded}
                             onChange={(e) => updatePlanner({ utilitiesIncluded: e.target.checked })}
                             className="w-4 h-4 accent-[#0F2922]"
                           />
@@ -1384,11 +1762,12 @@ export default function App() {
                         <label className="flex items-center justify-between cursor-pointer">
                           <span className="text-[#44504A] flex items-center gap-1.5">
                             <HeartPulse className="w-3.5 h-3.5 text-[#B4532A]" />
-                            Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
+                            Include Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
                           </span>
                           <input
                             type="checkbox"
-                            checked={planner.includeHealthInsurance}
+                            disabled={planner.insuranceCovered || result.breakdown.benchBundlesInsurance}
+                            checked={!planner.insuranceCovered && !result.breakdown.benchBundlesInsurance && planner.includeHealthInsurance}
                             onChange={(e) => updatePlanner({ includeHealthInsurance: e.target.checked })}
                             className="w-4 h-4 accent-[#0F2922]"
                           />
@@ -1438,9 +1817,97 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 3: VISA, DURATION & TAX */}
+              {/* ==================== TAB 3: VISA, EMBASSY PROOF-OF-FUNDS & TAX REFUND ==================== */}
               {activeTab === 'visa' && (
                 <div className="space-y-4">
+                  {/* Embassy Proof-of-Funds / Blocked Account Gap Checker */}
+                  {result.proofOfFunds && (
+                    <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
+                      result.proofOfFunds.passes
+                        ? 'bg-white/95 border-[#B8D8C6]'
+                        : 'bg-[#FFFDF9] border-[#EBD2A7]'
+                    }`}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                            <Landmark className="w-4 h-4 text-[#B4532A]" />
+                            Embassy Proof-of-Funds / Blocked Account Checker (2026)
+                          </h2>
+                          <p className="text-[11px] text-[#6B726D] mt-0.5">
+                            {result.proofOfFunds.mechanism}
+                          </p>
+                        </div>
+                        <span className={`text-xs font-bold px-3 py-1 rounded-full ${
+                          result.proofOfFunds.passes
+                            ? 'bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]'
+                            : 'bg-[#FDF2F2] text-[#9F2B2B] border border-[#E7B8B8]'
+                        }`}>
+                          {result.proofOfFunds.isExempt
+                            ? 'EXEMPT — No Visa Funds Proof Needed'
+                            : result.proofOfFunds.passes
+                              ? 'PASS — Stipend Satisfies Embassy Floor'
+                              : `GAP: Show ${formatMoney(result.proofOfFunds.gapTotalUSD)} Extra`}
+                        </span>
+                      </div>
+
+                      {/* Progress Bar */}
+                      {!result.proofOfFunds.isExempt && (
+                        <div className="space-y-1.5">
+                          <div className="flex justify-between text-[11px] font-mono text-[#55605A]">
+                            <span>Offer Coverage of Statutory Requirement</span>
+                            <span className="font-bold">{Math.round(result.proofOfFunds.stipendCoversPct)}%</span>
+                          </div>
+                          <div className="h-2.5 w-full rounded-full bg-[#EFECE4] overflow-hidden">
+                            <div
+                              style={{ width: `${Math.min(100, result.proofOfFunds.stipendCoversPct)}%` }}
+                              className={`h-full rounded-full transition-all ${
+                                result.proofOfFunds.passes ? 'bg-[#14533C]' : 'bg-[#E07A47]'
+                              }`}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                          <div className="text-[#6B726D]">Embassy Monthly Floor</div>
+                          <div className="text-base font-bold font-mono text-[#0F2922] mt-0.5">
+                            {formatMoney(result.proofOfFunds.requiredMonthlyUSD)}/mo
+                          </div>
+                          <div className="text-[10px] font-mono text-[#7A756A]">
+                            {result.proofOfFunds.currency} {Math.round(result.proofOfFunds.requiredMonthlyLocal).toLocaleString()}/mo
+                            {result.proofOfFunds.housingDiscountApplied ? ' (free housing discount!)' : ''}
+                          </div>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                          <div className="text-[#6B726D]">Total Required ({result.proofOfFunds.cappedMonths}m cap)</div>
+                          <div className="text-base font-bold font-mono text-[#0F2922] mt-0.5">
+                            {formatMoney(result.proofOfFunds.requiredTotalUSD)}
+                          </div>
+                          <div className="text-[10px] font-mono text-[#7A756A]">
+                            {result.proofOfFunds.currency} {Math.round(result.proofOfFunds.requiredTotalLocal).toLocaleString()} total
+                          </div>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
+                          <div className="text-[#6B726D]">Personal Bank / Blocked Gap</div>
+                          <div className={`text-base font-bold font-mono mt-0.5 ${result.proofOfFunds.gapTotalUSD <= 1 ? 'text-[#14533C]' : 'text-[#9F2B2B]'}`}>
+                            {result.proofOfFunds.gapTotalUSD <= 1 ? '0 (Covered)' : formatMoney(result.proofOfFunds.gapTotalUSD)}
+                          </div>
+                          <div className="text-[10px] text-[#7A756A]">
+                            {result.proofOfFunds.gapTotalUSD <= 1 ? 'No blocked-account top-up needed' : 'Hold in bank/Sperrkonto before interview'}
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-xs text-[#44504A] leading-relaxed">
+                        {result.proofOfFunds.notes}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Active Visa Track */}
                   <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
@@ -1515,31 +1982,56 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Statutory Tax Card */}
-                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-[#14533C]" /> Statutory Tax Rule ({selectedCountry.name})
-                      </h3>
-                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                        result.monthlyTaxUSD === 0
-                          ? 'bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]'
-                          : 'bg-[#FDF6EA] text-[#9A5B13] border border-[#EBD2A7]'
-                      }`}>
-                        {result.taxStatusBadge}
-                      </span>
+                  {/* Statutory Tax Rule + End-of-Year Tax Refund Estimator */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 text-[#14533C]" /> Statutory Tax Rule
+                        </h3>
+                        <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                          result.monthlyTaxUSD === 0
+                            ? 'bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]'
+                            : 'bg-[#FDF6EA] text-[#9A5B13] border border-[#EBD2A7]'
+                        }`}>
+                          {result.effectiveTaxRate === 0 ? '0% Tax' : `${result.effectiveTaxRate.toFixed(1)}% Eff.`}
+                        </span>
+                      </div>
+                      <div className="text-xs font-bold text-[#0F2922]">{result.taxStatusBadge}</div>
+                      <p className="text-xs text-[#44504A] leading-relaxed">{result.taxExplanation}</p>
+                      {result.treatyNote && (
+                        <p className="text-xs text-[#14221D] bg-[#FAF8F4] border border-[#E4DFD3] rounded-xl p-2.5">
+                          <strong>Tax Treaty ({activeOrigin.name} → {selectedCountry.name}):</strong> {result.treatyNote}
+                        </p>
+                      )}
                     </div>
-                    <p className="text-xs text-[#44504A] leading-relaxed">{result.taxExplanation}</p>
-                    {result.treatyNote && (
-                      <p className="text-xs text-[#14221D] bg-[#FAF8F4] border border-[#E4DFD3] rounded-xl p-3">
-                        <strong>Tax Treaty ({activeOrigin.name} → {selectedCountry.name}):</strong> {result.treatyNote}
-                      </p>
-                    )}
+
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                          <ReceiptText className="w-4 h-4 text-[#B4532A]" /> End-of-Year Tax Refund Estimator
+                        </h3>
+                        <span className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
+                          result.taxRefund.eligible
+                            ? 'bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]'
+                            : 'bg-[#FAF8F4] text-[#6B726D] border border-[#E4DFD3]'
+                        }`}>
+                          {result.taxRefund.eligible
+                            ? `+${formatMoney(result.taxRefund.estimatedRefundUSD)} Est. Refund`
+                            : '0 Refund'}
+                        </span>
+                      </div>
+                      <div className="text-xs font-semibold text-[#0F2922]">{result.taxRefund.status}</div>
+                      <p className="text-xs text-[#44504A] leading-relaxed">{result.taxRefund.note}</p>
+                      <div className="text-[11px] font-mono text-[#6B726D] pt-1 border-t border-[#EFECE4]">
+                        Filing Form: <strong className="text-[#14221D]">{result.taxRefund.form}</strong>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
 
-              {/* TAB 4: OFFICIAL SOURCES */}
+              {/* ==================== TAB 4: OFFICIAL SOURCES ==================== */}
               {activeTab === 'sources' && (
                 <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE4] pb-3">
@@ -1549,7 +2041,7 @@ export default function App() {
                         Verified Official Sources &amp; Policy Documents
                       </h2>
                       <p className="text-xs text-[#6B726D] mt-0.5">
-                        Direct government, tax authority, immigration, and university references backing {selectedCountry.name}.
+                        Direct government, tax authority, proof-of-funds, immigration, and university references backing {selectedCountry.name}.
                       </p>
                     </div>
                     <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
@@ -1588,10 +2080,10 @@ export default function App() {
         </main>
       )}
 
-      {/* Switch Destination Spacious Modal (Full Quick Search + 3-Column Cascading Atlas) */}
+      {/* Switch Destination Modal */}
       {switchModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14221D]/45 backdrop-blur-[2px]"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14221D]/45 backdrop-blur-[2px]"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSwitchModalOpen(false);
           }}
@@ -1625,9 +2117,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Toast Notification */}
+      {/* Toast */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#0F2922] text-[#F4F1EA] px-4 py-3 rounded-xl shadow-2xl border border-[#24473D] flex items-center gap-3 text-xs">
+        <div className="no-print fixed bottom-5 right-5 z-50 bg-[#0F2922] text-[#F4F1EA] px-4 py-3 rounded-xl shadow-2xl border border-[#24473D] flex items-center gap-3 text-xs">
           <span>{toast.message}</span>
           {toast.showCompareAction && (
             <button
@@ -1644,7 +2136,7 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#DED8CA] bg-[#F4F1EA]/90 py-4 px-4 sm:px-6 text-[11px] text-[#6B726D]">
+      <footer className="no-print relative z-10 border-t border-[#DED8CA] bg-[#F4F1EA]/90 py-4 px-4 sm:px-6 text-[11px] text-[#6B726D]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
             StipendScope Atlas • {ORIGINS_DATA.origins.length} Origin Passports → {UNIVERSITIES.length} Flagship Universities in {COUNTRIES.length} Major Economies
