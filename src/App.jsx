@@ -1,66 +1,108 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
-  Search, Globe, Building2, MapPin, DollarSign, Home, ShieldCheck,
-  Plane, Calculator, Sparkles, Info, Scale, RefreshCw, Landmark,
-  Award, Plus, X, Wifi, Utensils, Zap, Bus, TrainFront, Gauge, HeartPulse
+  Search, Globe, Building2, MapPin, Home, ShieldCheck, Plane,
+  Scale, RefreshCw, Plus, X, Wifi, Utensils, Bus, TrainFront,
+  Gauge, HeartPulse, Check, RotateCcw, ArrowRight, Info, LocateFixed
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
 import VISA_DATA from './data/visas.json';
-import { calculateStipendModel, getUsdRate } from './utils/calculator';
+import CURRENCY_DATA from './data/currencies.json';
+import CurrencyPicker from './components/CurrencyPicker';
+import CompareView from './components/CompareView';
+import { calculateStipendModel, getUsdRate, getCurrencyMeta } from './utils/calculator';
 
-const PRESET_QUICK_PICKS = [
-  { label: 'KAUST VSRP ($1,000 + Housing)', uniId: 'kaust', stipend: 1000, currency: 'USD', housing: true, duration: 6 },
-  { label: 'TU Darmstadt (TU9 Germany)', uniId: 'tu-darmstadt', stipend: 1200, currency: 'EUR', housing: false, duration: 6 },
-  { label: 'CCU Chiayi (Taiwan TEEP)', uniId: 'ccu-tw', stipend: 15000, currency: 'TWD', housing: true, duration: 6 },
-  { label: 'CERN Geneva (0% Tax)', uniId: 'cern', stipend: 3450, currency: 'CHF', housing: false, duration: 6 },
-  { label: 'MIT Visiting Scholar (USA)', uniId: 'mit', stipend: 3800, currency: 'USD', housing: false, duration: 6 },
-  { label: 'MBZUAI Abu Dhabi (0% Tax)', uniId: 'mbzuai', stipend: 5500, currency: 'AED', housing: true, duration: 6 },
-  { label: 'NUS Singapore', uniId: 'nus', stipend: 1500, currency: 'SGD', housing: false, duration: 6 },
-];
+const STORAGE_KEY = 'stipendscope_pinned_v3';
 
 export default function App() {
-  // Search Mode: 'university' or 'location'
-  const [searchMode, setSearchMode] = useState('university');
+  // Active Top-Level View: 'planner' | 'compare'
+  const [viewMode, setViewMode] = useState('planner');
 
-  // Core Selection State (default: TU Darmstadt or KAUST)
-  const [selectedCountryCode, setSelectedCountryCode] = useState('DE');
-  const [selectedCityId, setSelectedCityId] = useState('darmstadt-de');
-  const [selectedUniId, setSelectedUniId] = useState('tu-darmstadt');
+  // Active Result Tab inside Planner: 'ledger' | 'living' | 'visa'
+  const [activeTab, setActiveTab] = useState('ledger');
+
+  // Search Mode: 'university' | 'location'
+  const [searchMode, setSearchMode] = useState('university');
+  const [regionFilter, setRegionFilter] = useState('ALL');
+
+  // NO DEFAULT UNIVERSITY ON REFRESH — Clean landing state until user picks one
+  const [selectedCountryCode, setSelectedCountryCode] = useState('');
+  const [selectedCityId, setSelectedCityId] = useState('');
+  const [selectedUniId, setSelectedUniId] = useState('');
   const [customInstituteName, setCustomInstituteName] = useState('');
 
-  // Autocomplete Search State
-  const [uniQuery, setUniQuery] = useState('Technical University of Darmstadt (TU Darmstadt) [TU9]');
+  // Autocomplete Search Input
+  const [uniQuery, setUniQuery] = useState('');
   const [showUniDropdown, setShowUniDropdown] = useState(false);
-  const [regionFilter, setRegionFilter] = useState('ALL');
   const uniDropdownRef = useRef(null);
 
-  // Financial & Personal Parameters
+  // Financial & Personal State
   const [citizenshipCode, setCitizenshipCode] = useState('IN');
-  const [stipendAmount, setStipendAmount] = useState(1200);
-  const [inputCurrency, setInputCurrency] = useState('EUR');
+  const [stipendAmount, setStipendAmount] = useState(1000);
+  const [inputCurrency, setInputCurrency] = useState('USD');
   const [stipendType, setStipendType] = useState('auto');
   const [durationMonths, setDurationMonths] = useState(6);
 
-  // Granular Living Cost Controls
+  // Granular Living Controls
   const [housingProvided, setHousingProvided] = useState(false);
-  const [housingType, setHousingType] = useState('shared'); // 'shared' | 'studio'
+  const [housingType, setHousingType] = useState('shared');
   const [customRentUSD, setCustomRentUSD] = useState('');
   const [utilitiesIncluded, setUtilitiesIncluded] = useState(false);
-  const [foodStyle, setFoodStyle] = useState('balanced'); // 'frugal' | 'balanced' | 'dining'
-  const [transitMode, setTransitMode] = useState('student_pass'); // 'student_pass' | 'standard' | 'campus_only'
+  const [foodStyle, setFoodStyle] = useState('balanced');
+  const [transitMode, setTransitMode] = useState('student_pass');
   const [includeHealthInsurance, setIncludeHealthInsurance] = useState(true);
   const [customTelecomUSD, setCustomTelecomUSD] = useState('');
 
-  // Display Currency & Comparison Pinning
+  // Display Currency & Geo Detection
   const [displayCurrency, setDisplayCurrency] = useState('USD');
-  const [pinnedOffers, setPinnedOffers] = useState([]);
+  const [detectedLabel, setDetectedLabel] = useState('');
+  const [detectingGPS, setDetectingGPS] = useState(false);
 
-  // Live FX Rates State
+  // Live FX State
   const [liveRates, setLiveRates] = useState(null);
-  const [rateMeta, setRateMeta] = useState({ source: '2026 Verified Reference', updatedAt: 'Dec 2026' });
+  const [rateMeta, setRateMeta] = useState({ source: 'Dec 2026 Reference', updatedAt: 'Dec 2026' });
   const [loadingRates, setLoadingRates] = useState(false);
 
+  // Persistent Pinned Comparison Offers + Toast Notification
+  const [pinnedOffers, setPinnedOffers] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pinnedOffers));
+    } catch {
+      // ignore storage quota issues
+    }
+  }, [pinnedOffers]);
+
+  const showToast = (message, showCompareAction = false) => {
+    setToast({ message, showCompareAction });
+    setTimeout(() => setToast(null), 4000);
+  };
+
+  // Apply detected country -> set display currency & citizenship if matched
+  const applyDetectedCountry = (countryCode, cityLabel) => {
+    if (!countryCode) return;
+    const cc = countryCode.toUpperCase();
+    const mappedCurr = CURRENCY_DATA.countryToCurrency[cc];
+    if (mappedCurr) {
+      setDisplayCurrency(mappedCurr);
+    }
+    const matchedCit = VISA_DATA.citizenships.find(c => c.code === cc);
+    if (matchedCit) {
+      setCitizenshipCode(matchedCit.code);
+    }
+    setDetectedLabel(cityLabel ? `${cityLabel}, ${cc}` : cc);
+  };
+
+  // Initial Silent IP Geo + Live FX Rate Load
   const fetchLiveRates = async () => {
     setLoadingRates(true);
     try {
@@ -70,13 +112,13 @@ export default function App() {
         if (json.usdPerUnit) {
           setLiveRates(json.usdPerUnit);
           setRateMeta({
-            source: json.source === 'live-open-er-api' ? 'Live FX Feed + Dec 2026 Statutory Data' : 'Dec 2026 Verified Reference',
+            source: json.source === 'live-open-er-api' ? 'Live FX Feed' : 'Dec 2026 Reference',
             updatedAt: new Date(json.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
           });
         }
       }
     } catch {
-      // Seamless fallback to verified Dec 2026 rates
+      // seamless fallback
     } finally {
       setLoadingRates(false);
     }
@@ -84,26 +126,87 @@ export default function App() {
 
   useEffect(() => {
     fetchLiveRates();
+    // Auto-detect visitor location via Vercel edge geo headers silently on first visit
+    (async () => {
+      try {
+        const res = await fetch('/api/geo');
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.country) {
+            applyDetectedCountry(data.country, data.city);
+            return;
+          }
+        }
+      } catch {
+        // fallback to browser timezone / locale
+      }
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz.includes('Kolkata') || tz.includes('Calcutta')) applyDetectedCountry('IN', 'India');
+        else if (tz.includes('Lagos')) applyDetectedCountry('NG', 'Nigeria');
+        else if (tz.includes('Nairobi')) applyDetectedCountry('KE', 'Kenya');
+        else if (tz.includes('London')) applyDetectedCountry('GB', 'UK');
+        else if (tz.includes('Berlin') || tz.includes('Paris')) applyDetectedCountry('DE', 'Europe');
+      } catch {
+        // ignore
+      }
+    })();
   }, []);
 
+  // Explicit Browser GPS Location Detection
+  const handleDetectGPS = () => {
+    if (!navigator.geolocation) {
+      showToast('Browser GPS is not available on this device.');
+      return;
+    }
+    setDetectingGPS(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          const res = await fetch(`/api/reverse-geo?lat=${latitude}&lon=${longitude}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data?.country) {
+              applyDetectedCountry(data.country, data.city);
+              const curr = CURRENCY_DATA.countryToCurrency[data.country] || 'USD';
+              showToast(`GPS detected ${data.city || data.country} — currency set to ${curr}`);
+            } else {
+              showToast('Could not resolve country from GPS coordinates.');
+            }
+          }
+        } catch {
+          showToast('Location lookup failed. Choose currency manually.');
+        } finally {
+          setDetectingGPS(false);
+        }
+      },
+      () => {
+        setDetectingGPS(false);
+        showToast('GPS permission denied. You can search any of 114+ currencies manually.');
+      },
+      { timeout: 8000 }
+    );
+  };
+
   useEffect(() => {
-    const handleClickOutside = (e) => {
+    const handler = (e) => {
       if (uniDropdownRef.current && !uniDropdownRef.current.contains(e.target)) {
         setShowUniDropdown(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  // Resolved Entities
+  // Resolved Destination Objects (null until user chooses!)
   const selectedCountry = useMemo(
-    () => COUNTRIES.find(c => c.code === selectedCountryCode) || COUNTRIES[0],
+    () => COUNTRIES.find(c => c.code === selectedCountryCode) || null,
     [selectedCountryCode]
   );
 
   const selectedCity = useMemo(
-    () => selectedCountry.cities.find(city => city.id === selectedCityId) || selectedCountry.cities[0],
+    () => selectedCountry?.cities.find(ct => ct.id === selectedCityId) || null,
     [selectedCountry, selectedCityId]
   );
 
@@ -112,7 +215,9 @@ export default function App() {
     [selectedUniId]
   );
 
-  // Smart Search across Name, ShortName, Aliases (e.g. TU9, CCU, Chiayi, CERN, KAUST), City & Country
+  const hasSelection = Boolean(selectedCountry && selectedCity);
+
+  // Smart Multi-Token University Search (matches name, acronym, TU9, NIRF, CCU, Minnesota, CMI, ISI, city, country)
   const filteredUniversities = useMemo(() => {
     const q = uniQuery.trim().toLowerCase();
     return UNIVERSITIES.filter(u => {
@@ -120,8 +225,8 @@ export default function App() {
       if (regionFilter !== 'ALL' && country?.region !== regionFilter) return false;
       if (!q) return true;
       const city = country?.cities.find(ct => ct.id === u.cityId);
-      const haystack = `${u.name} ${u.shortName} ${u.aliases || ''} ${u.programNote} ${country?.name || ''} ${city?.name || ''}`.toLowerCase();
-      return q.split(/\s+/).every(token => haystack.includes(token));
+      const hay = `${u.name} ${u.shortName} ${u.nationalBadge || ''} ${u.aliases || ''} ${u.programNote} ${country?.name || ''} ${city?.name || ''}`.toLowerCase();
+      return q.split(/\s+/).every(tok => hay.includes(tok));
     }).sort((a, b) => (a.qsRank || 9999) - (b.qsRank || 9999));
   }, [uniQuery, regionFilter]);
 
@@ -131,11 +236,16 @@ export default function App() {
   }, [regionFilter]);
 
   const universitiesInCity = useMemo(
-    () => UNIVERSITIES.filter(u => u.cityId === selectedCity.id),
+    () => (selectedCity ? UNIVERSITIES.filter(u => u.cityId === selectedCity.id) : []),
     [selectedCity]
   );
 
-  // Handlers
+  const universitiesInCountry = useMemo(
+    () => (selectedCountry ? UNIVERSITIES.filter(u => u.countryCode === selectedCountry.code) : []),
+    [selectedCountry]
+  );
+
+  // Selection Handlers
   const handleSelectUniversity = (uni) => {
     const country = COUNTRIES.find(c => c.code === uni.countryCode);
     setSelectedUniId(uni.id);
@@ -151,61 +261,50 @@ export default function App() {
     setCustomRentUSD('');
     setCustomTelecomUSD('');
     setStipendType('auto');
+    setViewMode('planner');
   };
 
   const handleCountryChange = (newCode) => {
+    if (!newCode) {
+      handleResetSelection();
+      return;
+    }
     const country = COUNTRIES.find(c => c.code === newCode);
     if (!country) return;
     setSelectedCountryCode(newCode);
     const firstCity = country.cities[0];
     setSelectedCityId(firstCity.id);
-    const cityUnis = UNIVERSITIES.filter(u => u.cityId === firstCity.id);
-    if (cityUnis.length > 0) {
-      setSelectedUniId(cityUnis[0].id);
-      setUniQuery(cityUnis[0].name);
-      setHousingProvided(Boolean(cityUnis[0].housingIncludedDefault));
-      setUtilitiesIncluded(Boolean(cityUnis[0].housingIncludedDefault));
-      setStipendAmount(cityUnis[0].defaultStipendMonthly);
-      setInputCurrency(cityUnis[0].defaultCurrency || country.currency);
-    } else {
-      setSelectedUniId('');
-      setUniQuery('');
-      setInputCurrency(country.currency);
-    }
+    setSelectedUniId('');
+    setUniQuery('');
+    setCustomInstituteName('');
+    setInputCurrency(country.currency);
+    setStipendAmount(country.code === 'IN' ? 15000 : country.code === 'JP' ? 130000 : country.code === 'TW' ? 15000 : country.code === 'KR' ? 1100000 : 1200);
+    setHousingProvided(false);
+    setUtilitiesIncluded(false);
     setCustomRentUSD('');
     setCustomTelecomUSD('');
   };
 
   const handleCityChange = (newCityId) => {
     setSelectedCityId(newCityId);
-    const cityUnis = UNIVERSITIES.filter(u => u.cityId === newCityId);
-    if (cityUnis.length > 0) {
-      setSelectedUniId(cityUnis[0].id);
-      setUniQuery(cityUnis[0].name);
-      setHousingProvided(Boolean(cityUnis[0].housingIncludedDefault));
-      setUtilitiesIncluded(Boolean(cityUnis[0].housingIncludedDefault));
-      setStipendAmount(cityUnis[0].defaultStipendMonthly);
-      setInputCurrency(cityUnis[0].defaultCurrency || selectedCountry.currency);
-    } else {
-      setSelectedUniId('');
-      setUniQuery('');
-    }
+    setSelectedUniId('');
+    setUniQuery('');
+    setCustomInstituteName('');
     setCustomRentUSD('');
   };
 
-  const applyQuickPick = (pick) => {
-    const uni = UNIVERSITIES.find(u => u.id === pick.uniId);
-    if (!uni) return;
-    handleSelectUniversity(uni);
-    setStipendAmount(pick.stipend);
-    setInputCurrency(pick.currency);
-    setHousingProvided(pick.housing);
-    setUtilitiesIncluded(pick.housing);
-    setDurationMonths(pick.duration);
+  const handleResetSelection = () => {
+    setSelectedCountryCode('');
+    setSelectedCityId('');
+    setSelectedUniId('');
+    setUniQuery('');
+    setCustomInstituteName('');
+    setActiveTab('ledger');
   };
 
-  // Run Full Calculation Model
+  // Run Core Calculation Only When Destination Is Selected
   const result = useMemo(() => {
+    if (!hasSelection) return null;
     return calculateStipendModel({
       country: selectedCountry,
       city: selectedCity,
@@ -226,7 +325,7 @@ export default function App() {
       liveRates
     });
   }, [
-    selectedCountry, selectedCity, selectedUniversity, citizenshipCode,
+    hasSelection, selectedCountry, selectedCity, selectedUniversity, citizenshipCode,
     stipendAmount, inputCurrency, stipendType, durationMonths,
     housingProvided, housingType, customRentUSD, utilitiesIncluded,
     foodStyle, transitMode, includeHealthInsurance, customTelecomUSD, liveRates
@@ -235,178 +334,244 @@ export default function App() {
   const formatMoney = (amountUSD, targetCurr = displayCurrency) => {
     const rate = getUsdRate(targetCurr, selectedCountry, liveRates);
     const val = rate > 0 ? amountUSD / rate : amountUSD;
-    const symbols = {
-      USD: '$', INR: '₹', EUR: '€', GBP: '£', CHF: 'CHF ', CAD: 'CA$',
-      AUD: 'A$', SGD: 'S$', JPY: '¥', KRW: '₩', CNY: '¥', TWD: 'NT$',
-      SAR: 'SAR ', AED: 'AED ', QAR: 'QAR ', RUB: '₽'
-    };
-    const sym = symbols[targetCurr] || `${targetCurr} `;
+    const meta = getCurrencyMeta(targetCurr);
     const sign = val < 0 ? '-' : '';
-    return `${sign}${sym}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
+    return `${sign}${meta.symbol}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
   };
 
   const activeTitle = selectedUniversity
     ? selectedUniversity.name
-    : (customInstituteName.trim() ? `${customInstituteName.trim()} (${selectedCity.name})` : `${selectedCity.name}, ${selectedCountry.name}`);
+    : (customInstituteName.trim()
+        ? `${customInstituteName.trim()} (${selectedCity?.name})`
+        : `${selectedCity?.name}, ${selectedCountry?.name}`);
 
-  const handlePinOffer = () => {
+  // Current Offer Fingerprint so Pin Button reflects exact pinned state
+  const currentOfferKey = hasSelection
+    ? `${selectedUniId || selectedCityId}|${stipendAmount}|${inputCurrency}|${durationMonths}|${housingProvided}|${citizenshipCode}`
+    : '';
+
+  const isAlreadyPinned = useMemo(
+    () => pinnedOffers.some(p => p.offerKey === currentOfferKey),
+    [pinnedOffers, currentOfferKey]
+  );
+
+  const handleTogglePin = () => {
+    if (!hasSelection || !result) return;
+    if (isAlreadyPinned) {
+      setPinnedOffers(prev => prev.filter(p => p.offerKey !== currentOfferKey));
+      showToast('Removed from comparison list.');
+      return;
+    }
+    const shortTitle = selectedUniversity
+      ? selectedUniversity.shortName
+      : (customInstituteName.trim() || selectedCity.name);
+
     const entry = {
       id: `${Date.now()}`,
-      title: selectedUniversity ? selectedUniversity.shortName : (customInstituteName.trim() || selectedCity.name),
+      offerKey: currentOfferKey,
+      uniId: selectedUniId,
+      countryCode: selectedCountry.code,
+      cityId: selectedCity.id,
+      stipendAmount: Number(stipendAmount) || 0,
+      inputCurrency,
+      title: shortTitle,
       countryName: selectedCountry.name,
       cityName: selectedCity.name,
       durationMonths,
       housingProvided,
       grossMonthlyUSD: result.grossMonthlyUSD,
       monthlyTaxUSD: result.monthlyTaxUSD,
-      totalMonthlyExpensesUSD: result.breakdown.totalMonthlyLivingExpensesUSD,
+      effectiveTaxRate: result.effectiveTaxRate,
+      rentAndUtilUSD: result.breakdown.rentUSD + result.breakdown.utilitiesUSD,
+      otherLivingUSD: result.breakdown.foodUSD + result.breakdown.telecomUSD + result.breakdown.transitUSD + result.breakdown.healthUSD,
       monthlyNetSavingsUSD: result.monthlyNetSavingsUSD,
+      visaName: result.visaInfo.visaName,
       visaFeeUSD: result.visaInfo.totalFeeUSD,
       totalNetAfterEverythingUSD: result.totals.totalNetAfterEverythingUSD,
       adequacy: result.ppp.stipendAdequacyRatio
     };
-    setPinnedOffers(prev => [entry, ...prev.slice(0, 3)]);
+    setPinnedOffers(prev => [entry, ...prev.slice(0, 4)]);
+    showToast(`Pinned "${shortTitle}" to Compare`, true);
   };
 
-  const currencyOptions = ['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'SGD', 'JPY', 'TWD', 'KRW', 'CNY', 'NZD', 'SAR', 'AED', 'QAR', 'INR', 'RUB', 'SEK', 'DKK', 'NOK'];
+  const handleLoadPinnedOffer = (offer) => {
+    if (offer.uniId) {
+      const uni = UNIVERSITIES.find(u => u.id === offer.uniId);
+      if (uni) handleSelectUniversity(uni);
+    } else {
+      setSelectedCountryCode(offer.countryCode);
+      setSelectedCityId(offer.cityId);
+      setSelectedUniId('');
+    }
+    setStipendAmount(offer.stipendAmount);
+    setInputCurrency(offer.inputCurrency);
+    setDurationMonths(offer.durationMonths);
+    setHousingProvided(offer.housingProvided);
+    setViewMode('planner');
+  };
+
   const activeCitizen = VISA_DATA.citizenships.find(c => c.code === citizenshipCode) || VISA_DATA.citizenships[0];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-              <Globe className="w-5 h-5 text-white" />
+    <div className="min-h-screen bg-[#F8F7F4] text-stone-900 flex flex-col">
+      {/* Clean Minimal Top Navigation */}
+      <header className="sticky top-0 z-40 bg-[#F8F7F4]/90 backdrop-blur-md border-b border-stone-200/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <button
+            onClick={() => setViewMode('planner')}
+            className="flex items-center gap-2.5 text-left group"
+          >
+            <div className="w-8 h-8 rounded-lg bg-stone-900 text-white flex items-center justify-center font-serif-display text-lg">
+              S
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-lg tracking-tight text-white">StipendScope</span>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  v2 • PPP + 2026 Tax &amp; Visa
+              <div className="font-semibold text-sm tracking-tight text-stone-900 flex items-center gap-2">
+                StipendScope
+                <span className="hidden md:inline text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600">
+                  2026 Edition
                 </span>
               </div>
-              <p className="text-xs text-slate-400 hidden sm:block">
-                Real Cost-of-Living, Tax, Telecom, Campus Transit &amp; Visa Engine for Researchers
-              </p>
+              <div className="text-[11px] text-stone-500 hidden sm:block">
+                Stipend, Tax, Living &amp; Visa Planner
+              </div>
             </div>
-          </div>
+          </button>
 
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-slate-400 hidden md:inline">View in:</span>
-              <select
-                value={displayCurrency}
-                onChange={(e) => setDisplayCurrency(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-cyan-300 focus:outline-none cursor-pointer"
-              >
-                <option value="USD" className="bg-slate-900">USD ($)</option>
-                <option value="INR" className="bg-slate-900">INR (₹)</option>
-                <option value="EUR" className="bg-slate-900">EUR (€)</option>
-                <option value="GBP" className="bg-slate-900">GBP (£)</option>
-                <option value="CHF" className="bg-slate-900">CHF</option>
-                <option value="TWD" className="bg-slate-900">TWD (NT$)</option>
-                <option value="CAD" className="bg-slate-900">CAD (CA$)</option>
-                <option value="SGD" className="bg-slate-900">SGD (S$)</option>
-                <option value="JPY" className="bg-slate-900">JPY (¥)</option>
-                <option value="AED" className="bg-slate-900">AED</option>
-                <option value="SAR" className="bg-slate-900">SAR</option>
-              </select>
-            </div>
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Compare Button — Always Visible & Unmistakable */}
+            <button
+              onClick={() => setViewMode(v => (v === 'compare' ? 'planner' : 'compare'))}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                viewMode === 'compare'
+                  ? 'bg-stone-900 text-white border-stone-900'
+                  : pinnedOffers.length > 0
+                    ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+                    : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
+              }`}
+            >
+              <Scale className="w-3.5 h-3.5" />
+              <span>Compare</span>
+              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                viewMode === 'compare'
+                  ? 'bg-white/20 text-white'
+                  : pinnedOffers.length > 0
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-stone-200 text-stone-600'
+              }`}>
+                {pinnedOffers.length}
+              </span>
+            </button>
+
+            {/* Searchable 114+ World Currency Picker + GPS Auto-Detect */}
+            <CurrencyPicker
+              value={displayCurrency}
+              onChange={setDisplayCurrency}
+              onDetectGPS={handleDetectGPS}
+              detectingGPS={detectingGPS}
+              detectedLabel={detectedLabel}
+            />
 
             <button
               onClick={fetchLiveRates}
-              title="Refresh live exchange rates"
-              className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
+              title={`Exchange Rates: ${rateMeta.source} (${rateMeta.updatedAt})`}
+              className="p-2 rounded-lg bg-white border border-stone-200 hover:border-stone-400 text-stone-500 hover:text-stone-900 transition hidden sm:flex"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${loadingRates ? 'animate-spin' : ''}`} />
-              <span className="hidden lg:inline">{rateMeta.source}</span>
+              <RefreshCw className={`w-3.5 h-3.5 ${loadingRates ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Quick Scenario Strip */}
-      <div className="border-b border-slate-800/60 bg-slate-900/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
-          <span className="text-xs font-medium text-slate-400 shrink-0 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Quick Scenarios:
-          </span>
-          {PRESET_QUICK_PICKS.map((pick, idx) => (
-            <button
-              key={idx}
-              onClick={() => applyQuickPick(pick)}
-              className="text-xs shrink-0 px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-indigo-600/30 hover:text-indigo-200 border border-slate-700/70 text-slate-300 transition"
-            >
-              {pick.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Layout */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* LEFT PANEL: Inputs & Granular Filters (5 cols) */}
-        <section className="lg:col-span-5 space-y-5">
-          {/* Step 1: Destination Picker */}
-          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                <Landmark className="w-4 h-4 text-indigo-400" />
-                1. Destination &amp; Institute
-              </h2>
-              <span className="text-[11px] text-slate-400">
-                {COUNTRIES.length} Countries • {UNIVERSITIES.length} Hubs
-              </span>
+      {/* MAIN CONTENT SWITCHER */}
+      {viewMode === 'compare' ? (
+        <main className="flex-1">
+          <CompareView
+            pinnedOffers={pinnedOffers}
+            formatMoney={formatMoney}
+            displayCurrency={displayCurrency}
+            onRemove={(id) => setPinnedOffers(prev => prev.filter(p => p.id !== id))}
+            onClearAll={() => setPinnedOffers([])}
+            onLoadOffer={handleLoadPinnedOffer}
+            onClose={() => setViewMode('planner')}
+          />
+        </main>
+      ) : !hasSelection ? (
+        /* ================= CLEAN, UNCLUTTERED LANDING STATE (NO DEFAULT SELECTION) ================= */
+        <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
+          <div className="max-w-2xl w-full space-y-8">
+            <div className="text-center space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 bg-white border border-stone-200 px-3 py-1 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <span>{COUNTRIES.length} Major Economies</span>
+                <span className="text-stone-300">•</span>
+                <span>{UNIVERSITIES.length} National Flagship Universities</span>
+                <span className="text-stone-300">•</span>
+                <span>{CURRENCY_DATA.currencies.length} World Currencies</span>
+              </div>
+              <h1 className="text-4xl sm:text-5xl font-serif-display text-stone-900 tracking-tight leading-[1.08]">
+                Know what a research stipend is actually worth.
+              </h1>
+              <p className="text-sm sm:text-base text-stone-500 max-w-xl mx-auto leading-relaxed">
+                Calculate real after-tax income, accommodation, utilities, food, country-best mobile SIM, campus transit, visa fees, and PPP purchasing power—before you accept an offer.
+              </p>
             </div>
 
-            {/* Region Filter Pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {['ALL', 'North America', 'Europe', 'Asia-Pacific', 'Middle East', 'Eurasia'].map(reg => (
-                <button
-                  key={reg}
-                  onClick={() => setRegionFilter(reg)}
-                  className={`text-xs px-2.5 py-1 rounded-lg font-medium transition ${
-                    regionFilter === reg
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {reg === 'ALL' ? 'All Regions' : reg}
-                </button>
-              ))}
-            </div>
+            {/* Clean Centered Search & Filter Card */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+              {/* Mode Toggle + Citizenship */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="inline-flex p-1 bg-stone-100 rounded-xl border border-stone-200/70">
+                  <button
+                    onClick={() => setSearchMode('university')}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      searchMode === 'university' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-800'
+                    }`}
+                  >
+                    <Building2 className="w-3.5 h-3.5" /> Search University / Lab
+                  </button>
+                  <button
+                    onClick={() => setSearchMode('location')}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      searchMode === 'location' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-800'
+                    }`}
+                  >
+                    <MapPin className="w-3.5 h-3.5" /> Country → City
+                  </button>
+                </div>
 
-            {/* Dual Search Mode Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800">
-              <button
-                onClick={() => setSearchMode('university')}
-                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition ${
-                  searchMode === 'university' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                Search University / Lab
-              </button>
-              <button
-                onClick={() => setSearchMode('location')}
-                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition ${
-                  searchMode === 'location' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Country → City Drilldown
-              </button>
-            </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-stone-500">Passport:</span>
+                  <select
+                    value={citizenshipCode}
+                    onChange={(e) => setCitizenshipCode(e.target.value)}
+                    className="px-2.5 py-1.5 rounded-lg bg-stone-50 border border-stone-200 text-xs font-medium text-stone-800 focus:outline-none focus:border-stone-500"
+                  >
+                    {VISA_DATA.citizenships.map(c => (
+                      <option key={c.code} value={c.code}>{c.flag} {c.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-            {searchMode === 'university' ? (
-              <div className="space-y-2.5" ref={uniDropdownRef}>
-                <label className="block text-xs text-slate-400">
-                  Search by name, acronym (<span className="text-slate-300 font-mono">TU9, CCU, KIT, KAUST, CERN, NYCU</span>), or city
-                </label>
-                <div className="relative">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              {/* Region Filter Pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {['ALL', 'North America', 'Europe', 'Asia-Pacific', 'Middle East', 'Eurasia'].map(reg => (
+                  <button
+                    key={reg}
+                    onClick={() => setRegionFilter(reg)}
+                    className={`text-xs px-2.5 py-1 rounded-full border transition ${
+                      regionFilter === reg
+                        ? 'bg-stone-900 text-white border-stone-900'
+                        : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
+                    }`}
+                  >
+                    {reg === 'ALL' ? 'All Regions' : reg}
+                  </button>
+                ))}
+              </div>
+
+              {searchMode === 'university' ? (
+                <div className="relative" ref={uniDropdownRef}>
+                  <Search className="w-4 h-4 text-stone-400 absolute left-4 top-3.5" />
                   <input
                     type="text"
                     value={uniQuery}
@@ -415,57 +580,58 @@ export default function App() {
                       setUniQuery(e.target.value);
                       setShowUniDropdown(true);
                     }}
-                    placeholder="Type university, TU9, Chiayi, Munich, MIT..."
-                    className="w-full pl-10 pr-9 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none"
+                    placeholder="Search any university, lab, city, or ranking (e.g. MIT, TU9, ISI Kolkata, CMI, Minnesota, CCU, KAUST, CERN)..."
+                    className="w-full pl-11 pr-10 py-3 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none transition"
                   />
                   {uniQuery && (
                     <button
-                      onClick={() => {
-                        setUniQuery('');
-                        setShowUniDropdown(true);
-                      }}
-                      className="absolute right-3 top-3 text-slate-500 hover:text-slate-300"
+                      onClick={() => setUniQuery('')}
+                      className="absolute right-3.5 top-3.5 text-stone-400 hover:text-stone-700"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   )}
 
                   {showUniDropdown && (
-                    <div className="absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto bg-slate-900 border border-slate-700 rounded-xl shadow-2xl divide-y divide-slate-800/80">
+                    <div className="absolute z-40 mt-2 w-full max-h-80 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl divide-y divide-stone-100">
                       {filteredUniversities.length === 0 ? (
-                        <div className="p-4 text-xs text-slate-400 space-y-2 text-center">
-                          <p>Not in pre-listed hubs? Switch to <strong>Country → City Drilldown</strong> to evaluate any city or enter a custom university name.</p>
+                        <div className="p-5 text-center space-y-2">
+                          <p className="text-xs text-stone-500">
+                            No direct match in our {UNIVERSITIES.length} pre-mapped hubs. Switch to <strong>Country → City</strong> to model any city or custom lab.
+                          </p>
                           <button
                             onClick={() => {
                               setShowUniDropdown(false);
                               setSearchMode('location');
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold"
+                            className="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold"
                           >
-                            Switch to Country → City Mode
+                            Switch to Country → City
                           </button>
                         </div>
                       ) : (
-                        filteredUniversities.map(u => {
+                        filteredUniversities.slice(0, 60).map(u => {
                           const c = COUNTRIES.find(ct => ct.code === u.countryCode);
                           const city = c?.cities.find(ct => ct.id === u.cityId);
                           return (
                             <button
                               key={u.id}
                               onClick={() => handleSelectUniversity(u)}
-                              className="w-full text-left px-3.5 py-2.5 hover:bg-indigo-600/20 transition flex items-start justify-between gap-2"
+                              className="w-full text-left px-4 py-3 hover:bg-stone-50 transition flex items-start justify-between gap-3"
                             >
-                              <div>
-                                <div className="text-sm font-medium text-white">{u.name}</div>
-                                <div className="text-xs text-slate-400">
-                                  {city?.name}, {c?.name} • <span className="text-indigo-300">{u.programNote}</span>
+                              <div className="min-w-0">
+                                <div className="text-sm font-semibold text-stone-900 truncate">{u.name}</div>
+                                <div className="text-xs text-stone-500 mt-0.5">
+                                  {city?.name}, {c?.name} • <span className="text-stone-600">{u.programNote}</span>
                                 </div>
                               </div>
-                              {u.qsRank > 0 && u.qsRank <= 1000 && (
-                                <span className="shrink-0 text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
-                                  QS #{u.qsRank}
-                                </span>
-                              )}
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {u.nationalBadge && (
+                                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
+                                    {u.nationalBadge}
+                                  </span>
+                                )}
+                              </div>
                             </button>
                           );
                         })
@@ -473,30 +639,16 @@ export default function App() {
                     </div>
                   )}
                 </div>
-
-                {/* Resolved Pills */}
-                <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300">
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700/70 flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-cyan-400" /> {selectedCountry.name}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700/70 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-400" /> {selectedCity.name}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-mono">
-                    PPP Index: {selectedCountry.pppIndex} (US=100)
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-3">
+              ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-400 mb-1">Country</label>
+                    <label className="block text-xs font-medium text-stone-500 mb-1.5">1. Select Country</label>
                     <select
                       value={selectedCountryCode}
                       onChange={(e) => handleCountryChange(e.target.value)}
-                      className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white focus:outline-none"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm text-stone-900 focus:outline-none"
                     >
+                      <option value="">Choose a country ({availableCountries.length})...</option>
                       {availableCountries.map(c => (
                         <option key={c.code} value={c.code}>{c.name} ({c.currency})</option>
                       ))}
@@ -504,719 +656,867 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-400 mb-1">City / Research Hub</label>
+                    <label className="block text-xs font-medium text-stone-500 mb-1.5">2. Select City / Research Hub</label>
                     <select
-                      value={selectedCity.id}
+                      disabled={!selectedCountry}
+                      value={selectedCityId}
                       onChange={(e) => handleCityChange(e.target.value)}
-                      className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white focus:outline-none"
+                      className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 disabled:opacity-50 focus:outline-none"
+                    >
+                      <option value="">Select country first...</option>
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {/* Subtle Location / Currency Info Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-xs text-stone-500">
+                <span className="flex items-center gap-1.5">
+                  <LocateFixed className="w-3.5 h-3.5 text-stone-400" />
+                  {detectedLabel
+                    ? `Detected: ${detectedLabel} • Viewing in ${displayCurrency}`
+                    : `Viewing in ${displayCurrency}`}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleDetectGPS}
+                  className="text-stone-700 font-medium underline underline-offset-2 hover:text-stone-950"
+                >
+                  {detectingGPS ? 'Detecting GPS...' : 'Use Browser GPS'}
+                </button>
+              </div>
+            </div>
+
+            {/* Subtle Example Links — Not Pre-Selected, Just 1-Click Starters */}
+            <div className="text-center space-y-2.5">
+              <p className="text-xs text-stone-400">Or inspect a benchmark destination:</p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {[
+                  { id: 'kaust', label: 'KAUST (Saudi, 0% Tax)' },
+                  { id: 'cern', label: 'CERN (Geneva, 0% Tax)' },
+                  { id: 'tu-darmstadt', label: 'TU Darmstadt (TU9)' },
+                  { id: 'ccu-tw', label: 'CCU Chiayi (Taiwan)' },
+                  { id: 'umn', label: 'Univ. of Minnesota' },
+                  { id: 'isi-kolkata', label: 'ISI Kolkata (NIRF)' },
+                  { id: 'mit', label: 'MIT (Cambridge)' }
+                ].map(item => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      const u = UNIVERSITIES.find(x => x.id === item.id);
+                      if (u) handleSelectUniversity(u);
+                    }}
+                    className="text-xs px-3 py-1.5 rounded-full bg-white border border-stone-200 hover:border-stone-900 text-stone-700 transition shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </main>
+      ) : (
+        /* ================= ACTIVE CALCULATOR WORKSPACE ================= */
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT SIDEBAR: Calm, Structured Controls (4 cols) */}
+          <aside className="lg:col-span-4 space-y-4">
+            {/* Destination Card */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                  Destination
+                </span>
+                <button
+                  onClick={handleResetSelection}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-stone-900 transition"
+                >
+                  <RotateCcw className="w-3 h-3" /> Change / Clear
+                </button>
+              </div>
+
+              {/* Compact Mode Switcher */}
+              <div className="grid grid-cols-2 gap-1 p-1 bg-stone-100 rounded-lg">
+                <button
+                  onClick={() => setSearchMode('university')}
+                  className={`py-1.5 text-xs font-semibold rounded-md transition ${
+                    searchMode === 'university' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                  }`}
+                >
+                  University Search
+                </button>
+                <button
+                  onClick={() => setSearchMode('location')}
+                  className={`py-1.5 text-xs font-semibold rounded-md transition ${
+                    searchMode === 'location' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                  }`}
+                >
+                  Country → City
+                </button>
+              </div>
+
+              {searchMode === 'university' ? (
+                <div className="relative" ref={uniDropdownRef}>
+                  <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-3" />
+                  <input
+                    type="text"
+                    value={uniQuery}
+                    onFocus={() => setShowUniDropdown(true)}
+                    onChange={(e) => {
+                      setUniQuery(e.target.value);
+                      setShowUniDropdown(true);
+                    }}
+                    placeholder="Switch university or lab..."
+                    className="w-full pl-9 pr-8 py-2 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-xs font-medium text-stone-900 focus:outline-none"
+                  />
+                  {uniQuery && (
+                    <button
+                      onClick={() => { setUniQuery(''); setShowUniDropdown(true); }}
+                      className="absolute right-2.5 top-2.5 text-stone-400 hover:text-stone-700"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+
+                  {showUniDropdown && (
+                    <div className="absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto bg-white border border-stone-200 rounded-xl shadow-xl divide-y divide-stone-100">
+                      {filteredUniversities.slice(0, 50).map(u => {
+                        const c = COUNTRIES.find(ct => ct.code === u.countryCode);
+                        const ctObj = c?.cities.find(x => x.id === u.cityId);
+                        return (
+                          <button
+                            key={u.id}
+                            onClick={() => handleSelectUniversity(u)}
+                            className="w-full text-left px-3.5 py-2.5 hover:bg-stone-50 transition"
+                          >
+                            <div className="text-xs font-semibold text-stone-900">{u.name}</div>
+                            <div className="text-[11px] text-stone-500">{ctObj?.name}, {c?.name} • {u.nationalBadge}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  <div>
+                    <label className="block text-[11px] text-stone-500 mb-1">Country</label>
+                    <select
+                      value={selectedCountryCode}
+                      onChange={(e) => handleCountryChange(e.target.value)}
+                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-none focus:border-stone-900"
+                    >
+                      {COUNTRIES.map(c => (
+                        <option key={c.code} value={c.code}>{c.name} ({c.currency})</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-stone-500 mb-1">City ({selectedCountry.cities.length} hubs)</label>
+                    <select
+                      value={selectedCityId}
+                      onChange={(e) => handleCityChange(e.target.value)}
+                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-none focus:border-stone-900"
                     >
                       {selectedCountry.cities.map(city => (
                         <option key={city.id} value={city.id}>{city.name}</option>
                       ))}
                     </select>
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
-                    University / Lab in {selectedCity.name}
-                  </label>
-                  <select
-                    value={selectedUniId}
-                    onChange={(e) => {
-                      const u = UNIVERSITIES.find(item => item.id === e.target.value);
-                      if (u) handleSelectUniversity(u);
-                      else {
-                        setSelectedUniId('');
-                        setUniQuery('');
-                      }
-                    }}
-                    className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white focus:outline-none"
-                  >
-                    <option value="">Other / Custom University in {selectedCity.name}</option>
-                    {universitiesInCity.map(u => (
-                      <option key={u.id} value={u.id}>
-                        {u.name} {u.qsRank > 0 && u.qsRank <= 1000 ? `(QS #${u.qsRank})` : ''}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {!selectedUniId && (
                   <div>
-                    <label className="block text-xs font-medium text-slate-400 mb-1">
-                      Optional: Enter Your University / Lab Name
+                    <label className="block text-[11px] text-stone-500 mb-1">
+                      University in {selectedCity.name} ({universitiesInCity.length} mapped)
                     </label>
+                    <select
+                      value={selectedUniId}
+                      onChange={(e) => {
+                        const u = UNIVERSITIES.find(x => x.id === e.target.value);
+                        if (u) handleSelectUniversity(u);
+                        else setSelectedUniId('');
+                      }}
+                      className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-900 focus:outline-none focus:border-stone-900"
+                    >
+                      <option value="">General City / Custom Institute ({selectedCity.name})</option>
+                      {universitiesInCity.map(u => (
+                        <option key={u.id} value={u.id}>{u.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  {!selectedUniId && (
                     <input
                       type="text"
                       value={customInstituteName}
                       onChange={(e) => setCustomInstituteName(e.target.value)}
-                      placeholder={`e.g. Custom Lab in ${selectedCity.name}`}
-                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500"
+                      placeholder="Optional custom university or lab name..."
+                      className="w-full px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs text-stone-900"
+                    />
+                  )}
+                  {/* Also show quick list of all major universities in this country */}
+                  <div className="pt-1">
+                    <label className="block text-[11px] text-stone-400 mb-1">
+                      All {universitiesInCountry.length} premier hubs in {selectedCountry.name}
+                    </label>
+                    <select
+                      value={selectedUniId}
+                      onChange={(e) => {
+                        const u = UNIVERSITIES.find(x => x.id === e.target.value);
+                        if (u) handleSelectUniversity(u);
+                      }}
+                      className="w-full px-3 py-1.5 bg-white border border-stone-200 rounded-lg text-xs text-stone-700"
+                    >
+                      <option value="">Jump directly to any {selectedCountry.name} university...</option>
+                      {universitiesInCountry.map(u => (
+                        <option key={u.id} value={u.id}>{u.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Stipend & Stay Inputs Card */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 block">
+                Offer &amp; Citizenship
+              </span>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-xs font-medium text-stone-600">Monthly Gross Stipend</label>
+                  {selectedUniversity && (
+                    <button
+                      onClick={() => {
+                        setStipendAmount(selectedUniversity.defaultStipendMonthly);
+                        setInputCurrency(selectedUniversity.defaultCurrency);
+                        setHousingProvided(Boolean(selectedUniversity.housingIncludedDefault));
+                        setUtilitiesIncluded(Boolean(selectedUniversity.housingIncludedDefault));
+                      }}
+                      className="text-[11px] text-stone-500 hover:text-stone-900 underline underline-offset-2"
+                    >
+                      Auto-fill typical
+                    </button>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <select
+                    value={inputCurrency}
+                    onChange={(e) => setInputCurrency(e.target.value)}
+                    className="w-24 px-2.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-mono font-semibold text-stone-900 focus:outline-none"
+                  >
+                    {CURRENCY_DATA.currencies.map(c => (
+                      <option key={c.code} value={c.code}>{c.code}</option>
+                    ))}
+                  </select>
+                  <input
+                    type="number"
+                    min="0"
+                    step="50"
+                    value={stipendAmount}
+                    onChange={(e) => setStipendAmount(e.target.value)}
+                    className="flex-1 px-3 py-2 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl text-sm font-mono font-semibold text-stone-900 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-stone-600 mb-1">Stipend Tax Classification</label>
+                <select
+                  value={stipendType}
+                  onChange={(e) => setStipendType(e.target.value)}
+                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none"
+                >
+                  <option value="auto">
+                    Auto-Detect ({selectedUniversity?.stipendType === 'international_org' ? 'International Org (CERN)' : selectedUniversity?.stipendType === 'employment' ? 'Salaried Research Contract' : 'Academic Scholarship'})
+                  </option>
+                  <option value="scholarship">Academic Scholarship / Fellowship / Grant</option>
+                  <option value="employment">Salaried Employment / Paid Research Assistant</option>
+                  <option value="international_org">International Organization Treaty (CERN / UN)</option>
+                </select>
+              </div>
+
+              {/* Accommodation Toggle */}
+              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 space-y-2.5">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={housingProvided}
+                    onChange={(e) => {
+                      setHousingProvided(e.target.checked);
+                      if (e.target.checked) setUtilitiesIncluded(true);
+                    }}
+                    className="mt-0.5 w-4 h-4 rounded accent-stone-900"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-stone-900 block">
+                      Accommodation Provided by Institute
+                    </span>
+                    <span className="text-[11px] text-stone-500">
+                      {housingProvided
+                        ? 'Zero rent & utilities deducted from stipend.'
+                        : `Deducting ${selectedCity.name} student rent.`}
+                    </span>
+                  </div>
+                </label>
+
+                {!housingProvided && (
+                  <div className="pt-2 border-t border-stone-200/80 grid grid-cols-2 gap-2">
+                    <select
+                      value={housingType}
+                      onChange={(e) => { setHousingType(e.target.value); setCustomRentUSD(''); }}
+                      className="px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-[11px] text-stone-800"
+                    >
+                      <option value="shared">Shared (~${selectedCity.rentSharedUSD})</option>
+                      <option value="studio">Studio (~${selectedCity.rentStudioUSD})</option>
+                    </select>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder={`Rent USD ($${result.breakdown.defaultRentUSD})`}
+                      value={customRentUSD}
+                      onChange={(e) => setCustomRentUSD(e.target.value)}
+                      className="px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-[11px] font-mono text-stone-900"
                     />
                   </div>
                 )}
               </div>
-            )}
-          </div>
 
-          {/* Step 2: Stipend, Citizenship & Duration */}
-          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-cyan-400" />
-              2. Stipend, Citizenship &amp; Stay
-            </h2>
-
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-medium text-slate-400">Monthly Gross Stipend</label>
-                {selectedUniversity && (
-                  <button
-                    onClick={() => {
-                      setStipendAmount(selectedUniversity.defaultStipendMonthly);
-                      setInputCurrency(selectedUniversity.defaultCurrency);
-                      setHousingProvided(Boolean(selectedUniversity.housingIncludedDefault));
-                      setUtilitiesIncluded(Boolean(selectedUniversity.housingIncludedDefault));
-                    }}
-                    className="text-[11px] text-indigo-400 hover:text-indigo-300 underline"
-                  >
-                    Auto-fill typical {selectedUniversity.shortName} stipend
-                  </button>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <select
-                  value={inputCurrency}
-                  onChange={(e) => setInputCurrency(e.target.value)}
-                  className="w-28 px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-mono font-semibold text-cyan-300 focus:outline-none"
-                >
-                  {currencyOptions.map(curr => (
-                    <option key={curr} value={curr}>{curr}</option>
-                  ))}
-                </select>
-                <input
-                  type="number"
-                  min="0"
-                  step="50"
-                  value={stipendAmount}
-                  onChange={(e) => setStipendAmount(e.target.value)}
-                  className="flex-1 px-3.5 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-base font-mono font-semibold text-white focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1">
-                Legal Stipend Classification (Determines Tax Law)
-              </label>
-              <select
-                value={stipendType}
-                onChange={(e) => setStipendType(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none"
-              >
-                <option value="auto">
-                  Auto-Detect ({selectedUniversity?.stipendType === 'international_org' ? 'International Org (CERN)' : selectedUniversity?.stipendType === 'employment' ? 'Salaried Research Contract' : 'Academic Scholarship / Fellowship'})
-                </option>
-                <option value="scholarship">Academic Scholarship / Fellowship / Grant</option>
-                <option value="employment">Salaried Employment / Paid Research Assistant</option>
-                <option value="international_org">International Organization Treaty (CERN / UN)</option>
-              </select>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  Your Passport / Citizenship
-                </label>
-                <select
-                  value={citizenshipCode}
-                  onChange={(e) => setCitizenshipCode(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none"
-                >
-                  {VISA_DATA.citizenships.map(cit => (
-                    <option key={cit.code} value={cit.code}>
-                      {cit.flag} {cit.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  Stay Duration: <span className="text-cyan-300 font-mono font-bold">{durationMonths} {durationMonths === 1 ? 'Month' : 'Months'}</span>
-                </label>
-                <div className="flex items-center gap-2 pt-1">
-                  <input
-                    type="range"
-                    min="1"
-                    max="24"
-                    value={durationMonths}
-                    onChange={(e) => setDurationMonths(Number(e.target.value))}
-                    className="w-full accent-indigo-500 cursor-pointer"
-                  />
-                  <input
-                    type="number"
-                    min="1"
-                    max="36"
-                    value={durationMonths}
-                    onChange={(e) => setDurationMonths(Math.max(1, Number(e.target.value)))}
-                    className="w-16 px-2 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-mono text-center text-white"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Step 3: Granular Living Costs (Housing, Utilities, Fooding, Telecom, Transit) */}
-          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-              <Home className="w-4 h-4 text-amber-400" />
-              3. Accommodation, Utilities, Food &amp; SIM
-            </h2>
-
-            {/* Accommodation + Utilities */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <label className="flex items-start gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={housingProvided}
-                  onChange={(e) => {
-                    setHousingProvided(e.target.checked);
-                    if (e.target.checked) setUtilitiesIncluded(true);
-                  }}
-                  className="mt-0.5 w-4 h-4 rounded border-slate-600 text-indigo-600 bg-slate-900"
-                />
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-sm font-medium text-white block">
-                    Accommodation Provided by University / Institute
-                  </span>
-                  <span className="text-xs text-slate-400">
-                    {housingProvided
-                      ? 'Checked: $0 rent & $0 utilities deducted from stipend.'
-                      : `Unchecked: Deducting ${selectedCity.name} student market rent.`}
-                  </span>
+                  <label className="block text-xs font-medium text-stone-600 mb-1">Citizenship</label>
+                  <select
+                    value={citizenshipCode}
+                    onChange={(e) => setCitizenshipCode(e.target.value)}
+                    className="w-full px-2.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-900 focus:outline-none"
+                  >
+                    {VISA_DATA.citizenships.map(cit => (
+                      <option key={cit.code} value={cit.code}>{cit.flag} {cit.name}</option>
+                    ))}
+                  </select>
                 </div>
-              </label>
 
-              {!housingProvided && (
-                <div className="pt-2 border-t border-slate-800 space-y-2.5">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Housing Type</label>
-                      <select
-                        value={housingType}
-                        onChange={(e) => {
-                          setHousingType(e.target.value);
-                          setCustomRentUSD('');
-                        }}
-                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white"
-                      >
-                        <option value="shared">Shared / Dorm (~${selectedCity.rentSharedUSD}/mo)</option>
-                        <option value="studio">Private Studio (~${selectedCity.rentStudioUSD}/mo)</option>
-                      </select>
+                <div>
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
+                    Duration: <span className="font-mono font-bold text-stone-900">{durationMonths} mo</span>
+                  </label>
+                  <div className="flex items-center gap-2 pt-1.5">
+                    <input
+                      type="range"
+                      min="1"
+                      max="24"
+                      value={durationMonths}
+                      onChange={(e) => setDurationMonths(Number(e.target.value))}
+                      className="w-full accent-stone-900 cursor-pointer"
+                    />
+                    <input
+                      type="number"
+                      min="1"
+                      max="36"
+                      value={durationMonths}
+                      onChange={(e) => setDurationMonths(Math.max(1, Number(e.target.value)))}
+                      className="w-12 px-1.5 py-1 bg-stone-50 border border-stone-200 rounded-md text-xs font-mono text-center"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* RIGHT WORKSPACE: Calm Editorial Headline + 3 Organized Tabs (8 cols) */}
+          <section className="lg:col-span-8 space-y-5">
+            {/* Title & Unmistakable Pin Action Header */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-medium text-stone-500">
+                      {selectedCity.name}, {selectedCountry.name}
+                    </span>
+                    {selectedUniversity?.nationalBadge && (
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
+                        {selectedUniversity.nationalBadge}
+                      </span>
+                    )}
+                    {selectedUniversity?.qsRank > 0 && selectedUniversity.qsRank <= 1000 && (
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+                        QS #{selectedUniversity.qsRank}
+                      </span>
+                    )}
+                  </div>
+                  <h1 className="text-xl sm:text-2xl font-serif-display text-stone-900 tracking-tight">
+                    {activeTitle}
+                  </h1>
+                  {selectedUniversity?.programNote && (
+                    <p className="text-xs text-stone-500">{selectedUniversity.programNote}</p>
+                  )}
+                </div>
+
+                {/* Working Pin to Compare Button */}
+                <button
+                  type="button"
+                  onClick={handleTogglePin}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition shrink-0 ${
+                    isAlreadyPinned
+                      ? 'bg-emerald-700 text-white border-emerald-700 hover:bg-emerald-800'
+                      : 'bg-stone-900 text-white border-stone-900 hover:bg-stone-800'
+                  }`}
+                >
+                  {isAlreadyPinned ? (
+                    <><Check className="w-3.5 h-3.5" /> Pinned to Compare</>
+                  ) : (
+                    <><Plus className="w-3.5 h-3.5" /> Pin to Compare</>
+                  )}
+                </button>
+              </div>
+
+              {/* 4 Clean Headline Metrics */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-stone-100">
+                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                  <div className="text-[11px] text-stone-500">After-Tax / Month</div>
+                  <div className="text-lg font-bold font-mono text-stone-900 mt-1">
+                    {formatMoney(result.netAfterTaxMonthlyUSD)}
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">
+                    Tax: <span className="text-rose-700 font-mono">{result.effectiveTaxRate.toFixed(1)}%</span>
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                  <div className="text-[11px] text-stone-500">Monthly Surplus</div>
+                  <div className={`text-lg font-bold font-mono mt-1 ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                    {formatMoney(result.monthlyNetSavingsUSD)}
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">
+                    Costs: {formatMoney(result.breakdown.totalMonthlyLivingExpensesUSD)}
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                  <div className="text-[11px] text-stone-500">{durationMonths}-Mo Net Total</div>
+                  <div className={`text-lg font-bold font-mono mt-1 ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-stone-900' : 'text-rose-700'}`}>
+                    {formatMoney(result.totals.totalNetAfterEverythingUSD)}
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">
+                    Incl. {formatMoney(result.visaInfo.totalFeeUSD)} visa
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                  <div className="text-[11px] text-stone-500">PPP Affordability</div>
+                  <div className={`text-lg font-bold font-mono mt-1 ${
+                    result.ppp.stipendAdequacyRatio >= 1.25
+                      ? 'text-emerald-700'
+                      : result.ppp.stipendAdequacyRatio >= 0.95
+                        ? 'text-amber-700'
+                        : 'text-rose-700'
+                  }`}>
+                    {result.ppp.stipendAdequacyRatio.toFixed(2)}×
+                  </div>
+                  <div className="text-[11px] text-stone-500 mt-0.5">
+                    {result.ppp.stipendAdequacyRatio >= 1.25 ? 'Comfortable' : result.ppp.stipendAdequacyRatio >= 0.95 ? 'Tight / Break-even' : 'Underfunded'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Segmented Tabs */}
+            <div className="flex items-center gap-1.5 border-b border-stone-200 pb-0.5 overflow-x-auto">
+              {[
+                { id: 'ledger', label: 'Cashflow, Tax & PPP' },
+                { id: 'living', label: 'Living Costs, SIM & Campus Transit' },
+                { id: 'visa', label: `Visa & Passport (${formatMoney(result.visaInfo.totalFeeUSD)})` }
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition whitespace-nowrap -mb-[3px] ${
+                    activeTab === tab.id
+                      ? 'border-stone-900 text-stone-900'
+                      : 'border-transparent text-stone-500 hover:text-stone-800'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* TAB 1: CASHFLOW, TAX & PPP */}
+            {activeTab === 'ledger' && (
+              <div className="space-y-4">
+                {/* Itemized Ledger Table */}
+                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-stone-900">Itemized Monthly &amp; Stay Ledger</h2>
+                    <span className="text-xs font-mono text-stone-500">
+                      Local gross: {selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-stone-200 text-stone-400">
+                          <th className="py-2 font-medium">Component</th>
+                          <th className="py-2 font-medium text-right">Monthly ({displayCurrency})</th>
+                          <th className="py-2 font-medium text-right">{durationMonths}-Mo Total ({displayCurrency})</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-stone-100 font-mono">
+                        <tr>
+                          <td className="py-2.5 font-sans font-medium text-stone-900">Gross Stipend</td>
+                          <td className="py-2.5 text-right text-stone-900">{formatMoney(result.grossMonthlyUSD)}</td>
+                          <td className="py-2.5 text-right text-stone-900">{formatMoney(result.totals.totalGrossUSD)}</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">Income / Withholding Tax ({result.effectiveTaxRate.toFixed(1)}%)</td>
+                          <td className="py-2.5 text-right text-rose-700">
+                            {result.monthlyTaxUSD === 0 ? '0' : `-${formatMoney(result.monthlyTaxUSD)}`}
+                          </td>
+                          <td className="py-2.5 text-right text-rose-700">
+                            {result.totals.totalTaxUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTaxUSD)}`}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">
+                            Accommodation ({housingProvided ? 'Institute Provided' : housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'})
+                          </td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {housingProvided ? '0' : `-${formatMoney(result.breakdown.rentUSD)}`}
+                          </td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {housingProvided ? '0' : `-${formatMoney(result.totals.totalRentUSD)}`}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">Utilities (Electricity, Water, Heat, Wi-Fi)</td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.breakdown.utilitiesUSD === 0 ? '0' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}
+                          </td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.totals.totalUtilitiesUSD === 0 ? '0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">Fooding ({foodStyle === 'frugal' ? 'Self-Cook' : foodStyle === 'dining' ? 'Dining Out' : 'Canteen + Cook'})</td>
+                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.breakdown.foodUSD)}</td>
+                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.totals.totalFoodUSD)}</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">Mobile SIM ({selectedCountry.telecom?.operator})</td>
+                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.breakdown.telecomUSD)}</td>
+                          <td className="py-2.5 text-right text-stone-700">-{formatMoney(result.totals.totalTelecomUSD)}</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">External Public Transport</td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.breakdown.transitUSD === 0 ? '0' : `-${formatMoney(result.breakdown.transitUSD)}`}
+                          </td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.totals.totalTransitUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTransitUSD)}`}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">Local Health Insurance</td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.breakdown.healthUSD === 0 ? '0' : `-${formatMoney(result.breakdown.healthUSD)}`}
+                          </td>
+                          <td className="py-2.5 text-right text-stone-700">
+                            {result.totals.totalHealthUSD === 0 ? '0' : `-${formatMoney(result.totals.totalHealthUSD)}`}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 font-sans text-stone-600">One-Time Visa &amp; Permit Fees</td>
+                          <td className="py-2.5 text-right text-stone-400">—</td>
+                          <td className="py-2.5 text-right text-rose-700">
+                            {result.visaInfo.totalFeeUSD === 0 ? '0' : `-${formatMoney(result.visaInfo.totalFeeUSD)}`}
+                          </td>
+                        </tr>
+                        <tr className="bg-stone-50 font-bold">
+                          <td className="py-3 px-2 font-sans text-stone-900 rounded-l-lg">Net Surplus / Deficit</td>
+                          <td className={`py-3 text-right ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                            {formatMoney(result.monthlyNetSavingsUSD)}/mo
+                          </td>
+                          <td className={`py-3 px-2 text-right rounded-r-lg ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                            {formatMoney(result.totals.totalNetAfterEverythingUSD)}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Tax Law & PPP Two-Column Explainer */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-emerald-700" /> Statutory Tax Rule
+                      </h3>
+                      <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                        result.monthlyTaxUSD === 0
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      }`}>
+                        {result.effectiveTaxRate === 0 ? '0% Tax' : `${result.effectiveTaxRate.toFixed(1)}% Eff.`}
+                      </span>
                     </div>
+                    <div className="text-xs font-semibold text-stone-900">{result.taxStatusBadge}</div>
+                    <p className="text-xs text-stone-600 leading-relaxed">{result.taxExplanation}</p>
+                    {result.treatyNote && (
+                      <p className="text-xs text-stone-700 bg-stone-50 border border-stone-200 rounded-lg p-2.5">
+                        <strong>Tax Treaty ({activeCitizen.name} → {selectedCountry.name}):</strong> {result.treatyNote}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+                      <Gauge className="w-4 h-4 text-stone-700" /> Purchasing Power Parity (PPP)
+                    </h3>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex items-center justify-between py-1.5 border-b border-stone-100">
+                        <span className="text-stone-500">Price Level vs {activeCitizen.name}</span>
+                        <span className="font-mono font-bold text-stone-900">
+                          {result.ppp.costMultiplierVsHome.toFixed(2)}× ({result.ppp.destPpp} vs {result.ppp.homePpp})
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between py-1.5 border-b border-stone-100">
+                        <span className="text-stone-500">Local Purchasing Power (US=100)</span>
+                        <span className="font-mono font-bold text-stone-900">
+                          ${Math.round(result.ppp.stipendInPppIntlUSD).toLocaleString()} PPP-$
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between py-1.5">
+                        <span className="text-stone-500">Monthly Savings in {activeCitizen.currency}</span>
+                        <span className={`font-mono font-bold ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                          {formatMoney(result.monthlyNetSavingsUSD, activeCitizen.currency)}/mo
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: LIVING COSTS, TELECOM & INSTITUTE TRANSIT */}
+            {activeTab === 'living' && (
+              <div className="space-y-4">
+                {/* Institute Internal vs External Transit Card */}
+                <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+                      <Bus className="w-4 h-4 text-stone-700" />
+                      Campus Mobility &amp; External Public Transport
+                    </h2>
+                    <div className="inline-flex p-0.5 bg-stone-100 rounded-lg border border-stone-200/70">
+                      {[
+                        { id: 'student_pass', label: `Student ($${result.breakdown.studentTransitUSD})` },
+                        { id: 'standard', label: `Standard ($${result.breakdown.standardTransitUSD})` },
+                        { id: 'campus_only', label: 'Campus/Bike ($0)' }
+                      ].map(opt => (
+                        <button
+                          key={opt.id}
+                          onClick={() => setTransitMode(opt.id)}
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
+                            transitMode === opt.id ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
+                      <div className="font-semibold text-stone-900">Internal University Shuttle / Campus</div>
+                      <p className="text-stone-600 leading-relaxed">
+                        {selectedUniversity?.transit?.internalShuttle || `City-level model for ${selectedCity.name}. Verify internal campus shuttle schedules with your host department.`}
+                      </p>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
+                      <div className="font-semibold text-stone-900">External City &amp; Regional Transit</div>
+                      <p className="text-stone-600 leading-relaxed">
+                        {selectedUniversity?.transit?.externalTransit || `Standard public transit pass in ${selectedCity.name} averages ~$${selectedCity.transitUSD}/mo.`}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Granular Living Controls: Fooding, Utilities, Telecom SIM, Health */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Fooding & Utilities */}
+                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">Custom Rent (USD/mo)</label>
+                      <label className="text-xs font-bold text-stone-900 flex items-center gap-1.5 mb-2">
+                        <Utensils className="w-3.5 h-3.5 text-stone-600" />
+                        Fooding Style (Base: ${selectedCity.foodUSD}/mo)
+                      </label>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {[
+                          { id: 'frugal', label: 'Self-Cook', sub: '0.8×' },
+                          { id: 'balanced', label: 'Canteen + Cook', sub: '1.0×' },
+                          { id: 'dining', label: 'Dining Out', sub: '1.45×' }
+                        ].map(opt => (
+                          <button
+                            key={opt.id}
+                            onClick={() => setFoodStyle(opt.id)}
+                            className={`py-2 px-2 rounded-xl border text-center transition ${
+                              foodStyle === opt.id
+                                ? 'bg-stone-900 text-white border-stone-900'
+                                : 'bg-[#F8F7F4] border-stone-200 text-stone-600 hover:border-stone-400'
+                            }`}
+                          >
+                            <div className="text-xs font-semibold">{opt.label}</div>
+                            <div className="text-[10px] opacity-75">{opt.sub}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-stone-100 space-y-2.5 text-xs">
+                      <label className="flex items-center justify-between cursor-pointer">
+                        <span className="text-stone-700">
+                          Utilities included in rent (~${selectedCity.utilitiesUSD}/mo)
+                        </span>
+                        <input
+                          type="checkbox"
+                          disabled={housingProvided}
+                          checked={housingProvided || utilitiesIncluded}
+                          onChange={(e) => setUtilitiesIncluded(e.target.checked)}
+                          className="w-4 h-4 accent-stone-900"
+                        />
+                      </label>
+
+                      <label className="flex items-center justify-between cursor-pointer">
+                        <span className="text-stone-700 flex items-center gap-1.5">
+                          <HeartPulse className="w-3.5 h-3.5 text-stone-500" />
+                          Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={includeHealthInsurance}
+                          onChange={(e) => setIncludeHealthInsurance(e.target.checked)}
+                          className="w-4 h-4 accent-stone-900"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Country Default Best-Value Telecom Operator */}
+                  <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
+                        <Wifi className="w-3.5 h-3.5 text-stone-600" />
+                        Best-Value SIM ({selectedCountry.name})
+                      </h3>
+                      <span className="text-xs font-mono font-bold text-stone-900">
+                        {selectedCountry.symbol}{selectedCountry.telecom?.localMonthly}/mo
+                      </span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#F8F7F4] border border-stone-200/70 space-y-1">
+                      <div className="text-xs font-semibold text-stone-900">{selectedCountry.telecom?.operator}</div>
+                      <div className="text-[11px] text-stone-600">{selectedCountry.telecom?.plan}</div>
+                      <div className="text-[11px] text-stone-500">Alternative: {selectedCountry.telecom?.alt}</div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-xs pt-1">
+                      <span className="text-stone-500">Override monthly SIM (USD):</span>
                       <input
                         type="number"
                         min="0"
-                        placeholder={`Auto: $${result.breakdown.defaultRentUSD}`}
-                        value={customRentUSD}
-                        onChange={(e) => setCustomRentUSD(e.target.value)}
-                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white placeholder-slate-500"
+                        placeholder={`$${selectedCountry.telecom?.usdMonthly}`}
+                        value={customTelecomUSD}
+                        onChange={(e) => setCustomTelecomUSD(e.target.value)}
+                        className="w-24 px-2.5 py-1 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-stone-900"
                       />
                     </div>
                   </div>
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={utilitiesIncluded}
-                      onChange={(e) => setUtilitiesIncluded(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-slate-600 text-indigo-600 bg-slate-900"
-                    />
-                    <span>Utilities (Elec, Water, Heating, Wi-Fi ~${selectedCity.utilitiesUSD}/mo) included in rent</span>
-                  </label>
-                </div>
-              )}
-            </div>
-
-            {/* Fooding Lifestyle Selector */}
-            <div>
-              <label className="text-xs font-medium text-slate-400 mb-1.5 flex items-center gap-1.5">
-                <Utensils className="w-3.5 h-3.5 text-emerald-400" />
-                Fooding Style (Base {selectedCity.name}: ${selectedCity.foodUSD}/mo)
-              </label>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'frugal', label: 'Self-Cook', sub: '0.8×' },
-                  { id: 'balanced', label: 'Canteen + Cook', sub: '1.0×' },
-                  { id: 'dining', label: 'Dining Out', sub: '1.45×' }
-                ].map(opt => (
-                  <button
-                    key={opt.id}
-                    onClick={() => setFoodStyle(opt.id)}
-                    className={`py-2 px-2 rounded-xl border text-center transition ${
-                      foodStyle === opt.id
-                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <div className="text-xs font-semibold">{opt.label}</div>
-                    <div className="text-[10px] opacity-75">{opt.sub}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Country-Specific Budget Telecom Operator */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
-                  <Wifi className="w-3.5 h-3.5" />
-                  Best-Value Mobile SIM ({selectedCountry.name})
-                </div>
-                <span className="text-xs font-mono text-white">
-                  {selectedCountry.symbol}{selectedCountry.telecom?.localMonthly}/mo (~${selectedCountry.telecom?.usdMonthly})
-                </span>
-              </div>
-              <div className="text-xs text-slate-200 font-medium">{selectedCountry.telecom?.operator}</div>
-              <div className="text-[11px] text-slate-400">
-                Plan: {selectedCountry.telecom?.plan} • Alt: {selectedCountry.telecom?.alt}
-              </div>
-              <div className="flex items-center gap-2 pt-1">
-                <span className="text-[11px] text-slate-400">Custom SIM budget (USD/mo):</span>
-                <input
-                  type="number"
-                  min="0"
-                  placeholder={`Auto: $${selectedCountry.telecom?.usdMonthly}`}
-                  value={customTelecomUSD}
-                  onChange={(e) => setCustomTelecomUSD(e.target.value)}
-                  className="w-24 px-2 py-1 bg-slate-900 border border-slate-700 rounded-md text-xs font-mono text-white placeholder-slate-500"
-                />
-              </div>
-            </div>
-
-            {/* Public Transport Mode (Institute-Aware) */}
-            <div>
-              <label className="text-xs font-medium text-slate-400 mb-1.5 flex items-center gap-1.5">
-                <TrainFront className="w-3.5 h-3.5 text-indigo-400" />
-                External Public Transport Mode
-              </label>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'student_pass', label: 'Student Pass', cost: `$${result.breakdown.studentTransitUSD}/mo` },
-                  { id: 'standard', label: 'Standard Pass', cost: `$${result.breakdown.standardTransitUSD}/mo` },
-                  { id: 'campus_only', label: 'Campus / Bike', cost: '$0/mo' }
-                ].map(opt => (
-                  <button
-                    key={opt.id}
-                    onClick={() => setTransitMode(opt.id)}
-                    className={`py-2 px-2 rounded-xl border text-center transition ${
-                      transitMode === opt.id
-                        ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-200'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <div className="text-xs font-semibold">{opt.label}</div>
-                    <div className="text-[10px] font-mono opacity-80">{opt.cost}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Health Insurance Toggle */}
-            <label className="flex items-center justify-between pt-1 cursor-pointer select-none">
-              <span className="text-xs text-slate-400 flex items-center gap-1.5">
-                <HeartPulse className="w-3.5 h-3.5 text-rose-400" />
-                Mandatory Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
-              </span>
-              <input
-                type="checkbox"
-                checked={includeHealthInsurance}
-                onChange={(e) => setIncludeHealthInsurance(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-600 text-indigo-600 bg-slate-900"
-              />
-            </label>
-          </div>
-        </section>
-
-        {/* RIGHT PANEL: Financial, PPP, Transit & Visa Analytics (7 cols) */}
-        <section className="lg:col-span-7 space-y-5">
-          {/* Top 3 KPI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-              <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>Monthly After-Tax</span>
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              </div>
-              <div className="mt-2 text-2xl font-bold font-mono text-white">
-                {formatMoney(result.netAfterTaxMonthlyUSD)}
-                <span className="text-xs font-normal text-slate-400">/mo</span>
-              </div>
-              <div className="mt-1 text-xs text-slate-400">
-                Tax: <span className="text-rose-400 font-mono">-{formatMoney(result.monthlyTaxUSD)}</span> ({result.effectiveTaxRate.toFixed(1)}%)
-              </div>
-            </div>
-
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-              <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>Monthly Net Savings</span>
-                <DollarSign className="w-4 h-4 text-cyan-400" />
-              </div>
-              <div className={`mt-2 text-2xl font-bold font-mono ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {formatMoney(result.monthlyNetSavingsUSD)}
-                <span className="text-xs font-normal text-slate-400">/mo</span>
-              </div>
-              <div className="mt-1 text-xs text-slate-400">
-                All expenses: <span className="font-mono text-amber-300">-{formatMoney(result.breakdown.totalMonthlyLivingExpensesUSD)}</span>/mo
-              </div>
-            </div>
-
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-              <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>{durationMonths}-Mo Net Take-Home</span>
-                <Award className="w-4 h-4 text-amber-400" />
-              </div>
-              <div className={`mt-2 text-2xl font-bold font-mono ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-cyan-300' : 'text-rose-400'}`}>
-                {formatMoney(result.totals.totalNetAfterEverythingUSD)}
-              </div>
-              <div className="mt-1 text-xs text-slate-400">
-                After {durationMonths}m living &amp; {formatMoney(result.visaInfo.totalFeeUSD)} visa
-              </div>
-            </div>
-          </div>
-
-          {/* PPP (Purchasing Power Parity) Intelligence Bar */}
-          <div className="bg-gradient-to-r from-indigo-950/70 via-slate-900 to-cyan-950/60 border border-indigo-500/30 rounded-2xl p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
-                <Gauge className="w-4 h-4 text-cyan-400" />
-                Purchasing Power Parity (PPP) Reality Check
-              </div>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                result.ppp.stipendAdequacyRatio >= 1.25
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                  : result.ppp.stipendAdequacyRatio >= 0.95
-                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                    : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-              }`}>
-                {result.ppp.stipendAdequacyRatio >= 1.25
-                  ? `Comfortable (${result.ppp.stipendAdequacyRatio.toFixed(2)}× costs)`
-                  : result.ppp.stipendAdequacyRatio >= 0.95
-                    ? `Break-Even / Tight (${result.ppp.stipendAdequacyRatio.toFixed(2)}× costs)`
-                    : `Underfunded — Out-of-Pocket Needed (${result.ppp.stipendAdequacyRatio.toFixed(2)}×)`}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
-                <div className="text-slate-400">Local Price Level vs {activeCitizen.name}</div>
-                <div className="text-base font-bold font-mono text-white mt-0.5">
-                  {result.ppp.costMultiplierVsHome.toFixed(2)}×
-                </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  {selectedCountry.name} ({result.ppp.destPpp}) vs {activeCitizen.name} ({result.ppp.homePpp})
                 </div>
               </div>
+            )}
 
-              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
-                <div className="text-slate-400">Real Local Purchasing Power</div>
-                <div className="text-base font-bold font-mono text-cyan-300 mt-0.5">
-                  ${Math.round(result.ppp.stipendInPppIntlUSD).toLocaleString()} PPP-$
-                </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  What your gross stipend buys locally (US=100)
-                </div>
-              </div>
-
-              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
-                <div className="text-slate-400">Savings Value Back in {activeCitizen.name}</div>
-                <div className={`text-base font-bold font-mono mt-0.5 ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                  {formatMoney(result.monthlyNetSavingsUSD, activeCitizen.currency)}/mo
-                </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  {result.monthlyNetSavingsUSD >= 0
-                    ? `Feels like ~$${Math.round(result.ppp.savingsHomeEquivalentUSD).toLocaleString()}/mo PPP at home`
-                    : 'Deficit to fund from home savings'}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Complete Itemized Ledger & Tax Law Card */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="text-base font-bold text-white">{activeTitle}</h3>
-                <p className="text-xs text-slate-400">
-                  {selectedUniversity?.programNote || `${selectedCity.name}, ${selectedCountry.name}`} • Local Currency: {selectedCountry.currency}
-                </p>
-              </div>
-              <button
-                onClick={handlePinOffer}
-                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 transition"
-              >
-                <Plus className="w-3.5 h-3.5" /> Pin to Compare
-              </button>
-            </div>
-
-            {/* Tax & Treaty Box */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                  result.monthlyTaxUSD === 0
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                }`}>
-                  {result.taxStatusBadge}
-                </span>
-                <span className="text-xs font-mono text-slate-400">
-                  Gross: {formatMoney(result.grossMonthlyUSD)}/mo ({selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo)
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{result.taxExplanation}</p>
-              {result.treatyNote && (
-                <p className="text-xs text-cyan-300 bg-cyan-950/40 border border-cyan-500/20 rounded-lg p-2">
-                  <strong>Tax Treaty ({activeCitizen.name} → {selectedCountry.name}):</strong> {result.treatyNote}
-                </p>
-              )}
-            </div>
-
-            {/* Granular Line-Item Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="py-2 font-medium">Monthly &amp; Total Cashflow Ledger</th>
-                    <th className="py-2 font-medium text-right">Monthly ({displayCurrency})</th>
-                    <th className="py-2 font-medium text-right">{durationMonths}-Mo Total ({displayCurrency})</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono">
-                  <tr>
-                    <td className="py-2.5 font-sans font-medium text-slate-100">Gross Monthly Stipend</td>
-                    <td className="py-2.5 text-right text-white">{formatMoney(result.grossMonthlyUSD)}</td>
-                    <td className="py-2.5 text-right text-white">{formatMoney(result.totals.totalGrossUSD)}</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">Income / Withholding Tax ({result.effectiveTaxRate.toFixed(1)}%)</td>
-                    <td className="py-2.5 text-right text-rose-400">-{formatMoney(result.monthlyTaxUSD)}</td>
-                    <td className="py-2.5 text-right text-rose-400">-{formatMoney(result.totals.totalTaxUSD)}</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">
-                      Accommodation ({housingProvided ? 'Institute Provided' : `${housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'}`})
-                    </td>
-                    <td className="py-2.5 text-right text-amber-400">
-                      {housingProvided ? '$0' : `-${formatMoney(result.breakdown.rentUSD)}`}
-                    </td>
-                    <td className="py-2.5 text-right text-amber-400">
-                      {housingProvided ? '$0' : `-${formatMoney(result.totals.totalRentUSD)}`}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">
-                      Utilities (Electricity, Water, Heating/AC, Home Wi-Fi)
-                    </td>
-                    <td className="py-2.5 text-right text-amber-300">
-                      {result.breakdown.utilitiesUSD === 0 ? '$0 (Included)' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}
-                    </td>
-                    <td className="py-2.5 text-right text-amber-300">
-                      {result.totals.totalUtilitiesUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">
-                      Fooding ({foodStyle === 'frugal' ? 'Self-Cooking' : foodStyle === 'dining' ? 'Dining Out' : 'Campus Canteen + Cooking'})
-                    </td>
-                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.breakdown.foodUSD)}</td>
-                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.totals.totalFoodUSD)}</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">
-                      Mobile SIM Recharge ({selectedCountry.telecom?.operator})
-                    </td>
-                    <td className="py-2.5 text-right text-cyan-300">-{formatMoney(result.breakdown.telecomUSD)}</td>
-                    <td className="py-2.5 text-right text-cyan-300">-{formatMoney(result.totals.totalTelecomUSD)}</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">
-                      External Public Transport ({transitMode === 'campus_only' ? 'Campus Shuttle / Bike Only' : transitMode === 'student_pass' ? 'Student / Semester Pass' : 'Standard City Pass'})
-                    </td>
-                    <td className="py-2.5 text-right text-indigo-300">
-                      {result.breakdown.transitUSD === 0 ? '$0' : `-${formatMoney(result.breakdown.transitUSD)}`}
-                    </td>
-                    <td className="py-2.5 text-right text-indigo-300">
-                      {result.totals.totalTransitUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalTransitUSD)}`}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">Local Health Insurance</td>
-                    <td className="py-2.5 text-right text-rose-300">
-                      {result.breakdown.healthUSD === 0 ? '$0' : `-${formatMoney(result.breakdown.healthUSD)}`}
-                    </td>
-                    <td className="py-2.5 text-right text-rose-300">
-                      {result.totals.totalHealthUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalHealthUSD)}`}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 font-sans text-slate-300">One-Time Visa &amp; Residence Permit Fees</td>
-                    <td className="py-2.5 text-right text-slate-500">—</td>
-                    <td className="py-2.5 text-right text-rose-300">-{formatMoney(result.visaInfo.totalFeeUSD)}</td>
-                  </tr>
-                  <tr className="bg-slate-950 font-bold">
-                    <td className="py-3 px-2 font-sans text-white rounded-l-lg">Net Surplus / Deficit</td>
-                    <td className={`py-3 text-right ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {formatMoney(result.monthlyNetSavingsUSD)}/mo
-                    </td>
-                    <td className={`py-3 px-2 text-right rounded-r-lg ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {formatMoney(result.totals.totalNetAfterEverythingUSD)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Institute-Specific Transport Intelligence (Internal vs External) */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-              <Bus className="w-4 h-4 text-emerald-400" />
-              Institute Transport Intelligence — Internal vs. External
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <div className="font-semibold text-emerald-300">Internal Campus Shuttle / Mobility</div>
-                <p className="text-slate-300 leading-relaxed">
-                  {selectedUniversity?.transit?.internalShuttle || `City-level estimate for ${selectedCity.name}. Check host department for internal campus loop buses or bike shares.`}
-                </p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <div className="font-semibold text-indigo-300">External City &amp; Regional Transit</div>
-                <p className="text-slate-300 leading-relaxed">
-                  {selectedUniversity?.transit?.externalTransit || `Standard external city transit in ${selectedCity.name} averages ~$${selectedCity.transitUSD}/mo.`}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Citizenship-Aware Visa & Immigration Card */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                <Plane className="w-4 h-4 text-cyan-400" />
-                Visa &amp; Passport Impact ({activeCitizen.flag} {activeCitizen.name} → {selectedCountry.name})
-              </h3>
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                {result.visaInfo.citizenshipImpact}
-              </span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div className="text-base font-bold text-white">{result.visaInfo.visaName}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {result.visaInfo.tierLabel && <span className="text-cyan-300 mr-2">{result.visaInfo.tierLabel} •</span>}
-                    Processing: <span className="text-slate-200 font-medium">{result.visaInfo.processingDays}</span>
+            {/* TAB 3: VISA & PASSPORT IMPACT */}
+            {activeTab === 'visa' && (
+              <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs text-stone-500">
+                      {activeCitizen.flag} {activeCitizen.name} Passport → {selectedCountry.name} ({durationMonths} months)
+                    </div>
+                    <h2 className="text-base font-bold text-stone-900 mt-0.5">{result.visaInfo.visaName}</h2>
                   </div>
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
+                    {result.visaInfo.citizenshipImpact}
+                  </span>
                 </div>
-                <div className="text-left sm:text-right">
-                  <div className="text-xs text-slate-400">Total Visa &amp; Permit Cost</div>
-                  <div className="text-xl font-bold font-mono text-cyan-300">
-                    {formatMoney(result.visaInfo.totalFeeUSD)}
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                    <div className="text-stone-500">Total Visa &amp; Permit Cost</div>
+                    <div className="text-lg font-bold font-mono text-stone-900 mt-1">
+                      {formatMoney(result.visaInfo.totalFeeUSD)}
+                    </div>
                     {displayCurrency !== 'USD' && (
-                      <span className="text-xs text-slate-400 ml-1">(${result.visaInfo.totalFeeUSD} USD)</span>
+                      <div className="text-[11px] font-mono text-stone-500">${result.visaInfo.totalFeeUSD} USD</div>
                     )}
                   </div>
+
+                  <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                    <div className="text-stone-500">Consular / Gov Fee</div>
+                    <div className="text-lg font-bold font-mono text-stone-900 mt-1">
+                      {formatMoney(result.visaInfo.govFeeUSD)}
+                    </div>
+                    <div className="text-[11px] text-stone-500">Processing: {result.visaInfo.processingDays}</div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-[#F8F7F4] border border-stone-200/70">
+                    <div className="text-stone-500">SEVIS / IHS / Biometrics</div>
+                    <div className="text-lg font-bold font-mono text-stone-900 mt-1">
+                      {formatMoney(result.visaInfo.extraFeeUSD)}
+                    </div>
+                    <div className="text-[11px] text-stone-500 truncate" title={result.visaInfo.extraFeeLabel}>
+                      {result.visaInfo.extraFeeLabel}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 leading-relaxed flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-stone-500 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-semibold text-stone-900 mb-0.5">{result.visaInfo.tierLabel || 'Visa Guidance'}</div>
+                    <p>{result.visaInfo.notes}</p>
+                  </div>
                 </div>
               </div>
+            )}
+          </section>
+        </main>
+      )}
 
-              {!result.visaInfo.isExempt && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-xs">
-                  <div className="bg-slate-900/70 p-2.5 rounded-lg">
-                    <span className="text-slate-400 block">Consular / Government Fee</span>
-                    <span className="font-mono font-semibold text-white">{formatMoney(result.visaInfo.govFeeUSD)}</span>
-                  </div>
-                  <div className="bg-slate-900/70 p-2.5 rounded-lg">
-                    <span className="text-slate-400 block">SEVIS / IHS / Biometrics / Residence Card</span>
-                    <span className="font-mono font-semibold text-white">{formatMoney(result.visaInfo.extraFeeUSD)}</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">{result.visaInfo.extraFeeLabel}</span>
-                  </div>
-                </div>
-              )}
-
-              <p className="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
-                <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-                <span>{result.visaInfo.notes}</span>
-              </p>
-            </div>
-          </div>
-
-          {/* Pinned Side-by-Side Comparison */}
-          {pinnedOffers.length > 0 && (
-            <div className="bg-slate-900/90 border border-indigo-500/40 rounded-2xl p-5 shadow-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
-                  <Scale className="w-4 h-4" /> Side-by-Side Offer Comparison ({pinnedOffers.length}/4)
-                </h3>
-                <button onClick={() => setPinnedOffers([])} className="text-xs text-slate-400 hover:text-slate-200">
-                  Clear All
-                </button>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left">
-                  <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
-                      <th className="py-2">Destination</th>
-                      <th className="py-2 text-right">Gross/mo</th>
-                      <th className="py-2 text-right">Tax/mo</th>
-                      <th className="py-2 text-right">All Costs/mo</th>
-                      <th className="py-2 text-right">Net/mo</th>
-                      <th className="py-2 text-right">Visa</th>
-                      <th className="py-2 text-right">Total Net</th>
-                      <th className="py-2"></th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/70 font-mono">
-                    {pinnedOffers.map(p => (
-                      <tr key={p.id}>
-                        <td className="py-2 font-sans">
-                          <div className="font-semibold text-white">{p.title}</div>
-                          <div className="text-[11px] text-slate-400">{p.cityName} • {p.durationMonths}m</div>
-                        </td>
-                        <td className="py-2 text-right text-slate-200">{formatMoney(p.grossMonthlyUSD)}</td>
-                        <td className="py-2 text-right text-rose-400">-{formatMoney(p.monthlyTaxUSD)}</td>
-                        <td className="py-2 text-right text-amber-400">-{formatMoney(p.totalMonthlyExpensesUSD)}</td>
-                        <td className={`py-2 text-right font-semibold ${p.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                          {formatMoney(p.monthlyNetSavingsUSD)}
-                        </td>
-                        <td className="py-2 text-right text-cyan-300">-{formatMoney(p.visaFeeUSD)}</td>
-                        <td className={`py-2 text-right font-bold ${p.totalNetAfterEverythingUSD >= 0 ? 'text-emerald-300' : 'text-rose-400'}`}>
-                          {formatMoney(p.totalNetAfterEverythingUSD)}
-                        </td>
-                        <td className="py-2 text-right">
-                          <button onClick={() => setPinnedOffers(prev => prev.filter(x => x.id !== p.id))} className="text-slate-500 hover:text-rose-400">
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+      {/* Unmistakable Floating Toast Feedback when Pinning / GPS Detecting */}
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-stone-700 flex items-center gap-3 text-xs">
+          <span>{toast.message}</span>
+          {toast.showCompareAction && (
+            <button
+              onClick={() => {
+                setViewMode('compare');
+                setToast(null);
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-stone-900 font-semibold hover:bg-stone-100 transition"
+            >
+              View ({pinnedOffers.length}) <ArrowRight className="w-3 h-3" />
+            </button>
           )}
-        </section>
-      </main>
+        </div>
+      )}
 
-      <footer className="border-t border-slate-800/80 bg-slate-950 py-4 px-4 sm:px-6 text-xs text-slate-500">
+      {/* Clean Editorial Footer */}
+      <footer className="border-t border-stone-200/80 bg-[#F8F7F4] py-4 px-4 sm:px-6 text-[11px] text-stone-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            StipendScope v2 • 29 Major Research Economies • Includes TU9 Germany, Taiwan TEEP (CCU/NCKU/NYCU/NTHU/NTU), KAUST, CERN, MBZUAI &amp; Global Hubs.
+            StipendScope • {COUNTRIES.length} Major Research Economies • {UNIVERSITIES.length} Flagship Universities &amp; Labs • {CURRENCY_DATA.currencies.length} World Currencies
           </div>
           <div>
-            Dec 2026 Verified Tax, Visa, Telecom &amp; PPP Benchmarks • FX: {rateMeta.source}
+            2026 Tax, Visa, Telecom &amp; World Bank PPP Benchmarks • FX: {rateMeta.source} ({rateMeta.updatedAt})
           </div>
         </div>
       </footer>

@@ -1,17 +1,25 @@
 import COUNTRIES from '../data/countries.json';
 import VISA_DATA from '../data/visas.json';
+import CURRENCY_DATA from '../data/currencies.json';
 
 const VISA_RULES = VISA_DATA.visaRules;
 const CITIZENSHIPS = VISA_DATA.citizenships;
+const WORLD_CURRENCIES = CURRENCY_DATA.currencies;
 
 export function getUsdRate(currencyCode, countryObj, liveRates) {
   if (currencyCode === 'USD') return 1.0;
   if (liveRates && liveRates[currencyCode]) return liveRates[currencyCode];
+  const worldCurr = WORLD_CURRENCIES.find(c => c.code === currencyCode);
+  if (worldCurr) return worldCurr.usdRate;
   if (countryObj && countryObj.currency === currencyCode) return countryObj.usdRate;
   const found = COUNTRIES.find(c => c.currency === currencyCode);
   if (found) return found.usdRate;
   const cit = CITIZENSHIPS.find(c => c.currency === currencyCode);
   return cit ? cit.usdRate : 1.0;
+}
+
+export function getCurrencyMeta(code) {
+  return WORLD_CURRENCIES.find(c => c.code === code) || { code, name: code, symbol: code + ' ', usdRate: 1.0 };
 }
 
 export function calculateStipendModel({

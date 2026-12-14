@@ -7,8 +7,187 @@
       "currency": "INR",
       "symbol": "\u20b9",
       "usdRate": 0.0118,
-      "pppIndex": 27,
-      "group": "visa_required"
+      "pppIndex": 27
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "flag": "\ud83c\uddf5\ud83c\uddf0",
+      "currency": "PKR",
+      "symbol": "Rs ",
+      "usdRate": 0.0036,
+      "pppIndex": 24
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "flag": "\ud83c\udde7\ud83c\udde9",
+      "currency": "BDT",
+      "symbol": "\u09f3",
+      "usdRate": 0.0083,
+      "pppIndex": 26
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "flag": "\ud83c\uddf3\ud83c\uddf5",
+      "currency": "NPR",
+      "symbol": "\u0930\u0942 ",
+      "usdRate": 0.0074,
+      "pppIndex": 26
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "flag": "\ud83c\uddf1\ud83c\uddf0",
+      "currency": "LKR",
+      "symbol": "Rs ",
+      "usdRate": 0.0034,
+      "pppIndex": 29
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "flag": "\ud83c\uddf3\ud83c\uddec",
+      "currency": "NGN",
+      "symbol": "\u20a6",
+      "usdRate": 0.00063,
+      "pppIndex": 18
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "flag": "\ud83c\uddf0\ud83c\uddea",
+      "currency": "KES",
+      "symbol": "KSh ",
+      "usdRate": 0.0077,
+      "pppIndex": 32
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "flag": "\ud83c\uddff\ud83c\udde6",
+      "currency": "ZAR",
+      "symbol": "R ",
+      "usdRate": 0.056,
+      "pppIndex": 41
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "flag": "\ud83c\uddea\ud83c\uddec",
+      "currency": "EGP",
+      "symbol": "E\u00a3",
+      "usdRate": 0.0202,
+      "pppIndex": 22
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "flag": "\ud83c\uddec\ud83c\udded",
+      "currency": "GHS",
+      "symbol": "GH\u20b5",
+      "usdRate": 0.065,
+      "pppIndex": 29
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "flag": "\ud83c\uddea\ud83c\uddf9",
+      "currency": "ETB",
+      "symbol": "Br ",
+      "usdRate": 0.0079,
+      "pppIndex": 26
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "flag": "\ud83c\uddf2\ud83c\udde6",
+      "currency": "MAD",
+      "symbol": "MAD ",
+      "usdRate": 0.1,
+      "pppIndex": 38
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "flag": "\ud83c\uddf9\ud83c\uddff",
+      "currency": "TZS",
+      "symbol": "TSh ",
+      "usdRate": 0.00038,
+      "pppIndex": 30
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "flag": "\ud83c\uddfa\ud83c\uddec",
+      "currency": "UGX",
+      "symbol": "USh ",
+      "usdRate": 0.00027,
+      "pppIndex": 29
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "flag": "\ud83c\uddf7\ud83c\uddfc",
+      "currency": "RWF",
+      "symbol": "RF ",
+      "usdRate": 0.00072,
+      "pppIndex": 27
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "flag": "\ud83c\uddf8\ud83c\uddf3",
+      "currency": "XOF",
+      "symbol": "CFA ",
+      "usdRate": 0.00165,
+      "pppIndex": 36
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "flag": "\ud83c\udde8\ud83c\uddf2",
+      "currency": "XAF",
+      "symbol": "FCFA ",
+      "usdRate": 0.00165,
+      "pppIndex": 36
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "flag": "\ud83c\udde9\ud83c\uddff",
+      "currency": "DZD",
+      "symbol": "DA ",
+      "usdRate": 0.0074,
+      "pppIndex": 31
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "flag": "\ud83c\uddf9\ud83c\uddf3",
+      "currency": "TND",
+      "symbol": "DT ",
+      "usdRate": 0.32,
+      "pppIndex": 31
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "flag": "\ud83c\uddff\ud83c\uddf2",
+      "currency": "ZMW",
+      "symbol": "ZK ",
+      "usdRate": 0.036,
+      "pppIndex": 29
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "flag": "\ud83c\uddff\ud83c\uddfc",
+      "currency": "USD",
+      "symbol": "$",
+      "usdRate": 1.0,
+      "pppIndex": 38
     },
     {
       "code": "CN",
@@ -17,98 +196,7 @@
       "currency": "CNY",
       "symbol": "\u00a5",
       "usdRate": 0.138,
-      "pppIndex": 52,
-      "group": "visa_required"
-    },
-    {
-      "code": "US",
-      "name": "United States",
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 100,
-      "group": "western_waiver"
-    },
-    {
-      "code": "GB",
-      "name": "United Kingdom",
-      "flag": "\ud83c\uddec\ud83c\udde7",
-      "currency": "GBP",
-      "symbol": "\u00a3",
-      "usdRate": 1.27,
-      "pppIndex": 92,
-      "group": "western_waiver"
-    },
-    {
-      "code": "CA",
-      "name": "Canada",
-      "flag": "\ud83c\udde8\ud83c\udde6",
-      "currency": "CAD",
-      "symbol": "CA$",
-      "usdRate": 0.72,
-      "pppIndex": 89,
-      "group": "western_waiver"
-    },
-    {
-      "code": "DE",
-      "name": "Germany (EU/EEA)",
-      "flag": "\ud83c\udde9\ud83c\uddea",
-      "currency": "EUR",
-      "symbol": "\u20ac",
-      "usdRate": 1.08,
-      "pppIndex": 82,
-      "group": "eu_eea"
-    },
-    {
-      "code": "FR",
-      "name": "France (EU/EEA)",
-      "flag": "\ud83c\uddeb\ud83c\uddf7",
-      "currency": "EUR",
-      "symbol": "\u20ac",
-      "usdRate": 1.08,
-      "pppIndex": 84,
-      "group": "eu_eea"
-    },
-    {
-      "code": "JP",
-      "name": "Japan",
-      "flag": "\ud83c\uddef\ud83c\uddf5",
-      "currency": "JPY",
-      "symbol": "\u00a5",
-      "usdRate": 0.0067,
-      "pppIndex": 64,
-      "group": "western_waiver"
-    },
-    {
-      "code": "KR",
-      "name": "South Korea",
-      "flag": "\ud83c\uddf0\ud83c\uddf7",
-      "currency": "KRW",
-      "symbol": "\u20a9",
-      "usdRate": 0.00072,
-      "pppIndex": 68,
-      "group": "western_waiver"
-    },
-    {
-      "code": "SG",
-      "name": "Singapore",
-      "flag": "\ud83c\uddf8\ud83c\uddec",
-      "currency": "SGD",
-      "symbol": "S$",
-      "usdRate": 0.745,
-      "pppIndex": 86,
-      "group": "western_waiver"
-    },
-    {
-      "code": "AU",
-      "name": "Australia",
-      "flag": "\ud83c\udde6\ud83c\uddfa",
-      "currency": "AUD",
-      "symbol": "A$",
-      "usdRate": 0.65,
-      "pppIndex": 95,
-      "group": "western_waiver"
+      "pppIndex": 52
     },
     {
       "code": "TW",
@@ -117,118 +205,250 @@
       "currency": "TWD",
       "symbol": "NT$",
       "usdRate": 0.031,
-      "pppIndex": 49,
-      "group": "western_waiver"
+      "pppIndex": 49
     },
     {
-      "code": "NG",
-      "name": "Nigeria (Africa)",
-      "flag": "\ud83c\uddf3\ud83c\uddec",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 25,
-      "group": "visa_required"
+      "code": "JP",
+      "name": "Japan",
+      "flag": "\ud83c\uddef\ud83c\uddf5",
+      "currency": "JPY",
+      "symbol": "\u00a5",
+      "usdRate": 0.0067,
+      "pppIndex": 64
     },
     {
-      "code": "KE",
-      "name": "Kenya (Africa)",
-      "flag": "\ud83c\uddf0\ud83c\uddea",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 30,
-      "group": "visa_required"
+      "code": "KR",
+      "name": "South Korea",
+      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "currency": "KRW",
+      "symbol": "\u20a9",
+      "usdRate": 0.00072,
+      "pppIndex": 68
     },
     {
-      "code": "ZA",
-      "name": "South Africa (Africa)",
-      "flag": "\ud83c\uddff\ud83c\udde6",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 40,
-      "group": "visa_required"
-    },
-    {
-      "code": "EG",
-      "name": "Egypt (Africa / MENA)",
-      "flag": "\ud83c\uddea\ud83c\uddec",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 23,
-      "group": "visa_required"
-    },
-    {
-      "code": "GH",
-      "name": "Ghana (Africa)",
-      "flag": "\ud83c\uddec\ud83c\udded",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 28,
-      "group": "visa_required"
-    },
-    {
-      "code": "ET",
-      "name": "Ethiopia (Africa)",
-      "flag": "\ud83c\uddea\ud83c\uddf9",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 24,
-      "group": "visa_required"
-    },
-    {
-      "code": "BR",
-      "name": "Brazil",
-      "flag": "\ud83c\udde7\ud83c\uddf7",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 46,
-      "group": "semi_waiver"
-    },
-    {
-      "code": "PK",
-      "name": "Pakistan",
-      "flag": "\ud83c\uddf5\ud83c\uddf0",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 24,
-      "group": "visa_required"
-    },
-    {
-      "code": "BD",
-      "name": "Bangladesh",
-      "flag": "\ud83c\udde7\ud83c\udde9",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 26,
-      "group": "visa_required"
+      "code": "SG",
+      "name": "Singapore",
+      "flag": "\ud83c\uddf8\ud83c\uddec",
+      "currency": "SGD",
+      "symbol": "S$",
+      "usdRate": 0.745,
+      "pppIndex": 86
     },
     {
       "code": "ID",
       "name": "Indonesia",
       "flag": "\ud83c\uddee\ud83c\udde9",
-      "currency": "USD",
-      "symbol": "$",
-      "usdRate": 1.0,
-      "pppIndex": 34,
-      "group": "visa_required"
+      "currency": "IDR",
+      "symbol": "Rp ",
+      "usdRate": 6.3e-05,
+      "pppIndex": 34
     },
     {
       "code": "VN",
       "name": "Vietnam",
       "flag": "\ud83c\uddfb\ud83c\uddf3",
+      "currency": "VND",
+      "symbol": "\u20ab",
+      "usdRate": 3.95e-05,
+      "pppIndex": 32
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "flag": "\ud83c\uddf5\ud83c\udded",
+      "currency": "PHP",
+      "symbol": "\u20b1",
+      "usdRate": 0.0172,
+      "pppIndex": 36
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "flag": "\ud83c\uddf2\ud83c\uddfe",
+      "currency": "MYR",
+      "symbol": "RM ",
+      "usdRate": 0.225,
+      "pppIndex": 38
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "flag": "\ud83c\uddf9\ud83c\udded",
+      "currency": "THB",
+      "symbol": "\u0e3f",
+      "usdRate": 0.029,
+      "pppIndex": 37
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "currency": "USD",
       "symbol": "$",
       "usdRate": 1.0,
-      "pppIndex": 32,
-      "group": "visa_required"
+      "pppIndex": 100
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "flag": "\ud83c\udde8\ud83c\udde6",
+      "currency": "CAD",
+      "symbol": "CA$",
+      "usdRate": 0.72,
+      "pppIndex": 89
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "flag": "\ud83c\udde6\ud83c\uddfa",
+      "currency": "AUD",
+      "symbol": "A$",
+      "usdRate": 0.65,
+      "pppIndex": 95
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "flag": "\ud83c\uddf3\ud83c\uddff",
+      "currency": "NZD",
+      "symbol": "NZ$",
+      "usdRate": 0.59,
+      "pppIndex": 89
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "currency": "GBP",
+      "symbol": "\u00a3",
+      "usdRate": 1.27,
+      "pppIndex": 92
+    },
+    {
+      "code": "DE",
+      "name": "Germany (EU/EEA)",
+      "flag": "\ud83c\udde9\ud83c\uddea",
+      "currency": "EUR",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "pppIndex": 82
+    },
+    {
+      "code": "FR",
+      "name": "France (EU/EEA)",
+      "flag": "\ud83c\uddeb\ud83c\uddf7",
+      "currency": "EUR",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "pppIndex": 84
+    },
+    {
+      "code": "IT",
+      "name": "Italy (EU/EEA)",
+      "flag": "\ud83c\uddee\ud83c\uddf9",
+      "currency": "EUR",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "pppIndex": 74
+    },
+    {
+      "code": "ES",
+      "name": "Spain (EU/EEA)",
+      "flag": "\ud83c\uddea\ud83c\uddf8",
+      "currency": "EUR",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "pppIndex": 70
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands (EU/EEA)",
+      "flag": "\ud83c\uddf3\ud83c\uddf1",
+      "currency": "EUR",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "pppIndex": 88
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "flag": "\ud83c\udde8\ud83c\udded",
+      "currency": "CHF",
+      "symbol": "CHF ",
+      "usdRate": 1.13,
+      "pppIndex": 135
+    },
+    {
+      "code": "PL",
+      "name": "Poland (EU/EEA)",
+      "flag": "\ud83c\uddf5\ud83c\uddf1",
+      "currency": "PLN",
+      "symbol": "z\u0142 ",
+      "usdRate": 0.248,
+      "pppIndex": 55
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "flag": "\ud83c\uddf9\ud83c\uddf7",
+      "currency": "TRY",
+      "symbol": "\u20ba",
+      "usdRate": 0.028,
+      "pppIndex": 36
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "flag": "\ud83c\uddf7\ud83c\uddfa",
+      "currency": "RUB",
+      "symbol": "\u20bd",
+      "usdRate": 0.0102,
+      "pppIndex": 36
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "flag": "\ud83c\udde7\ud83c\uddf7",
+      "currency": "BRL",
+      "symbol": "R$",
+      "usdRate": 0.17,
+      "pppIndex": 46
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "flag": "\ud83c\uddf2\ud83c\uddfd",
+      "currency": "MXN",
+      "symbol": "MX$",
+      "usdRate": 0.049,
+      "pppIndex": 54
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "flag": "\ud83c\udde8\ud83c\uddf4",
+      "currency": "COP",
+      "symbol": "CO$",
+      "usdRate": 0.00023,
+      "pppIndex": 37
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "flag": "\ud83c\uddf8\ud83c\udde6",
+      "currency": "SAR",
+      "symbol": "SAR ",
+      "usdRate": 0.2666,
+      "pppIndex": 54
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "flag": "\ud83c\udde6\ud83c\uddea",
+      "currency": "AED",
+      "symbol": "AED ",
+      "usdRate": 0.2723,
+      "pppIndex": 68
     }
   ],
   "visaRules": {

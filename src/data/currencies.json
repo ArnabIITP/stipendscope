@@ -1,0 +1,879 @@
+{
+  "currencies": [
+    {
+      "code": "USD",
+      "name": "US Dollar",
+      "symbol": "$",
+      "usdRate": 1.0,
+      "countries": "United States, Ecuador, Panama"
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "\u20ac",
+      "usdRate": 1.08,
+      "countries": "Germany, France, Netherlands, Italy, Spain, Ireland, Belgium, Austria, Finland, Luxembourg, Portugal, Greece"
+    },
+    {
+      "code": "GBP",
+      "name": "British Pound Sterling",
+      "symbol": "\u00a3",
+      "usdRate": 1.27,
+      "countries": "United Kingdom"
+    },
+    {
+      "code": "INR",
+      "name": "Indian Rupee",
+      "symbol": "\u20b9",
+      "usdRate": 0.0118,
+      "countries": "India"
+    },
+    {
+      "code": "CHF",
+      "name": "Swiss Franc",
+      "symbol": "CHF ",
+      "usdRate": 1.13,
+      "countries": "Switzerland, Liechtenstein"
+    },
+    {
+      "code": "CAD",
+      "name": "Canadian Dollar",
+      "symbol": "CA$",
+      "usdRate": 0.72,
+      "countries": "Canada"
+    },
+    {
+      "code": "AUD",
+      "name": "Australian Dollar",
+      "symbol": "A$",
+      "usdRate": 0.65,
+      "countries": "Australia"
+    },
+    {
+      "code": "NZD",
+      "name": "New Zealand Dollar",
+      "symbol": "NZ$",
+      "usdRate": 0.59,
+      "countries": "New Zealand"
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore Dollar",
+      "symbol": "S$",
+      "usdRate": 0.745,
+      "countries": "Singapore"
+    },
+    {
+      "code": "JPY",
+      "name": "Japanese Yen",
+      "symbol": "\u00a5",
+      "usdRate": 0.0067,
+      "countries": "Japan"
+    },
+    {
+      "code": "CNY",
+      "name": "Chinese Yuan Renminbi",
+      "symbol": "\u00a5",
+      "usdRate": 0.138,
+      "countries": "China"
+    },
+    {
+      "code": "HKD",
+      "name": "Hong Kong Dollar",
+      "symbol": "HK$",
+      "usdRate": 0.128,
+      "countries": "Hong Kong SAR"
+    },
+    {
+      "code": "TWD",
+      "name": "New Taiwan Dollar",
+      "symbol": "NT$",
+      "usdRate": 0.031,
+      "countries": "Taiwan"
+    },
+    {
+      "code": "KRW",
+      "name": "South Korean Won",
+      "symbol": "\u20a9",
+      "usdRate": 0.00072,
+      "countries": "South Korea"
+    },
+    {
+      "code": "SAR",
+      "name": "Saudi Riyal",
+      "symbol": "SAR ",
+      "usdRate": 0.2666,
+      "countries": "Saudi Arabia"
+    },
+    {
+      "code": "AED",
+      "name": "UAE Dirham",
+      "symbol": "AED ",
+      "usdRate": 0.2723,
+      "countries": "United Arab Emirates, Dubai, Abu Dhabi"
+    },
+    {
+      "code": "QAR",
+      "name": "Qatari Riyal",
+      "symbol": "QAR ",
+      "usdRate": 0.2747,
+      "countries": "Qatar"
+    },
+    {
+      "code": "RUB",
+      "name": "Russian Ruble",
+      "symbol": "\u20bd",
+      "usdRate": 0.0102,
+      "countries": "Russia"
+    },
+    {
+      "code": "SEK",
+      "name": "Swedish Krona",
+      "symbol": "SEK ",
+      "usdRate": 0.095,
+      "countries": "Sweden"
+    },
+    {
+      "code": "DKK",
+      "name": "Danish Krone",
+      "symbol": "DKK ",
+      "usdRate": 0.145,
+      "countries": "Denmark"
+    },
+    {
+      "code": "NOK",
+      "name": "Norwegian Krone",
+      "symbol": "NOK ",
+      "usdRate": 0.093,
+      "countries": "Norway"
+    },
+    {
+      "code": "NGN",
+      "name": "Nigerian Naira",
+      "symbol": "\u20a6",
+      "usdRate": 0.00063,
+      "countries": "Nigeria"
+    },
+    {
+      "code": "KES",
+      "name": "Kenyan Shilling",
+      "symbol": "KSh ",
+      "usdRate": 0.0077,
+      "countries": "Kenya"
+    },
+    {
+      "code": "ZAR",
+      "name": "South African Rand",
+      "symbol": "R ",
+      "usdRate": 0.056,
+      "countries": "South Africa"
+    },
+    {
+      "code": "EGP",
+      "name": "Egyptian Pound",
+      "symbol": "E\u00a3",
+      "usdRate": 0.0202,
+      "countries": "Egypt"
+    },
+    {
+      "code": "GHS",
+      "name": "Ghanaian Cedi",
+      "symbol": "GH\u20b5",
+      "usdRate": 0.065,
+      "countries": "Ghana"
+    },
+    {
+      "code": "ETB",
+      "name": "Ethiopian Birr",
+      "symbol": "Br ",
+      "usdRate": 0.0079,
+      "countries": "Ethiopia"
+    },
+    {
+      "code": "MAD",
+      "name": "Moroccan Dirham",
+      "symbol": "MAD ",
+      "usdRate": 0.1,
+      "countries": "Morocco"
+    },
+    {
+      "code": "TZS",
+      "name": "Tanzanian Shilling",
+      "symbol": "TSh ",
+      "usdRate": 0.00038,
+      "countries": "Tanzania"
+    },
+    {
+      "code": "UGX",
+      "name": "Ugandan Shilling",
+      "symbol": "USh ",
+      "usdRate": 0.00027,
+      "countries": "Uganda"
+    },
+    {
+      "code": "RWF",
+      "name": "Rwandan Franc",
+      "symbol": "RF ",
+      "usdRate": 0.00072,
+      "countries": "Rwanda"
+    },
+    {
+      "code": "XOF",
+      "name": "West African CFA Franc",
+      "symbol": "CFA ",
+      "usdRate": 0.00165,
+      "countries": "Senegal, Ivory Coast, Benin, Togo, Mali, Burkina Faso, Niger"
+    },
+    {
+      "code": "XAF",
+      "name": "Central African CFA Franc",
+      "symbol": "FCFA ",
+      "usdRate": 0.00165,
+      "countries": "Cameroon, Gabon, Congo, Chad"
+    },
+    {
+      "code": "DZD",
+      "name": "Algerian Dinar",
+      "symbol": "DA ",
+      "usdRate": 0.0074,
+      "countries": "Algeria"
+    },
+    {
+      "code": "TND",
+      "name": "Tunisian Dinar",
+      "symbol": "DT ",
+      "usdRate": 0.32,
+      "countries": "Tunisia"
+    },
+    {
+      "code": "ZMW",
+      "name": "Zambian Kwacha",
+      "symbol": "ZK ",
+      "usdRate": 0.036,
+      "countries": "Zambia"
+    },
+    {
+      "code": "BWP",
+      "name": "Botswana Pula",
+      "symbol": "P ",
+      "usdRate": 0.073,
+      "countries": "Botswana"
+    },
+    {
+      "code": "NAD",
+      "name": "Namibian Dollar",
+      "symbol": "N$",
+      "usdRate": 0.056,
+      "countries": "Namibia"
+    },
+    {
+      "code": "MUR",
+      "name": "Mauritian Rupee",
+      "symbol": "\u20a8",
+      "usdRate": 0.0215,
+      "countries": "Mauritius"
+    },
+    {
+      "code": "AOA",
+      "name": "Angolan Kwanza",
+      "symbol": "Kz ",
+      "usdRate": 0.00108,
+      "countries": "Angola"
+    },
+    {
+      "code": "MZN",
+      "name": "Mozambican Metical",
+      "symbol": "MT ",
+      "usdRate": 0.0156,
+      "countries": "Mozambique"
+    },
+    {
+      "code": "MWK",
+      "name": "Malawian Kwacha",
+      "symbol": "MK ",
+      "usdRate": 0.00057,
+      "countries": "Malawi"
+    },
+    {
+      "code": "SDG",
+      "name": "Sudanese Pound",
+      "symbol": "SDG ",
+      "usdRate": 0.00166,
+      "countries": "Sudan"
+    },
+    {
+      "code": "LYD",
+      "name": "Libyan Dinar",
+      "symbol": "LD ",
+      "usdRate": 0.205,
+      "countries": "Libya"
+    },
+    {
+      "code": "SOS",
+      "name": "Somali Shilling",
+      "symbol": "Sh ",
+      "usdRate": 0.00175,
+      "countries": "Somalia"
+    },
+    {
+      "code": "CDF",
+      "name": "Congolese Franc",
+      "symbol": "FC ",
+      "usdRate": 0.00035,
+      "countries": "DR Congo"
+    },
+    {
+      "code": "MGA",
+      "name": "Malagasy Ariary",
+      "symbol": "Ar ",
+      "usdRate": 0.00021,
+      "countries": "Madagascar"
+    },
+    {
+      "code": "GMD",
+      "name": "Gambian Dalasi",
+      "symbol": "D ",
+      "usdRate": 0.014,
+      "countries": "Gambia"
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leonean Leone",
+      "symbol": "Le ",
+      "usdRate": 0.044,
+      "countries": "Sierra Leone"
+    },
+    {
+      "code": "LRD",
+      "name": "Liberian Dollar",
+      "symbol": "L$",
+      "usdRate": 0.0051,
+      "countries": "Liberia"
+    },
+    {
+      "code": "ZWL",
+      "name": "Zimbabwe Gold / Dollar",
+      "symbol": "ZiG ",
+      "usdRate": 0.038,
+      "countries": "Zimbabwe"
+    },
+    {
+      "code": "PKR",
+      "name": "Pakistani Rupee",
+      "symbol": "Rs ",
+      "usdRate": 0.0036,
+      "countries": "Pakistan"
+    },
+    {
+      "code": "BDT",
+      "name": "Bangladeshi Taka",
+      "symbol": "\u09f3",
+      "usdRate": 0.0083,
+      "countries": "Bangladesh"
+    },
+    {
+      "code": "NPR",
+      "name": "Nepalese Rupee",
+      "symbol": "\u0930\u0942 ",
+      "usdRate": 0.0074,
+      "countries": "Nepal"
+    },
+    {
+      "code": "LKR",
+      "name": "Sri Lankan Rupee",
+      "symbol": "Rs ",
+      "usdRate": 0.0034,
+      "countries": "Sri Lanka"
+    },
+    {
+      "code": "BTN",
+      "name": "Bhutanese Ngultrum",
+      "symbol": "Nu.",
+      "usdRate": 0.0118,
+      "countries": "Bhutan"
+    },
+    {
+      "code": "MVR",
+      "name": "Maldivian Rufiyaa",
+      "symbol": "Rf ",
+      "usdRate": 0.0648,
+      "countries": "Maldives"
+    },
+    {
+      "code": "IDR",
+      "name": "Indonesian Rupiah",
+      "symbol": "Rp ",
+      "usdRate": 6.3e-05,
+      "countries": "Indonesia"
+    },
+    {
+      "code": "VND",
+      "name": "Vietnamese Dong",
+      "symbol": "\u20ab",
+      "usdRate": 3.95e-05,
+      "countries": "Vietnam"
+    },
+    {
+      "code": "PHP",
+      "name": "Philippine Peso",
+      "symbol": "\u20b1",
+      "usdRate": 0.0172,
+      "countries": "Philippines"
+    },
+    {
+      "code": "MYR",
+      "name": "Malaysian Ringgit",
+      "symbol": "RM ",
+      "usdRate": 0.225,
+      "countries": "Malaysia"
+    },
+    {
+      "code": "THB",
+      "name": "Thai Baht",
+      "symbol": "\u0e3f",
+      "usdRate": 0.029,
+      "countries": "Thailand"
+    },
+    {
+      "code": "MMK",
+      "name": "Myanmar Kyat",
+      "symbol": "K ",
+      "usdRate": 0.00047,
+      "countries": "Myanmar"
+    },
+    {
+      "code": "KHR",
+      "name": "Cambodian Riel",
+      "symbol": "\u17db",
+      "usdRate": 0.000245,
+      "countries": "Cambodia"
+    },
+    {
+      "code": "LAK",
+      "name": "Lao Kip",
+      "symbol": "\u20ad",
+      "usdRate": 4.5e-05,
+      "countries": "Laos"
+    },
+    {
+      "code": "BND",
+      "name": "Brunei Dollar",
+      "symbol": "B$",
+      "usdRate": 0.745,
+      "countries": "Brunei"
+    },
+    {
+      "code": "MNT",
+      "name": "Mongolian Tugrik",
+      "symbol": "\u20ae",
+      "usdRate": 0.00029,
+      "countries": "Mongolia"
+    },
+    {
+      "code": "MOP",
+      "name": "Macanese Pataca",
+      "symbol": "MOP$",
+      "usdRate": 0.124,
+      "countries": "Macau"
+    },
+    {
+      "code": "KWD",
+      "name": "Kuwaiti Dinar",
+      "symbol": "KD ",
+      "usdRate": 3.25,
+      "countries": "Kuwait"
+    },
+    {
+      "code": "BHD",
+      "name": "Bahraini Dinar",
+      "symbol": "BD ",
+      "usdRate": 2.65,
+      "countries": "Bahrain"
+    },
+    {
+      "code": "OMR",
+      "name": "Omani Rial",
+      "symbol": "OMR ",
+      "usdRate": 2.6,
+      "countries": "Oman"
+    },
+    {
+      "code": "JOD",
+      "name": "Jordanian Dinar",
+      "symbol": "JD ",
+      "usdRate": 1.41,
+      "countries": "Jordan"
+    },
+    {
+      "code": "ILS",
+      "name": "Israeli New Shekel",
+      "symbol": "\u20aa",
+      "usdRate": 0.27,
+      "countries": "Israel"
+    },
+    {
+      "code": "TRY",
+      "name": "Turkish Lira",
+      "symbol": "\u20ba",
+      "usdRate": 0.028,
+      "countries": "Turkey"
+    },
+    {
+      "code": "IQD",
+      "name": "Iraqi Dinar",
+      "symbol": "IQD ",
+      "usdRate": 0.00076,
+      "countries": "Iraq"
+    },
+    {
+      "code": "IRR",
+      "name": "Iranian Rial",
+      "symbol": "IRR ",
+      "usdRate": 2.38e-05,
+      "countries": "Iran"
+    },
+    {
+      "code": "LBP",
+      "name": "Lebanese Pound",
+      "symbol": "L\u00a3",
+      "usdRate": 1.1e-05,
+      "countries": "Lebanon"
+    },
+    {
+      "code": "KZT",
+      "name": "Kazakhstani Tenge",
+      "symbol": "\u20b8",
+      "usdRate": 0.00195,
+      "countries": "Kazakhstan"
+    },
+    {
+      "code": "UZS",
+      "name": "Uzbekistani Som",
+      "symbol": "so'm ",
+      "usdRate": 7.8e-05,
+      "countries": "Uzbekistan"
+    },
+    {
+      "code": "AZN",
+      "name": "Azerbaijani Manat",
+      "symbol": "\u20bc",
+      "usdRate": 0.588,
+      "countries": "Azerbaijan"
+    },
+    {
+      "code": "GEL",
+      "name": "Georgian Lari",
+      "symbol": "\u20be",
+      "usdRate": 0.365,
+      "countries": "Georgia"
+    },
+    {
+      "code": "AMD",
+      "name": "Armenian Dram",
+      "symbol": "\u058f",
+      "usdRate": 0.00255,
+      "countries": "Armenia"
+    },
+    {
+      "code": "AFN",
+      "name": "Afghan Afghani",
+      "symbol": "\u060b",
+      "usdRate": 0.0143,
+      "countries": "Afghanistan"
+    },
+    {
+      "code": "PLN",
+      "name": "Polish Zloty",
+      "symbol": "z\u0142 ",
+      "usdRate": 0.248,
+      "countries": "Poland"
+    },
+    {
+      "code": "CZK",
+      "name": "Czech Koruna",
+      "symbol": "K\u010d ",
+      "usdRate": 0.0425,
+      "countries": "Czech Republic, Czechia"
+    },
+    {
+      "code": "HUF",
+      "name": "Hungarian Forint",
+      "symbol": "Ft ",
+      "usdRate": 0.0026,
+      "countries": "Hungary"
+    },
+    {
+      "code": "RON",
+      "name": "Romanian Leu",
+      "symbol": "lei ",
+      "usdRate": 0.217,
+      "countries": "Romania"
+    },
+    {
+      "code": "BGN",
+      "name": "Bulgarian Lev",
+      "symbol": "\u043b\u0432 ",
+      "usdRate": 0.552,
+      "countries": "Bulgaria"
+    },
+    {
+      "code": "ISK",
+      "name": "Icelandic Krona",
+      "symbol": "kr ",
+      "usdRate": 0.0072,
+      "countries": "Iceland"
+    },
+    {
+      "code": "UAH",
+      "name": "Ukrainian Hryvnia",
+      "symbol": "\u20b4",
+      "usdRate": 0.024,
+      "countries": "Ukraine"
+    },
+    {
+      "code": "RSD",
+      "name": "Serbian Dinar",
+      "symbol": "din ",
+      "usdRate": 0.0092,
+      "countries": "Serbia"
+    },
+    {
+      "code": "BAM",
+      "name": "Bosnia-Herzegovina Mark",
+      "symbol": "KM ",
+      "usdRate": 0.552,
+      "countries": "Bosnia and Herzegovina"
+    },
+    {
+      "code": "ALL",
+      "name": "Albanian Lek",
+      "symbol": "L ",
+      "usdRate": 0.0108,
+      "countries": "Albania"
+    },
+    {
+      "code": "MKD",
+      "name": "Macedonian Denar",
+      "symbol": "\u0434\u0435\u043d ",
+      "usdRate": 0.0175,
+      "countries": "North Macedonia"
+    },
+    {
+      "code": "MDL",
+      "name": "Moldovan Leu",
+      "symbol": "L ",
+      "usdRate": 0.055,
+      "countries": "Moldova"
+    },
+    {
+      "code": "BYN",
+      "name": "Belarusian Ruble",
+      "symbol": "Br ",
+      "usdRate": 0.3,
+      "countries": "Belarus"
+    },
+    {
+      "code": "BRL",
+      "name": "Brazilian Real",
+      "symbol": "R$",
+      "usdRate": 0.17,
+      "countries": "Brazil"
+    },
+    {
+      "code": "MXN",
+      "name": "Mexican Peso",
+      "symbol": "MX$",
+      "usdRate": 0.049,
+      "countries": "Mexico"
+    },
+    {
+      "code": "ARS",
+      "name": "Argentine Peso",
+      "symbol": "AR$",
+      "usdRate": 0.00098,
+      "countries": "Argentina"
+    },
+    {
+      "code": "CLP",
+      "name": "Chilean Peso",
+      "symbol": "CL$",
+      "usdRate": 0.00103,
+      "countries": "Chile"
+    },
+    {
+      "code": "COP",
+      "name": "Colombian Peso",
+      "symbol": "CO$",
+      "usdRate": 0.00023,
+      "countries": "Colombia"
+    },
+    {
+      "code": "PEN",
+      "name": "Peruvian Sol",
+      "symbol": "S/ ",
+      "usdRate": 0.268,
+      "countries": "Peru"
+    },
+    {
+      "code": "UYU",
+      "name": "Uruguayan Peso",
+      "symbol": "$U ",
+      "usdRate": 0.0235,
+      "countries": "Uruguay"
+    },
+    {
+      "code": "PYG",
+      "name": "Paraguayan Guarani",
+      "symbol": "\u20b2",
+      "usdRate": 0.000128,
+      "countries": "Paraguay"
+    },
+    {
+      "code": "BOB",
+      "name": "Bolivian Boliviano",
+      "symbol": "Bs ",
+      "usdRate": 0.145,
+      "countries": "Bolivia"
+    },
+    {
+      "code": "CRC",
+      "name": "Costa Rican Colon",
+      "symbol": "\u20a1",
+      "usdRate": 0.00196,
+      "countries": "Costa Rica"
+    },
+    {
+      "code": "DOP",
+      "name": "Dominican Peso",
+      "symbol": "RD$",
+      "usdRate": 0.0165,
+      "countries": "Dominican Republic"
+    },
+    {
+      "code": "GTQ",
+      "name": "Guatemalan Quetzal",
+      "symbol": "Q ",
+      "usdRate": 0.129,
+      "countries": "Guatemala"
+    },
+    {
+      "code": "HNL",
+      "name": "Honduran Lempira",
+      "symbol": "L ",
+      "usdRate": 0.0395,
+      "countries": "Honduras"
+    },
+    {
+      "code": "JMD",
+      "name": "Jamaican Dollar",
+      "symbol": "J$",
+      "usdRate": 0.0063,
+      "countries": "Jamaica"
+    },
+    {
+      "code": "TTD",
+      "name": "Trinidad and Tobago Dollar",
+      "symbol": "TT$",
+      "usdRate": 0.147,
+      "countries": "Trinidad and Tobago"
+    },
+    {
+      "code": "VES",
+      "name": "Venezuelan Bolivar",
+      "symbol": "Bs.S ",
+      "usdRate": 0.021,
+      "countries": "Venezuela"
+    },
+    {
+      "code": "FJD",
+      "name": "Fijian Dollar",
+      "symbol": "FJ$",
+      "usdRate": 0.44,
+      "countries": "Fiji"
+    },
+    {
+      "code": "PGK",
+      "name": "Papua New Guinean Kina",
+      "symbol": "K ",
+      "usdRate": 0.25,
+      "countries": "Papua New Guinea"
+    }
+  ],
+  "countryToCurrency": {
+    "US": "USD",
+    "IN": "INR",
+    "GB": "GBP",
+    "CA": "CAD",
+    "AU": "AUD",
+    "NZ": "NZD",
+    "CH": "CHF",
+    "DE": "EUR",
+    "FR": "EUR",
+    "NL": "EUR",
+    "BE": "EUR",
+    "AT": "EUR",
+    "IE": "EUR",
+    "IT": "EUR",
+    "ES": "EUR",
+    "FI": "EUR",
+    "LU": "EUR",
+    "PT": "EUR",
+    "GR": "EUR",
+    "SE": "SEK",
+    "DK": "DKK",
+    "NO": "NOK",
+    "SG": "SGD",
+    "JP": "JPY",
+    "CN": "CNY",
+    "HK": "HKD",
+    "TW": "TWD",
+    "KR": "KRW",
+    "SA": "SAR",
+    "AE": "AED",
+    "QA": "QAR",
+    "RU": "RUB",
+    "NG": "NGN",
+    "KE": "KES",
+    "ZA": "ZAR",
+    "EG": "EGP",
+    "GH": "GHS",
+    "ET": "ETB",
+    "MA": "MAD",
+    "TZ": "TZS",
+    "UG": "UGX",
+    "RW": "RWF",
+    "SN": "XOF",
+    "CI": "XOF",
+    "CM": "XAF",
+    "DZ": "DZD",
+    "TN": "TND",
+    "ZM": "ZMW",
+    "BW": "BWP",
+    "MU": "MUR",
+    "PK": "PKR",
+    "BD": "BDT",
+    "NP": "NPR",
+    "LK": "LKR",
+    "ID": "IDR",
+    "VN": "VND",
+    "PH": "PHP",
+    "MY": "MYR",
+    "TH": "THB",
+    "BR": "BRL",
+    "MX": "MXN",
+    "AR": "ARS",
+    "CL": "CLP",
+    "CO": "COP",
+    "PE": "PEN",
+    "TR": "TRY",
+    "PL": "PLN",
+    "CZ": "CZK",
+    "HU": "HUF",
+    "RO": "RON",
+    "UA": "UAH",
+    "IL": "ILS",
+    "KW": "KWD",
+    "OM": "OMR",
+    "JO": "JOD"
+  }
+}

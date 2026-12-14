@@ -244,6 +244,160 @@
         "utilitiesUSD": 150,
         "transitUSD": 80,
         "healthInsUSD": 160
+      },
+      {
+        "id": "minneapolis-mn",
+        "name": "Minneapolis / Twin Cities",
+        "stateTaxRate": 0.0535,
+        "rentStudioUSD": 1350,
+        "rentSharedUSD": 780,
+        "foodUSD": 380,
+        "utilitiesUSD": 130,
+        "transitUSD": 68,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "madison-wi",
+        "name": "Madison",
+        "stateTaxRate": 0.044,
+        "rentStudioUSD": 1320,
+        "rentSharedUSD": 760,
+        "foodUSD": 370,
+        "utilitiesUSD": 125,
+        "transitUSD": 55,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "west-lafayette-in",
+        "name": "West Lafayette (Purdue)",
+        "stateTaxRate": 0.0305,
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 600,
+        "foodUSD": 330,
+        "utilitiesUSD": 115,
+        "transitUSD": 28,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "columbus-oh",
+        "name": "Columbus",
+        "stateTaxRate": 0.0275,
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 700,
+        "foodUSD": 360,
+        "utilitiesUSD": 125,
+        "transitUSD": 62,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "baltimore-md",
+        "name": "Baltimore / College Park",
+        "stateTaxRate": 0.0475,
+        "rentStudioUSD": 1520,
+        "rentSharedUSD": 880,
+        "foodUSD": 400,
+        "utilitiesUSD": 140,
+        "transitUSD": 77,
+        "healthInsUSD": 155
+      },
+      {
+        "id": "durham-nc",
+        "name": "Durham / Chapel Hill (Research Triangle)",
+        "stateTaxRate": 0.0425,
+        "rentStudioUSD": 1420,
+        "rentSharedUSD": 820,
+        "foodUSD": 380,
+        "utilitiesUSD": 130,
+        "transitUSD": 40,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "santa-barbara-ca",
+        "name": "Santa Barbara / Irvine / Davis",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 2050,
+        "rentSharedUSD": 1180,
+        "foodUSD": 450,
+        "utilitiesUSD": 145,
+        "transitUSD": 60,
+        "healthInsUSD": 165
+      },
+      {
+        "id": "boulder-co",
+        "name": "Boulder",
+        "stateTaxRate": 0.044,
+        "rentStudioUSD": 1680,
+        "rentSharedUSD": 960,
+        "foodUSD": 410,
+        "utilitiesUSD": 135,
+        "transitUSD": 72,
+        "healthInsUSD": 155
+      },
+      {
+        "id": "st-louis-mo",
+        "name": "St. Louis",
+        "stateTaxRate": 0.048,
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 680,
+        "foodUSD": 360,
+        "utilitiesUSD": 125,
+        "transitUSD": 78,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "houston-tx",
+        "name": "Houston / College Station",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1350,
+        "rentSharedUSD": 780,
+        "foodUSD": 380,
+        "utilitiesUSD": 140,
+        "transitUSD": 45,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "providence-ri",
+        "name": "Providence / Hanover",
+        "stateTaxRate": 0.0475,
+        "rentStudioUSD": 1650,
+        "rentSharedUSD": 940,
+        "foodUSD": 410,
+        "utilitiesUSD": 145,
+        "transitUSD": 70,
+        "healthInsUSD": 155
+      },
+      {
+        "id": "tempe-az",
+        "name": "Tempe / Phoenix",
+        "stateTaxRate": 0.025,
+        "rentStudioUSD": 1380,
+        "rentSharedUSD": 800,
+        "foodUSD": 380,
+        "utilitiesUSD": 145,
+        "transitUSD": 64,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "blacksburg-va",
+        "name": "Blacksburg / Charlottesville",
+        "stateTaxRate": 0.05,
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 670,
+        "foodUSD": 350,
+        "utilitiesUSD": 120,
+        "transitUSD": 30,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "amherst-ma",
+        "name": "Amherst (Western MA)",
+        "stateTaxRate": 0.05,
+        "rentStudioUSD": 1420,
+        "rentSharedUSD": 820,
+        "foodUSD": 380,
+        "utilitiesUSD": 135,
+        "transitUSD": 35,
+        "healthInsUSD": 155
       }
     ]
   },
@@ -345,6 +499,39 @@
         "utilitiesUSD": 110,
         "transitUSD": 90,
         "healthInsUSD": 65
+      },
+      {
+        "id": "hamilton-on",
+        "name": "Hamilton / Kingston / London ON",
+        "stateTaxRate": 0.0505,
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 680,
+        "foodUSD": 320,
+        "utilitiesUSD": 105,
+        "transitUSD": 72,
+        "healthInsUSD": 65
+      },
+      {
+        "id": "calgary-ab",
+        "name": "Calgary",
+        "stateTaxRate": 0.1,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 670,
+        "foodUSD": 330,
+        "utilitiesUSD": 110,
+        "transitUSD": 82,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "halifax-ns",
+        "name": "Halifax / Victoria",
+        "stateTaxRate": 0.0879,
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 730,
+        "foodUSD": 335,
+        "utilitiesUSD": 105,
+        "transitUSD": 65,
+        "healthInsUSD": 60
       }
     ]
   },
@@ -534,6 +721,61 @@
         "utilitiesUSD": 115,
         "transitUSD": 68,
         "healthInsUSD": 145
+      },
+      {
+        "id": "erlangen-de",
+        "name": "Erlangen / Nuremberg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 820,
+        "rentSharedUSD": 490,
+        "foodUSD": 275,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "hamburg-de",
+        "name": "Hamburg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 640,
+        "foodUSD": 295,
+        "utilitiesUSD": 125,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "goettingen-de",
+        "name": "G\u00f6ttingen",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 730,
+        "rentSharedUSD": 440,
+        "foodUSD": 265,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "cologne-de",
+        "name": "Cologne / M\u00fcnster",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 960,
+        "rentSharedUSD": 570,
+        "foodUSD": 285,
+        "utilitiesUSD": 120,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "potsdam-de",
+        "name": "Potsdam (HPI)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 940,
+        "rentSharedUSD": 560,
+        "foodUSD": 280,
+        "utilitiesUSD": 120,
+        "transitUSD": 68,
+        "healthInsUSD": 145
       }
     ]
   },
@@ -623,6 +865,28 @@
         "foodUSD": 470,
         "utilitiesUSD": 130,
         "transitUSD": 70,
+        "healthInsUSD": 115
+      },
+      {
+        "id": "bern-ch",
+        "name": "Bern / Villigen (PSI)",
+        "stateTaxRate": 0.048,
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 870,
+        "foodUSD": 495,
+        "utilitiesUSD": 135,
+        "transitUSD": 78,
+        "healthInsUSD": 115
+      },
+      {
+        "id": "st-gallen-ch",
+        "name": "St. Gallen",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1320,
+        "rentSharedUSD": 790,
+        "foodUSD": 480,
+        "utilitiesUSD": 130,
+        "transitUSD": 72,
         "healthInsUSD": 115
       }
     ]
@@ -758,6 +1022,72 @@
         "utilitiesUSD": 135,
         "transitUSD": 65,
         "healthInsUSD": 0
+      },
+      {
+        "id": "glasgow-uk",
+        "name": "Glasgow",
+        "stateTaxRate": 0.01,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 640,
+        "foodUSD": 300,
+        "utilitiesUSD": 140,
+        "transitUSD": 70,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "durham-uk",
+        "name": "Durham / Newcastle",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 570,
+        "foodUSD": 290,
+        "utilitiesUSD": 135,
+        "transitUSD": 64,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "birmingham-uk",
+        "name": "Birmingham / Nottingham",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 630,
+        "foodUSD": 300,
+        "utilitiesUSD": 135,
+        "transitUSD": 70,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "leeds-uk",
+        "name": "Leeds / Sheffield / York",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 610,
+        "foodUSD": 295,
+        "utilitiesUSD": 135,
+        "transitUSD": 68,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "southampton-uk",
+        "name": "Southampton / Exeter",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1100,
+        "rentSharedUSD": 660,
+        "foodUSD": 305,
+        "utilitiesUSD": 140,
+        "transitUSD": 65,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "cardiff-uk",
+        "name": "Cardiff / Belfast",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 960,
+        "rentSharedUSD": 580,
+        "foodUSD": 290,
+        "utilitiesUSD": 135,
+        "transitUSD": 62,
+        "healthInsUSD": 0
       }
     ]
   },
@@ -836,6 +1166,28 @@
         "foodUSD": 285,
         "utilitiesUSD": 100,
         "transitUSD": 20,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "nice-fr",
+        "name": "Nice / Sophia Antipolis",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 560,
+        "foodUSD": 300,
+        "utilitiesUSD": 105,
+        "transitUSD": 25,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "strasbourg-fr",
+        "name": "Strasbourg / Bordeaux",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 490,
+        "foodUSD": 285,
+        "utilitiesUSD": 100,
+        "transitUSD": 28,
         "healthInsUSD": 45
       }
     ]
@@ -916,6 +1268,39 @@
         "utilitiesUSD": 135,
         "transitUSD": 65,
         "healthInsUSD": 150
+      },
+      {
+        "id": "enschede-nl",
+        "name": "Enschede / Wageningen",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 880,
+        "rentSharedUSD": 530,
+        "foodUSD": 295,
+        "utilitiesUSD": 125,
+        "transitUSD": 50,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "leiden-nl",
+        "name": "Leiden / Rotterdam",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1240,
+        "rentSharedUSD": 740,
+        "foodUSD": 315,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "groningen-nl",
+        "name": "Groningen / Nijmegen / Maastricht",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 570,
+        "foodUSD": 300,
+        "utilitiesUSD": 125,
+        "transitUSD": 55,
+        "healthInsUSD": 150
       }
     ]
   },
@@ -982,6 +1367,17 @@
         "utilitiesUSD": 90,
         "transitUSD": 55,
         "healthInsUSD": 50
+      },
+      {
+        "id": "linkoping-se",
+        "name": "Link\u00f6ping / Ume\u00e5",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 780,
+        "rentSharedUSD": 470,
+        "foodUSD": 300,
+        "utilitiesUSD": 85,
+        "transitUSD": 48,
+        "healthInsUSD": 50
       }
     ]
   },
@@ -1035,6 +1431,17 @@
         "utilitiesUSD": 110,
         "transitUSD": 55,
         "healthInsUSD": 0
+      },
+      {
+        "id": "aalborg-dk",
+        "name": "Aalborg / Odense",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 520,
+        "foodUSD": 330,
+        "utilitiesUSD": 105,
+        "transitUSD": 50,
+        "healthInsUSD": 0
       }
     ]
   },
@@ -1076,6 +1483,17 @@
         "rentStudioUSD": 1050,
         "rentSharedUSD": 640,
         "foodUSD": 385,
+        "utilitiesUSD": 100,
+        "transitUSD": 48,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "bergen-no",
+        "name": "Bergen / Troms\u00f8",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 650,
+        "foodUSD": 390,
         "utilitiesUSD": 100,
         "transitUSD": 48,
         "healthInsUSD": 0
@@ -1131,6 +1549,17 @@
         "foodUSD": 305,
         "utilitiesUSD": 85,
         "transitUSD": 42,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "oulu-fi",
+        "name": "Oulu / Turku",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 710,
+        "rentSharedUSD": 430,
+        "foodUSD": 295,
+        "utilitiesUSD": 80,
+        "transitUSD": 40,
         "healthInsUSD": 45
       }
     ]
@@ -1257,6 +1686,17 @@
         "utilitiesUSD": 115,
         "transitUSD": 32,
         "healthInsUSD": 75
+      },
+      {
+        "id": "innsbruck-at",
+        "name": "Innsbruck / Linz / Klosterneuburg (ISTA)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 840,
+        "rentSharedUSD": 510,
+        "foodUSD": 295,
+        "utilitiesUSD": 115,
+        "transitUSD": 32,
+        "healthInsUSD": 75
       }
     ]
   },
@@ -1298,6 +1738,17 @@
         "foodUSD": 350,
         "utilitiesUSD": 145,
         "transitUSD": 65,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "galway-ie",
+        "name": "Galway / Cork / Limerick",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1250,
+        "rentSharedUSD": 750,
+        "foodUSD": 325,
+        "utilitiesUSD": 135,
+        "transitUSD": 55,
         "healthInsUSD": 55
       }
     ]
@@ -1378,6 +1829,17 @@
         "utilitiesUSD": 115,
         "transitUSD": 38,
         "healthInsUSD": 40
+      },
+      {
+        "id": "padua-it",
+        "name": "Padua / Trento / Pisa / Genoa",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 480,
+        "foodUSD": 265,
+        "utilitiesUSD": 105,
+        "transitUSD": 26,
+        "healthInsUSD": 40
       }
     ]
   },
@@ -1421,6 +1883,17 @@
         "foodUSD": 270,
         "utilitiesUSD": 110,
         "transitUSD": 22,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "valencia-es",
+        "name": "Valencia / Granada",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 470,
+        "foodUSD": 245,
+        "utilitiesUSD": 100,
+        "transitUSD": 20,
         "healthInsUSD": 55
       }
     ]
@@ -1589,6 +2062,28 @@
         "utilitiesUSD": 80,
         "transitUSD": 42,
         "healthInsUSD": 22
+      },
+      {
+        "id": "nagoya-jp",
+        "name": "Nagoya / Kobe / Nara",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 560,
+        "rentSharedUSD": 360,
+        "foodUSD": 270,
+        "utilitiesUSD": 82,
+        "transitUSD": 50,
+        "healthInsUSD": 22
+      },
+      {
+        "id": "fukuoka-jp",
+        "name": "Fukuoka / Sapporo",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 500,
+        "rentSharedUSD": 325,
+        "foodUSD": 260,
+        "utilitiesUSD": 80,
+        "transitUSD": 45,
+        "healthInsUSD": 22
       }
     ]
   },
@@ -1666,6 +2161,17 @@
         "utilitiesUSD": 52,
         "transitUSD": 24,
         "healthInsUSD": 26
+      },
+      {
+        "id": "taichung-tw",
+        "name": "Taichung / Taoyuan (Zhongli)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 380,
+        "rentSharedUSD": 240,
+        "foodUSD": 205,
+        "utilitiesUSD": 52,
+        "transitUSD": 24,
+        "healthInsUSD": 26
       }
     ]
   },
@@ -1732,6 +2238,17 @@
         "rentSharedUSD": 270,
         "foodUSD": 245,
         "utilitiesUSD": 70,
+        "transitUSD": 35,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "ulsan-kr",
+        "name": "Ulsan / Gwangju / Daegu (UNIST/GIST/DGIST)",
+        "stateTaxRate": 0.006,
+        "rentStudioUSD": 440,
+        "rentSharedUSD": 280,
+        "foodUSD": 245,
+        "utilitiesUSD": 72,
         "transitUSD": 35,
         "healthInsUSD": 55
       }
@@ -1824,6 +2341,28 @@
         "utilitiesUSD": 50,
         "transitUSD": 22,
         "healthInsUSD": 28
+      },
+      {
+        "id": "hefei-cn",
+        "name": "Hefei / Nanjing (USTC / NJU)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 460,
+        "rentSharedUSD": 275,
+        "foodUSD": 190,
+        "utilitiesUSD": 45,
+        "transitUSD": 20,
+        "healthInsUSD": 28
+      },
+      {
+        "id": "xian-cn",
+        "name": "Xi'an / Harbin (XJTU / HIT)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 420,
+        "rentSharedUSD": 250,
+        "foodUSD": 180,
+        "utilitiesUSD": 45,
+        "transitUSD": 18,
+        "healthInsUSD": 28
       }
     ]
   },
@@ -1890,6 +2429,17 @@
         "utilitiesUSD": 120,
         "transitUSD": 45,
         "healthInsUSD": 55
+      },
+      {
+        "id": "perth-au",
+        "name": "Perth / Adelaide",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 700,
+        "foodUSD": 335,
+        "utilitiesUSD": 120,
+        "transitUSD": 75,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -1946,6 +2496,17 @@
         "foodUSD": 330,
         "utilitiesUSD": 120,
         "transitUSD": 78,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "dunedin-nz",
+        "name": "Dunedin / Christchurch",
+        "stateTaxRate": 0.016,
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 580,
+        "foodUSD": 315,
+        "utilitiesUSD": 115,
+        "transitUSD": 60,
         "healthInsUSD": 45
       }
     ]
@@ -2043,6 +2604,17 @@
         "foodUSD": 350,
         "utilitiesUSD": 115,
         "transitUSD": 65,
+        "healthInsUSD": 50
+      },
+      {
+        "id": "sharjah-ae",
+        "name": "Sharjah / Al Ain",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 560,
+        "foodUSD": 290,
+        "utilitiesUSD": 95,
+        "transitUSD": 35,
         "healthInsUSD": 50
       }
     ]
@@ -2188,6 +2760,94 @@
         "utilitiesUSD": 24,
         "transitUSD": 12,
         "healthInsUSD": 12
+      },
+      {
+        "id": "kolkata-in",
+        "name": "Kolkata (ISI / IIM-C / IISER-K)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 165,
+        "rentSharedUSD": 100,
+        "foodUSD": 90,
+        "utilitiesUSD": 26,
+        "transitUSD": 14,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "pune-in",
+        "name": "Pune (IISER Pune)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 225,
+        "rentSharedUSD": 135,
+        "foodUSD": 105,
+        "utilitiesUSD": 28,
+        "transitUSD": 16,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "roorkee-in",
+        "name": "Roorkee / Mandi (IIT Roorkee / IIT Mandi)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 125,
+        "rentSharedUSD": 80,
+        "foodUSD": 80,
+        "utilitiesUSD": 22,
+        "transitUSD": 10,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "guwahati-in",
+        "name": "Guwahati (IIT Guwahati)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 145,
+        "rentSharedUSD": 90,
+        "foodUSD": 85,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "varanasi-in",
+        "name": "Varanasi / Patna (IIT BHU / IIT Patna)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 135,
+        "rentSharedUSD": 85,
+        "foodUSD": 80,
+        "utilitiesUSD": 22,
+        "transitUSD": 12,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "indore-in",
+        "name": "Indore / Gandhinagar / Ahmedabad",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 175,
+        "rentSharedUSD": 105,
+        "foodUSD": 92,
+        "utilitiesUSD": 26,
+        "transitUSD": 14,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "mohali-in",
+        "name": "Mohali / Rupnagar / Pilani (IISER-M / IIT Ropar / BITS)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 150,
+        "rentSharedUSD": 92,
+        "foodUSD": 88,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "bhubaneswar-in",
+        "name": "Bhubaneswar (NISER / IIT BBS)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 140,
+        "rentSharedUSD": 85,
+        "foodUSD": 82,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12
       }
     ]
   },
@@ -2240,6 +2900,17 @@
         "rentStudioUSD": 360,
         "rentSharedUSD": 210,
         "foodUSD": 170,
+        "utilitiesUSD": 48,
+        "transitUSD": 16,
+        "healthInsUSD": 22
+      },
+      {
+        "id": "kazan-ru",
+        "name": "Kazan / Tomsk / Yekaterinburg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 350,
+        "rentSharedUSD": 205,
+        "foodUSD": 165,
         "utilitiesUSD": 48,
         "transitUSD": 16,
         "healthInsUSD": 22
