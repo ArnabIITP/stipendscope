@@ -6,9 +6,17 @@
     "currency": "USD",
     "symbol": "$",
     "usdRate": 1.0,
+    "pppIndex": 100,
+    "telecom": {
+      "operator": "Mint Mobile / Tello (T-Mobile Network)",
+      "plan": "5GB\u201315GB 5G + Unlimited Calls/Text",
+      "localMonthly": 15,
+      "usdMonthly": 15,
+      "alt": "Visible $25/mo unlimited (Verizon)"
+    },
     "taxModel": "progressive_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Non-resident scholars/interns (J-1/F-1) generally face 14% federal withholding on non-qualified scholarship/stipend amounts (tuition/fees exempt; living stipend taxable) plus state income tax (~0%\u20138%). FICA exempt for first 2\u20135 calendar years depending on visa.",
+    "stipendTaxRule": "Non-resident scholars/interns (J-1/F-1) generally face 14% federal withholding on non-qualified living stipends (tuition exempt) or progressive Form 1040-NR brackets on salaried RAs, plus state income tax (0%\u20138%). Exempt from FICA (7.65%) for first 2 (J-1) or 5 (F-1) calendar years.",
     "federalBracketsAnnual": [
       {
         "upTo": 11925,
@@ -30,19 +38,23 @@
     "treatyExemption": {
       "IN": {
         "exemptAnnual": 0,
-        "note": "US-India tax treaty Art. 21 gives standard deduction to F-1 students, while J-1 research scholars may have limited exemptions depending on exact role; conservative 14% withholding shown if non-treaty."
+        "note": "US\u2013India Treaty Art. 21(2) allows F-1 students to claim the standard deduction (~$15,000), whereas J-1 research scholars/interns typically face 14% withholding unless under specific teacher/researcher Art. 22 terms."
       },
       "CN": {
         "exemptAnnual": 5000,
-        "note": "US-China Art. 20(c) exempts up to $5,000/yr for students/trainees."
+        "note": "US\u2013China Treaty Art. 20(c) exempts up to $5,000/yr for students/trainees; Art. 19 exempts qualifying researchers for up to 3 years."
       },
       "KR": {
         "exemptAnnual": 2000,
-        "note": "US-Korea Art. 21 exempts up to $2,000/yr for students/trainees."
+        "note": "US\u2013Korea Treaty Art. 21 exempts up to $2,000/yr for students/trainees."
       },
       "DE": {
         "exemptAnnual": 9000,
-        "note": "US-Germany Art. 20 exempts up to $9,000/yr for students/business apprentices."
+        "note": "US\u2013Germany Treaty Art. 20(4) exempts up to $9,000/yr for students/apprentices."
+      },
+      "FR": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013France Treaty Art. 21 exempts up to $5,000/yr for students/trainees."
       }
     },
     "cities": [
@@ -50,141 +62,188 @@
         "id": "cambridge-ma",
         "name": "Cambridge / Boston",
         "stateTaxRate": 0.05,
-        "rentStudioMonthlyUSD": 2350,
-        "rentSharedMonthlyUSD": 1350,
-        "livingMonthlyUSD": 750,
-        "transitMonthlyUSD": 90,
-        "healthInsMonthlyUSD": 160
+        "rentStudioUSD": 2400,
+        "rentSharedUSD": 1350,
+        "foodUSD": 480,
+        "utilitiesUSD": 155,
+        "transitUSD": 90,
+        "healthInsUSD": 165
       },
       {
         "id": "stanford-ca",
         "name": "Stanford / Palo Alto",
         "stateTaxRate": 0.06,
-        "rentStudioMonthlyUSD": 2650,
-        "rentSharedMonthlyUSD": 1550,
-        "livingMonthlyUSD": 820,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 175
+        "rentStudioUSD": 2700,
+        "rentSharedUSD": 1550,
+        "foodUSD": 520,
+        "utilitiesUSD": 165,
+        "transitUSD": 95,
+        "healthInsUSD": 175
       },
       {
         "id": "berkeley-ca",
         "name": "Berkeley / San Francisco",
         "stateTaxRate": 0.06,
-        "rentStudioMonthlyUSD": 2300,
-        "rentSharedMonthlyUSD": 1350,
-        "livingMonthlyUSD": 780,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 170
+        "rentStudioUSD": 2350,
+        "rentSharedUSD": 1350,
+        "foodUSD": 500,
+        "utilitiesUSD": 160,
+        "transitUSD": 95,
+        "healthInsUSD": 170
       },
       {
         "id": "nyc-ny",
         "name": "New York City",
         "stateTaxRate": 0.065,
-        "rentStudioMonthlyUSD": 2700,
-        "rentSharedMonthlyUSD": 1500,
-        "livingMonthlyUSD": 850,
-        "transitMonthlyUSD": 132,
-        "healthInsMonthlyUSD": 170
+        "rentStudioUSD": 2750,
+        "rentSharedUSD": 1500,
+        "foodUSD": 540,
+        "utilitiesUSD": 170,
+        "transitUSD": 132,
+        "healthInsUSD": 175
       },
       {
         "id": "philadelphia-pa",
         "name": "Philadelphia",
         "stateTaxRate": 0.0307,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 900,
-        "livingMonthlyUSD": 620,
-        "transitMonthlyUSD": 96,
-        "healthInsMonthlyUSD": 150
+        "rentStudioUSD": 1550,
+        "rentSharedUSD": 900,
+        "foodUSD": 410,
+        "utilitiesUSD": 140,
+        "transitUSD": 96,
+        "healthInsUSD": 155
       },
       {
         "id": "pittsburgh-pa",
         "name": "Pittsburgh",
         "stateTaxRate": 0.0307,
-        "rentStudioMonthlyUSD": 1250,
-        "rentSharedMonthlyUSD": 750,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 97,
-        "healthInsMonthlyUSD": 145
+        "rentStudioUSD": 1250,
+        "rentSharedUSD": 750,
+        "foodUSD": 380,
+        "utilitiesUSD": 135,
+        "transitUSD": 97,
+        "healthInsUSD": 150
       },
       {
         "id": "pasadena-ca",
         "name": "Pasadena / Los Angeles",
         "stateTaxRate": 0.06,
-        "rentStudioMonthlyUSD": 2150,
-        "rentSharedMonthlyUSD": 1250,
-        "livingMonthlyUSD": 740,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 165
+        "rentStudioUSD": 2200,
+        "rentSharedUSD": 1250,
+        "foodUSD": 470,
+        "utilitiesUSD": 155,
+        "transitUSD": 72,
+        "healthInsUSD": 165
+      },
+      {
+        "id": "san-diego-ca",
+        "name": "La Jolla / San Diego",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 2150,
+        "rentSharedUSD": 1200,
+        "foodUSD": 460,
+        "utilitiesUSD": 150,
+        "transitUSD": 72,
+        "healthInsUSD": 165
       },
       {
         "id": "seattle-wa",
         "name": "Seattle",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1950,
-        "rentSharedMonthlyUSD": 1150,
-        "livingMonthlyUSD": 700,
-        "transitMonthlyUSD": 99,
-        "healthInsMonthlyUSD": 155
+        "rentStudioUSD": 1950,
+        "rentSharedUSD": 1150,
+        "foodUSD": 450,
+        "utilitiesUSD": 145,
+        "transitUSD": 99,
+        "healthInsUSD": 160
       },
       {
         "id": "ann-arbor-mi",
         "name": "Ann Arbor",
         "stateTaxRate": 0.0425,
-        "rentStudioMonthlyUSD": 1450,
-        "rentSharedMonthlyUSD": 850,
-        "livingMonthlyUSD": 580,
-        "transitMonthlyUSD": 60,
-        "healthInsMonthlyUSD": 145
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 850,
+        "foodUSD": 380,
+        "utilitiesUSD": 130,
+        "transitUSD": 58,
+        "healthInsUSD": 150
       },
       {
         "id": "urbana-il",
         "name": "Urbana-Champaign",
         "stateTaxRate": 0.0495,
-        "rentStudioMonthlyUSD": 1050,
-        "rentSharedMonthlyUSD": 620,
-        "livingMonthlyUSD": 500,
-        "transitMonthlyUSD": 45,
-        "healthInsMonthlyUSD": 140
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 620,
+        "foodUSD": 340,
+        "utilitiesUSD": 120,
+        "transitUSD": 45,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "chicago-il",
+        "name": "Chicago",
+        "stateTaxRate": 0.0495,
+        "rentStudioUSD": 1750,
+        "rentSharedUSD": 1020,
+        "foodUSD": 430,
+        "utilitiesUSD": 145,
+        "transitUSD": 75,
+        "healthInsUSD": 155
       },
       {
         "id": "austin-tx",
         "name": "Austin",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1500,
-        "rentSharedMonthlyUSD": 880,
-        "livingMonthlyUSD": 600,
-        "transitMonthlyUSD": 42,
-        "healthInsMonthlyUSD": 150
+        "rentStudioUSD": 1500,
+        "rentSharedUSD": 880,
+        "foodUSD": 400,
+        "utilitiesUSD": 145,
+        "transitUSD": 42,
+        "healthInsUSD": 155
       },
       {
         "id": "atlanta-ga",
         "name": "Atlanta",
         "stateTaxRate": 0.0539,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 900,
-        "livingMonthlyUSD": 600,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 150
+        "rentStudioUSD": 1550,
+        "rentSharedUSD": 900,
+        "foodUSD": 400,
+        "utilitiesUSD": 140,
+        "transitUSD": 95,
+        "healthInsUSD": 155
+      },
+      {
+        "id": "ithaca-ny",
+        "name": "Ithaca",
+        "stateTaxRate": 0.055,
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 850,
+        "foodUSD": 390,
+        "utilitiesUSD": 135,
+        "transitUSD": 45,
+        "healthInsUSD": 155
       },
       {
         "id": "new-haven-ct",
         "name": "New Haven",
         "stateTaxRate": 0.05,
-        "rentStudioMonthlyUSD": 1650,
-        "rentSharedMonthlyUSD": 950,
-        "livingMonthlyUSD": 640,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 155
+        "rentStudioUSD": 1650,
+        "rentSharedUSD": 950,
+        "foodUSD": 420,
+        "utilitiesUSD": 145,
+        "transitUSD": 63,
+        "healthInsUSD": 155
       },
       {
         "id": "princeton-nj",
         "name": "Princeton",
         "stateTaxRate": 0.045,
-        "rentStudioMonthlyUSD": 1850,
-        "rentSharedMonthlyUSD": 1100,
-        "livingMonthlyUSD": 660,
-        "transitMonthlyUSD": 80,
-        "healthInsMonthlyUSD": 155
+        "rentStudioUSD": 1850,
+        "rentSharedUSD": 1100,
+        "foodUSD": 440,
+        "utilitiesUSD": 150,
+        "transitUSD": 80,
+        "healthInsUSD": 160
       }
     ]
   },
@@ -195,9 +254,17 @@
     "currency": "CAD",
     "symbol": "CA$",
     "usdRate": 0.72,
+    "pppIndex": 89,
+    "telecom": {
+      "operator": "Public Mobile / Fizz (Telus / Videotron)",
+      "plan": "20GB\u201350GB 5G + Unlimited Canada Calls",
+      "localMonthly": 29,
+      "usdMonthly": 21,
+      "alt": "Freedom Mobile CA$29/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 16129,
-    "stipendTaxRule": "Full-time registered students' scholarships/fellowships are generally exempt from Canadian federal tax (Line 13010); visiting non-enrolled interns or salaried RAs face progressive federal + provincial tax above the ~CA$16,129 Basic Personal Amount.",
+    "stipendTaxRule": "Full-time enrolled students' academic scholarships/fellowships are tax-exempt (CRA Line 13010). Visiting non-enrolled interns or salaried RAs pay progressive federal + provincial tax above ~CA$16,129/yr Basic Personal Amount.",
     "federalBracketsAnnual": [
       {
         "upTo": 57375,
@@ -217,215 +284,67 @@
         "id": "toronto-on",
         "name": "Toronto",
         "stateTaxRate": 0.0505,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 920,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 65
+        "rentStudioUSD": 1550,
+        "rentSharedUSD": 920,
+        "foodUSD": 360,
+        "utilitiesUSD": 115,
+        "transitUSD": 92,
+        "healthInsUSD": 65
       },
       {
         "id": "vancouver-bc",
         "name": "Vancouver",
         "stateTaxRate": 0.0506,
-        "rentStudioMonthlyUSD": 1650,
-        "rentSharedMonthlyUSD": 980,
-        "livingMonthlyUSD": 580,
-        "transitMonthlyUSD": 85,
-        "healthInsMonthlyUSD": 60
+        "rentStudioUSD": 1650,
+        "rentSharedUSD": 980,
+        "foodUSD": 370,
+        "utilitiesUSD": 105,
+        "transitUSD": 82,
+        "healthInsUSD": 60
       },
       {
         "id": "montreal-qc",
         "name": "Montreal",
         "stateTaxRate": 0.14,
-        "rentStudioMonthlyUSD": 1150,
-        "rentSharedMonthlyUSD": 680,
-        "livingMonthlyUSD": 490,
-        "transitMonthlyUSD": 70,
-        "healthInsMonthlyUSD": 65
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 660,
+        "foodUSD": 330,
+        "utilitiesUSD": 95,
+        "transitUSD": 44,
+        "healthInsUSD": 65
       },
       {
         "id": "waterloo-on",
         "name": "Waterloo",
         "stateTaxRate": 0.0505,
-        "rentStudioMonthlyUSD": 1200,
-        "rentSharedMonthlyUSD": 720,
-        "livingMonthlyUSD": 480,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 65
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 710,
+        "foodUSD": 320,
+        "utilitiesUSD": 105,
+        "transitUSD": 65,
+        "healthInsUSD": 65
       },
       {
         "id": "edmonton-ab",
         "name": "Edmonton",
         "stateTaxRate": 0.1,
-        "rentStudioMonthlyUSD": 1000,
-        "rentSharedMonthlyUSD": 600,
-        "livingMonthlyUSD": 470,
-        "transitMonthlyUSD": 72,
-        "healthInsMonthlyUSD": 55
-      }
-    ]
-  },
-  {
-    "code": "CH",
-    "name": "Switzerland",
-    "region": "Europe",
-    "currency": "CHF",
-    "symbol": "CHF ",
-    "usdRate": 1.13,
-    "taxModel": "cantonal_quellensteuer",
-    "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Tax-exempt for genuine academic scholarships and international organizations (e.g., CERN subsistence allowances are 100% exempt from Swiss income tax). Salaried research assistants pay cantonal Quellensteuer (~4%\u201311% for low/mid incomes) + AHV/IV/EO (~5.3%).",
-    "federalBracketsAnnual": [
-      {
-        "upTo": 35000,
-        "rate": 0.035
+        "rentStudioUSD": 980,
+        "rentSharedUSD": 590,
+        "foodUSD": 320,
+        "utilitiesUSD": 110,
+        "transitUSD": 72,
+        "healthInsUSD": 55
       },
       {
-        "upTo": 70000,
-        "rate": 0.075
-      },
-      {
-        "upTo": 999999999,
-        "rate": 0.12
-      }
-    ],
-    "cities": [
-      {
-        "id": "zurich-ch",
-        "name": "Zurich",
-        "stateTaxRate": 0.04,
-        "rentStudioMonthlyUSD": 1850,
-        "rentSharedMonthlyUSD": 1120,
-        "livingMonthlyUSD": 820,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 115
-      },
-      {
-        "id": "geneva-ch",
-        "name": "Geneva (incl. CERN)",
-        "stateTaxRate": 0.055,
-        "rentStudioMonthlyUSD": 1800,
-        "rentSharedMonthlyUSD": 1080,
-        "livingMonthlyUSD": 800,
-        "transitMonthlyUSD": 80,
-        "healthInsMonthlyUSD": 110
-      },
-      {
-        "id": "lausanne-ch",
-        "name": "Lausanne",
-        "stateTaxRate": 0.05,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 950,
-        "livingMonthlyUSD": 750,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 110
-      },
-      {
-        "id": "basel-ch",
-        "name": "Basel",
-        "stateTaxRate": 0.045,
-        "rentStudioMonthlyUSD": 1500,
-        "rentSharedMonthlyUSD": 900,
-        "livingMonthlyUSD": 740,
-        "transitMonthlyUSD": 85,
-        "healthInsMonthlyUSD": 110
-      }
-    ]
-  },
-  {
-    "code": "GB",
-    "name": "United Kingdom",
-    "region": "Europe",
-    "currency": "GBP",
-    "symbol": "\u00a3",
-    "usdRate": 1.27,
-    "taxModel": "progressive_basic_exemption",
-    "standardDeductionAnnual": 12570,
-    "stipendTaxRule": "UKRI and university PhD/research stipends for full-time students are 100% tax-free (ITTOIA 2005 s.776). Short-term paid research internships/employment above \u00a312,570/yr pay 20% basic income tax + 8% National Insurance.",
-    "federalBracketsAnnual": [
-      {
-        "upTo": 50270,
-        "rate": 0.2
-      },
-      {
-        "upTo": 125140,
-        "rate": 0.4
-      },
-      {
-        "upTo": 999999999,
-        "rate": 0.45
-      }
-    ],
-    "cities": [
-      {
-        "id": "london-uk",
-        "name": "London",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1950,
-        "rentSharedMonthlyUSD": 1180,
-        "livingMonthlyUSD": 680,
-        "transitMonthlyUSD": 155,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "oxford-uk",
-        "name": "Oxford",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 940,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "cambridge-uk",
-        "name": "Cambridge",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1520,
-        "rentSharedMonthlyUSD": 920,
-        "livingMonthlyUSD": 550,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "edinburgh-uk",
-        "name": "Edinburgh",
-        "stateTaxRate": 0.01,
-        "rentStudioMonthlyUSD": 1280,
-        "rentSharedMonthlyUSD": 760,
-        "livingMonthlyUSD": 510,
-        "transitMonthlyUSD": 72,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "manchester-uk",
-        "name": "Manchester",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1150,
-        "rentSharedMonthlyUSD": 690,
-        "livingMonthlyUSD": 480,
-        "transitMonthlyUSD": 78,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "lancaster-uk",
-        "name": "Lancaster",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 920,
-        "rentSharedMonthlyUSD": 560,
-        "livingMonthlyUSD": 430,
-        "transitMonthlyUSD": 60,
-        "healthInsMonthlyUSD": 0
-      },
-      {
-        "id": "bath-uk",
-        "name": "Bath",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1350,
-        "rentSharedMonthlyUSD": 820,
-        "livingMonthlyUSD": 510,
-        "transitMonthlyUSD": 70,
-        "healthInsMonthlyUSD": 0
+        "id": "ottawa-on",
+        "name": "Ottawa",
+        "stateTaxRate": 0.0505,
+        "rentStudioUSD": 1280,
+        "rentSharedUSD": 760,
+        "foodUSD": 335,
+        "utilitiesUSD": 110,
+        "transitUSD": 90,
+        "healthInsUSD": 65
       }
     ]
   },
@@ -436,9 +355,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 82,
+    "telecom": {
+      "operator": "ALDI TALK Kombi-Paket S (o2 Network)",
+      "plan": "25GB 5G + Allnet-Flat (4 weeks)",
+      "localMonthly": 9.75,
+      "usdMonthly": 11,
+      "alt": "congstar Prepaid M (\u20ac10 / 33GB Telekom) or Lidl Connect (\u20ac8.99)"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 12096,
-    "stipendTaxRule": "Public/non-profit fellowships (DAAD, Max Planck, DFG Stipendium) are 100% tax-free under \u00a7 3 Nr. 44 EStG. Paid HiWi/TV\u00f6D research contracts above \u20ac12,096/yr pay progressive income tax starting at 14% plus social security (~9.3% pension if not exempt).",
+    "stipendTaxRule": "Public/non-profit fellowships (DAAD, Max Planck, DFG Stipendium) are 100% tax-free under \u00a7 3 Nr. 44 EStG. Paid HiWi/TV\u00f6D contracts above \u20ac12,096/yr Grundfreibetrag pay progressive tax starting at 14% (+ social security if non-exempt).",
     "federalBracketsAnnual": [
       {
         "upTo": 17005,
@@ -458,51 +385,379 @@
         "id": "munich-de",
         "name": "Munich",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1380,
-        "rentSharedMonthlyUSD": 820,
-        "livingMonthlyUSD": 520,
-        "transitMonthlyUSD": 53,
-        "healthInsMonthlyUSD": 135
+        "rentStudioUSD": 1380,
+        "rentSharedUSD": 820,
+        "foodUSD": 320,
+        "utilitiesUSD": 135,
+        "transitUSD": 68,
+        "healthInsUSD": 145
       },
       {
         "id": "berlin-de",
         "name": "Berlin",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1150,
-        "rentSharedMonthlyUSD": 680,
-        "livingMonthlyUSD": 470,
-        "transitMonthlyUSD": 53,
-        "healthInsMonthlyUSD": 135
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 680,
+        "foodUSD": 295,
+        "utilitiesUSD": 125,
+        "transitUSD": 68,
+        "healthInsUSD": 145
       },
       {
         "id": "darmstadt-de",
         "name": "Darmstadt / Frankfurt",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1050,
-        "rentSharedMonthlyUSD": 620,
-        "livingMonthlyUSD": 460,
-        "transitMonthlyUSD": 53,
-        "healthInsMonthlyUSD": 135
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 610,
+        "foodUSD": 290,
+        "utilitiesUSD": 125,
+        "transitUSD": 68,
+        "healthInsUSD": 145
       },
       {
         "id": "aachen-de",
         "name": "Aachen",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 820,
-        "rentSharedMonthlyUSD": 490,
-        "livingMonthlyUSD": 420,
-        "transitMonthlyUSD": 53,
-        "healthInsMonthlyUSD": 135
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 480,
+        "foodUSD": 270,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "karlsruhe-de",
+        "name": "Karlsruhe",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 520,
+        "foodUSD": 280,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "stuttgart-de",
+        "name": "Stuttgart",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 620,
+        "foodUSD": 295,
+        "utilitiesUSD": 125,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "dresden-de",
+        "name": "Dresden",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 690,
+        "rentSharedUSD": 420,
+        "foodUSD": 260,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "hannover-de",
+        "name": "Hannover",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 780,
+        "rentSharedUSD": 470,
+        "foodUSD": 270,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "braunschweig-de",
+        "name": "Braunschweig",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 720,
+        "rentSharedUSD": 440,
+        "foodUSD": 265,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145
       },
       {
         "id": "heidelberg-de",
         "name": "Heidelberg",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 980,
-        "rentSharedMonthlyUSD": 580,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 53,
-        "healthInsMonthlyUSD": 135
+        "rentStudioUSD": 960,
+        "rentSharedUSD": 570,
+        "foodUSD": 285,
+        "utilitiesUSD": 120,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "tuebingen-de",
+        "name": "T\u00fcbingen",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 910,
+        "rentSharedUSD": 540,
+        "foodUSD": 280,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "saarbruecken-de",
+        "name": "Saarbr\u00fccken",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 680,
+        "rentSharedUSD": 410,
+        "foodUSD": 260,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "freiburg-de",
+        "name": "Freiburg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 940,
+        "rentSharedUSD": 560,
+        "foodUSD": 285,
+        "utilitiesUSD": 120,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      },
+      {
+        "id": "bonn-de",
+        "name": "Bonn",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 880,
+        "rentSharedUSD": 530,
+        "foodUSD": 280,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145
+      }
+    ]
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "region": "Europe",
+    "currency": "CHF",
+    "symbol": "CHF ",
+    "usdRate": 1.13,
+    "pppIndex": 135,
+    "telecom": {
+      "operator": "Yallo / Wingo / Swype (Sunrise / Swisscom)",
+      "plan": "Unlimited 5G Data + Swiss Calls (No Contract)",
+      "localMonthly": 25,
+      "usdMonthly": 28,
+      "alt": "Aldi Suisse Mobile CHF 15/mo (10GB)"
+    },
+    "taxModel": "cantonal_quellensteuer",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Tax-exempt for genuine academic scholarships and international treaty organizations (e.g., CERN subsistence allowances are 100% exempt from Swiss income tax). Salaried assistants pay cantonal Quellensteuer (~4%\u201311%) + AHV/IV (~5.3%).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 35000,
+        "rate": 0.035
+      },
+      {
+        "upTo": 70000,
+        "rate": 0.075
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.12
+      }
+    ],
+    "cities": [
+      {
+        "id": "zurich-ch",
+        "name": "Zurich",
+        "stateTaxRate": 0.04,
+        "rentStudioUSD": 1850,
+        "rentSharedUSD": 1120,
+        "foodUSD": 560,
+        "utilitiesUSD": 145,
+        "transitUSD": 95,
+        "healthInsUSD": 120
+      },
+      {
+        "id": "geneva-ch",
+        "name": "Geneva (incl. CERN)",
+        "stateTaxRate": 0.055,
+        "rentStudioUSD": 1800,
+        "rentSharedUSD": 1080,
+        "foodUSD": 540,
+        "utilitiesUSD": 140,
+        "transitUSD": 78,
+        "healthInsUSD": 115
+      },
+      {
+        "id": "lausanne-ch",
+        "name": "Lausanne",
+        "stateTaxRate": 0.05,
+        "rentStudioUSD": 1550,
+        "rentSharedUSD": 950,
+        "foodUSD": 510,
+        "utilitiesUSD": 135,
+        "transitUSD": 74,
+        "healthInsUSD": 115
+      },
+      {
+        "id": "basel-ch",
+        "name": "Basel",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1480,
+        "rentSharedUSD": 890,
+        "foodUSD": 500,
+        "utilitiesUSD": 135,
+        "transitUSD": 85,
+        "healthInsUSD": 115
+      },
+      {
+        "id": "lugano-ch",
+        "name": "Lugano (IDSIA)",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1320,
+        "rentSharedUSD": 790,
+        "foodUSD": 470,
+        "utilitiesUSD": 130,
+        "transitUSD": 70,
+        "healthInsUSD": 115
+      }
+    ]
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "currency": "GBP",
+    "symbol": "\u00a3",
+    "usdRate": 1.27,
+    "pppIndex": 92,
+    "telecom": {
+      "operator": "Lebara / Giffgaff (Vodafone / O2)",
+      "plan": "30GB 5G + Unlimited UK Calls + EU Roaming",
+      "localMonthly": 10,
+      "usdMonthly": 13,
+      "alt": "VOXI \u00a310/mo (unlimited social media)"
+    },
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 12570,
+    "stipendTaxRule": "Full-time student research stipends/UKRI fellowships are 100% tax-free (ITTOIA 2005 s.776). Paid internships/GAE employment above \u00a312,570/yr Personal Allowance pay 20% Income Tax + 8% National Insurance.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 50270,
+        "rate": 0.2
+      },
+      {
+        "upTo": 125140,
+        "rate": 0.4
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.45
+      }
+    ],
+    "cities": [
+      {
+        "id": "london-uk",
+        "name": "London",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1950,
+        "rentSharedUSD": 1180,
+        "foodUSD": 390,
+        "utilitiesUSD": 165,
+        "transitUSD": 150,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "oxford-uk",
+        "name": "Oxford",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1550,
+        "rentSharedUSD": 940,
+        "foodUSD": 350,
+        "utilitiesUSD": 150,
+        "transitUSD": 75,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "cambridge-uk",
+        "name": "Cambridge",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1520,
+        "rentSharedUSD": 920,
+        "foodUSD": 345,
+        "utilitiesUSD": 150,
+        "transitUSD": 72,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "edinburgh-uk",
+        "name": "Edinburgh",
+        "stateTaxRate": 0.01,
+        "rentStudioUSD": 1280,
+        "rentSharedUSD": 760,
+        "foodUSD": 330,
+        "utilitiesUSD": 145,
+        "transitUSD": 72,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "manchester-uk",
+        "name": "Manchester",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 690,
+        "foodUSD": 310,
+        "utilitiesUSD": 140,
+        "transitUSD": 78,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "bristol-uk",
+        "name": "Bristol",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1300,
+        "rentSharedUSD": 780,
+        "foodUSD": 325,
+        "utilitiesUSD": 145,
+        "transitUSD": 78,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "bath-uk",
+        "name": "Bath",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1350,
+        "rentSharedUSD": 820,
+        "foodUSD": 330,
+        "utilitiesUSD": 145,
+        "transitUSD": 70,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "lancaster-uk",
+        "name": "Lancaster",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 560,
+        "foodUSD": 290,
+        "utilitiesUSD": 135,
+        "transitUSD": 62,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "coventry-uk",
+        "name": "Coventry / Warwick",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 620,
+        "foodUSD": 300,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 0
       }
     ]
   },
@@ -513,9 +768,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 84,
+    "telecom": {
+      "operator": "Free Mobile / RED by SFR",
+      "plan": "100GB\u2013150GB 5G + Unlimited Calls + EU Roaming",
+      "localMonthly": 9.99,
+      "usdMonthly": 11,
+      "alt": "Free Mobile \u20ac2/mo basic or \u20ac19.99/mo 300GB"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 11497,
-    "stipendTaxRule": "Mandatory French internship gratifications (stage) up to the annual SMIC threshold (~\u20ac21,600/yr) are 100% exempt from income tax and social charges. Only amounts above that threshold are taxed progressively.",
+    "stipendTaxRule": "Mandatory French internship gratifications (stage) up to the annual SMIC cap (~\u20ac21,600/yr) are 100% exempt from income tax and social charges.",
     "federalBracketsAnnual": [
       {
         "upTo": 29315,
@@ -533,33 +796,47 @@
     "cities": [
       {
         "id": "paris-fr",
-        "name": "Paris / Palaiseau",
+        "name": "Paris / Palaiseau / Saclay",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1280,
-        "rentSharedMonthlyUSD": 780,
-        "livingMonthlyUSD": 540,
-        "transitMonthlyUSD": 45,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 1280,
+        "rentSharedUSD": 780,
+        "foodUSD": 340,
+        "utilitiesUSD": 115,
+        "transitUSD": 42,
+        "healthInsUSD": 45
       },
       {
         "id": "lyon-fr",
         "name": "Lyon",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 880,
-        "rentSharedMonthlyUSD": 540,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 38,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 530,
+        "foodUSD": 295,
+        "utilitiesUSD": 105,
+        "transitUSD": 30,
+        "healthInsUSD": 45
       },
       {
         "id": "grenoble-fr",
         "name": "Grenoble",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 760,
-        "rentSharedMonthlyUSD": 470,
-        "livingMonthlyUSD": 420,
-        "transitMonthlyUSD": 32,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 460,
+        "foodUSD": 280,
+        "utilitiesUSD": 100,
+        "transitUSD": 25,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "toulouse-fr",
+        "name": "Toulouse",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 470,
+        "foodUSD": 285,
+        "utilitiesUSD": 100,
+        "transitUSD": 20,
+        "healthInsUSD": 45
       }
     ]
   },
@@ -570,9 +847,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 88,
+    "telecom": {
+      "operator": "Lebara / Simyo (KPN Network)",
+      "plan": "15GB\u201320GB 5G + Unlimited NL Calls",
+      "localMonthly": 10,
+      "usdMonthly": 11,
+      "alt": "Odido / Lycamobile \u20ac10/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 8500,
-    "stipendTaxRule": "Pure expense reimbursements (onbelaste stagevergoeding up to ~\u20ac350\u2013\u20ac500/mo) are tax-free; higher internship pay is subject to Dutch payroll tax (Box 1 ~35.8% minus general/labor tax credits, resulting in ~8%\u201318% effective tax on typical stipends).",
+    "stipendTaxRule": "Pure expense reimbursements up to ~\u20ac350\u2013\u20ac500/mo are tax-free; higher paid internship wages fall under Box 1 payroll tax (net ~8%\u201318% after general/labor tax credits).",
     "federalBracketsAnnual": [
       {
         "upTo": 38441,
@@ -592,31 +877,45 @@
         "id": "amsterdam-nl",
         "name": "Amsterdam",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1480,
-        "rentSharedMonthlyUSD": 890,
-        "livingMonthlyUSD": 530,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 145
+        "rentStudioUSD": 1480,
+        "rentSharedUSD": 890,
+        "foodUSD": 335,
+        "utilitiesUSD": 145,
+        "transitUSD": 75,
+        "healthInsUSD": 150
       },
       {
         "id": "delft-nl",
         "name": "Delft",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1180,
-        "rentSharedMonthlyUSD": 710,
-        "livingMonthlyUSD": 470,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 145
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 710,
+        "foodUSD": 310,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 150
       },
       {
         "id": "eindhoven-nl",
         "name": "Eindhoven",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1120,
-        "rentSharedMonthlyUSD": 680,
-        "livingMonthlyUSD": 460,
-        "transitMonthlyUSD": 60,
-        "healthInsMonthlyUSD": 145
+        "rentStudioUSD": 1100,
+        "rentSharedUSD": 670,
+        "foodUSD": 305,
+        "utilitiesUSD": 130,
+        "transitUSD": 60,
+        "healthInsUSD": 150
+      },
+      {
+        "id": "utrecht-nl",
+        "name": "Utrecht",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1280,
+        "rentSharedUSD": 760,
+        "foodUSD": 315,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 150
       }
     ]
   },
@@ -627,40 +926,62 @@
     "currency": "SEK",
     "symbol": "SEK ",
     "usdRate": 0.095,
+    "pppIndex": 91,
+    "telecom": {
+      "operator": "Comviq / Hallon (Tele2 / Tre)",
+      "plan": "20GB\u201330GB 5G + Free Calls/SMS",
+      "localMonthly": 145,
+      "usdMonthly": 14,
+      "alt": "Vimla Student SEK 110/mo"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Educational scholarships (stipendier) paid without employment obligations are 100% tax-free in Sweden. Salaried research interns staying <6 months pay flat 25% SINK non-resident tax (zero deductions); >6 months pay municipal tax (~32% with basic deduction).",
+    "stipendTaxRule": "Educational scholarships (stipendier) without employment duty are 100% tax-free. Salaried interns staying <6 months pay 25% flat SINK non-resident tax; >6 months pay municipal tax (~32% with basic deduction).",
     "flatRate": 0.25,
     "cities": [
       {
         "id": "stockholm-se",
         "name": "Stockholm",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1180,
-        "rentSharedMonthlyUSD": 710,
-        "livingMonthlyUSD": 540,
-        "transitMonthlyUSD": 68,
-        "healthInsMonthlyUSD": 50
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 710,
+        "foodUSD": 345,
+        "utilitiesUSD": 100,
+        "transitUSD": 62,
+        "healthInsUSD": 50
       },
       {
         "id": "gothenburg-se",
         "name": "Gothenburg",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 980,
-        "rentSharedMonthlyUSD": 590,
-        "livingMonthlyUSD": 490,
-        "transitMonthlyUSD": 62,
-        "healthInsMonthlyUSD": 50
+        "rentStudioUSD": 980,
+        "rentSharedUSD": 590,
+        "foodUSD": 325,
+        "utilitiesUSD": 95,
+        "transitUSD": 58,
+        "healthInsUSD": 50
       },
       {
         "id": "lund-se",
         "name": "Lund",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 840,
-        "rentSharedMonthlyUSD": 510,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 52,
-        "healthInsMonthlyUSD": 50
+        "rentStudioUSD": 840,
+        "rentSharedUSD": 510,
+        "foodUSD": 310,
+        "utilitiesUSD": 90,
+        "transitUSD": 50,
+        "healthInsUSD": 50
+      },
+      {
+        "id": "uppsala-se",
+        "name": "Uppsala",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 880,
+        "rentSharedUSD": 530,
+        "foodUSD": 315,
+        "utilitiesUSD": 90,
+        "transitUSD": 55,
+        "healthInsUSD": 50
       }
     ]
   },
@@ -671,9 +992,17 @@
     "currency": "DKK",
     "symbol": "DKK ",
     "usdRate": 0.145,
+    "pppIndex": 101,
+    "telecom": {
+      "operator": "Lebara DK / OiSTER",
+      "plan": "30GB\u201360GB 5G + Unlimited DK Calls",
+      "localMonthly": 79,
+      "usdMonthly": 11,
+      "alt": "CBB Mobil DKK 99/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 51600,
-    "stipendTaxRule": "Genuine study grants/scholarships are tax-exempt if no work is required; salaried research positions pay 8% AM-bidrag labor market contribution plus ~37% municipal/bottom tax above DKK 51,600/yr personal allowance.",
+    "stipendTaxRule": "Genuine study grants are tax-exempt when no work obligation exists; salaried positions pay 8% AM-bidrag + ~37% municipal/bottom tax above DKK 51,600/yr.",
     "federalBracketsAnnual": [
       {
         "upTo": 611800,
@@ -689,11 +1018,23 @@
         "id": "copenhagen-dk",
         "name": "Copenhagen / Lyngby",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1350,
-        "rentSharedMonthlyUSD": 810,
-        "livingMonthlyUSD": 580,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 0
+        "rentStudioUSD": 1350,
+        "rentSharedUSD": 810,
+        "foodUSD": 370,
+        "utilitiesUSD": 120,
+        "transitUSD": 65,
+        "healthInsUSD": 0
+      },
+      {
+        "id": "aarhus-dk",
+        "name": "Aarhus",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 640,
+        "foodUSD": 345,
+        "utilitiesUSD": 110,
+        "transitUSD": 55,
+        "healthInsUSD": 0
       }
     ]
   },
@@ -704,30 +1045,40 @@
     "currency": "NOK",
     "symbol": "NOK ",
     "usdRate": 0.093,
+    "pppIndex": 104,
+    "telecom": {
+      "operator": "Chilimobil / Happybytes / MyCall",
+      "plan": "15GB\u201325GB 5G + Free Norway Calls",
+      "localMonthly": 199,
+      "usdMonthly": 19,
+      "alt": "Talkmore / OneCall NOK 249/mo"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "First-year foreign workers/paid interns can opt into the simplified PAYE scheme at a flat 25% rate (includes 7.8% social security, no deductions); pure non-employment scholarships are tax-exempt.",
+    "stipendTaxRule": "First-year foreign workers/paid interns can elect Norway's simplified PAYE 25% flat tax (includes 7.8% social security); pure academic scholarships are tax-free.",
     "flatRate": 0.25,
     "cities": [
       {
         "id": "oslo-no",
         "name": "Oslo",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1320,
-        "rentSharedMonthlyUSD": 790,
-        "livingMonthlyUSD": 620,
-        "transitMonthlyUSD": 78,
-        "healthInsMonthlyUSD": 0
+        "rentStudioUSD": 1320,
+        "rentSharedUSD": 790,
+        "foodUSD": 410,
+        "utilitiesUSD": 110,
+        "transitUSD": 50,
+        "healthInsUSD": 0
       },
       {
         "id": "trondheim-no",
         "name": "Trondheim",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1050,
-        "rentSharedMonthlyUSD": 640,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 68,
-        "healthInsMonthlyUSD": 0
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 640,
+        "foodUSD": 385,
+        "utilitiesUSD": 100,
+        "transitUSD": 48,
+        "healthInsUSD": 0
       }
     ]
   },
@@ -738,9 +1089,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 89,
+    "telecom": {
+      "operator": "DNA Rajaton Prepaid / Elisa Saunalahti",
+      "plan": "Unlimited 4G/5G Data (30 days)",
+      "localMonthly": 19.9,
+      "usdMonthly": 21,
+      "alt": "Moi Mobiili \u20ac15/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 26671,
-    "stipendTaxRule": "Grants/scholarships from public bodies or universities are tax-free up to \u20ac26,671/yr (state artist grant benchmark). Salaried contracts face 35% flat tax at source for non-residents (<6 mo) or progressive tax (>6 mo).",
+    "stipendTaxRule": "Public/university research grants are tax-free up to \u20ac26,671/yr. Salaried contracts face 35% flat tax at source (<6 mo) or progressive tax (>6 mo).",
     "federalBracketsAnnual": [
       {
         "upTo": 45000,
@@ -756,11 +1115,23 @@
         "id": "helsinki-fi",
         "name": "Helsinki / Espoo",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 980,
-        "rentSharedMonthlyUSD": 590,
-        "livingMonthlyUSD": 490,
-        "transitMonthlyUSD": 62,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 980,
+        "rentSharedUSD": 590,
+        "foodUSD": 330,
+        "utilitiesUSD": 90,
+        "transitUSD": 44,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "tampere-fi",
+        "name": "Tampere",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 780,
+        "rentSharedUSD": 470,
+        "foodUSD": 305,
+        "utilitiesUSD": 85,
+        "transitUSD": 42,
+        "healthInsUSD": 45
       }
     ]
   },
@@ -771,9 +1142,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 85,
+    "telecom": {
+      "operator": "Mobile Vikings / hey! / Digi Belgium",
+      "plan": "15GB\u201325GB 5G + Unlimited Calls",
+      "localMonthly": 10,
+      "usdMonthly": 11,
+      "alt": "Digi Belgium \u20ac5/mo (15GB)"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 10910,
-    "stipendTaxRule": "Scientific research fellowships (bourses de doctorat/recherche) meeting Belgian tax authority criteria are exempt from personal income tax (only ~13.07% social security if applicable). Paid internships above \u20ac10,910/yr pay progressive rates starting at 25%.",
+    "stipendTaxRule": "Accredited scientific research fellowships are exempt from personal income tax. Paid contracts above \u20ac10,910/yr pay progressive rates starting at 25%.",
     "federalBracketsAnnual": [
       {
         "upTo": 16320,
@@ -793,21 +1172,34 @@
         "id": "leuven-be",
         "name": "Leuven",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 890,
-        "rentSharedMonthlyUSD": 540,
-        "livingMonthlyUSD": 460,
-        "transitMonthlyUSD": 35,
-        "healthInsMonthlyUSD": 40
+        "rentStudioUSD": 890,
+        "rentSharedUSD": 540,
+        "foodUSD": 310,
+        "utilitiesUSD": 120,
+        "transitUSD": 22,
+        "healthInsUSD": 40
       },
       {
         "id": "brussels-be",
         "name": "Brussels",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1020,
-        "rentSharedMonthlyUSD": 620,
-        "livingMonthlyUSD": 490,
-        "transitMonthlyUSD": 50,
-        "healthInsMonthlyUSD": 40
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 620,
+        "foodUSD": 330,
+        "utilitiesUSD": 130,
+        "transitUSD": 15,
+        "healthInsUSD": 40
+      },
+      {
+        "id": "ghent-be",
+        "name": "Ghent",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 850,
+        "rentSharedUSD": 510,
+        "foodUSD": 305,
+        "utilitiesUSD": 120,
+        "transitUSD": 22,
+        "healthInsUSD": 40
       }
     ]
   },
@@ -818,9 +1210,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 85,
+    "telecom": {
+      "operator": "HoT (Hofer Telekom) / Spusu",
+      "plan": "50GB 5G + 1,000 Mins/SMS",
+      "localMonthly": 9.9,
+      "usdMonthly": 11,
+      "alt": "yesss! \u20ac9.99/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 13308,
-    "stipendTaxRule": "Pure study/research grants (Stipendien) without work duty are tax-free under \u00a7 3 Abs. 1 Z 3 EStG. Paid employment contracts below \u20ac13,308/yr pay 0% income tax (marginal Geringf\u00fcgigkeitsgrenze ~\u20ac551/mo exempt from social insurance).",
+    "stipendTaxRule": "Pure study/research grants (Stipendien) are tax-free under \u00a7 3 Abs. 1 Z 3 EStG. Paid contracts under \u20ac13,308/yr pay 0% income tax.",
     "federalBracketsAnnual": [
       {
         "upTo": 21617,
@@ -840,11 +1240,23 @@
         "id": "vienna-at",
         "name": "Vienna",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 950,
-        "rentSharedMonthlyUSD": 570,
-        "livingMonthlyUSD": 470,
-        "transitMonthlyUSD": 33,
-        "healthInsMonthlyUSD": 75
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 570,
+        "foodUSD": 310,
+        "utilitiesUSD": 125,
+        "transitUSD": 33,
+        "healthInsUSD": 75
+      },
+      {
+        "id": "graz-at",
+        "name": "Graz",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 450,
+        "foodUSD": 285,
+        "utilitiesUSD": 115,
+        "transitUSD": 32,
+        "healthInsUSD": 75
       }
     ]
   },
@@ -855,9 +1267,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 96,
+    "telecom": {
+      "operator": "GoMo / 48.ie (Three Network)",
+      "plan": "200GB\u2013Unlimited 5G + Calls/Texts",
+      "localMonthly": 12.99,
+      "usdMonthly": 14,
+      "alt": "Clear Mobile \u20ac12.99/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 20000,
-    "stipendTaxRule": "Full-time university scholarship income is 100% exempt under TCA 1997 s.193. Paid research internships effectively pay 0% income tax up to ~\u20ac20,000/yr due to \u20ac4,000 personal + earned income tax credits (only minor USC ~0.5%\u20132%).",
+    "stipendTaxRule": "Full-time university scholarship income is 100% exempt under TCA 1997 s.193. Paid internships pay effectively 0% income tax up to ~\u20ac20,000/yr due to \u20ac4,000 personal + earned income tax credits.",
     "federalBracketsAnnual": [
       {
         "upTo": 44000,
@@ -873,11 +1293,12 @@
         "id": "dublin-ie",
         "name": "Dublin",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1550,
-        "rentSharedMonthlyUSD": 950,
-        "livingMonthlyUSD": 540,
-        "transitMonthlyUSD": 85,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1580,
+        "rentSharedUSD": 960,
+        "foodUSD": 350,
+        "utilitiesUSD": 145,
+        "transitUSD": 65,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -888,9 +1309,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 74,
+    "telecom": {
+      "operator": "Iliad Italia / ho. Mobile",
+      "plan": "150GB 5G + Unlimited Calls/SMS",
+      "localMonthly": 7.99,
+      "usdMonthly": 9,
+      "alt": "Very Mobile \u20ac6.99/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 8500,
-    "stipendTaxRule": "University research grants (borse di studio / assegni di ricerca) are exempt from IRPEF income tax (only INPS Gestione Separata ~11.6% employee share applies to assegni). Curricular internship allowances below \u20ac8,500/yr pay 0% IRPEF.",
+    "stipendTaxRule": "University research grants (borse di studio / assegni di ricerca) are IRPEF income-tax exempt. Curricular stipends under \u20ac8,500/yr pay 0% IRPEF.",
     "federalBracketsAnnual": [
       {
         "upTo": 28000,
@@ -910,21 +1339,45 @@
         "id": "milan-it",
         "name": "Milan",
         "stateTaxRate": 0.015,
-        "rentStudioMonthlyUSD": 1150,
-        "rentSharedMonthlyUSD": 690,
-        "livingMonthlyUSD": 480,
-        "transitMonthlyUSD": 39,
-        "healthInsMonthlyUSD": 40
+        "rentStudioUSD": 1150,
+        "rentSharedUSD": 690,
+        "foodUSD": 300,
+        "utilitiesUSD": 120,
+        "transitUSD": 24,
+        "healthInsUSD": 40
       },
       {
         "id": "bologna-it",
         "name": "Bologna",
         "stateTaxRate": 0.015,
-        "rentStudioMonthlyUSD": 880,
-        "rentSharedMonthlyUSD": 530,
-        "livingMonthlyUSD": 420,
-        "transitMonthlyUSD": 36,
-        "healthInsMonthlyUSD": 40
+        "rentStudioUSD": 880,
+        "rentSharedUSD": 530,
+        "foodUSD": 270,
+        "utilitiesUSD": 110,
+        "transitUSD": 26,
+        "healthInsUSD": 40
+      },
+      {
+        "id": "turin-it",
+        "name": "Turin",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 460,
+        "foodUSD": 260,
+        "utilitiesUSD": 105,
+        "transitUSD": 26,
+        "healthInsUSD": 40
+      },
+      {
+        "id": "rome-it",
+        "name": "Rome",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 610,
+        "foodUSD": 285,
+        "utilitiesUSD": 115,
+        "transitUSD": 38,
+        "healthInsUSD": 40
       }
     ]
   },
@@ -935,30 +1388,40 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 70,
+    "telecom": {
+      "operator": "DIGI Spain / Simyo / Lowi",
+      "plan": "50GB 5G + Unlimited Spain Calls",
+      "localMonthly": 10,
+      "usdMonthly": 11,
+      "alt": "DIGI \u20ac5/mo (15GB)"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Public/non-profit research scholarships (becas de investigaci\u00f3n) are IRPF-exempt under Art. 7.j LIRPF. Non-resident salaried interns (<183 days) pay flat 24% IRNR (19% for EU/EEA citizens).",
+    "stipendTaxRule": "Public/non-profit research fellowships (becas de investigaci\u00f3n) are IRPF-exempt under Art. 7.j LIRPF. Non-resident salaried interns (<183 days) pay flat 24% IRNR (19% EU/EEA).",
     "flatRate": 0.24,
     "cities": [
       {
         "id": "barcelona-es",
         "name": "Barcelona",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1050,
-        "rentSharedMonthlyUSD": 620,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 44,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1050,
+        "rentSharedUSD": 620,
+        "foodUSD": 275,
+        "utilitiesUSD": 110,
+        "transitUSD": 24,
+        "healthInsUSD": 55
       },
       {
         "id": "madrid-es",
         "name": "Madrid",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1020,
-        "rentSharedMonthlyUSD": 600,
-        "livingMonthlyUSD": 440,
-        "transitMonthlyUSD": 42,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 600,
+        "foodUSD": 270,
+        "utilitiesUSD": 110,
+        "transitUSD": 22,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -969,9 +1432,17 @@
     "currency": "EUR",
     "symbol": "\u20ac",
     "usdRate": 1.08,
+    "pppIndex": 106,
+    "telecom": {
+      "operator": "Orange Luxembourg / Tango / POST",
+      "plan": "30GB 5G + Unlimited EU Calls",
+      "localMonthly": 15,
+      "usdMonthly": 16,
+      "alt": "Join/POST Basic \u20ac15/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 13230,
-    "stipendTaxRule": "First \u20ac13,230/yr is 0% tax; student/intern contracts up to minimum social wage (~\u20ac2,638/mo) have very low withholding (~0%\u20136% effective) plus ~11% social security.",
+    "stipendTaxRule": "First \u20ac13,230/yr is 0% income tax; student internships pay very low withholding (~0%\u20136%) + ~11% social security. Nationwide public transport is 100% FREE.",
     "federalBracketsAnnual": [
       {
         "upTo": 25000,
@@ -989,13 +1460,14 @@
     "cities": [
       {
         "id": "luxembourg-lu",
-        "name": "Luxembourg City",
+        "name": "Luxembourg City / Esch-Belval",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1520,
-        "rentSharedMonthlyUSD": 920,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 0,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1520,
+        "rentSharedUSD": 920,
+        "foodUSD": 380,
+        "utilitiesUSD": 140,
+        "transitUSD": 0,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -1006,20 +1478,29 @@
     "currency": "SGD",
     "symbol": "S$",
     "usdRate": 0.745,
+    "pppIndex": 86,
+    "telecom": {
+      "operator": "SIMBA SuperRoam 10",
+      "plan": "500GB 5G + Unlimited SG Calls + 12GB APAC Roam",
+      "localMonthly": 10,
+      "usdMonthly": 7.5,
+      "alt": "StarHub Prepaid S$12/mo (300GB) or Singtel hi! S$15"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Full-time registered student scholarships/bursaries are 100% tax-exempt (IRAS). Short-term non-resident employment/internships (<183 days in a calendar year) are taxed at flat 15% or resident progressive rates (0% up to S$20,000), whichever is higher; >183 days gets 0% up to S$20,000.",
+    "stipendTaxRule": "Full-time registered student scholarships/bursaries are 100% tax-exempt (IRAS). Short-term non-resident employment (<183 days) is taxed at flat 15% or resident progressive rates (0% up to S$20,000), whichever is higher.",
     "flatRate": 0.15,
     "cities": [
       {
         "id": "singapore-sg",
         "name": "Singapore",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1650,
-        "rentSharedMonthlyUSD": 920,
-        "livingMonthlyUSD": 540,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 65
+        "rentStudioUSD": 1650,
+        "rentSharedUSD": 920,
+        "foodUSD": 340,
+        "utilitiesUSD": 105,
+        "transitUSD": 68,
+        "healthInsUSD": 60
       }
     ]
   },
@@ -1030,50 +1511,161 @@
     "currency": "JPY",
     "symbol": "\u00a5",
     "usdRate": 0.0067,
+    "pppIndex": 64,
+    "telecom": {
+      "operator": "Rakuten Mobile / IIJmio (Docomo/au)",
+      "plan": "3GB\u201320GB 5G (\u00a51,078 up to 3GB / \u00a52,178 up to 20GB)",
+      "localMonthly": 1650,
+      "usdMonthly": 11,
+      "alt": "povo 2.0 / LINEMO \u00a5990/mo"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "MEXT and non-employment research scholarships are 100% tax-free. Paid research employment for non-residents (<1 year in Japan) faces a flat 20.42% withholding tax under Japanese Income Tax Act Art. 212.",
+    "stipendTaxRule": "MEXT, JSPS, and non-employment research fellowships are 100% tax-free. Paid research employment for non-residents (<1 year) incurs 20.42% flat withholding under Income Tax Act Art. 212.",
     "flatRate": 0.2042,
     "cities": [
       {
         "id": "tokyo-jp",
         "name": "Tokyo",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 780,
-        "rentSharedMonthlyUSD": 490,
-        "livingMonthlyUSD": 480,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 480,
+        "foodUSD": 310,
+        "utilitiesUSD": 95,
+        "transitUSD": 65,
+        "healthInsUSD": 22
       },
       {
         "id": "kyoto-jp",
         "name": "Kyoto",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 620,
-        "rentSharedMonthlyUSD": 390,
-        "livingMonthlyUSD": 420,
-        "transitMonthlyUSD": 55,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 610,
+        "rentSharedUSD": 385,
+        "foodUSD": 280,
+        "utilitiesUSD": 85,
+        "transitUSD": 52,
+        "healthInsUSD": 22
       },
       {
         "id": "osaka-jp",
         "name": "Osaka",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 640,
-        "rentSharedMonthlyUSD": 400,
-        "livingMonthlyUSD": 430,
-        "transitMonthlyUSD": 58,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 630,
+        "rentSharedUSD": 395,
+        "foodUSD": 285,
+        "utilitiesUSD": 85,
+        "transitUSD": 55,
+        "healthInsUSD": 22
+      },
+      {
+        "id": "sendai-jp",
+        "name": "Sendai",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 510,
+        "rentSharedUSD": 330,
+        "foodUSD": 265,
+        "utilitiesUSD": 80,
+        "transitUSD": 45,
+        "healthInsUSD": 22
+      },
+      {
+        "id": "tsukuba-jp",
+        "name": "Tsukuba",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 490,
+        "rentSharedUSD": 320,
+        "foodUSD": 260,
+        "utilitiesUSD": 80,
+        "transitUSD": 40,
+        "healthInsUSD": 22
       },
       {
         "id": "okinawa-jp",
         "name": "Onna / Okinawa (OIST)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 550,
-        "rentSharedMonthlyUSD": 350,
-        "livingMonthlyUSD": 390,
-        "transitMonthlyUSD": 45,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 540,
+        "rentSharedUSD": 340,
+        "foodUSD": 270,
+        "utilitiesUSD": 80,
+        "transitUSD": 42,
+        "healthInsUSD": 22
+      }
+    ]
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "region": "Asia-Pacific",
+    "currency": "TWD",
+    "symbol": "NT$",
+    "usdRate": 0.031,
+    "pppIndex": 49,
+    "telecom": {
+      "operator": "Chunghwa Telecom / Taiwan Mobile Student Prepaid",
+      "plan": "30GB\u2013Unlimited 4G/5G Student Pack (NT$500\u2013NT$600/mo)",
+      "localMonthly": 500,
+      "usdMonthly": 16,
+      "alt": "Taiwan Mobile 180-day unlimited NT$3,500 (~NT$583/mo)"
+    },
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "MOE TEEP / NSTC / Academia Sinica scholarships are tax-exempt. Non-resident salaried interns (<183 days) pay 6% flat withholding if monthly pay \u2264 1.5\u00d7 min wage (~NT$42,885/mo), or 18% above; >183 days pays 5% progressive above NT$446,000/yr.",
+    "flatRate": 0.06,
+    "cities": [
+      {
+        "id": "taipei-tw",
+        "name": "Taipei",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 550,
+        "rentSharedUSD": 340,
+        "foodUSD": 240,
+        "utilitiesUSD": 60,
+        "transitUSD": 37,
+        "healthInsUSD": 26
+      },
+      {
+        "id": "hsinchu-tw",
+        "name": "Hsinchu",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 430,
+        "rentSharedUSD": 275,
+        "foodUSD": 215,
+        "utilitiesUSD": 55,
+        "transitUSD": 28,
+        "healthInsUSD": 26
+      },
+      {
+        "id": "tainan-tw",
+        "name": "Tainan",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 350,
+        "rentSharedUSD": 220,
+        "foodUSD": 195,
+        "utilitiesUSD": 50,
+        "transitUSD": 22,
+        "healthInsUSD": 26
+      },
+      {
+        "id": "chiayi-tw",
+        "name": "Chiayi / Minxiong (CCU)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 290,
+        "rentSharedUSD": 185,
+        "foodUSD": 180,
+        "utilitiesUSD": 48,
+        "transitUSD": 20,
+        "healthInsUSD": 26
+      },
+      {
+        "id": "kaohsiung-tw",
+        "name": "Kaohsiung",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 360,
+        "rentSharedUSD": 230,
+        "foodUSD": 200,
+        "utilitiesUSD": 52,
+        "transitUSD": 24,
+        "healthInsUSD": 26
       }
     ]
   },
@@ -1084,9 +1676,17 @@
     "currency": "KRW",
     "symbol": "\u20a9",
     "usdRate": 0.00072,
+    "pppIndex": 68,
+    "telecom": {
+      "operator": "Chingu Mobile / KT M Mobile (Budget MVNO)",
+      "plan": "Unlimited 4G/5G Data (10GB full speed + 3Mbps)",
+      "localMonthly": 15000,
+      "usdMonthly": 11,
+      "alt": "Woori Mobile \u20a916,500/mo (Passport friendly)"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 14000000,
-    "stipendTaxRule": "GKS and tax-exempt academic fellowships pay 0% tax. Paid student/intern labor stipends (\uae30\ud0c0\uc18c\ub4dd / \uadfc\ub85c\uc18c\ub4dd) get an 80% necessary-expense deduction on other income (effective ~4.4% withholding) or progressive brackets starting at 6%.",
+    "stipendTaxRule": "GKS and tax-exempt academic fellowships pay 0% tax. Paid student research stipends (\uae30\ud0c0\uc18c\ub4dd) get an 80% necessary-expense deduction (~4.4% effective withholding) or progressive brackets from 6%.",
     "federalBracketsAnnual": [
       {
         "upTo": 14000000,
@@ -1106,21 +1706,34 @@
         "id": "seoul-kr",
         "name": "Seoul",
         "stateTaxRate": 0.006,
-        "rentStudioMonthlyUSD": 680,
-        "rentSharedMonthlyUSD": 430,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 48,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 680,
+        "rentSharedUSD": 430,
+        "foodUSD": 300,
+        "utilitiesUSD": 90,
+        "transitUSD": 45,
+        "healthInsUSD": 55
       },
       {
         "id": "daejeon-kr",
         "name": "Daejeon (KAIST)",
         "stateTaxRate": 0.006,
-        "rentStudioMonthlyUSD": 480,
-        "rentSharedMonthlyUSD": 310,
-        "livingMonthlyUSD": 380,
-        "transitMonthlyUSD": 42,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 470,
+        "rentSharedUSD": 300,
+        "foodUSD": 255,
+        "utilitiesUSD": 75,
+        "transitUSD": 38,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "pohang-kr",
+        "name": "Pohang (POSTECH)",
+        "stateTaxRate": 0.006,
+        "rentStudioUSD": 430,
+        "rentSharedUSD": 270,
+        "foodUSD": 245,
+        "utilitiesUSD": 70,
+        "transitUSD": 35,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -1131,9 +1744,17 @@
     "currency": "CNY",
     "symbol": "\u00a5",
     "usdRate": 0.138,
+    "pppIndex": 52,
+    "telecom": {
+      "operator": "China Unicom / China Mobile Campus Pack",
+      "plan": "30GB\u201360GB 5G + 200 Mins",
+      "localMonthly": 39,
+      "usdMonthly": 5.5,
+      "alt": "Hong Kong SAR: SoSIM HK$33/mo (~$4.20 for 50GB)"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 60000,
-    "stipendTaxRule": "CSC and university scholarships are 100% tax-free. Paid stipends enjoy a \u00a55,000/month (\u00a560,000/yr) standard deduction, with income above that taxed starting at 3% up to \u00a536,000/yr.",
+    "stipendTaxRule": "CSC and university scholarships are 100% tax-free. Paid stipends enjoy a \u00a55,000/month (\u00a560,000/yr) standard deduction, taxed from 3% above that.",
     "federalBracketsAnnual": [
       {
         "upTo": 36000,
@@ -1153,75 +1774,56 @@
         "id": "beijing-cn",
         "name": "Beijing",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 720,
-        "rentSharedMonthlyUSD": 420,
-        "livingMonthlyUSD": 340,
-        "transitMonthlyUSD": 25,
-        "healthInsMonthlyUSD": 30
+        "rentStudioUSD": 700,
+        "rentSharedUSD": 410,
+        "foodUSD": 220,
+        "utilitiesUSD": 55,
+        "transitUSD": 25,
+        "healthInsUSD": 28
       },
       {
         "id": "shanghai-cn",
         "name": "Shanghai",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 780,
-        "rentSharedMonthlyUSD": 450,
-        "livingMonthlyUSD": 360,
-        "transitMonthlyUSD": 28,
-        "healthInsMonthlyUSD": 30
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 440,
+        "foodUSD": 235,
+        "utilitiesUSD": 58,
+        "transitUSD": 28,
+        "healthInsUSD": 28
       },
       {
         "id": "hong-kong-cn",
         "name": "Hong Kong SAR",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1450,
-        "rentSharedMonthlyUSD": 850,
-        "livingMonthlyUSD": 520,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 850,
+        "foodUSD": 380,
+        "utilitiesUSD": 110,
+        "transitUSD": 55,
+        "healthInsUSD": 45
       },
       {
         "id": "shenzhen-cn",
         "name": "Shenzhen",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 650,
-        "rentSharedMonthlyUSD": 380,
-        "livingMonthlyUSD": 330,
-        "transitMonthlyUSD": 25,
-        "healthInsMonthlyUSD": 30
-      }
-    ]
-  },
-  {
-    "code": "TW",
-    "name": "Taiwan",
-    "region": "Asia-Pacific",
-    "currency": "TWD",
-    "symbol": "NT$",
-    "usdRate": 0.031,
-    "taxModel": "flat_nonresident",
-    "standardDeductionAnnual": 0,
-    "stipendTaxRule": "MOE/NSTC/TEEP scholarships are tax-exempt. Non-resident salaried interns (<183 days) pay 6% flat withholding if monthly pay \u2264 1.5x minimum wage (~NT$42,885/mo), or 18% if above; >183 days pays progressive 5% above NT$446,000/yr.",
-    "flatRate": 0.06,
-    "cities": [
-      {
-        "id": "taipei-tw",
-        "name": "Taipei",
-        "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 560,
-        "rentSharedMonthlyUSD": 350,
-        "livingMonthlyUSD": 370,
-        "transitMonthlyUSD": 40,
-        "healthInsMonthlyUSD": 28
+        "rentStudioUSD": 640,
+        "rentSharedUSD": 370,
+        "foodUSD": 215,
+        "utilitiesUSD": 52,
+        "transitUSD": 25,
+        "healthInsUSD": 28
       },
       {
-        "id": "hsinchu-tw",
-        "name": "Hsinchu",
+        "id": "hangzhou-cn",
+        "name": "Hangzhou",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 450,
-        "rentSharedMonthlyUSD": 290,
-        "livingMonthlyUSD": 340,
-        "transitMonthlyUSD": 32,
-        "healthInsMonthlyUSD": 28
+        "rentStudioUSD": 580,
+        "rentSharedUSD": 340,
+        "foodUSD": 205,
+        "utilitiesUSD": 50,
+        "transitUSD": 22,
+        "healthInsUSD": 28
       }
     ]
   },
@@ -1232,40 +1834,62 @@
     "currency": "AUD",
     "symbol": "A$",
     "usdRate": 0.65,
+    "pppIndex": 95,
+    "telecom": {
+      "operator": "Amaysim / Boost Mobile / Felix (Optus / Telstra)",
+      "plan": "30GB\u201340GB 5G + Unlimited AU Calls",
+      "localMonthly": 25,
+      "usdMonthly": 16,
+      "alt": "ALDI Mobile A$19/mo (18GB Telstra)"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Full-time student RTP/university stipends are 100% tax-free (ITAA 1997 s.51-10). Non-resident paid internships/employment (<6 months) are taxed at 30% from the first dollar (no A$18,200 tax-free threshold for foreign residents).",
+    "stipendTaxRule": "Full-time student RTP/university stipends are 100% tax-free (ITAA 1997 s.51-10). Non-resident paid internships (<6 mo) pay 30% from the first dollar.",
     "flatRate": 0.3,
     "cities": [
       {
         "id": "sydney-au",
         "name": "Sydney",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1520,
-        "rentSharedMonthlyUSD": 920,
-        "livingMonthlyUSD": 560,
-        "transitMonthlyUSD": 115,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1520,
+        "rentSharedUSD": 920,
+        "foodUSD": 370,
+        "utilitiesUSD": 135,
+        "transitUSD": 110,
+        "healthInsUSD": 55
       },
       {
         "id": "melbourne-au",
         "name": "Melbourne",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1320,
-        "rentSharedMonthlyUSD": 800,
-        "livingMonthlyUSD": 520,
-        "transitMonthlyUSD": 105,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1320,
+        "rentSharedUSD": 800,
+        "foodUSD": 350,
+        "utilitiesUSD": 130,
+        "transitUSD": 100,
+        "healthInsUSD": 55
       },
       {
         "id": "canberra-au",
         "name": "Canberra",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1220,
-        "rentSharedMonthlyUSD": 740,
-        "livingMonthlyUSD": 500,
-        "transitMonthlyUSD": 75,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 740,
+        "foodUSD": 340,
+        "utilitiesUSD": 125,
+        "transitUSD": 72,
+        "healthInsUSD": 55
+      },
+      {
+        "id": "brisbane-au",
+        "name": "Brisbane",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1240,
+        "rentSharedUSD": 750,
+        "foodUSD": 340,
+        "utilitiesUSD": 120,
+        "transitUSD": 45,
+        "healthInsUSD": 55
       }
     ]
   },
@@ -1276,9 +1900,17 @@
     "currency": "NZD",
     "symbol": "NZ$",
     "usdRate": 0.59,
+    "pppIndex": 89,
+    "telecom": {
+      "operator": "Kogan Mobile / Skinny (One NZ / Spark)",
+      "plan": "15GB\u201330GB 5G + Unlimited NZ/AU Calls",
+      "localMonthly": 27,
+      "usdMonthly": 16,
+      "alt": "2degrees NZ$28/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "University scholarships/bursaries for full-time study are tax-free. Paid research internships are taxed progressively from dollar one (10.5% up to NZ$15,600/yr, 17.5% up to NZ$53,500/yr) plus ~1.6% ACC levy.",
+    "stipendTaxRule": "Full-time university scholarships are tax-free. Paid research internships are taxed progressively from dollar one (10.5% up to NZ$15,600/yr, 17.5% up to NZ$53,500/yr) + ~1.6% ACC levy.",
     "federalBracketsAnnual": [
       {
         "upTo": 15600,
@@ -1298,11 +1930,23 @@
         "id": "auckland-nz",
         "name": "Auckland",
         "stateTaxRate": 0.016,
-        "rentStudioMonthlyUSD": 1220,
-        "rentSharedMonthlyUSD": 740,
-        "livingMonthlyUSD": 510,
-        "transitMonthlyUSD": 95,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 740,
+        "foodUSD": 340,
+        "utilitiesUSD": 125,
+        "transitUSD": 88,
+        "healthInsUSD": 45
+      },
+      {
+        "id": "wellington-nz",
+        "name": "Wellington",
+        "stateTaxRate": 0.016,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 680,
+        "foodUSD": 330,
+        "utilitiesUSD": 120,
+        "transitUSD": 78,
+        "healthInsUSD": 45
       }
     ]
   },
@@ -1313,29 +1957,50 @@
     "currency": "SAR",
     "symbol": "SAR ",
     "usdRate": 0.2666,
+    "pppIndex": 54,
+    "telecom": {
+      "operator": "Yaqoot 1X (Zain) / STC Sawa",
+      "plan": "50GB 5G + Unlimited Social Apps + Local Calls",
+      "localMonthly": 80,
+      "usdMonthly": 21,
+      "alt": "Salam Mobile SAR 69/mo"
+    },
     "taxModel": "zero_tax",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "0% personal income tax in Saudi Arabia for all expatriate students, interns, and researchers (only GOSI occupational hazard ~2% on salaried contracts; KAUST VSRP stipends are 100% tax-free + free on-campus housing).",
+    "stipendTaxRule": "0% personal income tax in Saudi Arabia for all expatriate students, interns, and researchers. KAUST VSRP stipends ($1,000/mo) are 100% tax-free + free private campus housing + free internal bus.",
     "cities": [
       {
         "id": "thuwal-sa",
         "name": "Thuwal / Jeddah (KAUST)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 850,
-        "rentSharedMonthlyUSD": 520,
-        "livingMonthlyUSD": 420,
-        "transitMonthlyUSD": 40,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 820,
+        "rentSharedUSD": 500,
+        "foodUSD": 270,
+        "utilitiesUSD": 75,
+        "transitUSD": 30,
+        "healthInsUSD": 40
+      },
+      {
+        "id": "dhahran-sa",
+        "name": "Dhahran / Khobar (KFUPM)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 780,
+        "rentSharedUSD": 470,
+        "foodUSD": 265,
+        "utilitiesUSD": 75,
+        "transitUSD": 35,
+        "healthInsUSD": 40
       },
       {
         "id": "riyadh-sa",
         "name": "Riyadh",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 950,
-        "rentSharedMonthlyUSD": 580,
-        "livingMonthlyUSD": 450,
-        "transitMonthlyUSD": 45,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 580,
+        "foodUSD": 295,
+        "utilitiesUSD": 85,
+        "transitUSD": 42,
+        "healthInsUSD": 40
       }
     ]
   },
@@ -1346,6 +2011,14 @@
     "currency": "AED",
     "symbol": "AED ",
     "usdRate": 0.2723,
+    "pppIndex": 68,
+    "telecom": {
+      "operator": "Virgin Mobile UAE / du Flexi",
+      "plan": "15GB\u201321GB 5G + Local Mins (Annual/Monthly Flex)",
+      "localMonthly": 79,
+      "usdMonthly": 22,
+      "alt": "Etisalat Wasel Flexi AED 99/mo"
+    },
     "taxModel": "zero_tax",
     "standardDeductionAnnual": 0,
     "stipendTaxRule": "0% personal income tax across all emirates (Abu Dhabi, Dubai, Sharjah). 100% of your stipend is retained net of tax.",
@@ -1354,21 +2027,23 @@
         "id": "abu-dhabi-ae",
         "name": "Abu Dhabi (MBZUAI / NYUAD)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1250,
-        "rentSharedMonthlyUSD": 750,
-        "livingMonthlyUSD": 480,
-        "transitMonthlyUSD": 45,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 740,
+        "foodUSD": 320,
+        "utilitiesUSD": 105,
+        "transitUSD": 38,
+        "healthInsUSD": 50
       },
       {
         "id": "dubai-ae",
         "name": "Dubai",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1450,
-        "rentSharedMonthlyUSD": 860,
-        "livingMonthlyUSD": 530,
-        "transitMonthlyUSD": 65,
-        "healthInsMonthlyUSD": 55
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 860,
+        "foodUSD": 350,
+        "utilitiesUSD": 115,
+        "transitUSD": 65,
+        "healthInsUSD": 50
       }
     ]
   },
@@ -1379,6 +2054,14 @@
     "currency": "QAR",
     "symbol": "QAR ",
     "usdRate": 0.2747,
+    "pppIndex": 64,
+    "telecom": {
+      "operator": "Ooredoo Hala / Vodafone Qatar Flex",
+      "plan": "15GB\u201325GB 5G + Local Mins",
+      "localMonthly": 60,
+      "usdMonthly": 16.5,
+      "alt": "Vodafone Flex QAR 65/mo"
+    },
     "taxModel": "zero_tax",
     "standardDeductionAnnual": 0,
     "stipendTaxRule": "0% personal income tax in Qatar on all salaries, stipends, and research fellowships.",
@@ -1387,11 +2070,12 @@
         "id": "doha-qa",
         "name": "Doha (Education City / QU)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 1150,
-        "rentSharedMonthlyUSD": 690,
-        "livingMonthlyUSD": 470,
-        "transitMonthlyUSD": 40,
-        "healthInsMonthlyUSD": 45
+        "rentStudioUSD": 1140,
+        "rentSharedUSD": 680,
+        "foodUSD": 310,
+        "utilitiesUSD": 95,
+        "transitUSD": 35,
+        "healthInsUSD": 40
       }
     ]
   },
@@ -1402,9 +2086,17 @@
     "currency": "INR",
     "symbol": "\u20b9",
     "usdRate": 0.0118,
+    "pppIndex": 27,
+    "telecom": {
+      "operator": "Jio True 5G / Airtel Prepaid",
+      "plan": "1.5GB\u20132GB/day + Unlimited 5G + Calls (28 days)",
+      "localMonthly": 299,
+      "usdMonthly": 3.5,
+      "alt": "Vi / BSNL \u20b9249/mo"
+    },
     "taxModel": "progressive_basic_exemption",
     "standardDeductionAnnual": 400000,
-    "stipendTaxRule": "Scholarships granted to meet the cost of education are 100% tax-exempt under Section 10(16) of the Income Tax Act. Paid industry/research internships above \u20b94,00,000/yr (New Regime FY 2025-26/2026-27) are taxed progressively starting at 5% (with Section 87A rebate up to \u20b912 lakh for resident individuals).",
+    "stipendTaxRule": "Academic scholarships granted to meet cost of education are 100% exempt under Sec. 10(16). Paid stipends follow FY 2026\u201327 New Regime (0% up to \u20b94L; Sec. 87A rebate up to \u20b912L for residents).",
     "federalBracketsAnnual": [
       {
         "upTo": 800000,
@@ -1422,53 +2114,80 @@
     "cities": [
       {
         "id": "bengaluru-in",
-        "name": "Bengaluru (IISc)",
+        "name": "Bengaluru (IISc / IIIT-B)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 280,
-        "rentSharedMonthlyUSD": 165,
-        "livingMonthlyUSD": 180,
-        "transitMonthlyUSD": 22,
-        "healthInsMonthlyUSD": 15
+        "rentStudioUSD": 260,
+        "rentSharedUSD": 150,
+        "foodUSD": 115,
+        "utilitiesUSD": 32,
+        "transitUSD": 22,
+        "healthInsUSD": 12
       },
       {
         "id": "mumbai-in",
-        "name": "Mumbai (IIT Bombay)",
+        "name": "Mumbai (IIT Bombay / TIFR)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 360,
-        "rentSharedMonthlyUSD": 210,
-        "livingMonthlyUSD": 200,
-        "transitMonthlyUSD": 20,
-        "healthInsMonthlyUSD": 15
+        "rentStudioUSD": 340,
+        "rentSharedUSD": 195,
+        "foodUSD": 125,
+        "utilitiesUSD": 36,
+        "transitUSD": 20,
+        "healthInsUSD": 12
       },
       {
         "id": "delhi-in",
-        "name": "New Delhi (IIT Delhi)",
+        "name": "New Delhi (IIT Delhi / IIIT-D)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 260,
-        "rentSharedMonthlyUSD": 155,
-        "livingMonthlyUSD": 175,
-        "transitMonthlyUSD": 18,
-        "healthInsMonthlyUSD": 15
+        "rentStudioUSD": 245,
+        "rentSharedUSD": 145,
+        "foodUSD": 110,
+        "utilitiesUSD": 32,
+        "transitUSD": 18,
+        "healthInsUSD": 12
       },
       {
         "id": "chennai-in",
         "name": "Chennai (IIT Madras)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 230,
-        "rentSharedMonthlyUSD": 140,
-        "livingMonthlyUSD": 165,
-        "transitMonthlyUSD": 18,
-        "healthInsMonthlyUSD": 15
+        "rentStudioUSD": 215,
+        "rentSharedUSD": 130,
+        "foodUSD": 100,
+        "utilitiesUSD": 30,
+        "transitUSD": 16,
+        "healthInsUSD": 12
       },
       {
         "id": "kanpur-in",
         "name": "Kanpur (IIT Kanpur)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 150,
-        "rentSharedMonthlyUSD": 95,
-        "livingMonthlyUSD": 140,
-        "transitMonthlyUSD": 12,
-        "healthInsMonthlyUSD": 15
+        "rentStudioUSD": 140,
+        "rentSharedUSD": 85,
+        "foodUSD": 85,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "hyderabad-in",
+        "name": "Hyderabad (IIIT-H / IIT-H)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 220,
+        "rentSharedUSD": 130,
+        "foodUSD": 105,
+        "utilitiesUSD": 28,
+        "transitUSD": 18,
+        "healthInsUSD": 12
+      },
+      {
+        "id": "kharagpur-in",
+        "name": "Kharagpur / Kolkata (IIT KGP / ISI)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 150,
+        "rentSharedUSD": 90,
+        "foodUSD": 85,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12
       }
     ]
   },
@@ -1479,30 +2198,51 @@
     "currency": "RUB",
     "symbol": "\u20bd",
     "usdRate": 0.0102,
+    "pppIndex": 36,
+    "telecom": {
+      "operator": "T-Mobile (Tinkoff) / Yota / MTS",
+      "plan": "30GB\u201350GB 4G/5G + 400 Mins",
+      "localMonthly": 550,
+      "usdMonthly": 5.6,
+      "alt": "Beeline / Tele2 \u20bd500/mo"
+    },
     "taxModel": "flat_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "State/university academic scholarships (\u0441\u0442\u0438\u043f\u0435\u043d\u0434\u0438\u0438) are 100% exempt from NDFL personal income tax (Art. 217 Tax Code). Paid employment contracts for non-residents (<183 days) pay 30% flat NDFL (13% once tax resident after 183 days, or 13% for highly qualified specialists).",
+    "stipendTaxRule": "University/state academic scholarships (\u0441\u0442\u0438\u043f\u0435\u043d\u0434\u0438\u0438) are 100% NDFL-exempt (Art. 217 Tax Code). Non-resident paid employment (<183 days) pays 30% flat NDFL (drops to 13% once resident >183 days).",
     "flatRate": 0.3,
     "cities": [
       {
         "id": "moscow-ru",
-        "name": "Moscow (MIPT / HSE / Skoltech)",
+        "name": "Moscow (MIPT / Skoltech / MSU / HSE)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 620,
-        "rentSharedMonthlyUSD": 360,
-        "livingMonthlyUSD": 320,
-        "transitMonthlyUSD": 28,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 600,
+        "rentSharedUSD": 350,
+        "foodUSD": 215,
+        "utilitiesUSD": 65,
+        "transitUSD": 24,
+        "healthInsUSD": 22
       },
       {
         "id": "st-petersburg-ru",
         "name": "Saint Petersburg (ITMO / SPbSU)",
         "stateTaxRate": 0.0,
-        "rentStudioMonthlyUSD": 480,
-        "rentSharedMonthlyUSD": 280,
-        "livingMonthlyUSD": 280,
-        "transitMonthlyUSD": 24,
-        "healthInsMonthlyUSD": 25
+        "rentStudioUSD": 470,
+        "rentSharedUSD": 270,
+        "foodUSD": 190,
+        "utilitiesUSD": 55,
+        "transitUSD": 20,
+        "healthInsUSD": 22
+      },
+      {
+        "id": "novosibirsk-ru",
+        "name": "Novosibirsk (NSU Akademgorodok)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 360,
+        "rentSharedUSD": 210,
+        "foodUSD": 170,
+        "utilitiesUSD": 48,
+        "transitUSD": 16,
+        "healthInsUSD": 22
       }
     ]
   }

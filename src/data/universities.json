@@ -1,449 +1,7 @@
 [
   {
-    "id": "mit",
-    "name": "Massachusetts Institute of Technology (MIT)",
-    "shortName": "MIT",
-    "qsRank": 1,
-    "countryCode": "US",
-    "cityId": "cambridge-ma",
-    "defaultStipendMonthly": 3800,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "MISTI / Visiting Student Researcher"
-  },
-  {
-    "id": "harvard",
-    "name": "Harvard University",
-    "shortName": "Harvard",
-    "qsRank": 4,
-    "countryCode": "US",
-    "cityId": "cambridge-ma",
-    "defaultStipendMonthly": 3600,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "SEAS / Visiting Undergraduate Fellow"
-  },
-  {
-    "id": "stanford",
-    "name": "Stanford University",
-    "shortName": "Stanford",
-    "qsRank": 6,
-    "countryCode": "US",
-    "cityId": "stanford-ca",
-    "defaultStipendMonthly": 4100,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "UGVR / Visiting Student Researcher"
-  },
-  {
-    "id": "uc-berkeley",
-    "name": "University of California, Berkeley (UCB)",
-    "shortName": "UC Berkeley",
-    "qsRank": 12,
-    "countryCode": "US",
-    "cityId": "berkeley-ca",
-    "defaultStipendMonthly": 3500,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "EECS Visiting Student Researcher"
-  },
-  {
-    "id": "caltech",
-    "name": "California Institute of Technology (Caltech)",
-    "shortName": "Caltech",
-    "qsRank": 10,
-    "countryCode": "US",
-    "cityId": "pasadena-ca",
-    "defaultStipendMonthly": 3400,
-    "defaultCurrency": "USD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "SURF / Visiting Student Researcher"
-  },
-  {
-    "id": "upenn",
-    "name": "University of Pennsylvania (UPenn)",
-    "shortName": "UPenn",
-    "qsRank": 11,
-    "countryCode": "US",
-    "cityId": "philadelphia-pa",
-    "defaultStipendMonthly": 3000,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "GRASP / MIPG Visiting Scholar"
-  },
-  {
-    "id": "columbia",
-    "name": "Columbia University",
-    "shortName": "Columbia",
-    "qsRank": 34,
-    "countryCode": "US",
-    "cityId": "nyc-ny",
-    "defaultStipendMonthly": 3400,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "SEAS Visiting Research Intern"
-  },
-  {
-    "id": "nyu",
-    "name": "New York University (NYU)",
-    "shortName": "NYU",
-    "qsRank": 43,
-    "countryCode": "US",
-    "cityId": "nyc-ny",
-    "defaultStipendMonthly": 3200,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Courant / Tandon Visiting Researcher"
-  },
-  {
-    "id": "cmu",
-    "name": "Carnegie Mellon University (CMU)",
-    "shortName": "CMU",
-    "qsRank": 58,
-    "countryCode": "US",
-    "cityId": "pittsburgh-pa",
-    "defaultStipendMonthly": 3100,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Robotics Institute / RISS / Visiting Scholar"
-  },
-  {
-    "id": "uw-seattle",
-    "name": "University of Washington",
-    "shortName": "UW Seattle",
-    "qsRank": 76,
-    "countryCode": "US",
-    "cityId": "seattle-wa",
-    "defaultStipendMonthly": 3300,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Allen School Visiting Researcher"
-  },
-  {
-    "id": "umich",
-    "name": "University of Michigan-Ann Arbor",
-    "shortName": "UMich",
-    "qsRank": 44,
-    "countryCode": "US",
-    "cityId": "ann-arbor-mi",
-    "defaultStipendMonthly": 2900,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "CSE Visiting Research Scholar"
-  },
-  {
-    "id": "uiuc",
-    "name": "University of Illinois Urbana-Champaign (UIUC)",
-    "shortName": "UIUC",
-    "qsRank": 69,
-    "countryCode": "US",
-    "cityId": "urbana-il",
-    "defaultStipendMonthly": 2700,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Siebel School Visiting Researcher"
-  },
-  {
-    "id": "ut-austin",
-    "name": "University of Texas at Austin",
-    "shortName": "UT Austin",
-    "qsRank": 66,
-    "countryCode": "US",
-    "cityId": "austin-tx",
-    "defaultStipendMonthly": 2900,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "CS / Robotics Visiting Researcher"
-  },
-  {
-    "id": "gatech",
-    "name": "Georgia Institute of Technology (Georgia Tech)",
-    "shortName": "Georgia Tech",
-    "qsRank": 114,
-    "countryCode": "US",
-    "cityId": "atlanta-ga",
-    "defaultStipendMonthly": 2800,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "College of Computing Visiting Intern"
-  },
-  {
-    "id": "yale",
-    "name": "Yale University",
-    "shortName": "Yale",
-    "qsRank": 23,
-    "countryCode": "US",
-    "cityId": "new-haven-ct",
-    "defaultStipendMonthly": 3400,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Assistant in Research (VAR)"
-  },
-  {
-    "id": "princeton",
-    "name": "Princeton University",
-    "shortName": "Princeton",
-    "qsRank": 22,
-    "countryCode": "US",
-    "cityId": "princeton-nj",
-    "defaultStipendMonthly": 3600,
-    "defaultCurrency": "USD",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "VSRC Visiting Student Research Collaborator"
-  },
-  {
-    "id": "utoronto",
-    "name": "University of Toronto",
-    "shortName": "U of T",
-    "qsRank": 25,
-    "countryCode": "CA",
-    "cityId": "toronto-on",
-    "defaultStipendMonthly": 2600,
-    "defaultCurrency": "CAD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Mitacs Globalink / International Visiting Grad"
-  },
-  {
-    "id": "mcgill",
-    "name": "McGill University",
-    "shortName": "McGill",
-    "qsRank": 29,
-    "countryCode": "CA",
-    "cityId": "montreal-qc",
-    "defaultStipendMonthly": 2400,
-    "defaultCurrency": "CAD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Mila / Visiting Research Trainee"
-  },
-  {
-    "id": "ubc",
-    "name": "University of British Columbia (UBC)",
-    "shortName": "UBC",
-    "qsRank": 38,
-    "countryCode": "CA",
-    "cityId": "vancouver-bc",
-    "defaultStipendMonthly": 2500,
-    "defaultCurrency": "CAD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting International Research Student (VIRS)"
-  },
-  {
-    "id": "uwaterloo",
-    "name": "University of Waterloo",
-    "shortName": "Waterloo",
-    "qsRank": 115,
-    "countryCode": "CA",
-    "cityId": "waterloo-on",
-    "defaultStipendMonthly": 2400,
-    "defaultCurrency": "CAD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "International Visiting Research Trainee"
-  },
-  {
-    "id": "ualberta",
-    "name": "University of Alberta",
-    "shortName": "UAlberta",
-    "qsRank": 96,
-    "countryCode": "CA",
-    "cityId": "edmonton-ab",
-    "defaultStipendMonthly": 2300,
-    "defaultCurrency": "CAD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Amii / Visiting Research Student"
-  },
-  {
-    "id": "eth-zurich",
-    "name": "ETH Zurich (Swiss Federal Institute of Technology)",
-    "shortName": "ETH Zurich",
-    "qsRank": 7,
-    "countryCode": "CH",
-    "cityId": "zurich-ch",
-    "defaultStipendMonthly": 2100,
-    "defaultCurrency": "CHF",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "ETH Student Summer/Semester Research Fellowship"
-  },
-  {
-    "id": "epfl",
-    "name": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)",
-    "shortName": "EPFL",
-    "qsRank": 26,
-    "countryCode": "CH",
-    "cityId": "lausanne-ch",
-    "defaultStipendMonthly": 1800,
-    "defaultCurrency": "CHF",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "E3 / Summer@EPFL / Visiting Research"
-  },
-  {
-    "id": "cern",
-    "name": "CERN (European Organization for Nuclear Research)",
-    "shortName": "CERN",
-    "qsRank": 0,
-    "countryCode": "CH",
-    "cityId": "geneva-ch",
-    "defaultStipendMonthly": 3450,
-    "defaultCurrency": "CHF",
-    "stipendType": "international_org",
-    "housingIncludedDefault": false,
-    "programNote": "CERN Technical / Summer / Openlab Student (100% Tax-Exempt)"
-  },
-  {
-    "id": "unige",
-    "name": "University of Geneva",
-    "shortName": "UNIGE",
-    "qsRank": 155,
-    "countryCode": "CH",
-    "cityId": "geneva-ch",
-    "defaultStipendMonthly": 2000,
-    "defaultCurrency": "CHF",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Fellow"
-  },
-  {
-    "id": "unibas",
-    "name": "University of Basel",
-    "shortName": "UNIBAS",
-    "qsRank": 131,
-    "countryCode": "CH",
-    "cityId": "basel-ch",
-    "defaultStipendMonthly": 2000,
-    "defaultCurrency": "CHF",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Biozentrum / CS Visiting Fellow"
-  },
-  {
-    "id": "imperial",
-    "name": "Imperial College London",
-    "shortName": "Imperial",
-    "qsRank": 2,
-    "countryCode": "GB",
-    "cityId": "london-uk",
-    "defaultStipendMonthly": 1850,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "IROP / Visiting Research Student"
-  },
-  {
-    "id": "oxford",
-    "name": "University of Oxford",
-    "shortName": "Oxford",
-    "qsRank": 3,
-    "countryCode": "GB",
-    "cityId": "oxford-uk",
-    "defaultStipendMonthly": 1750,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Recognised Student / Visiting Researcher"
-  },
-  {
-    "id": "cambridge-uk",
-    "name": "University of Cambridge",
-    "shortName": "Cambridge",
-    "qsRank": 5,
-    "countryCode": "GB",
-    "cityId": "cambridge-uk",
-    "defaultStipendMonthly": 1750,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Student / Research Intern"
-  },
-  {
-    "id": "ucl",
-    "name": "University College London (UCL)",
-    "shortName": "UCL",
-    "qsRank": 9,
-    "countryCode": "GB",
-    "cityId": "london-uk",
-    "defaultStipendMonthly": 1800,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Affiliate / Visiting Research Student"
-  },
-  {
-    "id": "edinburgh",
-    "name": "University of Edinburgh",
-    "shortName": "Edinburgh",
-    "qsRank": 27,
-    "countryCode": "GB",
-    "cityId": "edinburgh-uk",
-    "defaultStipendMonthly": 1600,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Informatics Visiting Research Student"
-  },
-  {
-    "id": "manchester",
-    "name": "University of Manchester",
-    "shortName": "Manchester",
-    "qsRank": 34,
-    "countryCode": "GB",
-    "cityId": "manchester-uk",
-    "defaultStipendMonthly": 1550,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Trainee"
-  },
-  {
-    "id": "lancaster",
-    "name": "Lancaster University",
-    "shortName": "Lancaster",
-    "qsRank": 141,
-    "countryCode": "GB",
-    "cityId": "lancaster-uk",
-    "defaultStipendMonthly": 1450,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "SCC Visiting Research Intern"
-  },
-  {
-    "id": "bath",
-    "name": "University of Bath",
-    "shortName": "Bath",
-    "qsRank": 150,
-    "countryCode": "GB",
-    "cityId": "bath-uk",
-    "defaultStipendMonthly": 1500,
-    "defaultCurrency": "GBP",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "CAMERA / CS Visiting Researcher"
-  },
-  {
     "id": "tum",
-    "name": "Technical University of Munich (TUM)",
+    "name": "Technical University of Munich (TUM) [TU9]",
     "shortName": "TUM",
     "qsRank": 28,
     "countryCode": "DE",
@@ -452,37 +10,17 @@
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "TUM PREP / DAAD WISE / Visiting Researcher"
-  },
-  {
-    "id": "lmu",
-    "name": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen (LMU)",
-    "shortName": "LMU Munich",
-    "qsRank": 59,
-    "countryCode": "DE",
-    "cityId": "munich-de",
-    "defaultStipendMonthly": 1300,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Student"
-  },
-  {
-    "id": "tu-darmstadt",
-    "name": "Technical University of Darmstadt (TU Darmstadt)",
-    "shortName": "TU Darmstadt",
-    "qsRank": 246,
-    "countryCode": "DE",
-    "cityId": "darmstadt-de",
-    "defaultStipendMonthly": 1200,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "PEARL / IAS / Hessian.AI Visiting Intern"
+    "programNote": "TUM PREP / DAAD WISE / Visiting Researcher",
+    "transit": {
+      "internalShuttle": "No dedicated internal bus (Garching campus connected directly by Munich U6 metro).",
+      "externalTransit": "Bavaria Student Deutschlandticket \u20ac43/mo (~$46) if enrolled, else Standard Deutschlandticket \u20ac63/mo (~$68) covering all MVV U-Bahn/S-Bahn/Bus.",
+      "studentPassMonthlyUSD": 46
+    },
+    "aliases": "TU9 Munich Garching"
   },
   {
     "id": "rwth-aachen",
-    "name": "RWTH Aachen University",
+    "name": "RWTH Aachen University [TU9]",
     "shortName": "RWTH Aachen",
     "qsRank": 99,
     "countryCode": "DE",
@@ -491,7 +29,165 @@
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "UROP International / DAAD WISE"
+    "programNote": "UROP International / DAAD WISE / HiWi",
+    "transit": {
+      "internalShuttle": "No separate campus shuttle; dense ASEAG city buses connect Melaten & city campuses.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) bundled in Semesterbeitrag for enrolled students; else Standard Deutschlandticket \u20ac63/mo (~$68).",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Aachen UROP"
+  },
+  {
+    "id": "kit",
+    "name": "Karlsruhe Institute of Technology (KIT) [TU9]",
+    "shortName": "KIT Karlsruhe",
+    "qsRank": 102,
+    "countryCode": "DE",
+    "cityId": "karlsruhe-de",
+    "defaultStipendMonthly": 1200,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "KIT Visiting Researcher / Helmholtz Intern",
+    "transit": {
+      "internalShuttle": "Free KIT Shuttle Bus connects Campus South (city center) and Campus North (Helmholtz research center).",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) if enrolled; else Standard Deutschlandticket \u20ac63/mo (~$68) for KVV trams & nationwide regional trains.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Karlsruhe Helmholtz"
+  },
+  {
+    "id": "tu-berlin",
+    "name": "Technische Universit\u00e4t Berlin (TU Berlin) [TU9]",
+    "shortName": "TU Berlin",
+    "qsRank": 147,
+    "countryCode": "DE",
+    "cityId": "berlin-de",
+    "defaultStipendMonthly": 1200,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "BIFOLD / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Walkable Charlottenburg campus; no separate internal shuttle needed.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) bundled in enrollment; else Standard Deutschlandticket \u20ac63/mo (~$68) for BVG U-Bahn/S-Bahn.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Berlin BIFOLD"
+  },
+  {
+    "id": "tu-dresden",
+    "name": "Technische Universit\u00e4t Dresden (TU Dresden) [TU9]",
+    "shortName": "TU Dresden",
+    "qsRank": 234,
+    "countryCode": "DE",
+    "cityId": "dresden-de",
+    "defaultStipendMonthly": 1150,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "TU Dresden Visiting Scholar / ScaDS.AI",
+    "transit": {
+      "internalShuttle": "Compact S\u00fcdvorstadt campus served directly by DVB trams 3/8 & Bus 61.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) in Semesterbeitrag; else \u20ac63/mo (~$68) Standard Deutschlandticket.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Dresden Saxony"
+  },
+  {
+    "id": "tu-darmstadt",
+    "name": "Technical University of Darmstadt (TU Darmstadt) [TU9]",
+    "shortName": "TU Darmstadt",
+    "qsRank": 246,
+    "countryCode": "DE",
+    "cityId": "darmstadt-de",
+    "defaultStipendMonthly": 1200,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "PEARL / IAS / Hessian.AI / ManiBot Visiting Intern",
+    "transit": {
+      "internalShuttle": "No private internal bus; HEAG mobilo Bus L & Tram 2/9 run every 5\u201310 min between Stadtmitte and Lichtwiese campuses.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) bundled in Semesterbeitrag (covers RMV + Frankfurt Airport); else \u20ac63/mo (~$68) Deutschlandticket.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Darmstadt Lichtwiese Hessian"
+  },
+  {
+    "id": "stuttgart",
+    "name": "University of Stuttgart [TU9]",
+    "shortName": "Uni Stuttgart",
+    "qsRank": 314,
+    "countryCode": "DE",
+    "cityId": "stuttgart-de",
+    "defaultStipendMonthly": 1200,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Cyber Valley / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "No internal campus bus; VVS S-Bahn (S1/S2/S3) connects Stadtmitte and Vaihingen engineering campus directly in 10 min.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) if enrolled; else Standard Deutschlandticket \u20ac63/mo (~$68).",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Stuttgart Vaihingen"
+  },
+  {
+    "id": "hannover",
+    "name": "Leibniz University Hannover [TU9]",
+    "shortName": "LUH Hannover",
+    "qsRank": 516,
+    "countryCode": "DE",
+    "cityId": "hannover-de",
+    "defaultStipendMonthly": 1150,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "L3S Research Center / Visiting Researcher",
+    "transit": {
+      "internalShuttle": "No internal shuttle; GVH Stadtbahn Lines 4/5 connect Welfenschloss & Garbsen campuses.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) if enrolled; else Standard Deutschlandticket \u20ac63/mo (~$68).",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Hannover L3S"
+  },
+  {
+    "id": "braunschweig",
+    "name": "TU Braunschweig (Technische Universit\u00e4t Braunschweig) [TU9]",
+    "shortName": "TU Braunschweig",
+    "qsRank": 620,
+    "countryCode": "DE",
+    "cityId": "braunschweig-de",
+    "defaultStipendMonthly": 1150,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "DLR / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Bicycle-first campus; BSVG city buses/trams connect Main Campus, North Campus & Airport Research.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) if enrolled; else Standard Deutschlandticket \u20ac63/mo (~$68).",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "TU9 Braunschweig"
+  },
+  {
+    "id": "lmu",
+    "name": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen (LMU Munich)",
+    "shortName": "LMU Munich",
+    "qsRank": 59,
+    "countryCode": "DE",
+    "cityId": "munich-de",
+    "defaultStipendMonthly": 1300,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "No internal shuttle; Munich U3/U6 metro directly serves Geschwister-Scholl-Platz & Gro\u00dfhadern.",
+      "externalTransit": "Bavaria Student Deutschlandticket \u20ac43/mo (~$46) if enrolled; else \u20ac63/mo (~$68) Deutschlandticket.",
+      "studentPassMonthlyUSD": 46
+    },
+    "aliases": "Munich Bavaria"
   },
   {
     "id": "heidelberg",
@@ -504,514 +200,89 @@
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "IWR / Visiting Research Fellow"
+    "programNote": "IWR / Visiting Research Fellow",
+    "transit": {
+      "internalShuttle": "No internal shuttle; rnv Tram 21/24 & Bus 31/32 connect Neuenheimer Feld science campus & Old Town.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) if enrolled; else \u20ac63/mo (~$68) Deutschlandticket.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "IWR Heidelberg"
   },
   {
-    "id": "tu-berlin",
-    "name": "Technische Universit\u00e4t Berlin (TU Berlin)",
-    "shortName": "TU Berlin",
-    "qsRank": 147,
+    "id": "tuebingen-mpi",
+    "name": "University of T\u00fcbingen / Max Planck Institute for Intelligent Systems",
+    "shortName": "T\u00fcbingen / MPI-IS",
+    "qsRank": 213,
     "countryCode": "DE",
-    "cityId": "berlin-de",
+    "cityId": "tuebingen-de",
+    "defaultStipendMonthly": 1250,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "MPI-IS / ELLIS / Cyber Valley Internship (Tax-Free Stipend)",
+    "transit": {
+      "internalShuttle": "No separate uni shuttle; T\u00fcBus Line 18/19 runs uphill to Max Planck Campus & Morgenstelle.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) or \u20ac63/mo (~$68) Deutschlandticket; free Saturday buses in T\u00fcbingen.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "Max Planck MPI Cyber Valley ELLIS"
+  },
+  {
+    "id": "saarland",
+    "name": "Saarland University (CISPA / MPI-INF / DFKI)",
+    "shortName": "Saarland / CISPA",
+    "qsRank": 560,
+    "countryCode": "DE",
+    "cityId": "saarbruecken-de",
     "defaultStipendMonthly": 1200,
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "BIFOLD / Visiting Student Researcher"
+    "programNote": "Saarland Informatics Campus / MPI-INF / DFKI Intern",
+    "transit": {
+      "internalShuttle": "Single unified forest campus (walkable between MPI-INF, MPI-SWS, DFKI, CISPA); no internal shuttle needed.",
+      "externalTransit": "Saarland Semesterticket / Deutschland-Semesterticket \u20ac37.80/mo (~$41) or \u20ac63/mo (~$68) for Saarbahn buses to city center.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "MPI-INF MPI-SWS DFKI CISPA Saarbruecken"
   },
   {
-    "id": "psl",
-    "name": "Universit\u00e9 PSL (Paris Sciences & Lettres)",
-    "shortName": "Universit\u00e9 PSL",
-    "qsRank": 24,
-    "countryCode": "FR",
-    "cityId": "paris-fr",
-    "defaultStipendMonthly": 700,
+    "id": "freiburg",
+    "name": "University of Freiburg",
+    "shortName": "Uni Freiburg",
+    "qsRank": 212,
+    "countryCode": "DE",
+    "cityId": "freiburg-de",
+    "defaultStipendMonthly": 1200,
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "Mandatory French Stage Gratification (~\u20ac670+/mo tax-free)"
+    "programNote": "Robotics / Computer Vision Visiting Intern",
+    "transit": {
+      "internalShuttle": "Walk/bike campus; VAG Tram 4 serves Technical Faculty (Flugplatz) directly.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) or \u20ac63/mo (~$68) Deutschlandticket.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "Freiburg Robotics"
   },
   {
-    "id": "ip-paris",
-    "name": "Institut Polytechnique de Paris",
-    "shortName": "IP Paris",
-    "qsRank": 46,
-    "countryCode": "FR",
-    "cityId": "paris-fr",
-    "defaultStipendMonthly": 750,
+    "id": "bonn",
+    "name": "University of Bonn",
+    "shortName": "Uni Bonn",
+    "qsRank": 227,
+    "countryCode": "DE",
+    "cityId": "bonn-de",
+    "defaultStipendMonthly": 1200,
     "defaultCurrency": "EUR",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "\u00c9cole Polytechnique International Research Internship"
-  },
-  {
-    "id": "sorbonne",
-    "name": "Sorbonne University",
-    "shortName": "Sorbonne",
-    "qsRank": 63,
-    "countryCode": "FR",
-    "cityId": "paris-fr",
-    "defaultStipendMonthly": 700,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "ISIR / Visiting Research Intern"
-  },
-  {
-    "id": "ens-lyon",
-    "name": "\u00c9cole Normale Sup\u00e9rieure de Lyon (ENS Lyon)",
-    "shortName": "ENS Lyon",
-    "qsRank": 187,
-    "countryCode": "FR",
-    "cityId": "lyon-fr",
-    "defaultStipendMonthly": 680,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "LIP / Visiting Research Intern"
-  },
-  {
-    "id": "uga",
-    "name": "Universit\u00e9 Grenoble Alpes (INRIA Grenoble)",
-    "shortName": "Grenoble Alpes",
-    "qsRank": 334,
-    "countryCode": "FR",
-    "cityId": "grenoble-fr",
-    "defaultStipendMonthly": 700,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "INRIA International Internship"
-  },
-  {
-    "id": "tu-delft",
-    "name": "Delft University of Technology (TU Delft)",
-    "shortName": "TU Delft",
-    "qsRank": 49,
-    "countryCode": "NL",
-    "cityId": "delft-nl",
-    "defaultStipendMonthly": 650,
-    "defaultCurrency": "EUR",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "EEMCS / Robotics Visiting Trainee"
-  },
-  {
-    "id": "uva",
-    "name": "University of Amsterdam (UvA)",
-    "shortName": "UvA",
-    "qsRank": 55,
-    "countryCode": "NL",
-    "cityId": "amsterdam-nl",
-    "defaultStipendMonthly": 700,
-    "defaultCurrency": "EUR",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "ELLIS / Informatics Visiting Trainee"
-  },
-  {
-    "id": "tue",
-    "name": "Eindhoven University of Technology (TU/e)",
-    "shortName": "TU Eindhoven",
-    "qsRank": 136,
-    "countryCode": "NL",
-    "cityId": "eindhoven-nl",
-    "defaultStipendMonthly": 650,
-    "defaultCurrency": "EUR",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Intern"
-  },
-  {
-    "id": "kth",
-    "name": "KTH Royal Institute of Technology",
-    "shortName": "KTH",
-    "qsRank": 74,
-    "countryCode": "SE",
-    "cityId": "stockholm-se",
-    "defaultStipendMonthly": 12000,
-    "defaultCurrency": "SEK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "EECS / RPL Visiting Research Student"
-  },
-  {
-    "id": "chalmers",
-    "name": "Chalmers University of Technology",
-    "shortName": "Chalmers",
-    "qsRank": 139,
-    "countryCode": "SE",
-    "cityId": "gothenburg-se",
-    "defaultStipendMonthly": 11500,
-    "defaultCurrency": "SEK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Trainee"
-  },
-  {
-    "id": "lund",
-    "name": "Lund University",
-    "shortName": "Lund",
-    "qsRank": 75,
-    "countryCode": "SE",
-    "cityId": "lund-se",
-    "defaultStipendMonthly": 11500,
-    "defaultCurrency": "SEK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Student"
-  },
-  {
-    "id": "dtu",
-    "name": "Technical University of Denmark (DTU)",
-    "shortName": "DTU",
-    "qsRank": 109,
-    "countryCode": "DK",
-    "cityId": "copenhagen-dk",
-    "defaultStipendMonthly": 9000,
-    "defaultCurrency": "DKK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "DTU Compute Guest Researcher"
-  },
-  {
-    "id": "ku-dk",
-    "name": "University of Copenhagen",
-    "shortName": "UCPH",
-    "qsRank": 100,
-    "countryCode": "DK",
-    "cityId": "copenhagen-dk",
-    "defaultStipendMonthly": 9000,
-    "defaultCurrency": "DKK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "DIKU Visiting Researcher"
-  },
-  {
-    "id": "uio",
-    "name": "University of Oslo",
-    "shortName": "UiO",
-    "qsRank": 119,
-    "countryCode": "NO",
-    "cityId": "oslo-no",
-    "defaultStipendMonthly": 14000,
-    "defaultCurrency": "NOK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Student Researcher"
-  },
-  {
-    "id": "ntnu",
-    "name": "Norwegian University of Science and Technology (NTNU)",
-    "shortName": "NTNU",
-    "qsRank": 264,
-    "countryCode": "NO",
-    "cityId": "trondheim-no",
-    "defaultStipendMonthly": 13500,
-    "defaultCurrency": "NOK",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Trainee"
-  },
-  {
-    "id": "aalto",
-    "name": "Aalto University",
-    "shortName": "Aalto",
-    "qsRank": 113,
-    "countryCode": "FI",
-    "cityId": "helsinki-fi",
-    "defaultStipendMonthly": 1500,
-    "defaultCurrency": "EUR",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "Aalto Science Institute (AScI) International Summer/Semester Research"
-  },
-  {
-    "id": "ku-leuven",
-    "name": "KU Leuven",
-    "shortName": "KU Leuven",
-    "qsRank": 63,
-    "countryCode": "BE",
-    "cityId": "leuven-be",
-    "defaultStipendMonthly": 1100,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "ESAT / PSI Visiting Research Trainee"
-  },
-  {
-    "id": "tu-wien",
-    "name": "TU Wien (Vienna University of Technology)",
-    "shortName": "TU Wien",
-    "qsRank": 190,
-    "countryCode": "AT",
-    "cityId": "vienna-at",
-    "defaultStipendMonthly": 1100,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Informatics Visiting Researcher"
-  },
-  {
-    "id": "tcd",
-    "name": "Trinity College Dublin",
-    "shortName": "Trinity Dublin",
-    "qsRank": 87,
-    "countryCode": "IE",
-    "cityId": "dublin-ie",
-    "defaultStipendMonthly": 1300,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "ADAPT / Visiting Research Student"
-  },
-  {
-    "id": "polimi",
-    "name": "Politecnico di Milano",
-    "shortName": "PoliMi",
-    "qsRank": 111,
-    "countryCode": "IT",
-    "cityId": "milan-it",
-    "defaultStipendMonthly": 1000,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "DEIB Visiting Research Intern"
-  },
-  {
-    "id": "unibo",
-    "name": "University of Bologna",
-    "shortName": "UniBo",
-    "qsRank": 133,
-    "countryCode": "IT",
-    "cityId": "bologna-it",
-    "defaultStipendMonthly": 950,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "DISI Visiting Researcher"
-  },
-  {
-    "id": "upc",
-    "name": "Universitat Polit\u00e8cnica de Catalunya (UPC BarcelonaTech)",
-    "shortName": "UPC Barcelona",
-    "qsRank": 354,
-    "countryCode": "ES",
-    "cityId": "barcelona-es",
-    "defaultStipendMonthly": 900,
-    "defaultCurrency": "EUR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "IRI / BSC Visiting Research Intern"
-  },
-  {
-    "id": "uni-lu",
-    "name": "University of Luxembourg",
-    "shortName": "Uni.lu",
-    "qsRank": 355,
-    "countryCode": "LU",
-    "cityId": "luxembourg-lu",
-    "defaultStipendMonthly": 1400,
-    "defaultCurrency": "EUR",
-    "stipendType": "employment",
-    "housingIncludedDefault": false,
-    "programNote": "SnT / FSTM Visiting Research Intern"
-  },
-  {
-    "id": "nus",
-    "name": "National University of Singapore (NUS)",
-    "shortName": "NUS",
-    "qsRank": 8,
-    "countryCode": "SG",
-    "cityId": "singapore-sg",
-    "defaultStipendMonthly": 1500,
-    "defaultCurrency": "SGD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "NGNE / SERIUS / School of Computing Visiting Researcher"
-  },
-  {
-    "id": "ntu-sg",
-    "name": "Nanyang Technological University (NTU Singapore)",
-    "shortName": "NTU Singapore",
-    "qsRank": 15,
-    "countryCode": "SG",
-    "cityId": "singapore-sg",
-    "defaultStipendMonthly": 1500,
-    "defaultCurrency": "SGD",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "NTU-India Connect / Visiting Research Intern"
-  },
-  {
-    "id": "utokyo",
-    "name": "The University of Tokyo (UTokyo)",
-    "shortName": "UTokyo",
-    "qsRank": 32,
-    "countryCode": "JP",
-    "cityId": "tokyo-jp",
-    "defaultStipendMonthly": 140000,
-    "defaultCurrency": "JPY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "UTRIP / IST Special Research Student"
-  },
-  {
-    "id": "kyoto-u",
-    "name": "Kyoto University",
-    "shortName": "KyotoU",
-    "qsRank": 50,
-    "countryCode": "JP",
-    "cityId": "kyoto-jp",
-    "defaultStipendMonthly": 130000,
-    "defaultCurrency": "JPY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Amgen / Special Research Student"
-  },
-  {
-    "id": "tokyo-tech",
-    "name": "Institute of Science Tokyo (formerly Tokyo Tech)",
-    "shortName": "Science Tokyo",
-    "qsRank": 84,
-    "countryCode": "JP",
-    "cityId": "tokyo-jp",
-    "defaultStipendMonthly": 130000,
-    "defaultCurrency": "JPY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "YSEP / Visiting Research Student"
-  },
-  {
-    "id": "osaka-u",
-    "name": "Osaka University",
-    "shortName": "OsakaU",
-    "qsRank": 86,
-    "countryCode": "JP",
-    "cityId": "osaka-jp",
-    "defaultStipendMonthly": 125000,
-    "defaultCurrency": "JPY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "FrontierLab / Special Research Student"
-  },
-  {
-    "id": "oist",
-    "name": "Okinawa Institute of Science and Technology (OIST)",
-    "shortName": "OIST",
-    "qsRank": 0,
-    "countryCode": "JP",
-    "cityId": "okinawa-jp",
-    "defaultStipendMonthly": 72000,
-    "defaultCurrency": "JPY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "OIST Research Internship (\u00a52,400/day + Free Campus Housing + Flights)"
-  },
-  {
-    "id": "snu",
-    "name": "Seoul National University (SNU)",
-    "shortName": "SNU",
-    "qsRank": 31,
-    "countryCode": "KR",
-    "cityId": "seoul-kr",
-    "defaultStipendMonthly": 1200000,
-    "defaultCurrency": "KRW",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Student"
-  },
-  {
-    "id": "kaist",
-    "name": "KAIST (Korea Advanced Institute of Science & Technology)",
-    "shortName": "KAIST",
-    "qsRank": 53,
-    "countryCode": "KR",
-    "cityId": "daejeon-kr",
-    "defaultStipendMonthly": 1100000,
-    "defaultCurrency": "KRW",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "KAIST Visiting Student Research Program"
-  },
-  {
-    "id": "yonsei",
-    "name": "Yonsei University",
-    "shortName": "Yonsei",
-    "qsRank": 56,
-    "countryCode": "KR",
-    "cityId": "seoul-kr",
-    "defaultStipendMonthly": 1100000,
-    "defaultCurrency": "KRW",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Research Intern"
-  },
-  {
-    "id": "peking",
-    "name": "Peking University",
-    "shortName": "PKU",
-    "qsRank": 14,
-    "countryCode": "CN",
-    "cityId": "beijing-cn",
-    "defaultStipendMonthly": 4500,
-    "defaultCurrency": "CNY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "Visiting Research Scholar"
-  },
-  {
-    "id": "tsinghua",
-    "name": "Tsinghua University",
-    "shortName": "Tsinghua",
-    "qsRank": 20,
-    "countryCode": "CN",
-    "cityId": "beijing-cn",
-    "defaultStipendMonthly": 5000,
-    "defaultCurrency": "CNY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "Amgen / Visiting Research Student"
-  },
-  {
-    "id": "hku",
-    "name": "The University of Hong Kong (HKU)",
-    "shortName": "HKU",
-    "qsRank": 17,
-    "countryCode": "CN",
-    "cityId": "hong-kong-cn",
-    "defaultStipendMonthly": 11000,
-    "defaultCurrency": "CNY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "HKU Summer/Visiting Research Fellowship"
-  },
-  {
-    "id": "hkust",
-    "name": "The Hong Kong University of Science and Technology (HKUST)",
-    "shortName": "HKUST",
-    "qsRank": 47,
-    "countryCode": "CN",
-    "cityId": "hong-kong-cn",
-    "defaultStipendMonthly": 10500,
-    "defaultCurrency": "CNY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": false,
-    "programNote": "Visiting Internship Student"
-  },
-  {
-    "id": "sjtu",
-    "name": "Shanghai Jiao Tong University (SJTU)",
-    "shortName": "SJTU",
-    "qsRank": 45,
-    "countryCode": "CN",
-    "cityId": "shanghai-cn",
-    "defaultStipendMonthly": 4500,
-    "defaultCurrency": "CNY",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "Global Visiting Research Intern"
+    "programNote": "Photogrammetry / Robotics / Lamarr Institute Intern",
+    "transit": {
+      "internalShuttle": "No private shuttle; SWB city buses & Stadtbahn connect Poppelsdorf & Endenich science campuses.",
+      "externalTransit": "Deutschland-Semesterticket \u20ac37.80/mo (~$41) or \u20ac63/mo (~$68) Deutschlandticket.",
+      "studentPassMonthlyUSD": 41
+    },
+    "aliases": "Bonn Robotics Lamarr"
   },
   {
     "id": "ntu-tw",
@@ -1024,7 +295,13 @@
     "defaultCurrency": "TWD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "TEEP / NSTC International Internship"
+    "programNote": "TEEP / NSTC / NTU Plus Academy Research Intern",
+    "transit": {
+      "internalShuttle": "Free NTU Campus Shuttle Bus runs between Main Campus, Shuiyuan & College of Medicine; huge campus YouBike network.",
+      "externalTransit": "Taipei/New Taipei/Keelung/Taoyuan TPASS monthly pass NT$1,200 (~$37/mo) covers unlimited MRT, city buses & YouBike 30-min rides.",
+      "studentPassMonthlyUSD": 37
+    },
+    "aliases": "Taipei TEEP"
   },
   {
     "id": "nthu",
@@ -1037,7 +314,1780 @@
     "defaultCurrency": "TWD",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "TEEP Research Internship"
+    "programNote": "TEEP / NSTC Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free NTHU Green & Red Campus Shuttle Buses circulate uphill dorms, Engineering buildings & Nanda campus.",
+      "externalTransit": "Hsinchu TPASS (Taoyuan-Hsinchu-Miaoli) ~NT$799\u2013NT$999/mo (~$25\u2013$31) or pay-per-ride EasyCard city bus (~NT$15/ride).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "Hsinchu TEEP Tsing Hua"
+  },
+  {
+    "id": "nycu",
+    "name": "National Yang Ming Chiao Tung University (NYCU)",
+    "shortName": "NYCU",
+    "qsRank": 219,
+    "countryCode": "TW",
+    "cityId": "hsinchu-tw",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TEEP / Semiconductor & AI Visiting Intern",
+    "transit": {
+      "internalShuttle": "Free NYCU Inter-Campus Shuttle connects Guangfu (Hsinchu), Boai, Liujia HSR & Yangming (Taipei) campuses.",
+      "externalTransit": "Pay-per-ride EasyCard Hsinchu Bus (~NT$15/ride) or Hsinchu regional TPASS (~NT$799/mo / $25).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "NCTU Chiao Tung Yang Ming Hsinchu TEEP"
+  },
+  {
+    "id": "ncku",
+    "name": "National Cheng Kung University (NCKU)",
+    "shortName": "NCKU",
+    "qsRank": 215,
+    "countryCode": "TW",
+    "cityId": "tainan-tw",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TEEP / NSTC Research Intern (Tainan)",
+    "transit": {
+      "internalShuttle": "Walkable/bikeable contiguous campuses next to Tainan Railway Station; campus shuttle runs to An-Nan campus.",
+      "externalTransit": "Tainan TPASS NT$299/mo (~$9.50/mo!) covers unlimited Tainan city buses + YouBike; NT$399 includes TRA trains.",
+      "studentPassMonthlyUSD": 10
+    },
+    "aliases": "Tainan Cheng Kung TEEP"
+  },
+  {
+    "id": "ccu-tw",
+    "name": "National Chung Cheng University (CCU)",
+    "shortName": "CCU Chiayi",
+    "qsRank": 1001,
+    "countryCode": "TW",
+    "cityId": "chiayi-tw",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TEEP / College of Engineering Visiting Intern (Minxiong, Chiayi)",
+    "transit": {
+      "internalShuttle": "Provides internal campus bus / scooter-friendly loop across its large 130-hectare Minxiong campus, but NO free university bus into Chiayi City.",
+      "externalTransit": "External public transport required off-campus: Chiayi Bus Line 106 (Taiwan Tourist Shuttle) & Line 7309 connect CCU to Minxiong TRA, Chiayi City (32 min, ~NT$25\u2013$50/ride) & Chiayi HSR; Yunlin-Chiayi-Tainan TPASS (~NT$399\u2013$699/mo / $13\u2013$22).",
+      "studentPassMonthlyUSD": 18
+    },
+    "aliases": "Chiayi Minxiong Chung Cheng Shengchang TEEP"
+  },
+  {
+    "id": "ntust",
+    "name": "National Taiwan University of Science and Technology (NTUST / Taiwan Tech)",
+    "shortName": "Taiwan Tech",
+    "qsRank": 392,
+    "countryCode": "TW",
+    "cityId": "taipei-tw",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TEEP / Visiting Engineering Research Intern",
+    "transit": {
+      "internalShuttle": "Compact walkable campus next to Gongguan MRT & NTU; NTU-NTUST-NTNU tri-university shuttle available.",
+      "externalTransit": "Taipei TPASS NT$1,200/mo (~$37/mo) for unlimited MRT, city buses & YouBike.",
+      "studentPassMonthlyUSD": 37
+    },
+    "aliases": "Taipei Taiwan Tech TEEP"
+  },
+  {
+    "id": "nsysu",
+    "name": "National Sun Yat-sen University (NSYSU)",
+    "shortName": "NSYSU",
+    "qsRank": 439,
+    "countryCode": "TW",
+    "cityId": "kaohsiung-tw",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TEEP / Visiting Research Intern (Kaohsiung)",
+    "transit": {
+      "internalShuttle": "Dedicated NSYSU Campus Bus (Orange 1 / Campus Shuttle) connects Sizihwan seaside campus & dorm hills.",
+      "externalTransit": "Kaohsiung TPASS NT$399/mo (~$12.50/mo) covers unlimited Kaohsiung MRT, Light Rail, city buses & ferries.",
+      "studentPassMonthlyUSD": 13
+    },
+    "aliases": "Kaohsiung TEEP"
+  },
+  {
+    "id": "academia-sinica",
+    "name": "Academia Sinica (Taiwan National Research Academy)",
+    "shortName": "Academia Sinica",
+    "qsRank": 0,
+    "countryCode": "TW",
+    "cityId": "taipei-tw",
+    "defaultStipendMonthly": 24000,
+    "defaultCurrency": "TWD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "TIGP-IIP (International Internship Program \u2014 NT$30,000/mo + 50% subsidized dorm)",
+    "transit": {
+      "internalShuttle": "Walkable research campus in Nangang; free shuttle to Nangang Exhibition Center MRT at peak hours.",
+      "externalTransit": "Taipei TPASS NT$1,200/mo (~$37/mo) for Taipei MRT & buses (Nangang).",
+      "studentPassMonthlyUSD": 37
+    },
+    "aliases": "TIGP IIP Taipei Nangang"
+  },
+  {
+    "id": "mit",
+    "name": "Massachusetts Institute of Technology (MIT)",
+    "shortName": "MIT",
+    "qsRank": 1,
+    "countryCode": "US",
+    "cityId": "cambridge-ma",
+    "defaultStipendMonthly": 3800,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "MISTI / CSAIL / Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Free MIT Tech Shuttle, SafeRide & EZRide buses operate across Cambridge/Boston campus corridors.",
+      "externalTransit": "External city transit via MBTA Red Line / Bus (~$90/mo LinkPass; subsidized ~50% for MIT employees/affiliates).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Boston Cambridge CSAIL"
+  },
+  {
+    "id": "harvard",
+    "name": "Harvard University",
+    "shortName": "Harvard",
+    "qsRank": 4,
+    "countryCode": "US",
+    "cityId": "cambridge-ma",
+    "defaultStipendMonthly": 3600,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "SEAS / Visiting Undergraduate Research Fellow",
+    "transit": {
+      "internalShuttle": "Free Harvard Shuttle network connects Harvard Yard, Allston SEAS campus & Longwood Medical Area.",
+      "externalTransit": "MBTA Subway & Bus LinkPass ($90/mo standard; partial affiliate subsidy available).",
+      "studentPassMonthlyUSD": 70
+    },
+    "aliases": "Boston Cambridge SEAS"
+  },
+  {
+    "id": "stanford",
+    "name": "Stanford University",
+    "shortName": "Stanford",
+    "qsRank": 6,
+    "countryCode": "US",
+    "cityId": "stanford-ca",
+    "defaultStipendMonthly": 4100,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "UGVR / SAIL / Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Free Marguerite Shuttle runs extensive routes across campus, Palo Alto Caltrain station & nearby shopping.",
+      "externalTransit": "External Bay Area travel uses Caltrain/VTA (~$95/mo; enrolled students get Go Pass, visiting short-term interns pay per ride).",
+      "studentPassMonthlyUSD": 75
+    },
+    "aliases": "Palo Alto Silicon Valley SAIL"
+  },
+  {
+    "id": "caltech",
+    "name": "California Institute of Technology (Caltech)",
+    "shortName": "Caltech",
+    "qsRank": 10,
+    "countryCode": "US",
+    "cityId": "pasadena-ca",
+    "defaultStipendMonthly": 3400,
+    "defaultCurrency": "USD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "SURF / WAVE / Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Compact walkable Pasadena campus; Caltech shuttle runs to JPL and nearby lots.",
+      "externalTransit": "Pasadena Transit + LA Metro A-Line (~$72/mo; discounted Metro U-Pass if eligible).",
+      "studentPassMonthlyUSD": 60
+    },
+    "aliases": "Pasadena Los Angeles SURF"
+  },
+  {
+    "id": "upenn",
+    "name": "University of Pennsylvania (UPenn)",
+    "shortName": "UPenn",
+    "qsRank": 11,
+    "countryCode": "US",
+    "cityId": "philadelphia-pa",
+    "defaultStipendMonthly": 3000,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "GRASP Robotics / MIPG / Visiting Research Scholar",
+    "transit": {
+      "internalShuttle": "Free Penn Transit fixed-route buses & on-demand shuttles cover University City & West Philadelphia.",
+      "externalTransit": "External Philadelphia travel uses SEPTA Metro/Bus/Regional Rail (~$96/mo TransPass).",
+      "studentPassMonthlyUSD": 85
+    },
+    "aliases": "Philadelphia GRASP MIPG"
+  },
+  {
+    "id": "uc-berkeley",
+    "name": "University of California, Berkeley (UCB)",
+    "shortName": "UC Berkeley",
+    "qsRank": 12,
+    "countryCode": "US",
+    "cityId": "berkeley-ca",
+    "defaultStipendMonthly": 3500,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "BAIR / EECS Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Free Bear Transit campus perimeter & hill shuttles.",
+      "externalTransit": "AC Transit buses + BART to San Francisco (~$95/mo out-of-pocket for visiting non-degree researchers).",
+      "studentPassMonthlyUSD": 90
+    },
+    "aliases": "Berkeley BAIR Bay Area"
+  },
+  {
+    "id": "cornell",
+    "name": "Cornell University",
+    "shortName": "Cornell",
+    "qsRank": 16,
+    "countryCode": "US",
+    "cityId": "ithaca-ny",
+    "defaultStipendMonthly": 3100,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Intern (Ithaca)",
+    "transit": {
+      "internalShuttle": "No private uni bus; TCAT Route 81/82 acts as campus circulator (free for 1st-year/subsidized pass for affiliates).",
+      "externalTransit": "TCAT Ithaca regional bus pass (~$45/mo standard).",
+      "studentPassMonthlyUSD": 45
+    },
+    "aliases": "Ithaca New York"
+  },
+  {
+    "id": "princeton",
+    "name": "Princeton University",
+    "shortName": "Princeton",
+    "qsRank": 22,
+    "countryCode": "US",
+    "cityId": "princeton-nj",
+    "defaultStipendMonthly": 3600,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "VSRC Visiting Student Research Collaborator",
+    "transit": {
+      "internalShuttle": "Free TigerTransit campus & local shuttle buses.",
+      "externalTransit": "NJ Transit Dinky train / bus for external travel to NYC/Philadelphia (~$80/mo).",
+      "studentPassMonthlyUSD": 70
+    },
+    "aliases": "New Jersey VSRC"
+  },
+  {
+    "id": "yale",
+    "name": "Yale University",
+    "shortName": "Yale",
+    "qsRank": 23,
+    "countryCode": "US",
+    "cityId": "new-haven-ct",
+    "defaultStipendMonthly": 3400,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Assistant in Research (VAR)",
+    "transit": {
+      "internalShuttle": "Free Yale Shuttle daytime & nighttime routes across New Haven campus & Science Hill.",
+      "externalTransit": "CTtransit local buses + Metro-North train (~$63/mo).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "New Haven Connecticut"
+  },
+  {
+    "id": "columbia",
+    "name": "Columbia University",
+    "shortName": "Columbia",
+    "qsRank": 34,
+    "countryCode": "US",
+    "cityId": "nyc-ny",
+    "defaultStipendMonthly": 3400,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "SEAS / Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Free Intercampus Shuttle connects Morningside Heights, Manhattanville & Medical Center.",
+      "externalTransit": "NYC MTA Subway & Bus OMNY fare cap (~$132/mo / $34/week).",
+      "studentPassMonthlyUSD": 132
+    },
+    "aliases": "New York NYC"
+  },
+  {
+    "id": "nyu",
+    "name": "New York University (NYU)",
+    "shortName": "NYU",
+    "qsRank": 43,
+    "countryCode": "US",
+    "cityId": "nyc-ny",
+    "defaultStipendMonthly": 3200,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Courant / Tandon Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Free NYU Safe Ride & Route A/B/C/E/F/G shuttles connecting Washington Square & Brooklyn Tandon.",
+      "externalTransit": "NYC MTA Subway & Bus OMNY (~$132/mo).",
+      "studentPassMonthlyUSD": 132
+    },
+    "aliases": "New York Courant Tandon"
+  },
+  {
+    "id": "umich",
+    "name": "University of Michigan-Ann Arbor",
+    "shortName": "UMich",
+    "qsRank": 44,
+    "countryCode": "US",
+    "cityId": "ann-arbor-mi",
+    "defaultStipendMonthly": 2900,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "CSE / Robotics Visiting Scholar",
+    "transit": {
+      "internalShuttle": "Free U-M Blue Buses run constantly between North Campus (Engineering/Robotics) and Central Campus.",
+      "externalTransit": "TheRide Ann Arbor city buses (free with Mcard ID! External regional buses ~$40/mo).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "Ann Arbor Michigan"
+  },
+  {
+    "id": "cmu",
+    "name": "Carnegie Mellon University (CMU)",
+    "shortName": "CMU",
+    "qsRank": 58,
+    "countryCode": "US",
+    "cityId": "pittsburgh-pa",
+    "defaultStipendMonthly": 3100,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Robotics Institute (RISS) / LTI Visiting Scholar",
+    "transit": {
+      "internalShuttle": "Free CMU Shuttle & Escort service around Oakland/Shadyside/Squirrel Hill.",
+      "externalTransit": "Pittsburgh PRT buses/T-rail (~$97/mo standard; free for full-time enrolled CMU IDs, check visiting ID eligibility).",
+      "studentPassMonthlyUSD": 65
+    },
+    "aliases": "Pittsburgh Robotics RISS"
+  },
+  {
+    "id": "ut-austin",
+    "name": "University of Texas at Austin",
+    "shortName": "UT Austin",
+    "qsRank": 66,
+    "countryCode": "US",
+    "cityId": "austin-tx",
+    "defaultStipendMonthly": 2900,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "CS / Texas Robotics Visiting Researcher",
+    "transit": {
+      "internalShuttle": "UT Shuttle buses run free with UT ID across campus and student apartment corridors.",
+      "externalTransit": "CapMetro Austin city buses & rail ($41.25/mo; often free with UT ID).",
+      "studentPassMonthlyUSD": 35
+    },
+    "aliases": "Austin Texas"
+  },
+  {
+    "id": "uiuc",
+    "name": "University of Illinois Urbana-Champaign (UIUC)",
+    "shortName": "UIUC",
+    "qsRank": 69,
+    "countryCode": "US",
+    "cityId": "urbana-il",
+    "defaultStipendMonthly": 2700,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Siebel School Visiting Researcher",
+    "transit": {
+      "internalShuttle": "MTD iStop campus buses are free to board in the campus core without ID.",
+      "externalTransit": "Champaign-Urbana MTD bus pass (~$45/mo if off-campus non-enrolled).",
+      "studentPassMonthlyUSD": 30
+    },
+    "aliases": "Urbana Illinois"
+  },
+  {
+    "id": "ucsd",
+    "name": "University of California, San Diego (UCSD)",
+    "shortName": "UC San Diego",
+    "qsRank": 72,
+    "countryCode": "US",
+    "cityId": "san-diego-ca",
+    "defaultStipendMonthly": 3200,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "CSE / Contextual Robotics Visiting Scholar",
+    "transit": {
+      "internalShuttle": "Free Triton Transit campus & La Jolla loop shuttles.",
+      "externalTransit": "San Diego MTS Trolley Blue Line & Bus (~$72/mo Pronto pass).",
+      "studentPassMonthlyUSD": 72
+    },
+    "aliases": "San Diego La Jolla"
+  },
+  {
+    "id": "uw-seattle",
+    "name": "University of Washington",
+    "shortName": "UW Seattle",
+    "qsRank": 76,
+    "countryCode": "US",
+    "cityId": "seattle-wa",
+    "defaultStipendMonthly": 3300,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Paul G. Allen School Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Free UW Health Sciences & NightRide campus shuttles.",
+      "externalTransit": "Seattle ORCA Link Light Rail & King County Metro (~$99/mo standard).",
+      "studentPassMonthlyUSD": 90
+    },
+    "aliases": "Seattle Washington"
+  },
+  {
+    "id": "gatech",
+    "name": "Georgia Institute of Technology (Georgia Tech)",
+    "shortName": "Georgia Tech",
+    "qsRank": 114,
+    "countryCode": "US",
+    "cityId": "atlanta-ga",
+    "defaultStipendMonthly": 2800,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "College of Computing / IRIM Visiting Intern",
+    "transit": {
+      "internalShuttle": "Free Stinger campus buses (Red/Blue/Green/Gold routes) plus Tech Trolley to Midtown MARTA.",
+      "externalTransit": "Atlanta MARTA rail & bus (~$95/mo Breeze pass).",
+      "studentPassMonthlyUSD": 85
+    },
+    "aliases": "Atlanta Georgia"
+  },
+  {
+    "id": "uchicago",
+    "name": "University of Chicago",
+    "shortName": "UChicago",
+    "qsRank": 21,
+    "countryCode": "US",
+    "cityId": "chicago-il",
+    "defaultStipendMonthly": 3200,
+    "defaultCurrency": "USD",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "CS / DSI Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Free UGo Daytime & NightRide Shuttles around Hyde Park & downtown.",
+      "externalTransit": "Chicago CTA 'L' & Bus 30-day pass ($75/mo).",
+      "studentPassMonthlyUSD": 75
+    },
+    "aliases": "Chicago Hyde Park"
+  },
+  {
+    "id": "utoronto",
+    "name": "University of Toronto",
+    "shortName": "U of T",
+    "qsRank": 25,
+    "countryCode": "CA",
+    "cityId": "toronto-on",
+    "defaultStipendMonthly": 2600,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Mitacs Globalink / Vector Institute / Visiting Research",
+    "transit": {
+      "internalShuttle": "Inter-campus shuttle between St. George, Mississauga & Scarborough (paid/subsidized); downtown St. George is walkable.",
+      "externalTransit": "Toronto TTC Post-Secondary Monthly Pass CA$128 (~$92/mo).",
+      "studentPassMonthlyUSD": 92
+    },
+    "aliases": "Toronto Mitacs Vector"
+  },
+  {
+    "id": "mcgill",
+    "name": "McGill University (incl. Mila Quebec AI)",
+    "shortName": "McGill / Mila",
+    "qsRank": 29,
+    "countryCode": "CA",
+    "cityId": "montreal-qc",
+    "defaultStipendMonthly": 2400,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Mila / Mitacs Globalink / Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Inter-campus shuttle to Macdonald campus; downtown campus & Mile-Ex (Mila) connected by STM Metro.",
+      "externalTransit": "Montreal STM OPUS Reduced Student Pass CA$60 (~$44/mo) or Standard CA$100 (~$72/mo).",
+      "studentPassMonthlyUSD": 44
+    },
+    "aliases": "Montreal Mila Mitacs"
+  },
+  {
+    "id": "ubc",
+    "name": "University of British Columbia (UBC)",
+    "shortName": "UBC",
+    "qsRank": 38,
+    "countryCode": "CA",
+    "cityId": "vancouver-bc",
+    "defaultStipendMonthly": 2500,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting International Research Student (VIRS)",
+    "transit": {
+      "internalShuttle": "TransLink C68/C70 community shuttle loops inside UBC Point Grey campus.",
+      "externalTransit": "Vancouver TransLink 1-Zone Monthly Pass CA$107 (~$77/mo; U-Pass BC CA$46 if enrolled).",
+      "studentPassMonthlyUSD": 77
+    },
+    "aliases": "Vancouver VIRS Mitacs"
+  },
+  {
+    "id": "ualberta",
+    "name": "University of Alberta (Amii)",
+    "shortName": "UAlberta / Amii",
+    "qsRank": 96,
+    "countryCode": "CA",
+    "cityId": "edmonton-ab",
+    "defaultStipendMonthly": 2300,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Amii / Mitacs Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Walkable campus with direct LRT University Station access.",
+      "externalTransit": "Edmonton ETS Arc Card (~CA$100/mo / $72; U-Pass if enrolled).",
+      "studentPassMonthlyUSD": 65
+    },
+    "aliases": "Edmonton Amii RL"
+  },
+  {
+    "id": "uwaterloo",
+    "name": "University of Waterloo",
+    "shortName": "Waterloo",
+    "qsRank": 115,
+    "countryCode": "CA",
+    "cityId": "waterloo-on",
+    "defaultStipendMonthly": 2400,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "International Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Compact Ring Road campus; ION Light Rail stops directly at University of Waterloo Station.",
+      "externalTransit": "GRT Bus & ION Rail Pass CA$92/mo (~$66/mo).",
+      "studentPassMonthlyUSD": 66
+    },
+    "aliases": "Waterloo Ontario"
+  },
+  {
+    "id": "uottawa",
+    "name": "University of Ottawa",
+    "shortName": "uOttawa",
+    "qsRank": 189,
+    "countryCode": "CA",
+    "cityId": "ottawa-on",
+    "defaultStipendMonthly": 2300,
+    "defaultCurrency": "CAD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Mitacs / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free inter-campus shuttle to Lees/Roger Guindon health campus; O-Train stops on campus.",
+      "externalTransit": "OC Transpo Adult Pass CA$128/mo (~$92/mo).",
+      "studentPassMonthlyUSD": 90
+    },
+    "aliases": "Ottawa Ontario"
+  },
+  {
+    "id": "eth-zurich",
+    "name": "ETH Zurich (Swiss Federal Institute of Technology)",
+    "shortName": "ETH Zurich",
+    "qsRank": 7,
+    "countryCode": "CH",
+    "cityId": "zurich-ch",
+    "defaultStipendMonthly": 2100,
+    "defaultCurrency": "CHF",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "ETH Student Summer / Semester Research Fellowship",
+    "transit": {
+      "internalShuttle": "Free ETH Link Shuttle Bus runs directly every 10\u201315 min between Zentrum (downtown) and H\u00f6nggerberg Science City.",
+      "externalTransit": "ZVV Zone 110 Zurich Monthly Pass CHF 85 (~$96/mo; Youth <25 CHF 62 / ~$70/mo) + optional SBB Half-Fare Card.",
+      "studentPassMonthlyUSD": 70
+    },
+    "aliases": "Zurich ETHZ"
+  },
+  {
+    "id": "epfl",
+    "name": "EPFL (\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne)",
+    "shortName": "EPFL",
+    "qsRank": 26,
+    "countryCode": "CH",
+    "cityId": "lausanne-ch",
+    "defaultStipendMonthly": 1800,
+    "defaultCurrency": "CHF",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Summer@EPFL / E3 / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Walkable lakeside campus; Lausanne M1 Metro runs directly through EPFL campus.",
+      "externalTransit": "Mobilis Zone 11+12 Monthly Pass CHF 78 (~$88/mo; Youth <25 CHF 55 / ~$62/mo).",
+      "studentPassMonthlyUSD": 62
+    },
+    "aliases": "Lausanne E3"
+  },
+  {
+    "id": "cern",
+    "name": "CERN (European Organization for Nuclear Research)",
+    "shortName": "CERN",
+    "qsRank": 0,
+    "countryCode": "CH",
+    "cityId": "geneva-ch",
+    "defaultStipendMonthly": 3450,
+    "defaultCurrency": "CHF",
+    "stipendType": "international_org",
+    "housingIncludedDefault": false,
+    "programNote": "CERN Technical / Summer / Openlab Student (100% Swiss Tax-Exempt)",
+    "transit": {
+      "internalShuttle": "Free CERN Internal Shuttle Circuits (1, 2, 3 & Airport) connect Meyrin, Pr\u00e9vessin & LHC sites.",
+      "externalTransit": "Geneva TPG Unireso Monthly Pass CHF 70 (~$79/mo; Youth <25 CHF 45 / ~$51/mo) via Tram 18 right to CERN gate.",
+      "studentPassMonthlyUSD": 51
+    },
+    "aliases": "Geneva LHC Physics Openlab Tax Free"
+  },
+  {
+    "id": "unige",
+    "name": "University of Geneva",
+    "shortName": "UNIGE",
+    "qsRank": 155,
+    "countryCode": "CH",
+    "cityId": "geneva-ch",
+    "defaultStipendMonthly": 2000,
+    "defaultCurrency": "CHF",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Fellow",
+    "transit": {
+      "internalShuttle": "Distributed city campus; no separate internal bus.",
+      "externalTransit": "Geneva TPG Unireso Monthly Pass CHF 70 (~$79/mo; Youth <25 CHF 45 / ~$51/mo).",
+      "studentPassMonthlyUSD": 51
+    },
+    "aliases": "Geneva"
+  },
+  {
+    "id": "unibas",
+    "name": "University of Basel",
+    "shortName": "UNIBAS",
+    "qsRank": 131,
+    "countryCode": "CH",
+    "cityId": "basel-ch",
+    "defaultStipendMonthly": 2000,
+    "defaultCurrency": "CHF",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Biozentrum / CS Visiting Research Fellow",
+    "transit": {
+      "internalShuttle": "Walkable/bikeable city campus.",
+      "externalTransit": "TNW U-Abo Basel Monthly Pass CHF 80 (~$90/mo; Youth <25 CHF 58 / ~$66/mo).",
+      "studentPassMonthlyUSD": 66
+    },
+    "aliases": "Basel"
+  },
+  {
+    "id": "idsia",
+    "name": "IDSIA / USI Lugano (Swiss AI Lab)",
+    "shortName": "IDSIA Lugano",
+    "qsRank": 0,
+    "countryCode": "CH",
+    "cityId": "lugano-ch",
+    "defaultStipendMonthly": 2000,
+    "defaultCurrency": "CHF",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "IDSIA Visiting AI / Robotics Research Intern",
+    "transit": {
+      "internalShuttle": "Walkable East Campus in Lugano-Viganello; no private shuttle.",
+      "externalTransit": "Arcobaleno Zone 100 Monthly Pass CHF 62 (~$70/mo).",
+      "studentPassMonthlyUSD": 70
+    },
+    "aliases": "Lugano AI Schmidhuber"
+  },
+  {
+    "id": "imperial",
+    "name": "Imperial College London",
+    "shortName": "Imperial",
+    "qsRank": 2,
+    "countryCode": "GB",
+    "cityId": "london-uk",
+    "defaultStipendMonthly": 1850,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "IROP / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Free Imperial Inter-Campus Shuttle connects South Kensington, White City & Hammersmith.",
+      "externalTransit": "London TfL Oyster / 18+ Student Oyster Zone 1\u20132 (~\u00a3115\u2013\u00a3165/mo / $146\u2013$210).",
+      "studentPassMonthlyUSD": 146
+    },
+    "aliases": "London IROP"
+  },
+  {
+    "id": "oxford",
+    "name": "University of Oxford",
+    "shortName": "Oxford",
+    "qsRank": 3,
+    "countryCode": "GB",
+    "cityId": "oxford-uk",
+    "defaultStipendMonthly": 1750,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Recognised Student / Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Oxford Science Transit ST1/ST2 bus connects Science Area, Old Road & Harwell; cycling is #1 mode.",
+      "externalTransit": "Oxford Bus Company SmartZone Student Pass ~\u00a358/mo (~$74/mo).",
+      "studentPassMonthlyUSD": 74
+    },
+    "aliases": "Oxford"
+  },
+  {
+    "id": "cambridge-uk",
+    "name": "University of Cambridge",
+    "shortName": "Cambridge",
+    "qsRank": 5,
+    "countryCode": "GB",
+    "cityId": "cambridge-uk",
+    "defaultStipendMonthly": 1750,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Subsidized Universal 'U' Bus (\u00a31 with Uni Card!) connects West Cambridge (CS/Eng), City Centre & Addenbrooke's.",
+      "externalTransit": "Stagecoach Cambridge Student Bus Pass ~\u00a355/mo (~$70/mo), or cycling (~$0/mo).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Cambridge"
+  },
+  {
+    "id": "ucl",
+    "name": "University College London (UCL)",
+    "shortName": "UCL",
+    "qsRank": 9,
+    "countryCode": "GB",
+    "cityId": "london-uk",
+    "defaultStipendMonthly": 1800,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Affiliate / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Central Bloomsbury walkable campus; no private shuttle.",
+      "externalTransit": "London TfL Zone 1\u20132 Travelcard (~\u00a3115 student / \u00a3165 standard / $146\u2013$210).",
+      "studentPassMonthlyUSD": 146
+    },
+    "aliases": "London Bloomsbury"
+  },
+  {
+    "id": "edinburgh",
+    "name": "University of Edinburgh",
+    "shortName": "Edinburgh",
+    "qsRank": 27,
+    "countryCode": "GB",
+    "cityId": "edinburgh-uk",
+    "defaultStipendMonthly": 1600,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "School of Informatics Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Free University King's Buildings Shuttle connects George Square (Informatics) & King's Buildings.",
+      "externalTransit": "Lothian Buses Ridacard Student Pass \u00a354/mo (~$69/mo; FREE bus travel in Scotland if under age 22!).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Edinburgh Informatics Scotland"
+  },
+  {
+    "id": "manchester",
+    "name": "University of Manchester",
+    "shortName": "Manchester",
+    "qsRank": 34,
+    "countryCode": "GB",
+    "cityId": "manchester-uk",
+    "defaultStipendMonthly": 1550,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Free 147 Oxford Road UniLink bus for students/staff along campus corridor.",
+      "externalTransit": "Bee Network Greater Manchester Student Bus Pass ~\u00a362/mo (~$78/mo).",
+      "studentPassMonthlyUSD": 78
+    },
+    "aliases": "Manchester"
+  },
+  {
+    "id": "bristol",
+    "name": "University of Bristol",
+    "shortName": "Bristol",
+    "qsRank": 54,
+    "countryCode": "GB",
+    "cityId": "bristol-uk",
+    "defaultStipendMonthly": 1550,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Bristol Robotics Lab / Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Subsidized U1/U2 university bus routes.",
+      "externalTransit": "First Bus Bristol Student Month Pass ~\u00a360/mo (~$76/mo).",
+      "studentPassMonthlyUSD": 76
+    },
+    "aliases": "Bristol Robotics"
+  },
+  {
+    "id": "warwick",
+    "name": "University of Warwick",
+    "shortName": "Warwick",
+    "qsRank": 69,
+    "countryCode": "GB",
+    "cityId": "coventry-uk",
+    "defaultStipendMonthly": 1500,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Self-contained green campus; served by NX Coventry 11/12X & Stagecoach U1/U2.",
+      "externalTransit": "Coventry/Leamington Student Bus Pass ~\u00a352/mo (~$66/mo).",
+      "studentPassMonthlyUSD": 66
+    },
+    "aliases": "Coventry Warwick"
+  },
+  {
+    "id": "lancaster",
+    "name": "Lancaster University",
+    "shortName": "Lancaster",
+    "qsRank": 141,
+    "countryCode": "GB",
+    "cityId": "lancaster-uk",
+    "defaultStipendMonthly": 1450,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "SCC Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Bailrigg campus sits 4.8 km south of Lancaster city; no free internal bus, high-frequency Stagecoach 1/1A/100 runs directly into the Underpass.",
+      "externalTransit": "Stagecoach Lancaster UniRider Student Bus Pass ~\u00a348/mo (~$61/mo).",
+      "studentPassMonthlyUSD": 61
+    },
+    "aliases": "Lancaster SCC"
+  },
+  {
+    "id": "bath",
+    "name": "University of Bath",
+    "shortName": "Bath",
+    "qsRank": 150,
+    "countryCode": "GB",
+    "cityId": "bath-uk",
+    "defaultStipendMonthly": 1500,
+    "defaultCurrency": "GBP",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "CAMERA / CS Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Claverton Down hilltop campus; frequent First Bus U1/U2 connects campus to Bath city center 24/7.",
+      "externalTransit": "First Bus Bath Student Monthly Pass ~\u00a355/mo (~$70/mo).",
+      "studentPassMonthlyUSD": 70
+    },
+    "aliases": "Bath CAMERA"
+  },
+  {
+    "id": "psl",
+    "name": "Universit\u00e9 PSL (ENS Paris / Dauphine)",
+    "shortName": "Universit\u00e9 PSL",
+    "qsRank": 24,
+    "countryCode": "FR",
+    "cityId": "paris-fr",
+    "defaultStipendMonthly": 700,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Mandatory French Stage Gratification (~\u20ac670+/mo tax-free)",
+    "transit": {
+      "internalShuttle": "Central Paris Latin Quarter campus; no private shuttle.",
+      "externalTransit": "Paris Navigo Imagine R (if <26 enrolled, \u20ac38/mo / $41) or Standard Navigo \u20ac88.80/mo (~$96; 50% employer-reimbursed on paid internships -> ~$48).",
+      "studentPassMonthlyUSD": 45
+    },
+    "aliases": "Paris ENS PSL"
+  },
+  {
+    "id": "ip-paris",
+    "name": "Institut Polytechnique de Paris (\u00c9cole Polytechnique)",
+    "shortName": "IP Paris",
+    "qsRank": 46,
+    "countryCode": "FR",
+    "cityId": "paris-fr",
+    "defaultStipendMonthly": 750,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "International Research Internship (Plateau de Saclay)",
+    "transit": {
+      "internalShuttle": "Bus 91.06/91.10 rapid transit connects Palaiseau campus to Massy-Palaiseau RER B.",
+      "externalTransit": "Ile-de-France Navigo (~\u20ac38\u2013\u20ac44/mo net with 50% stage reimbursement / ~$45).",
+      "studentPassMonthlyUSD": 45
+    },
+    "aliases": "Paris Polytechnique Saclay"
+  },
+  {
+    "id": "sorbonne",
+    "name": "Sorbonne University",
+    "shortName": "Sorbonne",
+    "qsRank": 63,
+    "countryCode": "FR",
+    "cityId": "paris-fr",
+    "defaultStipendMonthly": 700,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "ISIR Robotics / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Central Jussieu Metro campus; no private shuttle.",
+      "externalTransit": "Paris Navigo (~\u20ac44/mo net after mandatory 50% employer transit refund / ~$48).",
+      "studentPassMonthlyUSD": 48
+    },
+    "aliases": "Paris ISIR"
+  },
+  {
+    "id": "ens-lyon",
+    "name": "\u00c9cole Normale Sup\u00e9rieure de Lyon (ENS Lyon)",
+    "shortName": "ENS Lyon",
+    "qsRank": 187,
+    "countryCode": "FR",
+    "cityId": "lyon-fr",
+    "defaultStipendMonthly": 680,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "LIP / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Compact Gerland campus next to Debourg Metro B.",
+      "externalTransit": "Lyon TCL Student Pass \u20ac25/mo (~$27/mo).",
+      "studentPassMonthlyUSD": 27
+    },
+    "aliases": "Lyon"
+  },
+  {
+    "id": "uga",
+    "name": "Universit\u00e9 Grenoble Alpes / INRIA Grenoble",
+    "shortName": "Grenoble / INRIA",
+    "qsRank": 334,
+    "countryCode": "FR",
+    "cityId": "grenoble-fr",
+    "defaultStipendMonthly": 700,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "INRIA International Research Internship",
+    "transit": {
+      "internalShuttle": "Tram B/C runs straight through Saint-Martin-d'H\u00e8res campus & Montbonnot bus C1 to INRIA.",
+      "externalTransit": "Grenoble M r\u00e9so Youth (<25) Pass ~\u20ac15\u2013\u20ac24/mo (~$22/mo).",
+      "studentPassMonthlyUSD": 22
+    },
+    "aliases": "Grenoble INRIA"
+  },
+  {
+    "id": "tu-delft",
+    "name": "Delft University of Technology (TU Delft)",
+    "shortName": "TU Delft",
+    "qsRank": 49,
+    "countryCode": "NL",
+    "cityId": "delft-nl",
+    "defaultStipendMonthly": 650,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "EEMCS / Robotics Visiting Trainee",
+    "transit": {
+      "internalShuttle": "Cycling-first campus (90% students bike; $0/mo after buying a \u20ac80 used bike); Bus 40/69 crosses campus.",
+      "externalTransit": "OV-chipkaart / NS Regional Transit (~\u20ac60/mo / $65 if commuting outside Delft).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Delft Netherlands"
+  },
+  {
+    "id": "uva",
+    "name": "University of Amsterdam (UvA)",
+    "shortName": "UvA",
+    "qsRank": 55,
+    "countryCode": "NL",
+    "cityId": "amsterdam-nl",
+    "defaultStipendMonthly": 700,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "ELLIS / Informatics Visiting Trainee",
+    "transit": {
+      "internalShuttle": "Cycling-first city; GVB Bus 40 & train serve Science Park.",
+      "externalTransit": "Amsterdam GVB Transit (~\u20ac68/mo / $73 if not biking).",
+      "studentPassMonthlyUSD": 68
+    },
+    "aliases": "Amsterdam ELLIS"
+  },
+  {
+    "id": "tue",
+    "name": "Eindhoven University of Technology (TU/e)",
+    "shortName": "TU Eindhoven",
+    "qsRank": 136,
+    "countryCode": "NL",
+    "cityId": "eindhoven-nl",
+    "defaultStipendMonthly": 650,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Compact green campus 5 min walk from Eindhoven Centraal Station.",
+      "externalTransit": "OV-chipkaart regional transit (~\u20ac55/mo / $60; \u20ac0/mo if cycling).",
+      "studentPassMonthlyUSD": 50
+    },
+    "aliases": "Eindhoven"
+  },
+  {
+    "id": "utrecht",
+    "name": "Utrecht University",
+    "shortName": "Utrecht",
+    "qsRank": 105,
+    "countryCode": "NL",
+    "cityId": "utrecht-nl",
+    "defaultStipendMonthly": 650,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Tram 22 connects Utrecht Centraal to Utrecht Science Park; major bike hub.",
+      "externalTransit": "U-OV transit (~\u20ac60/mo / $65).",
+      "studentPassMonthlyUSD": 58
+    },
+    "aliases": "Utrecht"
+  },
+  {
+    "id": "kth",
+    "name": "KTH Royal Institute of Technology",
+    "shortName": "KTH",
+    "qsRank": 74,
+    "countryCode": "SE",
+    "cityId": "stockholm-se",
+    "defaultStipendMonthly": 12000,
+    "defaultCurrency": "SEK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "EECS / RPL Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Free KTH Shuttle Bus between Valhallav\u00e4gen main campus & Kista/Flemingsberg campuses.",
+      "externalTransit": "Stockholm SL Student 30-Day Pass SEK 650 (~$62/mo).",
+      "studentPassMonthlyUSD": 62
+    },
+    "aliases": "Stockholm Robotics"
+  },
+  {
+    "id": "chalmers",
+    "name": "Chalmers University of Technology",
+    "shortName": "Chalmers",
+    "qsRank": 139,
+    "countryCode": "SE",
+    "cityId": "gothenburg-se",
+    "defaultStipendMonthly": 11500,
+    "defaultCurrency": "SEK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Bus 16 connects Johanneberg and Lindholmen campuses directly.",
+      "externalTransit": "V\u00e4sttrafik Gothenburg Student Pass SEK 625 (~$59/mo).",
+      "studentPassMonthlyUSD": 59
+    },
+    "aliases": "Gothenburg"
+  },
+  {
+    "id": "lund",
+    "name": "Lund University",
+    "shortName": "Lund",
+    "qsRank": 75,
+    "countryCode": "SE",
+    "cityId": "lund-se",
+    "defaultStipendMonthly": 11500,
+    "defaultCurrency": "SEK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Compact bike-friendly university town; Lund Tram 1 serves LTH & MAX IV.",
+      "externalTransit": "Sk\u00e5netrafiken Student Pass ~SEK 530 (~$50/mo).",
+      "studentPassMonthlyUSD": 50
+    },
+    "aliases": "Lund Sweden"
+  },
+  {
+    "id": "uppsala",
+    "name": "Uppsala University",
+    "shortName": "Uppsala",
+    "qsRank": 93,
+    "countryCode": "SE",
+    "cityId": "uppsala-se",
+    "defaultStipendMonthly": 11500,
+    "defaultCurrency": "SEK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Bicycle-first city; UL city buses connect \u00c5ngstr\u00f6m & Polacksbacken labs.",
+      "externalTransit": "UL Student Monthly Pass ~SEK 580 (~$55/mo).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Uppsala"
+  },
+  {
+    "id": "ku-dk",
+    "name": "University of Copenhagen",
+    "shortName": "UCPH",
+    "qsRank": 100,
+    "countryCode": "DK",
+    "cityId": "copenhagen-dk",
+    "defaultStipendMonthly": 9000,
+    "defaultCurrency": "DKK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "DIKU Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Bicycle-first capital; Copenhagen Metro serves North/South/City campuses.",
+      "externalTransit": "DOT 2-Zone Commuter Pass DKK 450 (~$65/mo).",
+      "studentPassMonthlyUSD": 65
+    },
+    "aliases": "Copenhagen Denmark"
+  },
+  {
+    "id": "dtu",
+    "name": "Technical University of Denmark (DTU)",
+    "shortName": "DTU",
+    "qsRank": 109,
+    "countryCode": "DK",
+    "cityId": "copenhagen-dk",
+    "defaultStipendMonthly": 9000,
+    "defaultCurrency": "DKK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "DTU Compute Guest Researcher",
+    "transit": {
+      "internalShuttle": "Lyngby campus 12 km north of Copenhagen; Bus 150S/300S & new Light Rail connect campus to city.",
+      "externalTransit": "DOT Zone Pass DKK 450\u2013650 (~$65\u2013$94/mo).",
+      "studentPassMonthlyUSD": 65
+    },
+    "aliases": "Lyngby Copenhagen"
+  },
+  {
+    "id": "uio",
+    "name": "University of Oslo",
+    "shortName": "UiO",
+    "qsRank": 119,
+    "countryCode": "NO",
+    "cityId": "oslo-no",
+    "defaultStipendMonthly": 14000,
+    "defaultCurrency": "NOK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Student Researcher",
+    "transit": {
+      "internalShuttle": "Blindern campus has its own T-Bane Metro station (Blindern / Forskningsparken).",
+      "externalTransit": "Ruter Oslo Student Monthly Pass NOK 538 (~$50/mo).",
+      "studentPassMonthlyUSD": 50
+    },
+    "aliases": "Oslo Norway"
+  },
+  {
+    "id": "ntnu",
+    "name": "Norwegian University of Science and Technology (NTNU)",
+    "shortName": "NTNU",
+    "qsRank": 264,
+    "countryCode": "NO",
+    "cityId": "trondheim-no",
+    "defaultStipendMonthly": 13500,
+    "defaultCurrency": "NOK",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "No private shuttle; AtB Metrobus 3 connects Gl\u00f8shaugen & Dragvoll campuses.",
+      "externalTransit": "AtB Trondheim Student Pass NOK 515 (~$48/mo).",
+      "studentPassMonthlyUSD": 48
+    },
+    "aliases": "Trondheim Norway"
+  },
+  {
+    "id": "aalto",
+    "name": "Aalto University",
+    "shortName": "Aalto",
+    "qsRank": 113,
+    "countryCode": "FI",
+    "cityId": "helsinki-fi",
+    "defaultStipendMonthly": 1500,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "Aalto Science Institute (AScI) International Research",
+    "transit": {
+      "internalShuttle": "Otaniemi campus has its own Helsinki Metro station (Aalto University) & Light Rail 15.",
+      "externalTransit": "HSL Zone AB Student Discount Pass \u20ac40/mo (~$44/mo).",
+      "studentPassMonthlyUSD": 44
+    },
+    "aliases": "Espoo Helsinki AScI"
+  },
+  {
+    "id": "ku-leuven",
+    "name": "KU Leuven",
+    "shortName": "KU Leuven",
+    "qsRank": 63,
+    "countryCode": "BE",
+    "cityId": "leuven-be",
+    "defaultStipendMonthly": 1100,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "ESAT / PSI Visiting Research Trainee",
+    "transit": {
+      "internalShuttle": "Cycling town; Leuven city buses connect Arenberg engineering campus & center.",
+      "externalTransit": "De Lijn KU Leuven Student Bus Pass (~\u20ac25/year! Plus NMBS rail ~\u20ac20/mo).",
+      "studentPassMonthlyUSD": 20
+    },
+    "aliases": "Leuven Belgium"
+  },
+  {
+    "id": "tu-wien",
+    "name": "TU Wien (Vienna University of Technology)",
+    "shortName": "TU Wien",
+    "qsRank": 190,
+    "countryCode": "AT",
+    "cityId": "vienna-at",
+    "defaultStipendMonthly": 1100,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Informatics Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Central Karlsplatz campus directly on U1/U2/U4 Metro.",
+      "externalTransit": "Wiener Linien Semester Pass (\u20ac75/semester -> ~$14/mo!) or Annual Pass \u20ac31/mo (~$33).",
+      "studentPassMonthlyUSD": 22
+    },
+    "aliases": "Vienna Austria"
+  },
+  {
+    "id": "tcd",
+    "name": "Trinity College Dublin",
+    "shortName": "Trinity Dublin",
+    "qsRank": 87,
+    "countryCode": "IE",
+    "cityId": "dublin-ie",
+    "defaultStipendMonthly": 1300,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "ADAPT / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Central Dublin walkable campus on Luas Green Line & DART.",
+      "externalTransit": "TFI Young Adult / Student Leap Card capped at ~\u20ac60/mo (~$65/mo).",
+      "studentPassMonthlyUSD": 65
+    },
+    "aliases": "Dublin Ireland"
+  },
+  {
+    "id": "polimi",
+    "name": "Politecnico di Milano",
+    "shortName": "PoliMi",
+    "qsRank": 111,
+    "countryCode": "IT",
+    "cityId": "milan-it",
+    "defaultStipendMonthly": 1000,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "DEIB Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Leonardo & Bovisa campuses directly on Milan Metro M2 & Passante railway.",
+      "externalTransit": "ATM Milan Under-27 / Student Pass \u20ac22/mo (~$24/mo).",
+      "studentPassMonthlyUSD": 24
+    },
+    "aliases": "Milan Italy"
+  },
+  {
+    "id": "unibo",
+    "name": "University of Bologna",
+    "shortName": "UniBo",
+    "qsRank": 133,
+    "countryCode": "IT",
+    "cityId": "bologna-it",
+    "defaultStipendMonthly": 950,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "DISI Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Walkable historic campus across Bologna center.",
+      "externalTransit": "TPER Bologna Student Pass ~\u20ac24/mo (~$26/mo).",
+      "studentPassMonthlyUSD": 26
+    },
+    "aliases": "Bologna Italy"
+  },
+  {
+    "id": "polito",
+    "name": "Politecnico di Torino",
+    "shortName": "PoliTo",
+    "qsRank": 241,
+    "countryCode": "IT",
+    "cityId": "turin-it",
+    "defaultStipendMonthly": 950,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Engineering Research Intern",
+    "transit": {
+      "internalShuttle": "Walkable Crocetta campus near Porta Susa Metro.",
+      "externalTransit": "GTT Turin Under-26 Student Pass ~\u20ac24/mo (~$26/mo).",
+      "studentPassMonthlyUSD": 26
+    },
+    "aliases": "Turin Italy"
+  },
+  {
+    "id": "upc",
+    "name": "Universitat Polit\u00e8cnica de Catalunya (UPC BarcelonaTech)",
+    "shortName": "UPC Barcelona",
+    "qsRank": 354,
+    "countryCode": "ES",
+    "cityId": "barcelona-es",
+    "defaultStipendMonthly": 900,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "IRI Robotics / BSC Supercomputing Visiting Intern",
+    "transit": {
+      "internalShuttle": "Campus Nord directly on Metro L3 (Palau Reial / Zona Universit\u00e0ria).",
+      "externalTransit": "Barcelona T-Jove (<30 yrs) Quarterly Pass ~\u20ac44 / 3 mo (~$16/mo!) or T-Usual \u20ac22/mo (~$24).",
+      "studentPassMonthlyUSD": 20
+    },
+    "aliases": "Barcelona BSC IRI"
+  },
+  {
+    "id": "upm",
+    "name": "Universidad Polit\u00e9cnica de Madrid (UPM)",
+    "shortName": "UPM Madrid",
+    "qsRank": 321,
+    "countryCode": "ES",
+    "cityId": "madrid-es",
+    "defaultStipendMonthly": 900,
+    "defaultCurrency": "EUR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Engineering Intern",
+    "transit": {
+      "internalShuttle": "Ciudad Universitaria served by Madrid Metro L6 & EMT U-buses.",
+      "externalTransit": "Madrid Abono Joven (<26 yrs) \u20ac10\u2013\u20ac20/mo (~$20/mo).",
+      "studentPassMonthlyUSD": 20
+    },
+    "aliases": "Madrid Spain"
+  },
+  {
+    "id": "uni-lu",
+    "name": "University of Luxembourg",
+    "shortName": "Uni.lu",
+    "qsRank": 355,
+    "countryCode": "LU",
+    "cityId": "luxembourg-lu",
+    "defaultStipendMonthly": 1400,
+    "defaultCurrency": "EUR",
+    "stipendType": "employment",
+    "housingIncludedDefault": false,
+    "programNote": "SnT / FSTM Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Belval campus directly on CFL railway station; Kirchberg on Tram.",
+      "externalTransit": "100% FREE nationwide public transport (trains, trams, buses) across ALL of Luxembourg ($0/mo!).",
+      "studentPassMonthlyUSD": 0
+    },
+    "aliases": "Luxembourg SnT Belval Free Transit"
+  },
+  {
+    "id": "nus",
+    "name": "National University of Singapore (NUS)",
+    "shortName": "NUS",
+    "qsRank": 8,
+    "countryCode": "SG",
+    "cityId": "singapore-sg",
+    "defaultStipendMonthly": 1500,
+    "defaultCurrency": "SGD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "NGNE / SERIUS / School of Computing Visiting Researcher",
+    "transit": {
+      "internalShuttle": "Free NUS Internal Shuttle Bus (ISB \u2014 Routes A1/A2/D1/D2/K/BTC) connects Kent Ridge, UTown & MRT.",
+      "externalTransit": "External Singapore MRT & Public Bus (~S$90/mo / $67 with EZ-Link/SimplyGo).",
+      "studentPassMonthlyUSD": 67
+    },
+    "aliases": "Singapore Kent Ridge"
+  },
+  {
+    "id": "ntu-sg",
+    "name": "Nanyang Technological University (NTU Singapore)",
+    "shortName": "NTU Singapore",
+    "qsRank": 15,
+    "countryCode": "SG",
+    "cityId": "singapore-sg",
+    "defaultStipendMonthly": 1500,
+    "defaultCurrency": "SGD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "NTU-India Connect / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free NTU Campus Loop (Red/Blue) & Campus Rider shuttle to Pioneer MRT station.",
+      "externalTransit": "External Singapore MRT & Bus (~S$90/mo / $67; Pioneer/Boon Lay to city ~45 min).",
+      "studentPassMonthlyUSD": 67
+    },
+    "aliases": "Singapore Jurong"
+  },
+  {
+    "id": "utokyo",
+    "name": "The University of Tokyo (UTokyo)",
+    "shortName": "UTokyo",
+    "qsRank": 32,
+    "countryCode": "JP",
+    "cityId": "tokyo-jp",
+    "defaultStipendMonthly": 140000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "UTRIP / IST Special Research Student",
+    "transit": {
+      "internalShuttle": "Free inter-campus shuttle between Hongo, Komaba & Kashiwa (for affiliates).",
+      "externalTransit": "Tokyo Metro / JR Suica commuter pass (~\u00a59,500/mo / $64).",
+      "studentPassMonthlyUSD": 64
+    },
+    "aliases": "Tokyo Hongo UTRIP"
+  },
+  {
+    "id": "kyoto-u",
+    "name": "Kyoto University",
+    "shortName": "KyotoU",
+    "qsRank": 50,
+    "countryCode": "JP",
+    "cityId": "kyoto-jp",
+    "defaultStipendMonthly": 130000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Amgen / Special Research Student",
+    "transit": {
+      "internalShuttle": "Bicycle-first Yoshida campus; shuttle bus runs to Katsura Engineering Campus.",
+      "externalTransit": "Kyoto City Bus / Subway commuter pass (~\u00a57,800/mo / $52; cycling near $0).",
+      "studentPassMonthlyUSD": 45
+    },
+    "aliases": "Kyoto Japan"
+  },
+  {
+    "id": "tokyo-tech",
+    "name": "Institute of Science Tokyo (formerly Tokyo Tech)",
+    "shortName": "Science Tokyo",
+    "qsRank": 84,
+    "countryCode": "JP",
+    "cityId": "tokyo-jp",
+    "defaultStipendMonthly": 130000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "YSEP / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Free shuttle bus between Ookayama and Suzukakedai campuses.",
+      "externalTransit": "Tokyu Line / Tokyo Metro commuter pass (~\u00a59,500/mo / $64).",
+      "studentPassMonthlyUSD": 64
+    },
+    "aliases": "Tokyo Tech Science Tokyo"
+  },
+  {
+    "id": "osaka-u",
+    "name": "Osaka University",
+    "shortName": "OsakaU",
+    "qsRank": 86,
+    "countryCode": "JP",
+    "cityId": "osaka-jp",
+    "defaultStipendMonthly": 125000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "FrontierLab / Special Research Student",
+    "transit": {
+      "internalShuttle": "Free Osaka University Inter-Campus Shuttle Bus connects Toyonaka, Suita & Minoh campuses.",
+      "externalTransit": "Osaka Monorail / Hankyu Railway (~\u00a58,200/mo / $55).",
+      "studentPassMonthlyUSD": 55
+    },
+    "aliases": "Osaka Suita"
+  },
+  {
+    "id": "tohoku",
+    "name": "Tohoku University",
+    "shortName": "TohokuU",
+    "qsRank": 107,
+    "countryCode": "JP",
+    "cityId": "sendai-jp",
+    "defaultStipendMonthly": 125000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "COLABS / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free Campus Bus connects Kawauchi, Aobayama & Katahira campuses.",
+      "externalTransit": "Sendai Subway Tozai Line (~\u00a56,500/mo / $44).",
+      "studentPassMonthlyUSD": 44
+    },
+    "aliases": "Sendai Japan"
+  },
+  {
+    "id": "tsukuba",
+    "name": "University of Tsukuba",
+    "shortName": "Tsukuba",
+    "qsRank": 355,
+    "countryCode": "JP",
+    "cityId": "tsukuba-jp",
+    "defaultStipendMonthly": 120000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Kanto Railway campus loop bus runs through the huge Tsukuba campus (Student Campus Pass ~\u00a54,500/yr).",
+      "externalTransit": "External transit to Tsukuba Center & Tsukuba Express train to Tokyo (~\u00a56,000/mo / $40).",
+      "studentPassMonthlyUSD": 35
+    },
+    "aliases": "Tsukuba Ibaraki"
+  },
+  {
+    "id": "oist",
+    "name": "Okinawa Institute of Science and Technology (OIST)",
+    "shortName": "OIST",
+    "qsRank": 0,
+    "countryCode": "JP",
+    "cityId": "okinawa-jp",
+    "defaultStipendMonthly": 72000,
+    "defaultCurrency": "JPY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "OIST Research Internship (\u00a52,400/day + Free Furnished Housing + Flights)",
+    "transit": {
+      "internalShuttle": "Free OIST Shuttle Bus connects Onna hillside campus, dorm villages, grocery stores & beaches.",
+      "externalTransit": "External Okinawa Route 20/120 bus to Naha (~\u00a56,000/mo / $40; campus daily life needs almost $0 transit).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "Okinawa Onna"
+  },
+  {
+    "id": "snu",
+    "name": "Seoul National University (SNU)",
+    "shortName": "SNU",
+    "qsRank": 31,
+    "countryCode": "KR",
+    "cityId": "seoul-kr",
+    "defaultStipendMonthly": 1200000,
+    "defaultCurrency": "KRW",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Free SNU Campus Shuttle Bus runs constantly between Seoul Nat'l Univ. Station (Line 2), Nakseongdae & Engineering hills.",
+      "externalTransit": "Seoul Climate Card (Youth <39 yrs) \u20a955,000/mo (~$40/mo) for unlimited Seoul subway & buses!",
+      "studentPassMonthlyUSD": 40
+    },
+    "aliases": "Seoul Korea"
+  },
+  {
+    "id": "kaist",
+    "name": "KAIST (Korea Advanced Institute of Science & Technology)",
+    "shortName": "KAIST",
+    "qsRank": 53,
+    "countryCode": "KR",
+    "cityId": "daejeon-kr",
+    "defaultStipendMonthly": 1100000,
+    "defaultCurrency": "KRW",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "KAIST Visiting Student Research Program (VSRP)",
+    "transit": {
+      "internalShuttle": "Free KAIST OLEV Electric Campus Shuttle loops dorms, E3 CS building, Munji & Hwaam campuses.",
+      "externalTransit": "Daejeon City Bus & Metro via T-money (~\u20a950,000/mo / $36).",
+      "studentPassMonthlyUSD": 36
+    },
+    "aliases": "Daejeon Korea"
+  },
+  {
+    "id": "yonsei",
+    "name": "Yonsei University",
+    "shortName": "Yonsei",
+    "qsRank": 56,
+    "countryCode": "KR",
+    "cityId": "seoul-kr",
+    "defaultStipendMonthly": 1100000,
+    "defaultCurrency": "KRW",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Sinchon campus shuttle & paid shuttle to Songdo International Campus.",
+      "externalTransit": "Seoul Climate Card Youth \u20a955,000/mo (~$40/mo).",
+      "studentPassMonthlyUSD": 40
+    },
+    "aliases": "Seoul Korea"
+  },
+  {
+    "id": "postech",
+    "name": "POSTECH (Pohang University of Science & Technology)",
+    "shortName": "POSTECH",
+    "qsRank": 98,
+    "countryCode": "KR",
+    "cityId": "pohang-kr",
+    "defaultStipendMonthly": 1100000,
+    "defaultCurrency": "KRW",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Walkable self-contained residential hill campus; free shuttle to Pohang KTX station on schedule.",
+      "externalTransit": "Pohang city buses (~\u20a945,000/mo / $33).",
+      "studentPassMonthlyUSD": 33
+    },
+    "aliases": "Pohang Korea"
+  },
+  {
+    "id": "peking",
+    "name": "Peking University (PKU)",
+    "shortName": "PKU",
+    "qsRank": 14,
+    "countryCode": "CN",
+    "cityId": "beijing-cn",
+    "defaultStipendMonthly": 4500,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Scholar",
+    "transit": {
+      "internalShuttle": "Compact bike-friendly Haidian campus right on Beijing Subway Line 4.",
+      "externalTransit": "Beijing Subway & Bus (~\u00a5180/mo / $25).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "Beijing China"
+  },
+  {
+    "id": "tsinghua",
+    "name": "Tsinghua University",
+    "shortName": "Tsinghua",
+    "qsRank": 20,
+    "countryCode": "CN",
+    "cityId": "beijing-cn",
+    "defaultStipendMonthly": 5000,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Amgen / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Low-cost Tsinghua Campus Electric Shuttle (\u00a51\u20132/ride) & huge campus shared-bike fleet.",
+      "externalTransit": "Beijing Subway & Bus (~\u00a5180/mo / $25).",
+      "studentPassMonthlyUSD": 25
+    },
+    "aliases": "Beijing China"
+  },
+  {
+    "id": "hku",
+    "name": "The University of Hong Kong (HKU)",
+    "shortName": "HKU",
+    "qsRank": 17,
+    "countryCode": "CN",
+    "cityId": "hong-kong-cn",
+    "defaultStipendMonthly": 11000,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "HKU Visiting Research Fellowship",
+    "transit": {
+      "internalShuttle": "Directly linked to HKU MTR Station via high-speed campus elevators; campus shuttle to Cyberport/Queen Mary.",
+      "externalTransit": "Hong Kong MTR & Bus Octopus (~HK$420/mo / $54; 50% MTR discount for full-time student Octopus).",
+      "studentPassMonthlyUSD": 45
+    },
+    "aliases": "Hong Kong HKU"
+  },
+  {
+    "id": "hkust",
+    "name": "The Hong Kong University of Science and Technology (HKUST)",
+    "shortName": "HKUST",
+    "qsRank": 47,
+    "countryCode": "CN",
+    "cityId": "hong-kong-cn",
+    "defaultStipendMonthly": 10500,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Internship Student",
+    "transit": {
+      "internalShuttle": "Clear Water Bay hilltop campus; frequent Green Minibus 11/11M & KMB 91M connect to Choi Hung/Hang Hau MTR.",
+      "externalTransit": "Hong Kong MTR + Minibus (~HK$450/mo / $58).",
+      "studentPassMonthlyUSD": 52
+    },
+    "aliases": "Hong Kong HKUST"
+  },
+  {
+    "id": "sjtu",
+    "name": "Shanghai Jiao Tong University (SJTU)",
+    "shortName": "SJTU",
+    "qsRank": 45,
+    "countryCode": "CN",
+    "cityId": "shanghai-cn",
+    "defaultStipendMonthly": 4500,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Global Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free SJTU Minhang Campus Loop Bus across massive Minhang campus + shuttle to Xuhui.",
+      "externalTransit": "Shanghai Metro Line 5/15 (~\u00a5200/mo / $28).",
+      "studentPassMonthlyUSD": 28
+    },
+    "aliases": "Shanghai China"
+  },
+  {
+    "id": "zju",
+    "name": "Zhejiang University (ZJU)",
+    "shortName": "Zhejiang Univ",
+    "qsRank": 47,
+    "countryCode": "CN",
+    "cityId": "hangzhou-cn",
+    "defaultStipendMonthly": 4500,
+    "defaultCurrency": "CNY",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Campus electric shuttle (\u00a51/ride) across Zijingang & Yuquan campuses.",
+      "externalTransit": "Hangzhou Metro (~\u00a5160/mo / $22).",
+      "studentPassMonthlyUSD": 22
+    },
+    "aliases": "Hangzhou China"
   },
   {
     "id": "unimelb",
@@ -1050,7 +2100,13 @@
     "defaultCurrency": "AUD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "Visiting Research Student"
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Parkville campus directly on Swanston St trams (Free Tram Zone starts just 2 stops south!).",
+      "externalTransit": "Melbourne Myki Monthly Pass (~A$155/mo / $100).",
+      "studentPassMonthlyUSD": 100
+    },
+    "aliases": "Melbourne Australia"
   },
   {
     "id": "usyd",
@@ -1063,7 +2119,13 @@
     "defaultCurrency": "AUD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "Visiting Research Intern"
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free USYD Courtesy Bus runs between campus & Redfern Station.",
+      "externalTransit": "Sydney Opal Card Weekly Cap A$50 (~A$170/mo / $110).",
+      "studentPassMonthlyUSD": 110
+    },
+    "aliases": "Sydney Australia"
   },
   {
     "id": "unsw",
@@ -1076,7 +2138,13 @@
     "defaultCurrency": "AUD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "Practising / Visiting Research Student"
+    "programNote": "Practising / Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Sydney Light Rail L2/L3 stops directly at UNSW High St & Anzac Parade gates.",
+      "externalTransit": "Sydney Opal Card (~A$170/mo / $110).",
+      "studentPassMonthlyUSD": 110
+    },
+    "aliases": "Sydney Australia"
   },
   {
     "id": "anu",
@@ -1089,7 +2157,32 @@
     "defaultCurrency": "AUD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "FRT / Visiting Research Scholar"
+    "programNote": "FRT / Visiting Research Scholar",
+    "transit": {
+      "internalShuttle": "Walkable/bikeable Acton campus adjacent to Canberra Civic center.",
+      "externalTransit": "Canberra MyWay+ Bus & Light Rail (~A$110/mo / $72).",
+      "studentPassMonthlyUSD": 72
+    },
+    "aliases": "Canberra Australia"
+  },
+  {
+    "id": "uq",
+    "name": "The University of Queensland (UQ)",
+    "shortName": "UQ Brisbane",
+    "qsRank": 40,
+    "countryCode": "AU",
+    "cityId": "brisbane-au",
+    "defaultStipendMonthly": 2100,
+    "defaultCurrency": "AUD",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": false,
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "St Lucia campus has its own CityCat ferry terminal & busway hubs.",
+      "externalTransit": "Queensland 50-Cent Flat Fare across ALL Brisbane buses, trains & ferries (~A$35/mo / $23!).",
+      "studentPassMonthlyUSD": 23
+    },
+    "aliases": "Brisbane Australia"
   },
   {
     "id": "auckland",
@@ -1102,7 +2195,13 @@
     "defaultCurrency": "NZD",
     "stipendType": "scholarship",
     "housingIncludedDefault": false,
-    "programNote": "Visiting Research Student"
+    "programNote": "Visiting Research Student",
+    "transit": {
+      "internalShuttle": "Walkable City Campus; inter-campus shuttle to Grafton/Newmarket.",
+      "externalTransit": "Auckland AT HOP Bus/Train (~NZ$150/mo / $88; 20% Tertiary Concession if enrolled).",
+      "studentPassMonthlyUSD": 75
+    },
+    "aliases": "Auckland New Zealand"
   },
   {
     "id": "kaust",
@@ -1115,7 +2214,13 @@
     "defaultCurrency": "USD",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "KAUST VSRP ($1,000/mo Tax-Free + Free Private Housing + Visa/Flights)"
+    "programNote": "KAUST VSRP ($1,000/mo 0% Tax + Free Private Housing + Flights + Visa)",
+    "transit": {
+      "internalShuttle": "100% FREE KAUST Internal Campus Bus network (Routes 1\u20135) connects all residential compounds, labs, supermarket, marina & health clinic.",
+      "externalTransit": "Free/subsidized KAUST Scheduled Shuttles to Jeddah malls & airport; private rideshare (Uber/Careem) only for extra off-campus trips (~$25/mo).",
+      "studentPassMonthlyUSD": 15
+    },
+    "aliases": "Thuwal Jeddah VSRP Saudi Tax Free"
   },
   {
     "id": "kfupm",
@@ -1123,12 +2228,18 @@
     "shortName": "KFUPM",
     "qsRank": 101,
     "countryCode": "SA",
-    "cityId": "riyadh-sa",
+    "cityId": "dhahran-sa",
     "defaultStipendMonthly": 3500,
     "defaultCurrency": "SAR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Research Fellow (0% Tax)"
+    "programNote": "Visiting Research Fellow (0% Tax + On-Campus Housing)",
+    "transit": {
+      "internalShuttle": "Free KFUPM Internal Campus Shuttle buses run continuously between student housing and academic hills.",
+      "externalTransit": "Off-campus travel in Dhahran/Khobar relies on Uber/Careem or SAPTCO buses (~$35/mo).",
+      "studentPassMonthlyUSD": 35
+    },
+    "aliases": "Dhahran Saudi Arabia"
   },
   {
     "id": "ksu",
@@ -1141,7 +2252,13 @@
     "defaultCurrency": "SAR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Research Scholar (0% Tax)"
+    "programNote": "Visiting Research Scholar (0% Tax)",
+    "transit": {
+      "internalShuttle": "Free internal campus buses + dedicated Riyadh Metro station at KSU.",
+      "externalTransit": "Riyadh Metro & Bus Monthly Pass SAR 140 (~$37/mo).",
+      "studentPassMonthlyUSD": 37
+    },
+    "aliases": "Riyadh Saudi Arabia"
   },
   {
     "id": "mbzuai",
@@ -1154,7 +2271,13 @@
     "defaultCurrency": "AED",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "UGRIP / Visiting Research Intern (0% Tax + On-Campus Housing)"
+    "programNote": "UGRIP / Visiting Research Intern (0% Tax + Free Masdar City Housing)",
+    "transit": {
+      "internalShuttle": "Free Autonomous NAVYA/Masdar City campus shuttles + walking distance from student residences to labs.",
+      "externalTransit": "Abu Dhabi Hafilat Public Bus Pass AED 95/mo (~$26/mo) + occasional taxi to city (~$35/mo).",
+      "studentPassMonthlyUSD": 26
+    },
+    "aliases": "Abu Dhabi Masdar AI UGRIP UAE Tax Free"
   },
   {
     "id": "nyuad",
@@ -1167,7 +2290,13 @@
     "defaultCurrency": "AED",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Undergraduate Research Intern (0% Tax)"
+    "programNote": "Visiting Undergraduate Research Intern (0% Tax + Saadiyat Campus Housing)",
+    "transit": {
+      "internalShuttle": "Free NYUAD Shuttle runs between Saadiyat Island campus and Abu Dhabi downtown/malls.",
+      "externalTransit": "Abu Dhabi Hafilat Bus AED 95/mo (~$26/mo).",
+      "studentPassMonthlyUSD": 26
+    },
+    "aliases": "Abu Dhabi Saadiyat UAE"
   },
   {
     "id": "khalifa",
@@ -1180,20 +2309,13 @@
     "defaultCurrency": "AED",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Research Fellow (0% Tax)"
-  },
-  {
-    "id": "qu",
-    "name": "Qatar University",
-    "shortName": "Qatar Univ",
-    "qsRank": 122,
-    "countryCode": "QA",
-    "cityId": "doha-qa",
-    "defaultStipendMonthly": 4000,
-    "defaultCurrency": "QAR",
-    "stipendType": "scholarship",
-    "housingIncludedDefault": true,
-    "programNote": "Visiting Research Scholar (0% Tax)"
+    "programNote": "Visiting Research Fellow (0% Tax)",
+    "transit": {
+      "internalShuttle": "Free Khalifa University shuttle between Main Campus, SAN Campus & student residences.",
+      "externalTransit": "Abu Dhabi Hafilat Bus AED 95/mo (~$26/mo).",
+      "studentPassMonthlyUSD": 26
+    },
+    "aliases": "Abu Dhabi UAE"
   },
   {
     "id": "hbku",
@@ -1206,12 +2328,37 @@
     "defaultCurrency": "QAR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "QCRI / HBKU Visiting Research Intern (0% Tax)"
+    "programNote": "QCRI / HBKU Visiting Research Intern (0% Tax + Education City Housing)",
+    "transit": {
+      "internalShuttle": "100% FREE Education City Tram & Campus Shuttles connect all HBKU/QCRI/CMU-Q/TAMUQ buildings & dorms.",
+      "externalTransit": "Doha Metro Green Line directly inside Education City (~QAR 120/mo / $33 with Karwa/Metro travel card).",
+      "studentPassMonthlyUSD": 33
+    },
+    "aliases": "Doha Qatar QCRI Education City Tax Free"
+  },
+  {
+    "id": "qu",
+    "name": "Qatar University",
+    "shortName": "Qatar Univ",
+    "qsRank": 122,
+    "countryCode": "QA",
+    "cityId": "doha-qa",
+    "defaultStipendMonthly": 4000,
+    "defaultCurrency": "QAR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Scholar (0% Tax)",
+    "transit": {
+      "internalShuttle": "Free QU Internal Campus Shuttles + dedicated Doha Metro Red Line station (Qatar University).",
+      "externalTransit": "Doha Metro & Metrolink feeder buses (~QAR 120/mo / $33).",
+      "studentPassMonthlyUSD": 33
+    },
+    "aliases": "Doha Qatar"
   },
   {
     "id": "iisc",
     "name": "Indian Institute of Science (IISc Bengaluru)",
-    "shortName": "IISc",
+    "shortName": "IISc Bengaluru",
     "qsRank": 211,
     "countryCode": "IN",
     "cityId": "bengaluru-in",
@@ -1219,7 +2366,13 @@
     "defaultCurrency": "INR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "IISc Project / Visiting Research Intern"
+    "programNote": "IISc Project / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free IISc Internal Electric Shuttle (Buggies) + bicycle-friendly 400-acre green campus.",
+      "externalTransit": "External Bengaluru BMTC Bus & Namma Metro (~\u20b91,500/mo / $18).",
+      "studentPassMonthlyUSD": 18
+    },
+    "aliases": "Bangalore Bengaluru IISc"
   },
   {
     "id": "iitb",
@@ -1232,7 +2385,13 @@
     "defaultCurrency": "INR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Research Internship Award"
+    "programNote": "IITB Research Internship Award",
+    "transit": {
+      "internalShuttle": "Free/subsidized IITB Campus Electric Buses (Tum-Tums) between Hostels, Academic Area & Main Gate.",
+      "externalTransit": "External Mumbai BEST Bus, Metro & Suburban Local (~\u20b91,400/mo / $17).",
+      "studentPassMonthlyUSD": 17
+    },
+    "aliases": "Mumbai Powai IITB"
   },
   {
     "id": "iitd",
@@ -1245,7 +2404,13 @@
     "defaultCurrency": "INR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Research Intern"
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Subsidized Campus E-Rickshaws (\u20b910/ride) inside Hauz Khas campus; IIT Delhi Metro Gate directly outside.",
+      "externalTransit": "Delhi Metro (DMRC) Magenta/Yellow Lines (~\u20b91,500/mo / $18).",
+      "studentPassMonthlyUSD": 18
+    },
+    "aliases": "New Delhi Hauz Khas IITD"
   },
   {
     "id": "iitm",
@@ -1258,7 +2423,13 @@
     "defaultCurrency": "INR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "RBCDSAI / Visiting Research Intern"
+    "programNote": "RBCDSAI / Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Free IITM Internal Electric Buses run every 5\u201310 min from Main Gate to Hostels & Academic Zone (600-acre forest campus).",
+      "externalTransit": "External Chennai MTC Bus / MRTS (~\u20b91,200/mo / $14).",
+      "studentPassMonthlyUSD": 14
+    },
+    "aliases": "Chennai Guindy IITM"
   },
   {
     "id": "iitk",
@@ -1271,7 +2442,51 @@
     "defaultCurrency": "INR",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "SURGE / Visiting Project Intern"
+    "programNote": "SURGE / Visiting Project Intern",
+    "transit": {
+      "internalShuttle": "Self-contained 1,055-acre residential campus with \u20b910 campus e-rickshaws & bicycles.",
+      "externalTransit": "Kanpur Metro (IIT Kanpur Station at gate) & autos (~\u20b9900/mo / $11).",
+      "studentPassMonthlyUSD": 11
+    },
+    "aliases": "Kanpur SURGE IITK"
+  },
+  {
+    "id": "iiith",
+    "name": "International Institute of Information Technology Hyderabad (IIIT-H)",
+    "shortName": "IIIT Hyderabad",
+    "qsRank": 0,
+    "countryCode": "IN",
+    "cityId": "hyderabad-in",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "INR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "CVIT / Robotics Research Center (RRC) Intern",
+    "transit": {
+      "internalShuttle": "Compact walkable Gachibowli campus; no internal bus needed.",
+      "externalTransit": "Hyderabad TSRTC Bus / Metro (~\u20b91,400/mo / $17).",
+      "studentPassMonthlyUSD": 17
+    },
+    "aliases": "Hyderabad CVIT IIITH"
+  },
+  {
+    "id": "iitkgp",
+    "name": "Indian Institute of Technology Kharagpur (IIT Kharagpur)",
+    "shortName": "IIT Kharagpur",
+    "qsRank": 222,
+    "countryCode": "IN",
+    "cityId": "kharagpur-in",
+    "defaultStipendMonthly": 15000,
+    "defaultCurrency": "INR",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Bicycle-first 2,100-acre campus with low-cost internal e-rickshaws (\u20b910\u201320/ride).",
+      "externalTransit": "Kharagpur town & Kolkata local trains (~\u20b9900/mo / $11).",
+      "studentPassMonthlyUSD": 11
+    },
+    "aliases": "Kharagpur West Bengal IITKGP"
   },
   {
     "id": "msu",
@@ -1284,12 +2499,18 @@
     "defaultCurrency": "RUB",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Visiting Research Trainee (Dormitory Subsidized)"
+    "programNote": "Visiting Research Trainee (Dormitory Subsidized)",
+    "transit": {
+      "internalShuttle": "Compact Sparrow Hills campus directly served by Moscow Metro (Universitet / Lomonosovsky Prospekt).",
+      "externalTransit": "Moscow Troika Student Social Card ~\u20bd800/mo (~$8/mo!) or Standard Troika Unlimited \u20bd2,870/mo (~$29/mo).",
+      "studentPassMonthlyUSD": 14
+    },
+    "aliases": "Moscow Russia MSU"
   },
   {
     "id": "mipt",
     "name": "Moscow Institute of Physics and Technology (MIPT / Phystech)",
-    "shortName": "MIPT",
+    "shortName": "MIPT Phystech",
     "qsRank": 365,
     "countryCode": "RU",
     "cityId": "moscow-ru",
@@ -1297,7 +2518,13 @@
     "defaultCurrency": "RUB",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Phystech International Research Intern"
+    "programNote": "Phystech International Research Intern",
+    "transit": {
+      "internalShuttle": "Self-contained Dolgoprudny campus (walkable between all dorms & labs; no internal shuttle needed).",
+      "externalTransit": "MCD-1 Commuter Rail (Novodachnaya / Dolgoprudnaya) to Moscow center (~\u20bd1,800/mo / $18).",
+      "studentPassMonthlyUSD": 18
+    },
+    "aliases": "Moscow Dolgoprudny Phystech"
   },
   {
     "id": "skoltech",
@@ -1310,7 +2537,13 @@
     "defaultCurrency": "RUB",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "Skoltech Visiting Research Student"
+    "programNote": "Skoltech Visiting Research Student (English-taught)",
+    "transit": {
+      "internalShuttle": "Free Skolkovo Innovation Center Internal Shuttle Buses connect Skoltech Campus, dorms & Skolkovo MCD-1 station.",
+      "externalTransit": "MCD-1 Rail & Moscow Metro (~\u20bd2,200/mo / $22).",
+      "studentPassMonthlyUSD": 22
+    },
+    "aliases": "Moscow Skolkovo Russia"
   },
   {
     "id": "itmo",
@@ -1323,6 +2556,31 @@
     "defaultCurrency": "RUB",
     "stipendType": "scholarship",
     "housingIncludedDefault": true,
-    "programNote": "ITMO Fellowship & Visiting Research"
+    "programNote": "ITMO Fellowship & Visiting Research",
+    "transit": {
+      "internalShuttle": "City-center campuses next to Gorkovskaya & Kronverksky Metro stations.",
+      "externalTransit": "St. Petersburg Student Podorozhnik Pass ~\u20bd1,400/mo (~$14/mo).",
+      "studentPassMonthlyUSD": 14
+    },
+    "aliases": "Saint Petersburg ITMO Russia"
+  },
+  {
+    "id": "nsu",
+    "name": "Novosibirsk State University (Akademgorodok)",
+    "shortName": "NSU Russia",
+    "qsRank": 442,
+    "countryCode": "RU",
+    "cityId": "novosibirsk-ru",
+    "defaultStipendMonthly": 40000,
+    "defaultCurrency": "RUB",
+    "stipendType": "scholarship",
+    "housingIncludedDefault": true,
+    "programNote": "SB RAS / NSU Visiting Research Intern",
+    "transit": {
+      "internalShuttle": "Walkable Akademgorodok science town with 30+ Russian Academy of Sciences institutes within 15 min walk.",
+      "externalTransit": "Novosibirsk city buses & minibuses (~\u20bd1,500/mo / $15).",
+      "studentPassMonthlyUSD": 15
+    },
+    "aliases": "Novosibirsk Siberia Russia"
   }
 ]

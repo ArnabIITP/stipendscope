@@ -1,50 +1,56 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Search, Globe, Building2, MapPin, DollarSign, Home, ShieldCheck,
-  Plane, Calculator, Sparkles, CheckCircle2, AlertTriangle, Info,
-  ArrowRight, Scale, RefreshCw, ChevronDown, Landmark, Calendar, Award, Plus, X
+  Plane, Calculator, Sparkles, Info, Scale, RefreshCw, Landmark,
+  Award, Plus, X, Wifi, Utensils, Zap, Bus, TrainFront, Gauge, HeartPulse
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
 import VISA_DATA from './data/visas.json';
-import { calculateTaxAndNet, getUsdRate } from './utils/calculator';
+import { calculateStipendModel, getUsdRate } from './utils/calculator';
 
 const PRESET_QUICK_PICKS = [
   { label: 'KAUST VSRP ($1,000 + Housing)', uniId: 'kaust', stipend: 1000, currency: 'USD', housing: true, duration: 6 },
-  { label: 'CERN Geneva (Tax-Free)', uniId: 'cern', stipend: 3450, currency: 'CHF', housing: false, duration: 6 },
-  { label: 'MIT Visiting Scholar', uniId: 'mit', stipend: 3800, currency: 'USD', housing: false, duration: 6 },
-  { label: 'ETH Zurich Fellow', uniId: 'eth-zurich', stipend: 2100, currency: 'CHF', housing: false, duration: 6 },
+  { label: 'TU Darmstadt (TU9 Germany)', uniId: 'tu-darmstadt', stipend: 1200, currency: 'EUR', housing: false, duration: 6 },
+  { label: 'CCU Chiayi (Taiwan TEEP)', uniId: 'ccu-tw', stipend: 15000, currency: 'TWD', housing: true, duration: 6 },
+  { label: 'CERN Geneva (0% Tax)', uniId: 'cern', stipend: 3450, currency: 'CHF', housing: false, duration: 6 },
+  { label: 'MIT Visiting Scholar (USA)', uniId: 'mit', stipend: 3800, currency: 'USD', housing: false, duration: 6 },
   { label: 'MBZUAI Abu Dhabi (0% Tax)', uniId: 'mbzuai', stipend: 5500, currency: 'AED', housing: true, duration: 6 },
-  { label: 'OIST Okinawa (+ Housing)', uniId: 'oist', stipend: 72000, currency: 'JPY', housing: true, duration: 6 },
+  { label: 'NUS Singapore', uniId: 'nus', stipend: 1500, currency: 'SGD', housing: false, duration: 6 },
 ];
 
 export default function App() {
   // Search Mode: 'university' or 'location'
   const [searchMode, setSearchMode] = useState('university');
 
-  // Core Selection State
-  const [selectedCountryCode, setSelectedCountryCode] = useState('SA');
-  const [selectedCityId, setSelectedCityId] = useState('thuwal-sa');
-  const [selectedUniId, setSelectedUniId] = useState('kaust');
+  // Core Selection State (default: TU Darmstadt or KAUST)
+  const [selectedCountryCode, setSelectedCountryCode] = useState('DE');
+  const [selectedCityId, setSelectedCityId] = useState('darmstadt-de');
+  const [selectedUniId, setSelectedUniId] = useState('tu-darmstadt');
+  const [customInstituteName, setCustomInstituteName] = useState('');
 
-  // Autocomplete Search Input State
-  const [uniQuery, setUniQuery] = useState('King Abdullah University of Science and Technology (KAUST)');
+  // Autocomplete Search State
+  const [uniQuery, setUniQuery] = useState('Technical University of Darmstadt (TU Darmstadt) [TU9]');
   const [showUniDropdown, setShowUniDropdown] = useState(false);
   const [regionFilter, setRegionFilter] = useState('ALL');
   const uniDropdownRef = useRef(null);
 
   // Financial & Personal Parameters
   const [citizenshipCode, setCitizenshipCode] = useState('IN');
-  const [stipendAmount, setStipendAmount] = useState(1000);
-  const [inputCurrency, setInputCurrency] = useState('USD');
-  const [stipendType, setStipendType] = useState('auto'); // 'auto' | 'scholarship' | 'employment' | 'international_org'
+  const [stipendAmount, setStipendAmount] = useState(1200);
+  const [inputCurrency, setInputCurrency] = useState('EUR');
+  const [stipendType, setStipendType] = useState('auto');
   const [durationMonths, setDurationMonths] = useState(6);
 
-  // Housing & Living Cost State
-  const [housingProvided, setHousingProvided] = useState(true);
+  // Granular Living Cost Controls
+  const [housingProvided, setHousingProvided] = useState(false);
   const [housingType, setHousingType] = useState('shared'); // 'shared' | 'studio'
   const [customRentUSD, setCustomRentUSD] = useState('');
-  const [includeLivingCosts, setIncludeLivingCosts] = useState(true);
+  const [utilitiesIncluded, setUtilitiesIncluded] = useState(false);
+  const [foodStyle, setFoodStyle] = useState('balanced'); // 'frugal' | 'balanced' | 'dining'
+  const [transitMode, setTransitMode] = useState('student_pass'); // 'student_pass' | 'standard' | 'campus_only'
+  const [includeHealthInsurance, setIncludeHealthInsurance] = useState(true);
+  const [customTelecomUSD, setCustomTelecomUSD] = useState('');
 
   // Display Currency & Comparison Pinning
   const [displayCurrency, setDisplayCurrency] = useState('USD');
@@ -64,13 +70,13 @@ export default function App() {
         if (json.usdPerUnit) {
           setLiveRates(json.usdPerUnit);
           setRateMeta({
-            source: json.source === 'live-open-er-api' ? 'Live FX Feed + 2026 Tax Rules' : '2026 Verified Reference',
+            source: json.source === 'live-open-er-api' ? 'Live FX Feed + Dec 2026 Statutory Data' : 'Dec 2026 Verified Reference',
             updatedAt: new Date(json.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
           });
         }
       }
     } catch {
-      // Fallback to built-in 2026 rates seamlessly
+      // Seamless fallback to verified Dec 2026 rates
     } finally {
       setLoadingRates(false);
     }
@@ -80,7 +86,6 @@ export default function App() {
     fetchLiveRates();
   }, []);
 
-  // Close university dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (uniDropdownRef.current && !uniDropdownRef.current.contains(e.target)) {
@@ -91,7 +96,7 @@ export default function App() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Derived active objects
+  // Resolved Entities
   const selectedCountry = useMemo(
     () => COUNTRIES.find(c => c.code === selectedCountryCode) || COUNTRIES[0],
     [selectedCountryCode]
@@ -107,7 +112,7 @@ export default function App() {
     [selectedUniId]
   );
 
-  // Filtered Universities for Autocomplete
+  // Smart Search across Name, ShortName, Aliases (e.g. TU9, CCU, Chiayi, CERN, KAUST), City & Country
   const filteredUniversities = useMemo(() => {
     const q = uniQuery.trim().toLowerCase();
     return UNIVERSITIES.filter(u => {
@@ -115,16 +120,11 @@ export default function App() {
       if (regionFilter !== 'ALL' && country?.region !== regionFilter) return false;
       if (!q) return true;
       const city = country?.cities.find(ct => ct.id === u.cityId);
-      return (
-        u.name.toLowerCase().includes(q) ||
-        u.shortName.toLowerCase().includes(q) ||
-        (country?.name.toLowerCase().includes(q)) ||
-        (city?.name.toLowerCase().includes(q))
-      );
-    }).sort((a, b) => (a.qsRank || 999) - (b.qsRank || 999));
+      const haystack = `${u.name} ${u.shortName} ${u.aliases || ''} ${u.programNote} ${country?.name || ''} ${city?.name || ''}`.toLowerCase();
+      return q.split(/\s+/).every(token => haystack.includes(token));
+    }).sort((a, b) => (a.qsRank || 9999) - (b.qsRank || 9999));
   }, [uniQuery, regionFilter]);
 
-  // Cities in selected country & universities in selected city
   const availableCountries = useMemo(() => {
     if (regionFilter === 'ALL') return COUNTRIES;
     return COUNTRIES.filter(c => c.region === regionFilter);
@@ -142,11 +142,14 @@ export default function App() {
     setSelectedCountryCode(uni.countryCode);
     setSelectedCityId(uni.cityId);
     setUniQuery(uni.name);
+    setCustomInstituteName('');
     setShowUniDropdown(false);
     setStipendAmount(uni.defaultStipendMonthly);
     setInputCurrency(uni.defaultCurrency || country?.currency || 'USD');
     setHousingProvided(Boolean(uni.housingIncludedDefault));
+    setUtilitiesIncluded(Boolean(uni.housingIncludedDefault));
     setCustomRentUSD('');
+    setCustomTelecomUSD('');
     setStipendType('auto');
   };
 
@@ -161,12 +164,16 @@ export default function App() {
       setSelectedUniId(cityUnis[0].id);
       setUniQuery(cityUnis[0].name);
       setHousingProvided(Boolean(cityUnis[0].housingIncludedDefault));
+      setUtilitiesIncluded(Boolean(cityUnis[0].housingIncludedDefault));
+      setStipendAmount(cityUnis[0].defaultStipendMonthly);
+      setInputCurrency(cityUnis[0].defaultCurrency || country.currency);
     } else {
       setSelectedUniId('');
       setUniQuery('');
+      setInputCurrency(country.currency);
     }
-    setInputCurrency(country.currency);
     setCustomRentUSD('');
+    setCustomTelecomUSD('');
   };
 
   const handleCityChange = (newCityId) => {
@@ -176,6 +183,9 @@ export default function App() {
       setSelectedUniId(cityUnis[0].id);
       setUniQuery(cityUnis[0].name);
       setHousingProvided(Boolean(cityUnis[0].housingIncludedDefault));
+      setUtilitiesIncluded(Boolean(cityUnis[0].housingIncludedDefault));
+      setStipendAmount(cityUnis[0].defaultStipendMonthly);
+      setInputCurrency(cityUnis[0].defaultCurrency || selectedCountry.currency);
     } else {
       setSelectedUniId('');
       setUniQuery('');
@@ -190,12 +200,13 @@ export default function App() {
     setStipendAmount(pick.stipend);
     setInputCurrency(pick.currency);
     setHousingProvided(pick.housing);
+    setUtilitiesIncluded(pick.housing);
     setDurationMonths(pick.duration);
   };
 
-  // Run Core Calculation
+  // Run Full Calculation Model
   const result = useMemo(() => {
-    return calculateTaxAndNet({
+    return calculateStipendModel({
       country: selectedCountry,
       city: selectedCity,
       university: selectedUniversity,
@@ -207,84 +218,84 @@ export default function App() {
       housingProvided,
       housingType,
       customRentMonthlyUSD: customRentUSD,
-      includeLivingCosts,
+      utilitiesIncluded,
+      foodStyle,
+      transitMode,
+      includeHealthInsurance,
+      customTelecomUSD,
       liveRates
     });
   }, [
     selectedCountry, selectedCity, selectedUniversity, citizenshipCode,
     stipendAmount, inputCurrency, stipendType, durationMonths,
-    housingProvided, housingType, customRentUSD, includeLivingCosts, liveRates
+    housingProvided, housingType, customRentUSD, utilitiesIncluded,
+    foodStyle, transitMode, includeHealthInsurance, customTelecomUSD, liveRates
   ]);
 
-  // Currency Formatter
   const formatMoney = (amountUSD, targetCurr = displayCurrency) => {
     const rate = getUsdRate(targetCurr, selectedCountry, liveRates);
-    const val = amountUSD / rate;
+    const val = rate > 0 ? amountUSD / rate : amountUSD;
     const symbols = {
       USD: '$', INR: '₹', EUR: '€', GBP: '£', CHF: 'CHF ', CAD: 'CA$',
-      AUD: 'A$', SGD: 'S$', JPY: '¥', KRW: '₩', CNY: '¥', SAR: 'SAR ', AED: 'AED ', QAR: 'QAR '
+      AUD: 'A$', SGD: 'S$', JPY: '¥', KRW: '₩', CNY: '¥', TWD: 'NT$',
+      SAR: 'SAR ', AED: 'AED ', QAR: 'QAR ', RUB: '₽'
     };
     const sym = symbols[targetCurr] || `${targetCurr} `;
-    const decimals = ['JPY', 'KRW', 'INR'].includes(targetCurr) ? 0 : 0;
     const sign = val < 0 ? '-' : '';
-    return `${sign}${sym}${Math.abs(Math.round(val)).toLocaleString('en-US', { maximumFractionDigits: decimals })}`;
+    return `${sign}${sym}${Math.abs(Math.round(val)).toLocaleString('en-US')}`;
   };
+
+  const activeTitle = selectedUniversity
+    ? selectedUniversity.name
+    : (customInstituteName.trim() ? `${customInstituteName.trim()} (${selectedCity.name})` : `${selectedCity.name}, ${selectedCountry.name}`);
 
   const handlePinOffer = () => {
     const entry = {
       id: `${Date.now()}`,
-      title: selectedUniversity ? selectedUniversity.shortName : `${selectedCity.name}`,
+      title: selectedUniversity ? selectedUniversity.shortName : (customInstituteName.trim() || selectedCity.name),
       countryName: selectedCountry.name,
       cityName: selectedCity.name,
       durationMonths,
       housingProvided,
       grossMonthlyUSD: result.grossMonthlyUSD,
       monthlyTaxUSD: result.monthlyTaxUSD,
-      monthlyRentUSD: result.monthlyRentUSD,
+      totalMonthlyExpensesUSD: result.breakdown.totalMonthlyLivingExpensesUSD,
       monthlyNetSavingsUSD: result.monthlyNetSavingsUSD,
-      visaName: result.visaInfo.visaName,
       visaFeeUSD: result.visaInfo.totalFeeUSD,
-      totalNetAfterEverythingUSD: result.totals.totalNetAfterEverythingUSD
+      totalNetAfterEverythingUSD: result.totals.totalNetAfterEverythingUSD,
+      adequacy: result.ppp.stipendAdequacyRatio
     };
     setPinnedOffers(prev => [entry, ...prev.slice(0, 3)]);
   };
 
-  const removePinned = (id) => {
-    setPinnedOffers(prev => prev.filter(p => p.id !== id));
-  };
-
-  // All supported input currencies
-  const currencyOptions = useMemo(() => {
-    const set = new Set(['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'SGD', 'JPY', 'KRW', 'CNY', 'TWD', 'NZD', 'SAR', 'AED', 'QAR', 'INR', 'RUB', 'SEK', 'DKK', 'NOK']);
-    return Array.from(set);
-  }, []);
+  const currencyOptions = ['USD', 'EUR', 'GBP', 'CHF', 'CAD', 'AUD', 'SGD', 'JPY', 'TWD', 'KRW', 'CNY', 'NZD', 'SAR', 'AED', 'QAR', 'INR', 'RUB', 'SEK', 'DKK', 'NOK'];
+  const activeCitizen = VISA_DATA.citizenships.find(c => c.code === citizenshipCode) || VISA_DATA.citizenships[0];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+      {/* Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
               <Globe className="w-5 h-5 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-lg tracking-tight text-white">StipendScope</span>
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                  2026 Live Engine
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  v2 • PPP + 2026 Tax &amp; Visa
                 </span>
               </div>
               <p className="text-xs text-slate-400 hidden sm:block">
-                Global Research Stipend, Tax, Housing &amp; Visa Intelligence
+                Real Cost-of-Living, Tax, Telecom, Campus Transit &amp; Visa Engine for Researchers
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Display Currency Switcher */}
+          <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
-              <span className="text-xs text-slate-400 hidden md:inline">Display in:</span>
+              <span className="text-xs text-slate-400 hidden md:inline">View in:</span>
               <select
                 value={displayCurrency}
                 onChange={(e) => setDisplayCurrency(e.target.value)}
@@ -295,8 +306,10 @@ export default function App() {
                 <option value="EUR" className="bg-slate-900">EUR (€)</option>
                 <option value="GBP" className="bg-slate-900">GBP (£)</option>
                 <option value="CHF" className="bg-slate-900">CHF</option>
-                <option value="CAD" className="bg-slate-900">CAD</option>
-                <option value="SGD" className="bg-slate-900">SGD</option>
+                <option value="TWD" className="bg-slate-900">TWD (NT$)</option>
+                <option value="CAD" className="bg-slate-900">CAD (CA$)</option>
+                <option value="SGD" className="bg-slate-900">SGD (S$)</option>
+                <option value="JPY" className="bg-slate-900">JPY (¥)</option>
                 <option value="AED" className="bg-slate-900">AED</option>
                 <option value="SAR" className="bg-slate-900">SAR</option>
               </select>
@@ -315,10 +328,10 @@ export default function App() {
       </header>
 
       {/* Quick Scenario Strip */}
-      <div className="border-b border-slate-800/60 bg-slate-900/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="border-b border-slate-800/60 bg-slate-900/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
           <span className="text-xs font-medium text-slate-400 shrink-0 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Quick Presets:
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Quick Scenarios:
           </span>
           {PRESET_QUICK_PICKS.map((pick, idx) => (
             <button
@@ -332,24 +345,24 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Content */}
+      {/* Main Layout */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* LEFT COLUMN: Interactive Filter & Input Workbench (5 cols) */}
+        {/* LEFT PANEL: Inputs & Granular Filters (5 cols) */}
         <section className="lg:col-span-5 space-y-5">
-          {/* Card 1: Destination Discovery Mode */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+          {/* Step 1: Destination Picker */}
+          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
                 <Landmark className="w-4 h-4 text-indigo-400" />
-                1. Choose Destination
+                1. Destination &amp; Institute
               </h2>
               <span className="text-[11px] text-slate-400">
-                {COUNTRIES.length} Major Economies • {UNIVERSITIES.length} QS Hubs
+                {COUNTRIES.length} Countries • {UNIVERSITIES.length} Hubs
               </span>
             </div>
 
-            {/* Region Pill Filter */}
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            {/* Region Filter Pills */}
+            <div className="flex flex-wrap gap-1.5">
               {['ALL', 'North America', 'Europe', 'Asia-Pacific', 'Middle East', 'Eurasia'].map(reg => (
                 <button
                   key={reg}
@@ -357,7 +370,7 @@ export default function App() {
                   className={`text-xs px-2.5 py-1 rounded-lg font-medium transition ${
                     regionFilter === reg
                       ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-800/70 text-slate-400 hover:text-slate-200'
+                      : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {reg === 'ALL' ? 'All Regions' : reg}
@@ -366,35 +379,31 @@ export default function App() {
             </div>
 
             {/* Dual Search Mode Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 mb-4">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800">
               <button
                 onClick={() => setSearchMode('university')}
                 className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition ${
-                  searchMode === 'university'
-                    ? 'bg-indigo-600 text-white shadow'
-                    : 'text-slate-400 hover:text-slate-200'
+                  searchMode === 'university' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5" />
-                Search by University
+                Search University / Lab
               </button>
               <button
                 onClick={() => setSearchMode('location')}
                 className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition ${
-                  searchMode === 'location'
-                    ? 'bg-indigo-600 text-white shadow'
-                    : 'text-slate-400 hover:text-slate-200'
+                  searchMode === 'location' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <MapPin className="w-3.5 h-3.5" />
-                Country → City
+                Country → City Drilldown
               </button>
             </div>
 
             {searchMode === 'university' ? (
-              <div className="space-y-3" ref={uniDropdownRef}>
-                <label className="block text-xs font-medium text-slate-400">
-                  University / Research Institute (QS Ranked &amp; Premier Labs)
+              <div className="space-y-2.5" ref={uniDropdownRef}>
+                <label className="block text-xs text-slate-400">
+                  Search by name, acronym (<span className="text-slate-300 font-mono">TU9, CCU, KIT, KAUST, CERN, NYCU</span>), or city
                 </label>
                 <div className="relative">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -406,7 +415,7 @@ export default function App() {
                       setUniQuery(e.target.value);
                       setShowUniDropdown(true);
                     }}
-                    placeholder="Type MIT, KAUST, CERN, ETH, NUS, TU Darmstadt..."
+                    placeholder="Type university, TU9, Chiayi, Munich, MIT..."
                     className="w-full pl-10 pr-9 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none"
                   />
                   {uniQuery && (
@@ -424,8 +433,17 @@ export default function App() {
                   {showUniDropdown && (
                     <div className="absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto bg-slate-900 border border-slate-700 rounded-xl shadow-2xl divide-y divide-slate-800/80">
                       {filteredUniversities.length === 0 ? (
-                        <div className="p-4 text-xs text-slate-400 text-center">
-                          No matching institution in the selected region/country list.
+                        <div className="p-4 text-xs text-slate-400 space-y-2 text-center">
+                          <p>Not in pre-listed hubs? Switch to <strong>Country → City Drilldown</strong> to evaluate any city or enter a custom university name.</p>
+                          <button
+                            onClick={() => {
+                              setShowUniDropdown(false);
+                              setSearchMode('location');
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold"
+                          >
+                            Switch to Country → City Mode
+                          </button>
                         </div>
                       ) : (
                         filteredUniversities.map(u => {
@@ -443,7 +461,7 @@ export default function App() {
                                   {city?.name}, {c?.name} • <span className="text-indigo-300">{u.programNote}</span>
                                 </div>
                               </div>
-                              {u.qsRank > 0 && (
+                              {u.qsRank > 0 && u.qsRank <= 1000 && (
                                 <span className="shrink-0 text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
                                   QS #{u.qsRank}
                                 </span>
@@ -456,19 +474,17 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Active Resolved Location Pill */}
+                {/* Resolved Pills */}
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300">
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700/70 flex items-center gap-1.5">
                     <Globe className="w-3.5 h-3.5 text-cyan-400" /> {selectedCountry.name}
                   </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 flex items-center gap-1.5">
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700/70 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-emerald-400" /> {selectedCity.name}
                   </span>
-                  {selectedUniversity?.qsRank > 0 && (
-                    <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono">
-                      QS Rank #{selectedUniversity.qsRank}
-                    </span>
-                  )}
+                  <span className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-mono">
+                    PPP Index: {selectedCountry.pppIndex} (US=100)
+                  </span>
                 </div>
               </div>
             ) : (
@@ -503,37 +519,54 @@ export default function App() {
 
                 <div>
                   <label className="block text-xs font-medium text-slate-400 mb-1">
-                    Host Institution in {selectedCity.name} (Optional)
+                    University / Lab in {selectedCity.name}
                   </label>
                   <select
                     value={selectedUniId}
                     onChange={(e) => {
                       const u = UNIVERSITIES.find(item => item.id === e.target.value);
                       if (u) handleSelectUniversity(u);
-                      else setSelectedUniId('');
+                      else {
+                        setSelectedUniId('');
+                        setUniQuery('');
+                      }
                     }}
                     className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl text-sm text-white focus:outline-none"
                   >
-                    <option value="">General City / Custom Lab Estimate</option>
+                    <option value="">Other / Custom University in {selectedCity.name}</option>
                     {universitiesInCity.map(u => (
                       <option key={u.id} value={u.id}>
-                        {u.name} {u.qsRank > 0 ? `(QS #${u.qsRank})` : ''}
+                        {u.name} {u.qsRank > 0 && u.qsRank <= 1000 ? `(QS #${u.qsRank})` : ''}
                       </option>
                     ))}
                   </select>
                 </div>
+
+                {!selectedUniId && (
+                  <div>
+                    <label className="block text-xs font-medium text-slate-400 mb-1">
+                      Optional: Enter Your University / Lab Name
+                    </label>
+                    <input
+                      type="text"
+                      value={customInstituteName}
+                      onChange={(e) => setCustomInstituteName(e.target.value)}
+                      placeholder={`e.g. Custom Lab in ${selectedCity.name}`}
+                      className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500"
+                    />
+                  </div>
+                )}
               </div>
             )}
           </div>
 
-          {/* Card 2: Stipend, Housing & Citizenship Controls */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+          {/* Step 2: Stipend, Citizenship & Duration */}
+          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <Calculator className="w-4 h-4 text-cyan-400" />
-              2. Stipend, Accommodation &amp; Visa Inputs
+              2. Stipend, Citizenship &amp; Stay
             </h2>
 
-            {/* Monthly Stipend Input */}
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-medium text-slate-400">Monthly Gross Stipend</label>
@@ -543,10 +576,11 @@ export default function App() {
                       setStipendAmount(selectedUniversity.defaultStipendMonthly);
                       setInputCurrency(selectedUniversity.defaultCurrency);
                       setHousingProvided(Boolean(selectedUniversity.housingIncludedDefault));
+                      setUtilitiesIncluded(Boolean(selectedUniversity.housingIncludedDefault));
                     }}
                     className="text-[11px] text-indigo-400 hover:text-indigo-300 underline"
                   >
-                    Auto-fill typical {selectedUniversity.shortName} offer
+                    Auto-fill typical {selectedUniversity.shortName} stipend
                   </button>
                 )}
               </div>
@@ -571,10 +605,9 @@ export default function App() {
               </div>
             </div>
 
-            {/* Stipend Tax Classification */}
             <div>
               <label className="block text-xs font-medium text-slate-400 mb-1">
-                Stipend Legal Classification (Affects Tax Rules)
+                Legal Stipend Classification (Determines Tax Law)
               </label>
               <select
                 value={stipendType}
@@ -585,64 +618,11 @@ export default function App() {
                   Auto-Detect ({selectedUniversity?.stipendType === 'international_org' ? 'International Org (CERN)' : selectedUniversity?.stipendType === 'employment' ? 'Salaried Research Contract' : 'Academic Scholarship / Fellowship'})
                 </option>
                 <option value="scholarship">Academic Scholarship / Fellowship / Grant</option>
-                <option value="employment">Paid Employment / Salaried Research Assistant</option>
-                <option value="international_org">International Organization (CERN / UN Treaty)</option>
+                <option value="employment">Salaried Employment / Paid Research Assistant</option>
+                <option value="international_org">International Organization Treaty (CERN / UN)</option>
               </select>
             </div>
 
-            {/* Accommodation Provided Checkbox & Rent Mode */}
-            <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-3">
-              <label className="flex items-start gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={housingProvided}
-                  onChange={(e) => setHousingProvided(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-slate-600 text-indigo-600 focus:ring-indigo-500 bg-slate-900"
-                />
-                <div>
-                  <span className="text-sm font-medium text-white block">
-                    Accommodation Provided by University / Institute
-                  </span>
-                  <span className="text-xs text-slate-400">
-                    {housingProvided
-                      ? 'Checked: $0 out-of-pocket rent deducted from your stipend.'
-                      : `Unchecked: Deducting ${selectedCity.name} market rent from your net stipend.`}
-                  </span>
-                </div>
-              </label>
-
-              {!housingProvided && (
-                <div className="pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Housing Type</label>
-                    <select
-                      value={housingType}
-                      onChange={(e) => {
-                        setHousingType(e.target.value);
-                        setCustomRentUSD('');
-                      }}
-                      className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white"
-                    >
-                      <option value="shared">Shared / Dorm (~${selectedCity.rentSharedMonthlyUSD}/mo)</option>
-                      <option value="studio">Private Studio (~${selectedCity.rentStudioMonthlyUSD}/mo)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Custom Rent (USD/mo)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder={`Auto: $${result.defaultRentUSD}`}
-                      value={customRentUSD}
-                      onChange={(e) => setCustomRentUSD(e.target.value)}
-                      className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white placeholder-slate-500"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Citizenship & Duration */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-1">
@@ -663,9 +643,9 @@ export default function App() {
 
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-1">
-                  Duration: <span className="text-cyan-300 font-mono font-bold">{durationMonths} {durationMonths === 1 ? 'Month' : 'Months'}</span>
+                  Stay Duration: <span className="text-cyan-300 font-mono font-bold">{durationMonths} {durationMonths === 1 ? 'Month' : 'Months'}</span>
                 </label>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 pt-1">
                   <input
                     type="range"
                     min="1"
@@ -685,25 +665,184 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Living Expenses Toggle */}
+          {/* Step 3: Granular Living Costs (Housing, Utilities, Fooding, Telecom, Transit) */}
+          <div className="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <Home className="w-4 h-4 text-amber-400" />
+              3. Accommodation, Utilities, Food &amp; SIM
+            </h2>
+
+            {/* Accommodation + Utilities */}
+            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <label className="flex items-start gap-3 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={housingProvided}
+                  onChange={(e) => {
+                    setHousingProvided(e.target.checked);
+                    if (e.target.checked) setUtilitiesIncluded(true);
+                  }}
+                  className="mt-0.5 w-4 h-4 rounded border-slate-600 text-indigo-600 bg-slate-900"
+                />
+                <div>
+                  <span className="text-sm font-medium text-white block">
+                    Accommodation Provided by University / Institute
+                  </span>
+                  <span className="text-xs text-slate-400">
+                    {housingProvided
+                      ? 'Checked: $0 rent & $0 utilities deducted from stipend.'
+                      : `Unchecked: Deducting ${selectedCity.name} student market rent.`}
+                  </span>
+                </div>
+              </label>
+
+              {!housingProvided && (
+                <div className="pt-2 border-t border-slate-800 space-y-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">Housing Type</label>
+                      <select
+                        value={housingType}
+                        onChange={(e) => {
+                          setHousingType(e.target.value);
+                          setCustomRentUSD('');
+                        }}
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white"
+                      >
+                        <option value="shared">Shared / Dorm (~${selectedCity.rentSharedUSD}/mo)</option>
+                        <option value="studio">Private Studio (~${selectedCity.rentStudioUSD}/mo)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">Custom Rent (USD/mo)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder={`Auto: $${result.breakdown.defaultRentUSD}`}
+                        value={customRentUSD}
+                        onChange={(e) => setCustomRentUSD(e.target.value)}
+                        className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white placeholder-slate-500"
+                      />
+                    </div>
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={utilitiesIncluded}
+                      onChange={(e) => setUtilitiesIncluded(e.target.checked)}
+                      className="w-3.5 h-3.5 rounded border-slate-600 text-indigo-600 bg-slate-900"
+                    />
+                    <span>Utilities (Elec, Water, Heating, Wi-Fi ~${selectedCity.utilitiesUSD}/mo) included in rent</span>
+                  </label>
+                </div>
+              )}
+            </div>
+
+            {/* Fooding Lifestyle Selector */}
+            <div>
+              <label className="text-xs font-medium text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <Utensils className="w-3.5 h-3.5 text-emerald-400" />
+                Fooding Style (Base {selectedCity.name}: ${selectedCity.foodUSD}/mo)
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: 'frugal', label: 'Self-Cook', sub: '0.8×' },
+                  { id: 'balanced', label: 'Canteen + Cook', sub: '1.0×' },
+                  { id: 'dining', label: 'Dining Out', sub: '1.45×' }
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    onClick={() => setFoodStyle(opt.id)}
+                    className={`py-2 px-2 rounded-xl border text-center transition ${
+                      foodStyle === opt.id
+                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <div className="text-xs font-semibold">{opt.label}</div>
+                    <div className="text-[10px] opacity-75">{opt.sub}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Country-Specific Budget Telecom Operator */}
+            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                  <Wifi className="w-3.5 h-3.5" />
+                  Best-Value Mobile SIM ({selectedCountry.name})
+                </div>
+                <span className="text-xs font-mono text-white">
+                  {selectedCountry.symbol}{selectedCountry.telecom?.localMonthly}/mo (~${selectedCountry.telecom?.usdMonthly})
+                </span>
+              </div>
+              <div className="text-xs text-slate-200 font-medium">{selectedCountry.telecom?.operator}</div>
+              <div className="text-[11px] text-slate-400">
+                Plan: {selectedCountry.telecom?.plan} • Alt: {selectedCountry.telecom?.alt}
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <span className="text-[11px] text-slate-400">Custom SIM budget (USD/mo):</span>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder={`Auto: $${selectedCountry.telecom?.usdMonthly}`}
+                  value={customTelecomUSD}
+                  onChange={(e) => setCustomTelecomUSD(e.target.value)}
+                  className="w-24 px-2 py-1 bg-slate-900 border border-slate-700 rounded-md text-xs font-mono text-white placeholder-slate-500"
+                />
+              </div>
+            </div>
+
+            {/* Public Transport Mode (Institute-Aware) */}
+            <div>
+              <label className="text-xs font-medium text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <TrainFront className="w-3.5 h-3.5 text-indigo-400" />
+                External Public Transport Mode
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: 'student_pass', label: 'Student Pass', cost: `$${result.breakdown.studentTransitUSD}/mo` },
+                  { id: 'standard', label: 'Standard Pass', cost: `$${result.breakdown.standardTransitUSD}/mo` },
+                  { id: 'campus_only', label: 'Campus / Bike', cost: '$0/mo' }
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    onClick={() => setTransitMode(opt.id)}
+                    className={`py-2 px-2 rounded-xl border text-center transition ${
+                      transitMode === opt.id
+                        ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-200'
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <div className="text-xs font-semibold">{opt.label}</div>
+                    <div className="text-[10px] font-mono opacity-80">{opt.cost}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Health Insurance Toggle */}
             <label className="flex items-center justify-between pt-1 cursor-pointer select-none">
-              <span className="text-xs text-slate-400">
-                Include Food, Transit &amp; Health Insurance (~${selectedCity.livingMonthlyUSD + selectedCity.transitMonthlyUSD + selectedCity.healthInsMonthlyUSD}/mo)
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <HeartPulse className="w-3.5 h-3.5 text-rose-400" />
+                Mandatory Local Health Insurance (~${selectedCity.healthInsUSD}/mo)
               </span>
               <input
                 type="checkbox"
-                checked={includeLivingCosts}
-                onChange={(e) => setIncludeLivingCosts(e.target.checked)}
+                checked={includeHealthInsurance}
+                onChange={(e) => setIncludeHealthInsurance(e.target.checked)}
                 className="w-4 h-4 rounded border-slate-600 text-indigo-600 bg-slate-900"
               />
             </label>
           </div>
         </section>
 
-        {/* RIGHT COLUMN: Live Financial, Tax & Visa Analytics (7 cols) */}
+        {/* RIGHT PANEL: Financial, PPP, Transit & Visa Analytics (7 cols) */}
         <section className="lg:col-span-7 space-y-5">
-          {/* Top KPI Summary Cards */}
+          {/* Top 3 KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
               <div className="text-xs text-slate-400 flex items-center justify-between">
@@ -715,7 +854,7 @@ export default function App() {
                 <span className="text-xs font-normal text-slate-400">/mo</span>
               </div>
               <div className="mt-1 text-xs text-slate-400">
-                Tax deducted: <span className="text-rose-400 font-mono">-{formatMoney(result.monthlyTaxUSD)}</span> ({result.effectiveTaxRate.toFixed(1)}%)
+                Tax: <span className="text-rose-400 font-mono">-{formatMoney(result.monthlyTaxUSD)}</span> ({result.effectiveTaxRate.toFixed(1)}%)
               </div>
             </div>
 
@@ -729,33 +868,88 @@ export default function App() {
                 <span className="text-xs font-normal text-slate-400">/mo</span>
               </div>
               <div className="mt-1 text-xs text-slate-400">
-                {housingProvided ? 'Housing covered by institute' : `Rent: -${formatMoney(result.monthlyRentUSD)}/mo`}
+                All expenses: <span className="font-mono text-amber-300">-{formatMoney(result.breakdown.totalMonthlyLivingExpensesUSD)}</span>/mo
               </div>
             </div>
 
             <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
               <div className="text-xs text-slate-400 flex items-center justify-between">
-                <span>{durationMonths}-Mo Total Take-Home</span>
+                <span>{durationMonths}-Mo Net Take-Home</span>
                 <Award className="w-4 h-4 text-amber-400" />
               </div>
               <div className={`mt-2 text-2xl font-bold font-mono ${result.totals.totalNetAfterEverythingUSD >= 0 ? 'text-cyan-300' : 'text-rose-400'}`}>
                 {formatMoney(result.totals.totalNetAfterEverythingUSD)}
               </div>
               <div className="mt-1 text-xs text-slate-400">
-                After {durationMonths} mo expenses &amp; {formatMoney(result.visaInfo.totalFeeUSD)} visa
+                After {durationMonths}m living &amp; {formatMoney(result.visaInfo.totalFeeUSD)} visa
               </div>
             </div>
           </div>
 
-          {/* Visual Monthly Cashflow Waterfall Breakdown */}
+          {/* PPP (Purchasing Power Parity) Intelligence Bar */}
+          <div className="bg-gradient-to-r from-indigo-950/70 via-slate-900 to-cyan-950/60 border border-indigo-500/30 rounded-2xl p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+                <Gauge className="w-4 h-4 text-cyan-400" />
+                Purchasing Power Parity (PPP) Reality Check
+              </div>
+              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                result.ppp.stipendAdequacyRatio >= 1.25
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                  : result.ppp.stipendAdequacyRatio >= 0.95
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                    : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+              }`}>
+                {result.ppp.stipendAdequacyRatio >= 1.25
+                  ? `Comfortable (${result.ppp.stipendAdequacyRatio.toFixed(2)}× costs)`
+                  : result.ppp.stipendAdequacyRatio >= 0.95
+                    ? `Break-Even / Tight (${result.ppp.stipendAdequacyRatio.toFixed(2)}× costs)`
+                    : `Underfunded — Out-of-Pocket Needed (${result.ppp.stipendAdequacyRatio.toFixed(2)}×)`}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <div className="text-slate-400">Local Price Level vs {activeCitizen.name}</div>
+                <div className="text-base font-bold font-mono text-white mt-0.5">
+                  {result.ppp.costMultiplierVsHome.toFixed(2)}×
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  {selectedCountry.name} ({result.ppp.destPpp}) vs {activeCitizen.name} ({result.ppp.homePpp})
+                </div>
+              </div>
+
+              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <div className="text-slate-400">Real Local Purchasing Power</div>
+                <div className="text-base font-bold font-mono text-cyan-300 mt-0.5">
+                  ${Math.round(result.ppp.stipendInPppIntlUSD).toLocaleString()} PPP-$
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  What your gross stipend buys locally (US=100)
+                </div>
+              </div>
+
+              <div className="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <div className="text-slate-400">Savings Value Back in {activeCitizen.name}</div>
+                <div className={`text-base font-bold font-mono mt-0.5 ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {formatMoney(result.monthlyNetSavingsUSD, activeCitizen.currency)}/mo
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  {result.monthlyNetSavingsUSD >= 0
+                    ? `Feels like ~$${Math.round(result.ppp.savingsHomeEquivalentUSD).toLocaleString()}/mo PPP at home`
+                    : 'Deficit to fund from home savings'}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Complete Itemized Ledger & Tax Law Card */}
           <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  {selectedUniversity ? selectedUniversity.name : `${selectedCity.name}, ${selectedCountry.name}`}
-                </h3>
+                <h3 className="text-base font-bold text-white">{activeTitle}</h3>
                 <p className="text-xs text-slate-400">
-                  {selectedUniversity?.programNote || `${selectedCity.name} (${selectedCountry.name})`} • Local Currency: {selectedCountry.currency}
+                  {selectedUniversity?.programNote || `${selectedCity.name}, ${selectedCountry.name}`} • Local Currency: {selectedCountry.currency}
                 </p>
               </div>
               <button
@@ -766,7 +960,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* Tax Badge & Statutory Note */}
+            {/* Tax & Treaty Box */}
             <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
@@ -780,84 +974,41 @@ export default function App() {
                   Gross: {formatMoney(result.grossMonthlyUSD)}/mo ({selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo)
                 </span>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {result.taxExplanation}
-              </p>
+              <p className="text-xs text-slate-300 leading-relaxed">{result.taxExplanation}</p>
+              {result.treatyNote && (
+                <p className="text-xs text-cyan-300 bg-cyan-950/40 border border-cyan-500/20 rounded-lg p-2">
+                  <strong>Tax Treaty ({activeCitizen.name} → {selectedCountry.name}):</strong> {result.treatyNote}
+                </p>
+              )}
             </div>
 
-            {/* Stacked Allocation Bar */}
-            {result.grossMonthlyUSD > 0 && (
-              <div className="space-y-2">
-                <div className="flex justify-between text-xs text-slate-400">
-                  <span>Monthly Stipend Allocation</span>
-                  <span>100% of {formatMoney(result.grossMonthlyUSD)}</span>
-                </div>
-                <div className="h-4 w-full rounded-full bg-slate-800 overflow-hidden flex">
-                  {result.monthlyTaxUSD > 0 && (
-                    <div
-                      style={{ width: `${Math.min(100, (result.monthlyTaxUSD / result.grossMonthlyUSD) * 100)}%` }}
-                      className="bg-rose-500 h-full"
-                      title="Income Tax"
-                    />
-                  )}
-                  {result.monthlyRentUSD > 0 && (
-                    <div
-                      style={{ width: `${Math.min(100, (result.monthlyRentUSD / result.grossMonthlyUSD) * 100)}%` }}
-                      className="bg-amber-500 h-full"
-                      title="Accommodation Rent"
-                    />
-                  )}
-                  {result.monthlyLivingUSD > 0 && (
-                    <div
-                      style={{ width: `${Math.min(100, (result.monthlyLivingUSD / result.grossMonthlyUSD) * 100)}%` }}
-                      className="bg-indigo-500 h-full"
-                      title="Food, Transit & Health Insurance"
-                    />
-                  )}
-                  {result.monthlyNetSavingsUSD > 0 && (
-                    <div
-                      style={{ width: `${Math.min(100, (result.monthlyNetSavingsUSD / result.grossMonthlyUSD) * 100)}%` }}
-                      className="bg-emerald-500 h-full"
-                      title="Net Monthly Savings"
-                    />
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-4 text-[11px] text-slate-400 pt-1">
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Tax ({formatMoney(result.monthlyTaxUSD)})</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Rent ({formatMoney(result.monthlyRentUSD)})</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500" /> Living &amp; Insurance ({formatMoney(result.monthlyLivingUSD)})</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Net Savings ({formatMoney(Math.max(0, result.monthlyNetSavingsUSD))})</span>
-                </div>
-              </div>
-            )}
-
-            {/* Detailed Line-Item Ledger Table */}
+            {/* Granular Line-Item Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="py-2 font-medium">Ledger Component</th>
+                    <th className="py-2 font-medium">Monthly &amp; Total Cashflow Ledger</th>
                     <th className="py-2 font-medium text-right">Monthly ({displayCurrency})</th>
-                    <th className="py-2 font-medium text-right">{durationMonths}-Month Total ({displayCurrency})</th>
+                    <th className="py-2 font-medium text-right">{durationMonths}-Mo Total ({displayCurrency})</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 font-mono">
                   <tr>
-                    <td className="py-2.5 font-sans text-slate-200">Gross Stipend Income</td>
+                    <td className="py-2.5 font-sans font-medium text-slate-100">Gross Monthly Stipend</td>
                     <td className="py-2.5 text-right text-white">{formatMoney(result.grossMonthlyUSD)}</td>
                     <td className="py-2.5 text-right text-white">{formatMoney(result.totals.totalGrossUSD)}</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 font-sans text-slate-300">Estimated Income / Withholding Tax</td>
+                    <td className="py-2.5 font-sans text-slate-300">Income / Withholding Tax ({result.effectiveTaxRate.toFixed(1)}%)</td>
                     <td className="py-2.5 text-right text-rose-400">-{formatMoney(result.monthlyTaxUSD)}</td>
                     <td className="py-2.5 text-right text-rose-400">-{formatMoney(result.totals.totalTaxUSD)}</td>
                   </tr>
                   <tr>
                     <td className="py-2.5 font-sans text-slate-300">
-                      Accommodation ({housingProvided ? 'Institute Provided' : `${housingType === 'studio' ? 'Studio' : 'Shared'} in ${selectedCity.name}`})
+                      Accommodation ({housingProvided ? 'Institute Provided' : `${housingType === 'studio' ? 'Private Studio' : 'Shared / Dorm'}`})
                     </td>
                     <td className="py-2.5 text-right text-amber-400">
-                      {housingProvided ? '$0' : `-${formatMoney(result.monthlyRentUSD)}`}
+                      {housingProvided ? '$0' : `-${formatMoney(result.breakdown.rentUSD)}`}
                     </td>
                     <td className="py-2.5 text-right text-amber-400">
                       {housingProvided ? '$0' : `-${formatMoney(result.totals.totalRentUSD)}`}
@@ -865,17 +1016,55 @@ export default function App() {
                   </tr>
                   <tr>
                     <td className="py-2.5 font-sans text-slate-300">
-                      Food (${selectedCity.livingMonthlyUSD}), Transit (${selectedCity.transitMonthlyUSD}) &amp; Health Ins (${selectedCity.healthInsMonthlyUSD})
+                      Utilities (Electricity, Water, Heating/AC, Home Wi-Fi)
                     </td>
-                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.monthlyLivingUSD)}</td>
-                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.totals.totalLivingUSD)}</td>
+                    <td className="py-2.5 text-right text-amber-300">
+                      {result.breakdown.utilitiesUSD === 0 ? '$0 (Included)' : `-${formatMoney(result.breakdown.utilitiesUSD)}`}
+                    </td>
+                    <td className="py-2.5 text-right text-amber-300">
+                      {result.totals.totalUtilitiesUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalUtilitiesUSD)}`}
+                    </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 font-sans text-slate-300">One-Time Visa &amp; Permit Fees</td>
+                    <td className="py-2.5 font-sans text-slate-300">
+                      Fooding ({foodStyle === 'frugal' ? 'Self-Cooking' : foodStyle === 'dining' ? 'Dining Out' : 'Campus Canteen + Cooking'})
+                    </td>
+                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.breakdown.foodUSD)}</td>
+                    <td className="py-2.5 text-right text-indigo-300">-{formatMoney(result.totals.totalFoodUSD)}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 font-sans text-slate-300">
+                      Mobile SIM Recharge ({selectedCountry.telecom?.operator})
+                    </td>
+                    <td className="py-2.5 text-right text-cyan-300">-{formatMoney(result.breakdown.telecomUSD)}</td>
+                    <td className="py-2.5 text-right text-cyan-300">-{formatMoney(result.totals.totalTelecomUSD)}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 font-sans text-slate-300">
+                      External Public Transport ({transitMode === 'campus_only' ? 'Campus Shuttle / Bike Only' : transitMode === 'student_pass' ? 'Student / Semester Pass' : 'Standard City Pass'})
+                    </td>
+                    <td className="py-2.5 text-right text-indigo-300">
+                      {result.breakdown.transitUSD === 0 ? '$0' : `-${formatMoney(result.breakdown.transitUSD)}`}
+                    </td>
+                    <td className="py-2.5 text-right text-indigo-300">
+                      {result.totals.totalTransitUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalTransitUSD)}`}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 font-sans text-slate-300">Local Health Insurance</td>
+                    <td className="py-2.5 text-right text-rose-300">
+                      {result.breakdown.healthUSD === 0 ? '$0' : `-${formatMoney(result.breakdown.healthUSD)}`}
+                    </td>
+                    <td className="py-2.5 text-right text-rose-300">
+                      {result.totals.totalHealthUSD === 0 ? '$0' : `-${formatMoney(result.totals.totalHealthUSD)}`}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 font-sans text-slate-300">One-Time Visa &amp; Residence Permit Fees</td>
                     <td className="py-2.5 text-right text-slate-500">—</td>
                     <td className="py-2.5 text-right text-rose-300">-{formatMoney(result.visaInfo.totalFeeUSD)}</td>
                   </tr>
-                  <tr className="bg-slate-950/70 font-bold">
+                  <tr className="bg-slate-950 font-bold">
                     <td className="py-3 px-2 font-sans text-white rounded-l-lg">Net Surplus / Deficit</td>
                     <td className={`py-3 text-right ${result.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                       {formatMoney(result.monthlyNetSavingsUSD)}/mo
@@ -889,18 +1078,38 @@ export default function App() {
             </div>
           </div>
 
-          {/* Visa & Immigration Intelligence Card */}
+          {/* Institute-Specific Transport Intelligence (Internal vs External) */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <Bus className="w-4 h-4 text-emerald-400" />
+              Institute Transport Intelligence — Internal vs. External
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="font-semibold text-emerald-300">Internal Campus Shuttle / Mobility</div>
+                <p className="text-slate-300 leading-relaxed">
+                  {selectedUniversity?.transit?.internalShuttle || `City-level estimate for ${selectedCity.name}. Check host department for internal campus loop buses or bike shares.`}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div className="font-semibold text-indigo-300">External City &amp; Regional Transit</div>
+                <p className="text-slate-300 leading-relaxed">
+                  {selectedUniversity?.transit?.externalTransit || `Standard external city transit in ${selectedCity.name} averages ~$${selectedCity.transitUSD}/mo.`}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Citizenship-Aware Visa & Immigration Card */}
           <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
                 <Plane className="w-4 h-4 text-cyan-400" />
-                3. Visa &amp; Immigration Requirement ({VISA_DATA.citizenships.find(c => c.code === citizenshipCode)?.name} → {selectedCountry.name})
+                Visa &amp; Passport Impact ({activeCitizen.flag} {activeCitizen.name} → {selectedCountry.name})
               </h3>
-              {result.visaInfo.tierLabel && (
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                  {result.visaInfo.tierLabel}
-                </span>
-              )}
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                {result.visaInfo.citizenshipImpact}
+              </span>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
@@ -908,7 +1117,8 @@ export default function App() {
                 <div>
                   <div className="text-base font-bold text-white">{result.visaInfo.visaName}</div>
                   <div className="text-xs text-slate-400 mt-0.5">
-                    Typical Processing: <span className="text-slate-200 font-medium">{result.visaInfo.processingDays}</span>
+                    {result.visaInfo.tierLabel && <span className="text-cyan-300 mr-2">{result.visaInfo.tierLabel} •</span>}
+                    Processing: <span className="text-slate-200 font-medium">{result.visaInfo.processingDays}</span>
                   </div>
                 </div>
                 <div className="text-left sm:text-right">
@@ -929,7 +1139,7 @@ export default function App() {
                     <span className="font-mono font-semibold text-white">{formatMoney(result.visaInfo.govFeeUSD)}</span>
                   </div>
                   <div className="bg-slate-900/70 p-2.5 rounded-lg">
-                    <span className="text-slate-400 block">SEVIS / Biometrics / Residence Card</span>
+                    <span className="text-slate-400 block">SEVIS / IHS / Biometrics / Residence Card</span>
                     <span className="font-mono font-semibold text-white">{formatMoney(result.visaInfo.extraFeeUSD)}</span>
                     <span className="text-[11px] text-slate-400 block mt-0.5">{result.visaInfo.extraFeeLabel}</span>
                   </div>
@@ -943,17 +1153,14 @@ export default function App() {
             </div>
           </div>
 
-          {/* Pinned Offer Comparison Table */}
+          {/* Pinned Side-by-Side Comparison */}
           {pinnedOffers.length > 0 && (
             <div className="bg-slate-900/90 border border-indigo-500/40 rounded-2xl p-5 shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
                   <Scale className="w-4 h-4" /> Side-by-Side Offer Comparison ({pinnedOffers.length}/4)
                 </h3>
-                <button
-                  onClick={() => setPinnedOffers([])}
-                  className="text-xs text-slate-400 hover:text-slate-200"
-                >
+                <button onClick={() => setPinnedOffers([])} className="text-xs text-slate-400 hover:text-slate-200">
                   Clear All
                 </button>
               </div>
@@ -964,7 +1171,7 @@ export default function App() {
                       <th className="py-2">Destination</th>
                       <th className="py-2 text-right">Gross/mo</th>
                       <th className="py-2 text-right">Tax/mo</th>
-                      <th className="py-2 text-right">Rent/mo</th>
+                      <th className="py-2 text-right">All Costs/mo</th>
                       <th className="py-2 text-right">Net/mo</th>
                       <th className="py-2 text-right">Visa</th>
                       <th className="py-2 text-right">Total Net</th>
@@ -980,9 +1187,7 @@ export default function App() {
                         </td>
                         <td className="py-2 text-right text-slate-200">{formatMoney(p.grossMonthlyUSD)}</td>
                         <td className="py-2 text-right text-rose-400">-{formatMoney(p.monthlyTaxUSD)}</td>
-                        <td className="py-2 text-right text-amber-400">
-                          {p.housingProvided ? '$0' : `-${formatMoney(p.monthlyRentUSD)}`}
-                        </td>
+                        <td className="py-2 text-right text-amber-400">-{formatMoney(p.totalMonthlyExpensesUSD)}</td>
                         <td className={`py-2 text-right font-semibold ${p.monthlyNetSavingsUSD >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {formatMoney(p.monthlyNetSavingsUSD)}
                         </td>
@@ -991,7 +1196,7 @@ export default function App() {
                           {formatMoney(p.totalNetAfterEverythingUSD)}
                         </td>
                         <td className="py-2 text-right">
-                          <button onClick={() => removePinned(p.id)} className="text-slate-500 hover:text-rose-400">
+                          <button onClick={() => setPinnedOffers(prev => prev.filter(x => x.id !== p.id))} className="text-slate-500 hover:text-rose-400">
                             <X className="w-3.5 h-3.5" />
                           </button>
                         </td>
@@ -1005,14 +1210,13 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-slate-800/80 bg-slate-950 py-4 px-4 sm:px-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            StipendScope • Covering US, Canada, UK, Switzerland, Western/Northern Europe, Singapore, Japan, South Korea, China, Taiwan, Australia, NZ, Saudi Arabia, UAE, Qatar, India &amp; Russia.
+            StipendScope v2 • 29 Major Research Economies • Includes TU9 Germany, Taiwan TEEP (CCU/NCKU/NYCU/NTHU/NTU), KAUST, CERN, MBZUAI &amp; Global Hubs.
           </div>
           <div>
-            2026 Statutory Tax &amp; Consular Fee Estimates • FX Source: {rateMeta.source} ({rateMeta.updatedAt})
+            Dec 2026 Verified Tax, Visa, Telecom &amp; PPP Benchmarks • FX: {rateMeta.source}
           </div>
         </div>
       </footer>
