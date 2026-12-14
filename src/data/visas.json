@@ -1,0 +1,954 @@
+{
+  "citizenships": [
+    {
+      "code": "IN",
+      "name": "India",
+      "flag": "\ud83c\uddee\ud83c\uddf3"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "flag": "\ud83c\udde8\ud83c\uddf3"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "\ud83c\uddfa\ud83c\uddf8"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "flag": "\ud83c\uddec\ud83c\udde7"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "flag": "\ud83c\udde8\ud83c\udde6"
+    },
+    {
+      "code": "DE",
+      "name": "Germany (EU/EEA)",
+      "flag": "\ud83c\udde9\ud83c\uddea"
+    },
+    {
+      "code": "FR",
+      "name": "France (EU/EEA)",
+      "flag": "\ud83c\uddeb\ud83c\uddf7"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "flag": "\ud83c\uddef\ud83c\uddf5"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "flag": "\ud83c\uddf0\ud83c\uddf7"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "flag": "\ud83c\uddf8\ud83c\uddec"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "flag": "\ud83c\udde6\ud83c\uddfa"
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria (Africa)",
+      "flag": "\ud83c\uddf3\ud83c\uddec"
+    },
+    {
+      "code": "KE",
+      "name": "Kenya (Africa)",
+      "flag": "\ud83c\uddf0\ud83c\uddea"
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa (Africa)",
+      "flag": "\ud83c\uddff\ud83c\udde6"
+    },
+    {
+      "code": "EG",
+      "name": "Egypt (Africa / MENA)",
+      "flag": "\ud83c\uddea\ud83c\uddec"
+    },
+    {
+      "code": "GH",
+      "name": "Ghana (Africa)",
+      "flag": "\ud83c\uddec\ud83c\udded"
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia (Africa)",
+      "flag": "\ud83c\uddea\ud83c\uddf9"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "flag": "\ud83c\udde7\ud83c\uddf7"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "flag": "\ud83c\uddf5\ud83c\uddf0"
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "flag": "\ud83c\udde7\ud83c\udde9"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "flag": "\ud83c\uddee\ud83c\udde9"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "flag": "\ud83c\uddfb\ud83c\uddf3"
+    }
+  ],
+  "visaRules": {
+    "US": {
+      "shortTermMonths": 12,
+      "shortVisa": {
+        "name": "J-1 Exchange Visitor (Short-Term Scholar / Student Intern)",
+        "govFeeUSD": 185,
+        "extraFeeLabel": "SEVIS I-901 Fee ($220) + DS-2019 Sponsor Admin (~$0\u2013$350)",
+        "extraFeeUSD": 220,
+        "processingDays": "21\u201345 days",
+        "notes": "Required for academic research internships regardless of duration (even <90 days, B-1/ESTA does not permit paid/credited lab research). Mandatory J-1 health insurance required."
+      },
+      "longVisa": {
+        "name": "J-1 Research Scholar / F-1 Visiting Student Visa",
+        "govFeeUSD": 185,
+        "extraFeeLabel": "SEVIS I-901 Fee ($220 for J-1 / $350 for F-1)",
+        "extraFeeUSD": 220,
+        "processingDays": "30\u201360 days",
+        "notes": "J-1 Research Scholar allows up to 5 years. Note potential INA 212(e) two-year home-country physical presence rule if government-funded."
+      },
+      "exemptCitizens": [
+        "CA"
+      ]
+    },
+    "CA": {
+      "shortTermMonths": 4,
+      "shortVisa": {
+        "name": "Work Permit Exempt Researcher (<120 Days) + TRV / eTA",
+        "govFeeUSD": 73,
+        "extraFeeLabel": "Biometrics Fee (CA$85 / ~$61 USD) if TRV required",
+        "extraFeeUSD": 61,
+        "processingDays": "14\u201335 days",
+        "notes": "Under IRCC Global Skills Strategy, incoming researchers invited by a publicly funded Canadian university for \u2264120 consecutive days are exempt from a Work Permit (only need TRV CA$100 or eTA CA$7)."
+      },
+      "longVisa": {
+        "name": "LMIA-Exempt Research Work Permit (C44) / Study Permit",
+        "govFeeUSD": 112,
+        "extraFeeLabel": "Biometrics (CA$85 / ~$61 USD) + Employer Compliance Fee (paid by uni)",
+        "extraFeeUSD": 61,
+        "processingDays": "30\u201375 days",
+        "notes": "Required for research stays longer than 4 months (120 days). Paid by CA$155 work permit fee + biometrics."
+      },
+      "exemptCitizens": [
+        "US"
+      ]
+    },
+    "CH": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Short-Stay Research / Internship Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "Cantonal Work Authorization / VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201330 days",
+        "notes": "Even for \u226490 days, paid/stipend research in Switzerland requires cantonal labor market authorization (Meldeverfahren / Bewilligung) arranged by the host university or CERN."
+      },
+      "longVisa": {
+        "name": "Swiss National Type D Visa + L/B Residence Permit (>90 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "Cantonal Biometric Residence Card Fee (~CHF 95 / ~$108)",
+        "extraFeeUSD": 108,
+        "processingDays": "45\u201375 days",
+        "notes": "Requires cantonal migration approval before embassy visa stamping. CERN personnel receive a Swiss Carte de L\u00e9gitimation (fee-waived)."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "GB",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "GB": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Standard Visitor Visa (Academic / Research \u22646 Months) or GAE",
+        "govFeeUSD": 146,
+        "extraFeeLabel": "None for \u22646 mo Visitor (no IHS surcharge under 6 months)",
+        "extraFeeUSD": 0,
+        "processingDays": "15\u201321 days",
+        "notes": "UK Standard Visitor (\u00a3115) permits unpaid/scholarship academic research up to 6 months. If receiving UK salaried employment, Temporary Work \u2013 Government Authorised Exchange (GAE, \u00a3298) is required."
+      },
+      "longVisa": {
+        "name": "Temporary Work \u2013 Government Authorised Exchange (GAE) / Student (>6 mo)",
+        "govFeeUSD": 378,
+        "extraFeeLabel": "Immigration Health Surcharge (IHS \u00a3776/yr pro-rated ~$493/6mo)",
+        "extraFeeUSD": 493,
+        "processingDays": "21\u201340 days",
+        "notes": "Required for stays exceeding 6 months. Grants full NHS healthcare coverage via the Immigration Health Surcharge."
+      },
+      "exemptCitizens": [
+        "IE"
+      ]
+    },
+    "DE": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa + ZAV Internship Approval (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS / Consular Service (~$35); ZAV approval free via host",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201330 days",
+        "notes": "Requires Federal Employment Agency (ZAV) Einvernehmen unless covered by DAAD/EU scholarship. Mandatory German/Schengen health insurance."
+      },
+      "longVisa": {
+        "name": "German National Type D Visa (\u00a716e Internship / \u00a718d Researcher >90 days)",
+        "govFeeUSD": 81,
+        "extraFeeLabel": "Aufenthaltstitel Electronic Residence Permit (~\u20ac100 / $108)",
+        "extraFeeUSD": 108,
+        "processingDays": "30\u201360 days",
+        "notes": "National visa fee is \u20ac75 (~$81). Must prove financial means (~\u20ac992/mo in 2026) via stipend award letter or blocked account."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "FR": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Short-Stay Visa + Convention de Stage (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS / TLScontact Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Requires a tripartite Convention de Stage signed by home university, French lab, and student, validated by DREETS."
+      },
+      "longVisa": {
+        "name": "VLS-TS Stagiaire / Passeport Talent Chercheur (>90 days)",
+        "govFeeUSD": 107,
+        "extraFeeLabel": "OFII Validation Tax Stamp (\u20ac200 / ~$216)",
+        "extraFeeUSD": 216,
+        "processingDays": "25\u201345 days",
+        "notes": "Long-stay visa acts as residence permit once validated online via ANEF within 3 months of arrival."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "NL": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Short-Stay Visa + TWV Work Permit (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35); UWV TWV filed by university",
+        "extraFeeUSD": 35,
+        "processingDays": "20\u201335 days",
+        "notes": "Non-EU interns need a UWV work permit (TWV) unless exempt under academic exchange rules."
+      },
+      "longVisa": {
+        "name": "MVV + VVR Residence Permit (Researcher / Trainee >90 days)",
+        "govFeeUSD": 246,
+        "extraFeeLabel": "IND Application Fee (\u20ac228 / ~$246, often covered by host uni)",
+        "extraFeeUSD": 0,
+        "processingDays": "30\u201360 days",
+        "notes": "University acts as IND recognized sponsor under TEV procedure; fast 2-week IND decision once filed."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "SE": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Academic research visits up to 90 days generally exempt from Swedish work permit."
+      },
+      "longVisa": {
+        "name": "Residence Permit for Visiting Researcher / Higher Education (>90 days)",
+        "govFeeUSD": 143,
+        "extraFeeLabel": "Migrationsverket Application Fee (SEK 1,500 / ~$143)",
+        "extraFeeUSD": 0,
+        "processingDays": "30\u201360 days",
+        "notes": "Requires hosting agreement (mottagningsavtal) with Swedish university and proof of stipend \u2265 SEK 10,314/mo."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "DK": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Guest researchers up to 90 days are exempt from a Danish work permit."
+      },
+      "longVisa": {
+        "name": "SIRI Guest Researcher / Trainee Residence Permit (>90 days)",
+        "govFeeUSD": 340,
+        "extraFeeLabel": "SIRI Case Processing Fee (DKK 2,345 / ~$340)",
+        "extraFeeUSD": 0,
+        "processingDays": "30\u201345 days",
+        "notes": "Includes free Danish CPR health registration once residence permit is activated."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "NO": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Researchers invited by Norwegian universities for \u226490 days are exempt from residence permit requirements."
+      },
+      "longVisa": {
+        "name": "UDI Researcher / Trainee Residence Permit (>90 days)",
+        "govFeeUSD": 585,
+        "extraFeeLabel": "UDI Application Fee (NOK 6,300 / ~$585)",
+        "extraFeeUSD": 0,
+        "processingDays": "30\u201360 days",
+        "notes": "Covers stays >3 months; includes membership in the Norwegian National Insurance Scheme."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "FI": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Visiting researchers up to 90 days do not require a Finnish residence permit."
+      },
+      "longVisa": {
+        "name": "Migri Researcher / Internship Residence Permit (>90 days)",
+        "govFeeUSD": 410,
+        "extraFeeLabel": "Enter Finland e-Application Fee (\u20ac380 / ~$410)",
+        "extraFeeUSD": 0,
+        "processingDays": "20\u201345 days",
+        "notes": "Fast-track researcher permits processed in ~14\u201330 days."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "BE": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201330 days",
+        "notes": "Researchers invited by accredited Belgian universities for \u226490 days are single-permit exempt."
+      },
+      "longVisa": {
+        "name": "Type D Visa + Hosting Agreement / Single Permit (>90 days)",
+        "govFeeUSD": 195,
+        "extraFeeLabel": "IBZ Administrative Fee (~\u20ac144) + Commune Card (~\u20ac25)",
+        "extraFeeUSD": 182,
+        "processingDays": "30\u201360 days",
+        "notes": "Research fellows with a Belgian university hosting agreement are exempt from the regional work permit step."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "AT": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Research Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Scientific research up to 90 days is exempt from the Austrian Act Governing the Employment of Foreign Nationals (AuslBG)."
+      },
+      "longVisa": {
+        "name": "Type D Visa (3\u20136 mo) or Settlement Permit Researcher (>6 mo)",
+        "govFeeUSD": 162,
+        "extraFeeLabel": "Residence Permit Card Fee (\u20ac160 / ~$173 if >6 mo)",
+        "extraFeeUSD": 0,
+        "processingDays": "25\u201350 days",
+        "notes": "For 3\u20136 months, Austria issues a National Type D visa (\u20ac150) directly without needing a separate residence card."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "IE": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Irish Short-Stay 'C' Academic Visit Visa (\u226490 days)",
+        "govFeeUSD": 65,
+        "extraFeeLabel": "VFS Service (~$30)",
+        "extraFeeUSD": 30,
+        "processingDays": "15\u201330 days",
+        "notes": "Ireland is NOT in Schengen; requires a separate Irish C visa (\u20ac60 single-entry). UK/US/CA/JP/KR/SG/AU nationals are visa-exempt."
+      },
+      "longVisa": {
+        "name": "Long-Stay 'D' Hosting Agreement / Study Visa + IRP (>90 days)",
+        "govFeeUSD": 65,
+        "extraFeeLabel": "Irish Residence Permit (IRP) Registration Fee (\u20ac300 / ~$324)",
+        "extraFeeUSD": 324,
+        "processingDays": "30\u201350 days",
+        "notes": "Accredited Irish universities issue a Hosting Agreement allowing fast-track D visa and IRP registration."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "GB",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "IT": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201330 days",
+        "notes": "Short-term research visits up to 90 days use a Schengen C invitation visa."
+      },
+      "longVisa": {
+        "name": "National Type D Research Visa (Art. 27-ter) + Permesso (>90 days)",
+        "govFeeUSD": 125,
+        "extraFeeLabel": "Permesso di Soggiorno Post Office Kit + Bollo (~\u20ac116 / $125)",
+        "extraFeeUSD": 125,
+        "processingDays": "30\u201360 days",
+        "notes": "Requires Nulla Osta per Ricerca Scientifica requested by the Italian university via Sportello Unico."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "ES": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "BLS International Service (~$30)",
+        "extraFeeUSD": 30,
+        "processingDays": "15\u201325 days",
+        "notes": "Short-term research stays up to 90 days require university invitation and Schengen travel medical insurance."
+      },
+      "longVisa": {
+        "name": "National Student / Researcher Residence Visa + TIE (>90 days)",
+        "govFeeUSD": 86,
+        "extraFeeLabel": "TIE Biometric Card Fee (\u20ac16.08 / ~$18)",
+        "extraFeeUSD": 18,
+        "processingDays": "30\u201345 days",
+        "notes": "Requires criminal background check (apostilled) and medical certificate for stays >6 months."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "LU": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Schengen Type C Visa (\u226490 days)",
+        "govFeeUSD": 97,
+        "extraFeeLabel": "VFS Service (~$35)",
+        "extraFeeUSD": 35,
+        "processingDays": "15\u201325 days",
+        "notes": "Researchers staying \u226490 days are exempt from Luxembourg work authorization."
+      },
+      "longVisa": {
+        "name": "Temporary Authorisation to Stay (Researcher/Trainee) + Type D (>90 days)",
+        "govFeeUSD": 86,
+        "extraFeeLabel": "Residence Permit Fee (\u20ac80 / ~$86)",
+        "extraFeeUSD": 86,
+        "processingDays": "30\u201360 days",
+        "notes": "First obtain Temporary Authorisation from Luxembourg MAEE, then apply for Type D visa."
+      },
+      "exemptCitizens": [
+        "SE",
+        "FI",
+        "IT",
+        "FR",
+        "CH",
+        "BE",
+        "DK",
+        "DE",
+        "LU",
+        "NL",
+        "IE",
+        "AT",
+        "ES",
+        "NO"
+      ]
+    },
+    "SG": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Training Employment Pass (TEP) / Work Holiday Pass + Entry Visa",
+        "govFeeUSD": 100,
+        "extraFeeLabel": "MOM Pass Issuance Fee (S$105 / ~$78) + Entry Visa (~$22)",
+        "extraFeeUSD": 78,
+        "processingDays": "14\u201321 days",
+        "notes": "NUS/NTU sponsor a Training Employment Pass (TEP) for undergraduate/graduate research attachments (requires fixed monthly stipend \u2265 S$3,000 or university sponsorship)."
+      },
+      "longVisa": {
+        "name": "Student's Pass (SOLAR) / Training Employment Pass (>6 mo)",
+        "govFeeUSD": 67,
+        "extraFeeLabel": "ICA Student's Pass Issuance Fee (S$60\u2013S$90 / ~$67)",
+        "extraFeeUSD": 67,
+        "processingDays": "14\u201328 days",
+        "notes": "Non-graduating exchange/research students enrolled at NUS/NTU typically receive an ICA Student's Pass."
+      },
+      "exemptCitizens": []
+    },
+    "JP": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Temporary Visitor Visa (Unpaid/Allowance Research \u226490 days)",
+        "govFeeUSD": 22,
+        "extraFeeLabel": "VFS Service (~$10); Single-entry visa ~\u00a53,000 (~$20)",
+        "extraFeeUSD": 10,
+        "processingDays": "7\u201315 days",
+        "notes": "Permitted up to 90 days if receiving only travel/living allowance rather than salaried Japanese employment."
+      },
+      "longVisa": {
+        "name": "Certificate of Eligibility (CoE) \u2013 Cultural Activities / College Student (>90 days)",
+        "govFeeUSD": 22,
+        "extraFeeLabel": "CoE issued free by Japanese university; Consulate visa ~\u00a53,000",
+        "extraFeeUSD": 10,
+        "processingDays": "30\u201360 days",
+        "notes": "Host university applies for CoE in Japan (~4\u20136 weeks), then you stamp the visa at the Japanese embassy/VFS."
+      },
+      "exemptCitizens": [
+        "US",
+        "GB",
+        "CA",
+        "DE",
+        "FR",
+        "KR",
+        "SG",
+        "AU"
+      ]
+    },
+    "KR": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "C-3-1 Short-Term General / Research Visa (\u226490 days)",
+        "govFeeUSD": 40,
+        "extraFeeLabel": "KVAC Service Fee (~$20)",
+        "extraFeeUSD": 20,
+        "processingDays": "10\u201315 days",
+        "notes": "Covers short-term research visits and lab exchanges under 90 days."
+      },
+      "longVisa": {
+        "name": "D-2-6 Exchange / Visiting Student or E-3 Researcher Visa (>90 days)",
+        "govFeeUSD": 60,
+        "extraFeeLabel": "Alien Registration Card (ARC) Fee (KRW 35,000 / ~$25)",
+        "extraFeeUSD": 25,
+        "processingDays": "15\u201330 days",
+        "notes": "Requires Certificate of Admission from KAIST/SNU/Yonsei; ARC registration mandatory within 90 days of arrival."
+      },
+      "exemptCitizens": [
+        "US",
+        "GB",
+        "CA",
+        "DE",
+        "FR",
+        "JP",
+        "SG",
+        "AU"
+      ]
+    },
+    "CN": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "X2 Short-Term Study / Visiting Research Visa (\u2264180 days)",
+        "govFeeUSD": 65,
+        "extraFeeLabel": "CVASC Service Fee (~$45)",
+        "extraFeeUSD": 45,
+        "processingDays": "7\u201314 days",
+        "notes": "Issued for academic visits/internships up to 180 days using the university's Admission Notice + DQ/JW202 form."
+      },
+      "longVisa": {
+        "name": "X1 Long-Term Study / Research Visa + Residence Permit (>180 days)",
+        "govFeeUSD": 65,
+        "extraFeeLabel": "PSB Residence Permit (CNY 400 / ~$55) + Medical Check (~$60)",
+        "extraFeeUSD": 115,
+        "processingDays": "15\u201325 days",
+        "notes": "Must convert X1 visa into a Foreigner's Residence Permit at local Public Security Bureau within 30 days of entry."
+      },
+      "exemptCitizens": [
+        "SG",
+        "JP"
+      ]
+    },
+    "TW": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Visitor Visa for Internship / Research (TEEP / NSTC \u22646 months)",
+        "govFeeUSD": 50,
+        "extraFeeLabel": "MOE / NSTC Approval Letter arranged by host university",
+        "extraFeeUSD": 0,
+        "processingDays": "10\u201320 days",
+        "notes": "Taiwan MOE TEEP program issues an official authorization letter enabling a Visitor Visa extendable up to 6 months."
+      },
+      "longVisa": {
+        "name": "Resident Visa + Alien Resident Certificate (ARC >6 months)",
+        "govFeeUSD": 66,
+        "extraFeeLabel": "NIA ARC Card Fee (NT$1,000 / ~$31)",
+        "extraFeeUSD": 31,
+        "processingDays": "15\u201325 days",
+        "notes": "Grants eligibility for Taiwan National Health Insurance (NHI) after 6 months of continuous residence."
+      },
+      "exemptCitizens": [
+        "US",
+        "GB",
+        "CA",
+        "DE",
+        "FR",
+        "JP",
+        "KR",
+        "SG",
+        "AU"
+      ]
+    },
+    "AU": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Temporary Activity Visa (Subclass 408 \u2013 Research Activities)",
+        "govFeeUSD": 270,
+        "extraFeeLabel": "Biometrics / Medical Exam if required (~$50)",
+        "extraFeeUSD": 50,
+        "processingDays": "20\u201345 days",
+        "notes": "Subclass 408 (AUD $415 / ~$270) is the standard Australian visa for invited visiting academic researchers up to 2 years."
+      },
+      "longVisa": {
+        "name": "Temporary Activity Visa (Subclass 408) / Student Visa (Subclass 500)",
+        "govFeeUSD": 270,
+        "extraFeeLabel": "OSHC Health Cover (~A$55/mo)",
+        "extraFeeUSD": 0,
+        "processingDays": "25\u201360 days",
+        "notes": "Subclass 408 covers multi-month and 1\u20132 year research fellowships; if enrolled as a non-award student, Subclass 500 (AUD $1,600) applies."
+      },
+      "exemptCitizens": [
+        "NZ"
+      ]
+    },
+    "NZ": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Visitor Visa (Academic Research \u22643 Months)",
+        "govFeeUSD": 201,
+        "extraFeeLabel": "IVL Conservation Levy (NZ$100 / ~$59)",
+        "extraFeeUSD": 59,
+        "processingDays": "15\u201325 days",
+        "notes": "Academic visitors conducting research for \u22643 months can enter on a Visitor Visa (NZ$341 + NZ$100 IVL)."
+      },
+      "longVisa": {
+        "name": "Specific Purpose Work Visa / Student Visa (>3 Months)",
+        "govFeeUSD": 435,
+        "extraFeeLabel": "IVL Conservation Levy (NZ$100 / ~$59)",
+        "extraFeeUSD": 59,
+        "processingDays": "25\u201345 days",
+        "notes": "Required for research stays longer than 3 months at New Zealand universities."
+      },
+      "exemptCitizens": [
+        "AU"
+      ]
+    },
+    "SA": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Saudi Educational / Visiting Scholar Visa (e.g., KAUST VSRP)",
+        "govFeeUSD": 80,
+        "extraFeeLabel": "Mandatory Saudi Medical Insurance (~$35); often reimbursed by KAUST",
+        "extraFeeUSD": 35,
+        "processingDays": "10\u201320 days",
+        "notes": "Host university (such as KAUST) obtains MOFA visa authorization number; visa stamped via Tasheer/e-Visa."
+      },
+      "longVisa": {
+        "name": "Long-Term Educational / Research Residence Visa (Iqama >6 mo)",
+        "govFeeUSD": 135,
+        "extraFeeLabel": "Iqama & Medical Screening (~$120, covered by host university)",
+        "extraFeeUSD": 0,
+        "processingDays": "20\u201335 days",
+        "notes": "Fully sponsored by the Saudi university for multi-semester visiting researchers."
+      },
+      "exemptCitizens": []
+    },
+    "AE": {
+      "shortTermMonths": 4,
+      "shortVisa": {
+        "name": "UAE University-Sponsored Mission / Training Entry Permit (90\u2013120 days)",
+        "govFeeUSD": 110,
+        "extraFeeLabel": "Emirates ID & Medical Fitness (usually covered by MBZUAI / NYUAD)",
+        "extraFeeUSD": 0,
+        "processingDays": "7\u201314 days",
+        "notes": "UAE research universities (MBZUAI, NYUAD, Khalifa) directly sponsor ICP entry permits electronically."
+      },
+      "longVisa": {
+        "name": "UAE Student / Research Residence Visa (1-Year Sponsored)",
+        "govFeeUSD": 165,
+        "extraFeeLabel": "Emirates ID + Medical Fitness (~$150, sponsored by host)",
+        "extraFeeUSD": 0,
+        "processingDays": "10\u201320 days",
+        "notes": "Includes UAE Emirates ID allowing local bank account and housing registration."
+      },
+      "exemptCitizens": []
+    },
+    "QA": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Qatar Educational / Research Entry Permit (Hayya / University Sponsored)",
+        "govFeeUSD": 55,
+        "extraFeeLabel": "Health Insurance (~$15/mo)",
+        "extraFeeUSD": 15,
+        "processingDays": "7\u201314 days",
+        "notes": "Qatar Foundation / HBKU / Qatar University sponsor entry visas electronically via MOI."
+      },
+      "longVisa": {
+        "name": "Qatar Residence Permit (QID) \u2013 Research / Educational (>6 mo)",
+        "govFeeUSD": 140,
+        "extraFeeLabel": "Medical Commission & QID Fingerprinting (~$80, host sponsored)",
+        "extraFeeUSD": 0,
+        "processingDays": "14\u201325 days",
+        "notes": "Full QID residence card sponsored by host institution."
+      },
+      "exemptCitizens": []
+    },
+    "IN": {
+      "shortTermMonths": 6,
+      "shortVisa": {
+        "name": "Indian Student / Research Visa (S-Visa) or e-Conference/Student Visa",
+        "govFeeUSD": 80,
+        "extraFeeLabel": "FRRO Registration (free within 14 days if >180 days)",
+        "extraFeeUSD": 0,
+        "processingDays": "10\u201320 days",
+        "notes": "Foreign nationals coming to IITs/IISc for academic research internships require an Indian Student/Research Visa."
+      },
+      "longVisa": {
+        "name": "Indian Research Visa (R-Visa) + FRRO Registration (>6 mo)",
+        "govFeeUSD": 120,
+        "extraFeeLabel": "FRRO e-Registration (no extra gov fee)",
+        "extraFeeUSD": 0,
+        "processingDays": "20\u201345 days",
+        "notes": "Requires formal invitation letter from the host IIT/IISc."
+      },
+      "exemptCitizens": [
+        "IN"
+      ]
+    },
+    "RU": {
+      "shortTermMonths": 3,
+      "shortVisa": {
+        "name": "Russian Humanitarian / Scientific-Technical or Study Visa (\u226490 days)",
+        "govFeeUSD": 80,
+        "extraFeeLabel": "VFS Visa Center Fee (~$35); MVD Invitation free via university",
+        "extraFeeUSD": 35,
+        "processingDays": "10\u201320 days",
+        "notes": "Popular pathway for African, Asian, and BRICS researchers; host university (MIPT, Skoltech, MSU, ITMO) issues an electronic MVD invitation."
+      },
+      "longVisa": {
+        "name": "Extendable Russian Study / Scientific Visa (>90 days)",
+        "govFeeUSD": 80,
+        "extraFeeLabel": "Multi-entry extension fee (RUB 1,920 / ~$20) + Mandatory Medical/Biometrics (~$65)",
+        "extraFeeUSD": 85,
+        "processingDays": "15\u201330 days",
+        "notes": "Initial 90-day single-entry visa is extended in Russia to a 1-year multi-entry visa by the host university's international office."
+      },
+      "exemptCitizens": [
+        "BR",
+        "ZA"
+      ]
+    }
+  }
+}

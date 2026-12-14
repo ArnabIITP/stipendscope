@@ -1,0 +1,1509 @@
+[
+  {
+    "code": "US",
+    "name": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "symbol": "$",
+    "usdRate": 1.0,
+    "taxModel": "progressive_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Non-resident scholars/interns (J-1/F-1) generally face 14% federal withholding on non-qualified scholarship/stipend amounts (tuition/fees exempt; living stipend taxable) plus state income tax (~0%\u20138%). FICA exempt for first 2\u20135 calendar years depending on visa.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 11925,
+        "rate": 0.1
+      },
+      {
+        "upTo": 48475,
+        "rate": 0.12
+      },
+      {
+        "upTo": 103350,
+        "rate": 0.22
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.24
+      }
+    ],
+    "treatyExemption": {
+      "IN": {
+        "exemptAnnual": 0,
+        "note": "US-India tax treaty Art. 21 gives standard deduction to F-1 students, while J-1 research scholars may have limited exemptions depending on exact role; conservative 14% withholding shown if non-treaty."
+      },
+      "CN": {
+        "exemptAnnual": 5000,
+        "note": "US-China Art. 20(c) exempts up to $5,000/yr for students/trainees."
+      },
+      "KR": {
+        "exemptAnnual": 2000,
+        "note": "US-Korea Art. 21 exempts up to $2,000/yr for students/trainees."
+      },
+      "DE": {
+        "exemptAnnual": 9000,
+        "note": "US-Germany Art. 20 exempts up to $9,000/yr for students/business apprentices."
+      }
+    },
+    "cities": [
+      {
+        "id": "cambridge-ma",
+        "name": "Cambridge / Boston",
+        "stateTaxRate": 0.05,
+        "rentStudioMonthlyUSD": 2350,
+        "rentSharedMonthlyUSD": 1350,
+        "livingMonthlyUSD": 750,
+        "transitMonthlyUSD": 90,
+        "healthInsMonthlyUSD": 160
+      },
+      {
+        "id": "stanford-ca",
+        "name": "Stanford / Palo Alto",
+        "stateTaxRate": 0.06,
+        "rentStudioMonthlyUSD": 2650,
+        "rentSharedMonthlyUSD": 1550,
+        "livingMonthlyUSD": 820,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 175
+      },
+      {
+        "id": "berkeley-ca",
+        "name": "Berkeley / San Francisco",
+        "stateTaxRate": 0.06,
+        "rentStudioMonthlyUSD": 2300,
+        "rentSharedMonthlyUSD": 1350,
+        "livingMonthlyUSD": 780,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 170
+      },
+      {
+        "id": "nyc-ny",
+        "name": "New York City",
+        "stateTaxRate": 0.065,
+        "rentStudioMonthlyUSD": 2700,
+        "rentSharedMonthlyUSD": 1500,
+        "livingMonthlyUSD": 850,
+        "transitMonthlyUSD": 132,
+        "healthInsMonthlyUSD": 170
+      },
+      {
+        "id": "philadelphia-pa",
+        "name": "Philadelphia",
+        "stateTaxRate": 0.0307,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 900,
+        "livingMonthlyUSD": 620,
+        "transitMonthlyUSD": 96,
+        "healthInsMonthlyUSD": 150
+      },
+      {
+        "id": "pittsburgh-pa",
+        "name": "Pittsburgh",
+        "stateTaxRate": 0.0307,
+        "rentStudioMonthlyUSD": 1250,
+        "rentSharedMonthlyUSD": 750,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 97,
+        "healthInsMonthlyUSD": 145
+      },
+      {
+        "id": "pasadena-ca",
+        "name": "Pasadena / Los Angeles",
+        "stateTaxRate": 0.06,
+        "rentStudioMonthlyUSD": 2150,
+        "rentSharedMonthlyUSD": 1250,
+        "livingMonthlyUSD": 740,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 165
+      },
+      {
+        "id": "seattle-wa",
+        "name": "Seattle",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1950,
+        "rentSharedMonthlyUSD": 1150,
+        "livingMonthlyUSD": 700,
+        "transitMonthlyUSD": 99,
+        "healthInsMonthlyUSD": 155
+      },
+      {
+        "id": "ann-arbor-mi",
+        "name": "Ann Arbor",
+        "stateTaxRate": 0.0425,
+        "rentStudioMonthlyUSD": 1450,
+        "rentSharedMonthlyUSD": 850,
+        "livingMonthlyUSD": 580,
+        "transitMonthlyUSD": 60,
+        "healthInsMonthlyUSD": 145
+      },
+      {
+        "id": "urbana-il",
+        "name": "Urbana-Champaign",
+        "stateTaxRate": 0.0495,
+        "rentStudioMonthlyUSD": 1050,
+        "rentSharedMonthlyUSD": 620,
+        "livingMonthlyUSD": 500,
+        "transitMonthlyUSD": 45,
+        "healthInsMonthlyUSD": 140
+      },
+      {
+        "id": "austin-tx",
+        "name": "Austin",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1500,
+        "rentSharedMonthlyUSD": 880,
+        "livingMonthlyUSD": 600,
+        "transitMonthlyUSD": 42,
+        "healthInsMonthlyUSD": 150
+      },
+      {
+        "id": "atlanta-ga",
+        "name": "Atlanta",
+        "stateTaxRate": 0.0539,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 900,
+        "livingMonthlyUSD": 600,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 150
+      },
+      {
+        "id": "new-haven-ct",
+        "name": "New Haven",
+        "stateTaxRate": 0.05,
+        "rentStudioMonthlyUSD": 1650,
+        "rentSharedMonthlyUSD": 950,
+        "livingMonthlyUSD": 640,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 155
+      },
+      {
+        "id": "princeton-nj",
+        "name": "Princeton",
+        "stateTaxRate": 0.045,
+        "rentStudioMonthlyUSD": 1850,
+        "rentSharedMonthlyUSD": 1100,
+        "livingMonthlyUSD": 660,
+        "transitMonthlyUSD": 80,
+        "healthInsMonthlyUSD": 155
+      }
+    ]
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "region": "North America",
+    "currency": "CAD",
+    "symbol": "CA$",
+    "usdRate": 0.72,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 16129,
+    "stipendTaxRule": "Full-time registered students' scholarships/fellowships are generally exempt from Canadian federal tax (Line 13010); visiting non-enrolled interns or salaried RAs face progressive federal + provincial tax above the ~CA$16,129 Basic Personal Amount.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 57375,
+        "rate": 0.15
+      },
+      {
+        "upTo": 114750,
+        "rate": 0.205
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.26
+      }
+    ],
+    "cities": [
+      {
+        "id": "toronto-on",
+        "name": "Toronto",
+        "stateTaxRate": 0.0505,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 920,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 65
+      },
+      {
+        "id": "vancouver-bc",
+        "name": "Vancouver",
+        "stateTaxRate": 0.0506,
+        "rentStudioMonthlyUSD": 1650,
+        "rentSharedMonthlyUSD": 980,
+        "livingMonthlyUSD": 580,
+        "transitMonthlyUSD": 85,
+        "healthInsMonthlyUSD": 60
+      },
+      {
+        "id": "montreal-qc",
+        "name": "Montreal",
+        "stateTaxRate": 0.14,
+        "rentStudioMonthlyUSD": 1150,
+        "rentSharedMonthlyUSD": 680,
+        "livingMonthlyUSD": 490,
+        "transitMonthlyUSD": 70,
+        "healthInsMonthlyUSD": 65
+      },
+      {
+        "id": "waterloo-on",
+        "name": "Waterloo",
+        "stateTaxRate": 0.0505,
+        "rentStudioMonthlyUSD": 1200,
+        "rentSharedMonthlyUSD": 720,
+        "livingMonthlyUSD": 480,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 65
+      },
+      {
+        "id": "edmonton-ab",
+        "name": "Edmonton",
+        "stateTaxRate": 0.1,
+        "rentStudioMonthlyUSD": 1000,
+        "rentSharedMonthlyUSD": 600,
+        "livingMonthlyUSD": 470,
+        "transitMonthlyUSD": 72,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "region": "Europe",
+    "currency": "CHF",
+    "symbol": "CHF ",
+    "usdRate": 1.13,
+    "taxModel": "cantonal_quellensteuer",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Tax-exempt for genuine academic scholarships and international organizations (e.g., CERN subsistence allowances are 100% exempt from Swiss income tax). Salaried research assistants pay cantonal Quellensteuer (~4%\u201311% for low/mid incomes) + AHV/IV/EO (~5.3%).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 35000,
+        "rate": 0.035
+      },
+      {
+        "upTo": 70000,
+        "rate": 0.075
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.12
+      }
+    ],
+    "cities": [
+      {
+        "id": "zurich-ch",
+        "name": "Zurich",
+        "stateTaxRate": 0.04,
+        "rentStudioMonthlyUSD": 1850,
+        "rentSharedMonthlyUSD": 1120,
+        "livingMonthlyUSD": 820,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 115
+      },
+      {
+        "id": "geneva-ch",
+        "name": "Geneva (incl. CERN)",
+        "stateTaxRate": 0.055,
+        "rentStudioMonthlyUSD": 1800,
+        "rentSharedMonthlyUSD": 1080,
+        "livingMonthlyUSD": 800,
+        "transitMonthlyUSD": 80,
+        "healthInsMonthlyUSD": 110
+      },
+      {
+        "id": "lausanne-ch",
+        "name": "Lausanne",
+        "stateTaxRate": 0.05,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 950,
+        "livingMonthlyUSD": 750,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 110
+      },
+      {
+        "id": "basel-ch",
+        "name": "Basel",
+        "stateTaxRate": 0.045,
+        "rentStudioMonthlyUSD": 1500,
+        "rentSharedMonthlyUSD": 900,
+        "livingMonthlyUSD": 740,
+        "transitMonthlyUSD": 85,
+        "healthInsMonthlyUSD": 110
+      }
+    ]
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "currency": "GBP",
+    "symbol": "\u00a3",
+    "usdRate": 1.27,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 12570,
+    "stipendTaxRule": "UKRI and university PhD/research stipends for full-time students are 100% tax-free (ITTOIA 2005 s.776). Short-term paid research internships/employment above \u00a312,570/yr pay 20% basic income tax + 8% National Insurance.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 50270,
+        "rate": 0.2
+      },
+      {
+        "upTo": 125140,
+        "rate": 0.4
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.45
+      }
+    ],
+    "cities": [
+      {
+        "id": "london-uk",
+        "name": "London",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1950,
+        "rentSharedMonthlyUSD": 1180,
+        "livingMonthlyUSD": 680,
+        "transitMonthlyUSD": 155,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "oxford-uk",
+        "name": "Oxford",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 940,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "cambridge-uk",
+        "name": "Cambridge",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1520,
+        "rentSharedMonthlyUSD": 920,
+        "livingMonthlyUSD": 550,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "edinburgh-uk",
+        "name": "Edinburgh",
+        "stateTaxRate": 0.01,
+        "rentStudioMonthlyUSD": 1280,
+        "rentSharedMonthlyUSD": 760,
+        "livingMonthlyUSD": 510,
+        "transitMonthlyUSD": 72,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "manchester-uk",
+        "name": "Manchester",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1150,
+        "rentSharedMonthlyUSD": 690,
+        "livingMonthlyUSD": 480,
+        "transitMonthlyUSD": 78,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "lancaster-uk",
+        "name": "Lancaster",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 920,
+        "rentSharedMonthlyUSD": 560,
+        "livingMonthlyUSD": 430,
+        "transitMonthlyUSD": 60,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "bath-uk",
+        "name": "Bath",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1350,
+        "rentSharedMonthlyUSD": 820,
+        "livingMonthlyUSD": 510,
+        "transitMonthlyUSD": 70,
+        "healthInsMonthlyUSD": 0
+      }
+    ]
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 12096,
+    "stipendTaxRule": "Public/non-profit fellowships (DAAD, Max Planck, DFG Stipendium) are 100% tax-free under \u00a7 3 Nr. 44 EStG. Paid HiWi/TV\u00f6D research contracts above \u20ac12,096/yr pay progressive income tax starting at 14% plus social security (~9.3% pension if not exempt).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 17005,
+        "rate": 0.14
+      },
+      {
+        "upTo": 66760,
+        "rate": 0.24
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.42
+      }
+    ],
+    "cities": [
+      {
+        "id": "munich-de",
+        "name": "Munich",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1380,
+        "rentSharedMonthlyUSD": 820,
+        "livingMonthlyUSD": 520,
+        "transitMonthlyUSD": 53,
+        "healthInsMonthlyUSD": 135
+      },
+      {
+        "id": "berlin-de",
+        "name": "Berlin",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1150,
+        "rentSharedMonthlyUSD": 680,
+        "livingMonthlyUSD": 470,
+        "transitMonthlyUSD": 53,
+        "healthInsMonthlyUSD": 135
+      },
+      {
+        "id": "darmstadt-de",
+        "name": "Darmstadt / Frankfurt",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1050,
+        "rentSharedMonthlyUSD": 620,
+        "livingMonthlyUSD": 460,
+        "transitMonthlyUSD": 53,
+        "healthInsMonthlyUSD": 135
+      },
+      {
+        "id": "aachen-de",
+        "name": "Aachen",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 820,
+        "rentSharedMonthlyUSD": 490,
+        "livingMonthlyUSD": 420,
+        "transitMonthlyUSD": 53,
+        "healthInsMonthlyUSD": 135
+      },
+      {
+        "id": "heidelberg-de",
+        "name": "Heidelberg",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 980,
+        "rentSharedMonthlyUSD": 580,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 53,
+        "healthInsMonthlyUSD": 135
+      }
+    ]
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 11497,
+    "stipendTaxRule": "Mandatory French internship gratifications (stage) up to the annual SMIC threshold (~\u20ac21,600/yr) are 100% exempt from income tax and social charges. Only amounts above that threshold are taxed progressively.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 29315,
+        "rate": 0.11
+      },
+      {
+        "upTo": 83823,
+        "rate": 0.3
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.41
+      }
+    ],
+    "cities": [
+      {
+        "id": "paris-fr",
+        "name": "Paris / Palaiseau",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1280,
+        "rentSharedMonthlyUSD": 780,
+        "livingMonthlyUSD": 540,
+        "transitMonthlyUSD": 45,
+        "healthInsMonthlyUSD": 45
+      },
+      {
+        "id": "lyon-fr",
+        "name": "Lyon",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 880,
+        "rentSharedMonthlyUSD": 540,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 38,
+        "healthInsMonthlyUSD": 45
+      },
+      {
+        "id": "grenoble-fr",
+        "name": "Grenoble",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 760,
+        "rentSharedMonthlyUSD": 470,
+        "livingMonthlyUSD": 420,
+        "transitMonthlyUSD": 32,
+        "healthInsMonthlyUSD": 45
+      }
+    ]
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 8500,
+    "stipendTaxRule": "Pure expense reimbursements (onbelaste stagevergoeding up to ~\u20ac350\u2013\u20ac500/mo) are tax-free; higher internship pay is subject to Dutch payroll tax (Box 1 ~35.8% minus general/labor tax credits, resulting in ~8%\u201318% effective tax on typical stipends).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 38441,
+        "rate": 0.16
+      },
+      {
+        "upTo": 76817,
+        "rate": 0.3748
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.495
+      }
+    ],
+    "cities": [
+      {
+        "id": "amsterdam-nl",
+        "name": "Amsterdam",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1480,
+        "rentSharedMonthlyUSD": 890,
+        "livingMonthlyUSD": 530,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 145
+      },
+      {
+        "id": "delft-nl",
+        "name": "Delft",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1180,
+        "rentSharedMonthlyUSD": 710,
+        "livingMonthlyUSD": 470,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 145
+      },
+      {
+        "id": "eindhoven-nl",
+        "name": "Eindhoven",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1120,
+        "rentSharedMonthlyUSD": 680,
+        "livingMonthlyUSD": 460,
+        "transitMonthlyUSD": 60,
+        "healthInsMonthlyUSD": 145
+      }
+    ]
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "region": "Europe",
+    "currency": "SEK",
+    "symbol": "SEK ",
+    "usdRate": 0.095,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Educational scholarships (stipendier) paid without employment obligations are 100% tax-free in Sweden. Salaried research interns staying <6 months pay flat 25% SINK non-resident tax (zero deductions); >6 months pay municipal tax (~32% with basic deduction).",
+    "flatRate": 0.25,
+    "cities": [
+      {
+        "id": "stockholm-se",
+        "name": "Stockholm",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1180,
+        "rentSharedMonthlyUSD": 710,
+        "livingMonthlyUSD": 540,
+        "transitMonthlyUSD": 68,
+        "healthInsMonthlyUSD": 50
+      },
+      {
+        "id": "gothenburg-se",
+        "name": "Gothenburg",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 980,
+        "rentSharedMonthlyUSD": 590,
+        "livingMonthlyUSD": 490,
+        "transitMonthlyUSD": 62,
+        "healthInsMonthlyUSD": 50
+      },
+      {
+        "id": "lund-se",
+        "name": "Lund",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 840,
+        "rentSharedMonthlyUSD": 510,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 52,
+        "healthInsMonthlyUSD": 50
+      }
+    ]
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "region": "Europe",
+    "currency": "DKK",
+    "symbol": "DKK ",
+    "usdRate": 0.145,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 51600,
+    "stipendTaxRule": "Genuine study grants/scholarships are tax-exempt if no work is required; salaried research positions pay 8% AM-bidrag labor market contribution plus ~37% municipal/bottom tax above DKK 51,600/yr personal allowance.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 611800,
+        "rate": 0.37
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.52
+      }
+    ],
+    "cities": [
+      {
+        "id": "copenhagen-dk",
+        "name": "Copenhagen / Lyngby",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1350,
+        "rentSharedMonthlyUSD": 810,
+        "livingMonthlyUSD": 580,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 0
+      }
+    ]
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "region": "Europe",
+    "currency": "NOK",
+    "symbol": "NOK ",
+    "usdRate": 0.093,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "First-year foreign workers/paid interns can opt into the simplified PAYE scheme at a flat 25% rate (includes 7.8% social security, no deductions); pure non-employment scholarships are tax-exempt.",
+    "flatRate": 0.25,
+    "cities": [
+      {
+        "id": "oslo-no",
+        "name": "Oslo",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1320,
+        "rentSharedMonthlyUSD": 790,
+        "livingMonthlyUSD": 620,
+        "transitMonthlyUSD": 78,
+        "healthInsMonthlyUSD": 0
+      },
+      {
+        "id": "trondheim-no",
+        "name": "Trondheim",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1050,
+        "rentSharedMonthlyUSD": 640,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 68,
+        "healthInsMonthlyUSD": 0
+      }
+    ]
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 26671,
+    "stipendTaxRule": "Grants/scholarships from public bodies or universities are tax-free up to \u20ac26,671/yr (state artist grant benchmark). Salaried contracts face 35% flat tax at source for non-residents (<6 mo) or progressive tax (>6 mo).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 45000,
+        "rate": 0.19
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.34
+      }
+    ],
+    "cities": [
+      {
+        "id": "helsinki-fi",
+        "name": "Helsinki / Espoo",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 980,
+        "rentSharedMonthlyUSD": 590,
+        "livingMonthlyUSD": 490,
+        "transitMonthlyUSD": 62,
+        "healthInsMonthlyUSD": 45
+      }
+    ]
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 10910,
+    "stipendTaxRule": "Scientific research fellowships (bourses de doctorat/recherche) meeting Belgian tax authority criteria are exempt from personal income tax (only ~13.07% social security if applicable). Paid internships above \u20ac10,910/yr pay progressive rates starting at 25%.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 16320,
+        "rate": 0.25
+      },
+      {
+        "upTo": 28800,
+        "rate": 0.4
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.45
+      }
+    ],
+    "cities": [
+      {
+        "id": "leuven-be",
+        "name": "Leuven",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 890,
+        "rentSharedMonthlyUSD": 540,
+        "livingMonthlyUSD": 460,
+        "transitMonthlyUSD": 35,
+        "healthInsMonthlyUSD": 40
+      },
+      {
+        "id": "brussels-be",
+        "name": "Brussels",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1020,
+        "rentSharedMonthlyUSD": 620,
+        "livingMonthlyUSD": 490,
+        "transitMonthlyUSD": 50,
+        "healthInsMonthlyUSD": 40
+      }
+    ]
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 13308,
+    "stipendTaxRule": "Pure study/research grants (Stipendien) without work duty are tax-free under \u00a7 3 Abs. 1 Z 3 EStG. Paid employment contracts below \u20ac13,308/yr pay 0% income tax (marginal Geringf\u00fcgigkeitsgrenze ~\u20ac551/mo exempt from social insurance).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 21617,
+        "rate": 0.2
+      },
+      {
+        "upTo": 35836,
+        "rate": 0.3
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.4
+      }
+    ],
+    "cities": [
+      {
+        "id": "vienna-at",
+        "name": "Vienna",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 950,
+        "rentSharedMonthlyUSD": 570,
+        "livingMonthlyUSD": 470,
+        "transitMonthlyUSD": 33,
+        "healthInsMonthlyUSD": 75
+      }
+    ]
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 20000,
+    "stipendTaxRule": "Full-time university scholarship income is 100% exempt under TCA 1997 s.193. Paid research internships effectively pay 0% income tax up to ~\u20ac20,000/yr due to \u20ac4,000 personal + earned income tax credits (only minor USC ~0.5%\u20132%).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 44000,
+        "rate": 0.2
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.4
+      }
+    ],
+    "cities": [
+      {
+        "id": "dublin-ie",
+        "name": "Dublin",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1550,
+        "rentSharedMonthlyUSD": 950,
+        "livingMonthlyUSD": 540,
+        "transitMonthlyUSD": 85,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 8500,
+    "stipendTaxRule": "University research grants (borse di studio / assegni di ricerca) are exempt from IRPEF income tax (only INPS Gestione Separata ~11.6% employee share applies to assegni). Curricular internship allowances below \u20ac8,500/yr pay 0% IRPEF.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 28000,
+        "rate": 0.23
+      },
+      {
+        "upTo": 50000,
+        "rate": 0.35
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.43
+      }
+    ],
+    "cities": [
+      {
+        "id": "milan-it",
+        "name": "Milan",
+        "stateTaxRate": 0.015,
+        "rentStudioMonthlyUSD": 1150,
+        "rentSharedMonthlyUSD": 690,
+        "livingMonthlyUSD": 480,
+        "transitMonthlyUSD": 39,
+        "healthInsMonthlyUSD": 40
+      },
+      {
+        "id": "bologna-it",
+        "name": "Bologna",
+        "stateTaxRate": 0.015,
+        "rentStudioMonthlyUSD": 880,
+        "rentSharedMonthlyUSD": 530,
+        "livingMonthlyUSD": 420,
+        "transitMonthlyUSD": 36,
+        "healthInsMonthlyUSD": 40
+      }
+    ]
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Public/non-profit research scholarships (becas de investigaci\u00f3n) are IRPF-exempt under Art. 7.j LIRPF. Non-resident salaried interns (<183 days) pay flat 24% IRNR (19% for EU/EEA citizens).",
+    "flatRate": 0.24,
+    "cities": [
+      {
+        "id": "barcelona-es",
+        "name": "Barcelona",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1050,
+        "rentSharedMonthlyUSD": 620,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 44,
+        "healthInsMonthlyUSD": 55
+      },
+      {
+        "id": "madrid-es",
+        "name": "Madrid",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1020,
+        "rentSharedMonthlyUSD": 600,
+        "livingMonthlyUSD": 440,
+        "transitMonthlyUSD": 42,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "region": "Europe",
+    "currency": "EUR",
+    "symbol": "\u20ac",
+    "usdRate": 1.08,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 13230,
+    "stipendTaxRule": "First \u20ac13,230/yr is 0% tax; student/intern contracts up to minimum social wage (~\u20ac2,638/mo) have very low withholding (~0%\u20136% effective) plus ~11% social security.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 25000,
+        "rate": 0.08
+      },
+      {
+        "upTo": 45000,
+        "rate": 0.2
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.35
+      }
+    ],
+    "cities": [
+      {
+        "id": "luxembourg-lu",
+        "name": "Luxembourg City",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1520,
+        "rentSharedMonthlyUSD": 920,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 0,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "region": "Asia-Pacific",
+    "currency": "SGD",
+    "symbol": "S$",
+    "usdRate": 0.745,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Full-time registered student scholarships/bursaries are 100% tax-exempt (IRAS). Short-term non-resident employment/internships (<183 days in a calendar year) are taxed at flat 15% or resident progressive rates (0% up to S$20,000), whichever is higher; >183 days gets 0% up to S$20,000.",
+    "flatRate": 0.15,
+    "cities": [
+      {
+        "id": "singapore-sg",
+        "name": "Singapore",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1650,
+        "rentSharedMonthlyUSD": 920,
+        "livingMonthlyUSD": 540,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 65
+      }
+    ]
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "region": "Asia-Pacific",
+    "currency": "JPY",
+    "symbol": "\u00a5",
+    "usdRate": 0.0067,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "MEXT and non-employment research scholarships are 100% tax-free. Paid research employment for non-residents (<1 year in Japan) faces a flat 20.42% withholding tax under Japanese Income Tax Act Art. 212.",
+    "flatRate": 0.2042,
+    "cities": [
+      {
+        "id": "tokyo-jp",
+        "name": "Tokyo",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 780,
+        "rentSharedMonthlyUSD": 490,
+        "livingMonthlyUSD": 480,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 25
+      },
+      {
+        "id": "kyoto-jp",
+        "name": "Kyoto",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 620,
+        "rentSharedMonthlyUSD": 390,
+        "livingMonthlyUSD": 420,
+        "transitMonthlyUSD": 55,
+        "healthInsMonthlyUSD": 25
+      },
+      {
+        "id": "osaka-jp",
+        "name": "Osaka",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 640,
+        "rentSharedMonthlyUSD": 400,
+        "livingMonthlyUSD": 430,
+        "transitMonthlyUSD": 58,
+        "healthInsMonthlyUSD": 25
+      },
+      {
+        "id": "okinawa-jp",
+        "name": "Onna / Okinawa (OIST)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 550,
+        "rentSharedMonthlyUSD": 350,
+        "livingMonthlyUSD": 390,
+        "transitMonthlyUSD": 45,
+        "healthInsMonthlyUSD": 25
+      }
+    ]
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "region": "Asia-Pacific",
+    "currency": "KRW",
+    "symbol": "\u20a9",
+    "usdRate": 0.00072,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 14000000,
+    "stipendTaxRule": "GKS and tax-exempt academic fellowships pay 0% tax. Paid student/intern labor stipends (\uae30\ud0c0\uc18c\ub4dd / \uadfc\ub85c\uc18c\ub4dd) get an 80% necessary-expense deduction on other income (effective ~4.4% withholding) or progressive brackets starting at 6%.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 14000000,
+        "rate": 0.06
+      },
+      {
+        "upTo": 50000000,
+        "rate": 0.15
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.24
+      }
+    ],
+    "cities": [
+      {
+        "id": "seoul-kr",
+        "name": "Seoul",
+        "stateTaxRate": 0.006,
+        "rentStudioMonthlyUSD": 680,
+        "rentSharedMonthlyUSD": 430,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 48,
+        "healthInsMonthlyUSD": 55
+      },
+      {
+        "id": "daejeon-kr",
+        "name": "Daejeon (KAIST)",
+        "stateTaxRate": 0.006,
+        "rentStudioMonthlyUSD": 480,
+        "rentSharedMonthlyUSD": 310,
+        "livingMonthlyUSD": 380,
+        "transitMonthlyUSD": 42,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "region": "Asia-Pacific",
+    "currency": "CNY",
+    "symbol": "\u00a5",
+    "usdRate": 0.138,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 60000,
+    "stipendTaxRule": "CSC and university scholarships are 100% tax-free. Paid stipends enjoy a \u00a55,000/month (\u00a560,000/yr) standard deduction, with income above that taxed starting at 3% up to \u00a536,000/yr.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 36000,
+        "rate": 0.03
+      },
+      {
+        "upTo": 144000,
+        "rate": 0.1
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.2
+      }
+    ],
+    "cities": [
+      {
+        "id": "beijing-cn",
+        "name": "Beijing",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 720,
+        "rentSharedMonthlyUSD": 420,
+        "livingMonthlyUSD": 340,
+        "transitMonthlyUSD": 25,
+        "healthInsMonthlyUSD": 30
+      },
+      {
+        "id": "shanghai-cn",
+        "name": "Shanghai",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 780,
+        "rentSharedMonthlyUSD": 450,
+        "livingMonthlyUSD": 360,
+        "transitMonthlyUSD": 28,
+        "healthInsMonthlyUSD": 30
+      },
+      {
+        "id": "hong-kong-cn",
+        "name": "Hong Kong SAR",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1450,
+        "rentSharedMonthlyUSD": 850,
+        "livingMonthlyUSD": 520,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 45
+      },
+      {
+        "id": "shenzhen-cn",
+        "name": "Shenzhen",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 650,
+        "rentSharedMonthlyUSD": 380,
+        "livingMonthlyUSD": 330,
+        "transitMonthlyUSD": 25,
+        "healthInsMonthlyUSD": 30
+      }
+    ]
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "region": "Asia-Pacific",
+    "currency": "TWD",
+    "symbol": "NT$",
+    "usdRate": 0.031,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "MOE/NSTC/TEEP scholarships are tax-exempt. Non-resident salaried interns (<183 days) pay 6% flat withholding if monthly pay \u2264 1.5x minimum wage (~NT$42,885/mo), or 18% if above; >183 days pays progressive 5% above NT$446,000/yr.",
+    "flatRate": 0.06,
+    "cities": [
+      {
+        "id": "taipei-tw",
+        "name": "Taipei",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 560,
+        "rentSharedMonthlyUSD": 350,
+        "livingMonthlyUSD": 370,
+        "transitMonthlyUSD": 40,
+        "healthInsMonthlyUSD": 28
+      },
+      {
+        "id": "hsinchu-tw",
+        "name": "Hsinchu",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 450,
+        "rentSharedMonthlyUSD": 290,
+        "livingMonthlyUSD": 340,
+        "transitMonthlyUSD": 32,
+        "healthInsMonthlyUSD": 28
+      }
+    ]
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "region": "Asia-Pacific",
+    "currency": "AUD",
+    "symbol": "A$",
+    "usdRate": 0.65,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "Full-time student RTP/university stipends are 100% tax-free (ITAA 1997 s.51-10). Non-resident paid internships/employment (<6 months) are taxed at 30% from the first dollar (no A$18,200 tax-free threshold for foreign residents).",
+    "flatRate": 0.3,
+    "cities": [
+      {
+        "id": "sydney-au",
+        "name": "Sydney",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1520,
+        "rentSharedMonthlyUSD": 920,
+        "livingMonthlyUSD": 560,
+        "transitMonthlyUSD": 115,
+        "healthInsMonthlyUSD": 55
+      },
+      {
+        "id": "melbourne-au",
+        "name": "Melbourne",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1320,
+        "rentSharedMonthlyUSD": 800,
+        "livingMonthlyUSD": 520,
+        "transitMonthlyUSD": 105,
+        "healthInsMonthlyUSD": 55
+      },
+      {
+        "id": "canberra-au",
+        "name": "Canberra",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1220,
+        "rentSharedMonthlyUSD": 740,
+        "livingMonthlyUSD": 500,
+        "transitMonthlyUSD": 75,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "region": "Asia-Pacific",
+    "currency": "NZD",
+    "symbol": "NZ$",
+    "usdRate": 0.59,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "University scholarships/bursaries for full-time study are tax-free. Paid research internships are taxed progressively from dollar one (10.5% up to NZ$15,600/yr, 17.5% up to NZ$53,500/yr) plus ~1.6% ACC levy.",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 15600,
+        "rate": 0.105
+      },
+      {
+        "upTo": 53500,
+        "rate": 0.175
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.3
+      }
+    ],
+    "cities": [
+      {
+        "id": "auckland-nz",
+        "name": "Auckland",
+        "stateTaxRate": 0.016,
+        "rentStudioMonthlyUSD": 1220,
+        "rentSharedMonthlyUSD": 740,
+        "livingMonthlyUSD": 510,
+        "transitMonthlyUSD": 95,
+        "healthInsMonthlyUSD": 45
+      }
+    ]
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "region": "Middle East",
+    "currency": "SAR",
+    "symbol": "SAR ",
+    "usdRate": 0.2666,
+    "taxModel": "zero_tax",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "0% personal income tax in Saudi Arabia for all expatriate students, interns, and researchers (only GOSI occupational hazard ~2% on salaried contracts; KAUST VSRP stipends are 100% tax-free + free on-campus housing).",
+    "cities": [
+      {
+        "id": "thuwal-sa",
+        "name": "Thuwal / Jeddah (KAUST)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 850,
+        "rentSharedMonthlyUSD": 520,
+        "livingMonthlyUSD": 420,
+        "transitMonthlyUSD": 40,
+        "healthInsMonthlyUSD": 45
+      },
+      {
+        "id": "riyadh-sa",
+        "name": "Riyadh",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 950,
+        "rentSharedMonthlyUSD": 580,
+        "livingMonthlyUSD": 450,
+        "transitMonthlyUSD": 45,
+        "healthInsMonthlyUSD": 45
+      }
+    ]
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "region": "Middle East",
+    "currency": "AED",
+    "symbol": "AED ",
+    "usdRate": 0.2723,
+    "taxModel": "zero_tax",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "0% personal income tax across all emirates (Abu Dhabi, Dubai, Sharjah). 100% of your stipend is retained net of tax.",
+    "cities": [
+      {
+        "id": "abu-dhabi-ae",
+        "name": "Abu Dhabi (MBZUAI / NYUAD)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1250,
+        "rentSharedMonthlyUSD": 750,
+        "livingMonthlyUSD": 480,
+        "transitMonthlyUSD": 45,
+        "healthInsMonthlyUSD": 55
+      },
+      {
+        "id": "dubai-ae",
+        "name": "Dubai",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1450,
+        "rentSharedMonthlyUSD": 860,
+        "livingMonthlyUSD": 530,
+        "transitMonthlyUSD": 65,
+        "healthInsMonthlyUSD": 55
+      }
+    ]
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "region": "Middle East",
+    "currency": "QAR",
+    "symbol": "QAR ",
+    "usdRate": 0.2747,
+    "taxModel": "zero_tax",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "0% personal income tax in Qatar on all salaries, stipends, and research fellowships.",
+    "cities": [
+      {
+        "id": "doha-qa",
+        "name": "Doha (Education City / QU)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 1150,
+        "rentSharedMonthlyUSD": 690,
+        "livingMonthlyUSD": 470,
+        "transitMonthlyUSD": 40,
+        "healthInsMonthlyUSD": 45
+      }
+    ]
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "region": "Asia-Pacific",
+    "currency": "INR",
+    "symbol": "\u20b9",
+    "usdRate": 0.0118,
+    "taxModel": "progressive_basic_exemption",
+    "standardDeductionAnnual": 400000,
+    "stipendTaxRule": "Scholarships granted to meet the cost of education are 100% tax-exempt under Section 10(16) of the Income Tax Act. Paid industry/research internships above \u20b94,00,000/yr (New Regime FY 2025-26/2026-27) are taxed progressively starting at 5% (with Section 87A rebate up to \u20b912 lakh for resident individuals).",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 800000,
+        "rate": 0.05
+      },
+      {
+        "upTo": 1200000,
+        "rate": 0.1
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.15
+      }
+    ],
+    "cities": [
+      {
+        "id": "bengaluru-in",
+        "name": "Bengaluru (IISc)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 280,
+        "rentSharedMonthlyUSD": 165,
+        "livingMonthlyUSD": 180,
+        "transitMonthlyUSD": 22,
+        "healthInsMonthlyUSD": 15
+      },
+      {
+        "id": "mumbai-in",
+        "name": "Mumbai (IIT Bombay)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 360,
+        "rentSharedMonthlyUSD": 210,
+        "livingMonthlyUSD": 200,
+        "transitMonthlyUSD": 20,
+        "healthInsMonthlyUSD": 15
+      },
+      {
+        "id": "delhi-in",
+        "name": "New Delhi (IIT Delhi)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 260,
+        "rentSharedMonthlyUSD": 155,
+        "livingMonthlyUSD": 175,
+        "transitMonthlyUSD": 18,
+        "healthInsMonthlyUSD": 15
+      },
+      {
+        "id": "chennai-in",
+        "name": "Chennai (IIT Madras)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 230,
+        "rentSharedMonthlyUSD": 140,
+        "livingMonthlyUSD": 165,
+        "transitMonthlyUSD": 18,
+        "healthInsMonthlyUSD": 15
+      },
+      {
+        "id": "kanpur-in",
+        "name": "Kanpur (IIT Kanpur)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 150,
+        "rentSharedMonthlyUSD": 95,
+        "livingMonthlyUSD": 140,
+        "transitMonthlyUSD": 12,
+        "healthInsMonthlyUSD": 15
+      }
+    ]
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "region": "Eurasia",
+    "currency": "RUB",
+    "symbol": "\u20bd",
+    "usdRate": 0.0102,
+    "taxModel": "flat_nonresident",
+    "standardDeductionAnnual": 0,
+    "stipendTaxRule": "State/university academic scholarships (\u0441\u0442\u0438\u043f\u0435\u043d\u0434\u0438\u0438) are 100% exempt from NDFL personal income tax (Art. 217 Tax Code). Paid employment contracts for non-residents (<183 days) pay 30% flat NDFL (13% once tax resident after 183 days, or 13% for highly qualified specialists).",
+    "flatRate": 0.3,
+    "cities": [
+      {
+        "id": "moscow-ru",
+        "name": "Moscow (MIPT / HSE / Skoltech)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 620,
+        "rentSharedMonthlyUSD": 360,
+        "livingMonthlyUSD": 320,
+        "transitMonthlyUSD": 28,
+        "healthInsMonthlyUSD": 25
+      },
+      {
+        "id": "st-petersburg-ru",
+        "name": "Saint Petersburg (ITMO / SPbSU)",
+        "stateTaxRate": 0.0,
+        "rentStudioMonthlyUSD": 480,
+        "rentSharedMonthlyUSD": 280,
+        "livingMonthlyUSD": 280,
+        "transitMonthlyUSD": 24,
+        "healthInsMonthlyUSD": 25
+      }
+    ]
+  }
+]
