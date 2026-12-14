@@ -1,0 +1,2117 @@
+{
+  "origins": [
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "flag": "\ud83c\udde6\ud83c\uddeb",
+      "currency": "AFN",
+      "pppIndex": 22,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "flag": "\ud83c\udde6\ud83c\uddf1",
+      "currency": "ALL",
+      "pppIndex": 45,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "flag": "\ud83c\udde9\ud83c\uddff",
+      "currency": "DZD",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "flag": "\ud83c\udde6\ud83c\udde9",
+      "currency": "EUR",
+      "pppIndex": 88,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "flag": "\ud83c\udde6\ud83c\uddf4",
+      "currency": "AOA",
+      "pppIndex": 34,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "AG",
+      "name": "Antigua and Barbuda",
+      "flag": "\ud83c\udde6\ud83c\uddec",
+      "currency": "USD",
+      "pppIndex": 66,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "flag": "\ud83c\udde6\ud83c\uddf7",
+      "currency": "ARS",
+      "pppIndex": 54,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "flag": "\ud83c\udde6\ud83c\uddf2",
+      "currency": "AMD",
+      "pppIndex": 38,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "flag": "\ud83c\udde6\ud83c\uddfa",
+      "currency": "AUD",
+      "pppIndex": 95,
+      "region": "OC",
+      "visaGroup": "five_eyes",
+      "tbUkRequired": false
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "flag": "\ud83c\udde6\ud83c\uddf9",
+      "currency": "EUR",
+      "pppIndex": 85,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "flag": "\ud83c\udde6\ud83c\uddff",
+      "currency": "AZN",
+      "pppIndex": 34,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BS",
+      "name": "Bahamas",
+      "flag": "\ud83c\udde7\ud83c\uddf8",
+      "currency": "USD",
+      "pppIndex": 82,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "flag": "\ud83c\udde7\ud83c\udded",
+      "currency": "BHD",
+      "pppIndex": 56,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "flag": "\ud83c\udde7\ud83c\udde9",
+      "currency": "BDT",
+      "pppIndex": 26,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "flag": "\ud83c\udde7\ud83c\udde7",
+      "currency": "USD",
+      "pppIndex": 74,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "flag": "\ud83c\udde7\ud83c\uddfe",
+      "currency": "BYN",
+      "pppIndex": 33,
+      "region": "EU",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "flag": "\ud83c\udde7\ud83c\uddea",
+      "currency": "EUR",
+      "pppIndex": 85,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "flag": "\ud83c\udde7\ud83c\uddff",
+      "currency": "USD",
+      "pppIndex": 55,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "flag": "\ud83c\udde7\ud83c\uddef",
+      "currency": "XOF",
+      "pppIndex": 32,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "flag": "\ud83c\udde7\ud83c\uddf9",
+      "currency": "BTN",
+      "pppIndex": 29,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "flag": "\ud83c\udde7\ud83c\uddf4",
+      "currency": "BOB",
+      "pppIndex": 35,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "flag": "\ud83c\udde7\ud83c\udde6",
+      "currency": "BAM",
+      "pppIndex": 44,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "flag": "\ud83c\udde7\ud83c\uddfc",
+      "currency": "BWP",
+      "pppIndex": 44,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "flag": "\ud83c\udde7\ud83c\uddf7",
+      "currency": "BRL",
+      "pppIndex": 46,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "flag": "\ud83c\udde7\ud83c\uddf3",
+      "currency": "BND",
+      "pppIndex": 52,
+      "region": "SEA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "flag": "\ud83c\udde7\ud83c\uddec",
+      "currency": "BGN",
+      "pppIndex": 48,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "flag": "\ud83c\udde7\ud83c\uddeb",
+      "currency": "XOF",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "flag": "\ud83c\udde7\ud83c\uddee",
+      "currency": "USD",
+      "pppIndex": 24,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CV",
+      "name": "Cabo Verde",
+      "flag": "\ud83c\udde8\ud83c\uddfb",
+      "currency": "USD",
+      "pppIndex": 45,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "flag": "\ud83c\uddf0\ud83c\udded",
+      "currency": "KHR",
+      "pppIndex": 32,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "flag": "\ud83c\udde8\ud83c\uddf2",
+      "currency": "XAF",
+      "pppIndex": 36,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "flag": "\ud83c\udde8\ud83c\udde6",
+      "currency": "CAD",
+      "pppIndex": 89,
+      "region": "NA",
+      "visaGroup": "five_eyes",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "flag": "\ud83c\udde8\ud83c\uddeb",
+      "currency": "XAF",
+      "pppIndex": 33,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "flag": "\ud83c\uddf9\ud83c\udde9",
+      "currency": "XAF",
+      "pppIndex": 32,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "flag": "\ud83c\udde8\ud83c\uddf1",
+      "currency": "CLP",
+      "pppIndex": 56,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "flag": "\ud83c\udde8\ud83c\uddf3",
+      "currency": "CNY",
+      "pppIndex": 52,
+      "region": "EA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "flag": "\ud83c\udde8\ud83c\uddf4",
+      "currency": "COP",
+      "pppIndex": 37,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "KM",
+      "name": "Comoros",
+      "flag": "\ud83c\uddf0\ud83c\uddf2",
+      "currency": "USD",
+      "pppIndex": 35,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CG",
+      "name": "Congo (Republic)",
+      "flag": "\ud83c\udde8\ud83c\uddec",
+      "currency": "XAF",
+      "pppIndex": 38,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CD",
+      "name": "Congo (Democratic Republic)",
+      "flag": "\ud83c\udde8\ud83c\udde9",
+      "currency": "CDF",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "flag": "\ud83c\udde8\ud83c\uddf7",
+      "currency": "CRC",
+      "pppIndex": 60,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CI",
+      "name": "C\u00f4te d'Ivoire",
+      "flag": "\ud83c\udde8\ud83c\uddee",
+      "currency": "XOF",
+      "pppIndex": 37,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "flag": "\ud83c\udded\ud83c\uddf7",
+      "currency": "EUR",
+      "pppIndex": 60,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "flag": "\ud83c\udde8\ud83c\uddfa",
+      "currency": "USD",
+      "pppIndex": 42,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "flag": "\ud83c\udde8\ud83c\uddfe",
+      "currency": "EUR",
+      "pppIndex": 74,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia (Czech Republic)",
+      "flag": "\ud83c\udde8\ud83c\uddff",
+      "currency": "CZK",
+      "pppIndex": 64,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "flag": "\ud83c\udde9\ud83c\uddf0",
+      "currency": "DKK",
+      "pppIndex": 101,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "flag": "\ud83c\udde9\ud83c\uddef",
+      "currency": "USD",
+      "pppIndex": 48,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "flag": "\ud83c\udde9\ud83c\uddf2",
+      "currency": "USD",
+      "pppIndex": 62,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "flag": "\ud83c\udde9\ud83c\uddf4",
+      "currency": "DOP",
+      "pppIndex": 45,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "flag": "\ud83c\uddea\ud83c\udde8",
+      "currency": "USD",
+      "pppIndex": 47,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "flag": "\ud83c\uddea\ud83c\uddec",
+      "currency": "EGP",
+      "pppIndex": 22,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "flag": "\ud83c\uddf8\ud83c\uddfb",
+      "currency": "USD",
+      "pppIndex": 48,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "flag": "\ud83c\uddec\ud83c\uddf6",
+      "currency": "XAF",
+      "pppIndex": 44,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "flag": "\ud83c\uddea\ud83c\uddf7",
+      "currency": "USD",
+      "pppIndex": 28,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "flag": "\ud83c\uddea\ud83c\uddea",
+      "currency": "EUR",
+      "pppIndex": 72,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "flag": "\ud83c\uddf8\ud83c\uddff",
+      "currency": "ZAR",
+      "pppIndex": 37,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "flag": "\ud83c\uddea\ud83c\uddf9",
+      "currency": "ETB",
+      "pppIndex": 26,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "flag": "\ud83c\uddeb\ud83c\uddef",
+      "currency": "FJD",
+      "pppIndex": 46,
+      "region": "OC",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "flag": "\ud83c\uddeb\ud83c\uddee",
+      "currency": "EUR",
+      "pppIndex": 89,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "flag": "\ud83c\uddeb\ud83c\uddf7",
+      "currency": "EUR",
+      "pppIndex": 84,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "flag": "\ud83c\uddec\ud83c\udde6",
+      "currency": "XAF",
+      "pppIndex": 46,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "GM",
+      "name": "Gambia",
+      "flag": "\ud83c\uddec\ud83c\uddf2",
+      "currency": "GMD",
+      "pppIndex": 30,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "flag": "\ud83c\uddec\ud83c\uddea",
+      "currency": "GEL",
+      "pppIndex": 38,
+      "region": "CA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "flag": "\ud83c\udde9\ud83c\uddea",
+      "currency": "EUR",
+      "pppIndex": 82,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "flag": "\ud83c\uddec\ud83c\udded",
+      "currency": "GHS",
+      "pppIndex": 29,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "flag": "\ud83c\uddec\ud83c\uddf7",
+      "currency": "EUR",
+      "pppIndex": 65,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GD",
+      "name": "Grenada",
+      "flag": "\ud83c\uddec\ud83c\udde9",
+      "currency": "USD",
+      "pppIndex": 62,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "flag": "\ud83c\uddec\ud83c\uddf9",
+      "currency": "GTQ",
+      "pppIndex": 47,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GN",
+      "name": "Guinea",
+      "flag": "\ud83c\uddec\ud83c\uddf3",
+      "currency": "USD",
+      "pppIndex": 33,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "flag": "\ud83c\uddec\ud83c\uddfc",
+      "currency": "XOF",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "flag": "\ud83c\uddec\ud83c\uddfe",
+      "currency": "USD",
+      "pppIndex": 50,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "flag": "\ud83c\udded\ud83c\uddf9",
+      "currency": "USD",
+      "pppIndex": 42,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "flag": "\ud83c\udded\ud83c\uddf3",
+      "currency": "HNL",
+      "pppIndex": 43,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong SAR",
+      "flag": "\ud83c\udded\ud83c\uddf0",
+      "currency": "HKD",
+      "pppIndex": 78,
+      "region": "EA",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": true
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "flag": "\ud83c\udded\ud83c\uddfa",
+      "currency": "HUF",
+      "pppIndex": 56,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "flag": "\ud83c\uddee\ud83c\uddf8",
+      "currency": "ISK",
+      "pppIndex": 112,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "flag": "\ud83c\uddee\ud83c\uddf3",
+      "currency": "INR",
+      "pppIndex": 27,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "flag": "\ud83c\uddee\ud83c\udde9",
+      "currency": "IDR",
+      "pppIndex": 34,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "flag": "\ud83c\uddee\ud83c\uddf7",
+      "currency": "IRR",
+      "pppIndex": 25,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "flag": "\ud83c\uddee\ud83c\uddf6",
+      "currency": "IQD",
+      "pppIndex": 38,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "flag": "\ud83c\uddee\ud83c\uddea",
+      "currency": "EUR",
+      "pppIndex": 96,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "flag": "\ud83c\uddee\ud83c\uddf1",
+      "currency": "ILS",
+      "pppIndex": 94,
+      "region": "ME",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": false
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "flag": "\ud83c\uddee\ud83c\uddf9",
+      "currency": "EUR",
+      "pppIndex": 74,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "flag": "\ud83c\uddef\ud83c\uddf2",
+      "currency": "JMD",
+      "pppIndex": 55,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "flag": "\ud83c\uddef\ud83c\uddf5",
+      "currency": "JPY",
+      "pppIndex": 64,
+      "region": "EA",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": false
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "flag": "\ud83c\uddef\ud83c\uddf4",
+      "currency": "JOD",
+      "pppIndex": 46,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "flag": "\ud83c\uddf0\ud83c\uddff",
+      "currency": "KZT",
+      "pppIndex": 36,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "flag": "\ud83c\uddf0\ud83c\uddea",
+      "currency": "KES",
+      "pppIndex": 32,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "flag": "\ud83c\uddf0\ud83c\uddee",
+      "currency": "AUD",
+      "pppIndex": 45,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "flag": "\ud83c\uddf0\ud83c\uddf5",
+      "currency": "USD",
+      "pppIndex": 28,
+      "region": "EA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "currency": "KRW",
+      "pppIndex": 68,
+      "region": "EA",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "flag": "\ud83c\uddf0\ud83c\uddfc",
+      "currency": "KWD",
+      "pppIndex": 60,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "flag": "\ud83c\uddf0\ud83c\uddec",
+      "currency": "USD",
+      "pppIndex": 28,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "flag": "\ud83c\uddf1\ud83c\udde6",
+      "currency": "LAK",
+      "pppIndex": 26,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "flag": "\ud83c\uddf1\ud83c\uddfb",
+      "currency": "EUR",
+      "pppIndex": 65,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "flag": "\ud83c\uddf1\ud83c\udde7",
+      "currency": "LBP",
+      "pppIndex": 42,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "flag": "\ud83c\uddf1\ud83c\uddf8",
+      "currency": "ZAR",
+      "pppIndex": 34,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "flag": "\ud83c\uddf1\ud83c\uddf7",
+      "currency": "LRD",
+      "pppIndex": 35,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "LY",
+      "name": "Libya",
+      "flag": "\ud83c\uddf1\ud83c\uddfe",
+      "currency": "LYD",
+      "pppIndex": 34,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "flag": "\ud83c\uddf1\ud83c\uddee",
+      "currency": "CHF",
+      "pppIndex": 130,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "flag": "\ud83c\uddf1\ud83c\uddf9",
+      "currency": "EUR",
+      "pppIndex": 63,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "flag": "\ud83c\uddf1\ud83c\uddfa",
+      "currency": "EUR",
+      "pppIndex": 106,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "MO",
+      "name": "Macau SAR",
+      "flag": "\ud83c\uddf2\ud83c\uddf4",
+      "currency": "MOP",
+      "pppIndex": 68,
+      "region": "EA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "flag": "\ud83c\uddf2\ud83c\uddec",
+      "currency": "MGA",
+      "pppIndex": 25,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "flag": "\ud83c\uddf2\ud83c\uddfc",
+      "currency": "MWK",
+      "pppIndex": 26,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "flag": "\ud83c\uddf2\ud83c\uddfe",
+      "currency": "MYR",
+      "pppIndex": 38,
+      "region": "SEA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "flag": "\ud83c\uddf2\ud83c\uddfb",
+      "currency": "MVR",
+      "pppIndex": 58,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "flag": "\ud83c\uddf2\ud83c\uddf1",
+      "currency": "XOF",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "flag": "\ud83c\uddf2\ud83c\uddf9",
+      "currency": "EUR",
+      "pppIndex": 73,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "MH",
+      "name": "Marshall Islands",
+      "flag": "\ud83c\uddf2\ud83c\udded",
+      "currency": "USD",
+      "pppIndex": 58,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "flag": "\ud83c\uddf2\ud83c\uddf7",
+      "currency": "USD",
+      "pppIndex": 33,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "flag": "\ud83c\uddf2\ud83c\uddfa",
+      "currency": "MUR",
+      "pppIndex": 44,
+      "region": "AF",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "flag": "\ud83c\uddf2\ud83c\uddfd",
+      "currency": "MXN",
+      "pppIndex": 54,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "flag": "\ud83c\uddeb\ud83c\uddf2",
+      "currency": "USD",
+      "pppIndex": 56,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "flag": "\ud83c\uddf2\ud83c\udde9",
+      "currency": "MDL",
+      "pppIndex": 39,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "flag": "\ud83c\uddf2\ud83c\udde8",
+      "currency": "EUR",
+      "pppIndex": 110,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "flag": "\ud83c\uddf2\ud83c\uddf3",
+      "currency": "MNT",
+      "pppIndex": 32,
+      "region": "EA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "flag": "\ud83c\uddf2\ud83c\uddea",
+      "currency": "EUR",
+      "pppIndex": 48,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "flag": "\ud83c\uddf2\ud83c\udde6",
+      "currency": "MAD",
+      "pppIndex": 38,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "flag": "\ud83c\uddf2\ud83c\uddff",
+      "currency": "MZN",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "flag": "\ud83c\uddf2\ud83c\uddf2",
+      "currency": "MMK",
+      "pppIndex": 24,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "flag": "\ud83c\uddf3\ud83c\udde6",
+      "currency": "NAD",
+      "pppIndex": 42,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "NR",
+      "name": "Nauru",
+      "flag": "\ud83c\uddf3\ud83c\uddf7",
+      "currency": "AUD",
+      "pppIndex": 55,
+      "region": "OC",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "flag": "\ud83c\uddf3\ud83c\uddf5",
+      "currency": "NPR",
+      "pppIndex": 26,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "flag": "\ud83c\uddf3\ud83c\uddf1",
+      "currency": "EUR",
+      "pppIndex": 88,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "flag": "\ud83c\uddf3\ud83c\uddff",
+      "currency": "NZD",
+      "pppIndex": 89,
+      "region": "OC",
+      "visaGroup": "five_eyes",
+      "tbUkRequired": false
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "flag": "\ud83c\uddf3\ud83c\uddee",
+      "currency": "USD",
+      "pppIndex": 41,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "flag": "\ud83c\uddf3\ud83c\uddea",
+      "currency": "XOF",
+      "pppIndex": 30,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "flag": "\ud83c\uddf3\ud83c\uddec",
+      "currency": "NGN",
+      "pppIndex": 18,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "flag": "\ud83c\uddf2\ud83c\uddf0",
+      "currency": "MKD",
+      "pppIndex": 43,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "flag": "\ud83c\uddf3\ud83c\uddf4",
+      "currency": "NOK",
+      "pppIndex": 104,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "flag": "\ud83c\uddf4\ud83c\uddf2",
+      "currency": "OMR",
+      "pppIndex": 54,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "flag": "\ud83c\uddf5\ud83c\uddf0",
+      "currency": "PKR",
+      "pppIndex": 24,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "flag": "\ud83c\uddf5\ud83c\uddfc",
+      "currency": "USD",
+      "pppIndex": 62,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "PS",
+      "name": "Palestine",
+      "flag": "\ud83c\uddf5\ud83c\uddf8",
+      "currency": "ILS",
+      "pppIndex": 48,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "flag": "\ud83c\uddf5\ud83c\udde6",
+      "currency": "USD",
+      "pppIndex": 52,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "flag": "\ud83c\uddf5\ud83c\uddec",
+      "currency": "PGK",
+      "pppIndex": 48,
+      "region": "OC",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "flag": "\ud83c\uddf5\ud83c\uddfe",
+      "currency": "PYG",
+      "pppIndex": 39,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "flag": "\ud83c\uddf5\ud83c\uddea",
+      "currency": "PEN",
+      "pppIndex": 45,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "flag": "\ud83c\uddf5\ud83c\udded",
+      "currency": "PHP",
+      "pppIndex": 36,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "flag": "\ud83c\uddf5\ud83c\uddf1",
+      "currency": "PLN",
+      "pppIndex": 55,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "flag": "\ud83c\uddf5\ud83c\uddf9",
+      "currency": "EUR",
+      "pppIndex": 69,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "flag": "\ud83c\uddf6\ud83c\udde6",
+      "currency": "QAR",
+      "pppIndex": 64,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "flag": "\ud83c\uddf7\ud83c\uddf4",
+      "currency": "RON",
+      "pppIndex": 49,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "flag": "\ud83c\uddf7\ud83c\uddfa",
+      "currency": "RUB",
+      "pppIndex": 36,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "flag": "\ud83c\uddf7\ud83c\uddfc",
+      "currency": "RWF",
+      "pppIndex": 27,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "KN",
+      "name": "Saint Kitts and Nevis",
+      "flag": "\ud83c\uddf0\ud83c\uddf3",
+      "currency": "USD",
+      "pppIndex": 66,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LC",
+      "name": "Saint Lucia",
+      "flag": "\ud83c\uddf1\ud83c\udde8",
+      "currency": "USD",
+      "pppIndex": 62,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "VC",
+      "name": "Saint Vincent & Grenadines",
+      "flag": "\ud83c\uddfb\ud83c\udde8",
+      "currency": "USD",
+      "pppIndex": 60,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "flag": "\ud83c\uddfc\ud83c\uddf8",
+      "currency": "USD",
+      "pppIndex": 52,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "flag": "\ud83c\uddf8\ud83c\uddf2",
+      "currency": "EUR",
+      "pppIndex": 80,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "ST",
+      "name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+      "flag": "\ud83c\uddf8\ud83c\uddf9",
+      "currency": "USD",
+      "pppIndex": 40,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "flag": "\ud83c\uddf8\ud83c\udde6",
+      "currency": "SAR",
+      "pppIndex": 54,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "flag": "\ud83c\uddf8\ud83c\uddf3",
+      "currency": "XOF",
+      "pppIndex": 36,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "flag": "\ud83c\uddf7\ud83c\uddf8",
+      "currency": "RSD",
+      "pppIndex": 49,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "flag": "\ud83c\uddf8\ud83c\udde8",
+      "currency": "USD",
+      "pppIndex": 66,
+      "region": "AF",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "flag": "\ud83c\uddf8\ud83c\uddf1",
+      "currency": "SLE",
+      "pppIndex": 29,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "flag": "\ud83c\uddf8\ud83c\uddec",
+      "currency": "SGD",
+      "pppIndex": 86,
+      "region": "SEA",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "flag": "\ud83c\uddf8\ud83c\uddf0",
+      "currency": "EUR",
+      "pppIndex": 62,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "flag": "\ud83c\uddf8\ud83c\uddee",
+      "currency": "EUR",
+      "pppIndex": 68,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "flag": "\ud83c\uddf8\ud83c\udde7",
+      "currency": "USD",
+      "pppIndex": 48,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "flag": "\ud83c\uddf8\ud83c\uddf4",
+      "currency": "SOS",
+      "pppIndex": 28,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "flag": "\ud83c\uddff\ud83c\udde6",
+      "currency": "ZAR",
+      "pppIndex": 41,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SS",
+      "name": "South Sudan",
+      "flag": "\ud83c\uddf8\ud83c\uddf8",
+      "currency": "USD",
+      "pppIndex": 28,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "flag": "\ud83c\uddea\ud83c\uddf8",
+      "currency": "EUR",
+      "pppIndex": 70,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "flag": "\ud83c\uddf1\ud83c\uddf0",
+      "currency": "LKR",
+      "pppIndex": 29,
+      "region": "SA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "flag": "\ud83c\uddf8\ud83c\udde9",
+      "currency": "SDG",
+      "pppIndex": 25,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "flag": "\ud83c\uddf8\ud83c\uddf7",
+      "currency": "USD",
+      "pppIndex": 42,
+      "region": "LA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "flag": "\ud83c\uddf8\ud83c\uddea",
+      "currency": "SEK",
+      "pppIndex": 91,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "flag": "\ud83c\udde8\ud83c\udded",
+      "currency": "CHF",
+      "pppIndex": 135,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "flag": "\ud83c\uddf8\ud83c\uddfe",
+      "currency": "USD",
+      "pppIndex": 24,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "flag": "\ud83c\uddf9\ud83c\uddfc",
+      "currency": "TWD",
+      "pppIndex": 49,
+      "region": "EA",
+      "visaGroup": "western_waiver",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "flag": "\ud83c\uddf9\ud83c\uddef",
+      "currency": "USD",
+      "pppIndex": 26,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "flag": "\ud83c\uddf9\ud83c\uddff",
+      "currency": "TZS",
+      "pppIndex": 30,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "flag": "\ud83c\uddf9\ud83c\udded",
+      "currency": "THB",
+      "pppIndex": 37,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "flag": "\ud83c\uddf9\ud83c\uddf1",
+      "currency": "USD",
+      "pppIndex": 40,
+      "region": "SEA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "flag": "\ud83c\uddf9\ud83c\uddec",
+      "currency": "XOF",
+      "pppIndex": 32,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "flag": "\ud83c\uddf9\ud83c\uddf4",
+      "currency": "USD",
+      "pppIndex": 50,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "flag": "\ud83c\uddf9\ud83c\uddf9",
+      "currency": "TTD",
+      "pppIndex": 56,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "flag": "\ud83c\uddf9\ud83c\uddf3",
+      "currency": "TND",
+      "pppIndex": 31,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "flag": "\ud83c\uddf9\ud83c\uddf7",
+      "currency": "TRY",
+      "pppIndex": 36,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": false
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "flag": "\ud83c\uddf9\ud83c\uddf2",
+      "currency": "USD",
+      "pppIndex": 35,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "flag": "\ud83c\uddf9\ud83c\uddfb",
+      "currency": "AUD",
+      "pppIndex": 52,
+      "region": "OC",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "flag": "\ud83c\uddfa\ud83c\uddec",
+      "currency": "UGX",
+      "pppIndex": 29,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "flag": "\ud83c\uddfa\ud83c\udde6",
+      "currency": "UAH",
+      "pppIndex": 34,
+      "region": "EU",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": true
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "flag": "\ud83c\udde6\ud83c\uddea",
+      "currency": "AED",
+      "pppIndex": 68,
+      "region": "ME",
+      "visaGroup": "uk_eta_only",
+      "tbUkRequired": false
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "currency": "GBP",
+      "pppIndex": 92,
+      "region": "EU",
+      "visaGroup": "five_eyes",
+      "tbUkRequired": false
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "currency": "USD",
+      "pppIndex": 100,
+      "region": "NA",
+      "visaGroup": "five_eyes",
+      "tbUkRequired": false
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "flag": "\ud83c\uddfa\ud83c\uddfe",
+      "currency": "UYU",
+      "pppIndex": 70,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "flag": "\ud83c\uddfa\ud83c\uddff",
+      "currency": "UZS",
+      "pppIndex": 29,
+      "region": "CA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "flag": "\ud83c\uddfb\ud83c\uddfa",
+      "currency": "USD",
+      "pppIndex": 52,
+      "region": "OC",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "VA",
+      "name": "Vatican City",
+      "flag": "\ud83c\uddfb\ud83c\udde6",
+      "currency": "EUR",
+      "pppIndex": 80,
+      "region": "EU",
+      "visaGroup": "eu_eea",
+      "tbUkRequired": false
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "flag": "\ud83c\uddfb\ud83c\uddea",
+      "currency": "VES",
+      "pppIndex": 38,
+      "region": "LA",
+      "visaGroup": "schengen_annex2",
+      "tbUkRequired": false
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "flag": "\ud83c\uddfb\ud83c\uddf3",
+      "currency": "VND",
+      "pppIndex": 32,
+      "region": "SEA",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "flag": "\ud83c\uddfe\ud83c\uddea",
+      "currency": "USD",
+      "pppIndex": 24,
+      "region": "ME",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "flag": "\ud83c\uddff\ud83c\uddf2",
+      "currency": "ZMW",
+      "pppIndex": 29,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "flag": "\ud83c\uddff\ud83c\uddfc",
+      "currency": "USD",
+      "pppIndex": 38,
+      "region": "AF",
+      "visaGroup": "standard",
+      "tbUkRequired": true
+    }
+  ],
+  "flightMatrixUSD": {
+    "SA": {
+      "NA": 1250,
+      "EU": 780,
+      "EA": 620,
+      "SEA": 340,
+      "ME": 360,
+      "OC": 950,
+      "CA": 580,
+      "SA": 140
+    },
+    "AF": {
+      "NA": 1350,
+      "EU": 760,
+      "EA": 1150,
+      "SEA": 980,
+      "ME": 620,
+      "OC": 1450,
+      "CA": 820,
+      "SA": 720
+    },
+    "EA": {
+      "NA": 1150,
+      "EU": 880,
+      "EA": 320,
+      "SEA": 380,
+      "ME": 780,
+      "OC": 750,
+      "CA": 680,
+      "SA": 620
+    },
+    "SEA": {
+      "NA": 1180,
+      "EU": 840,
+      "EA": 380,
+      "SEA": 190,
+      "ME": 620,
+      "OC": 560,
+      "CA": 760,
+      "SA": 340
+    },
+    "ME": {
+      "NA": 1100,
+      "EU": 540,
+      "EA": 780,
+      "SEA": 620,
+      "ME": 240,
+      "OC": 1150,
+      "CA": 540,
+      "SA": 360
+    },
+    "EU": {
+      "NA": 760,
+      "EU": 210,
+      "EA": 880,
+      "SEA": 840,
+      "ME": 540,
+      "OC": 1380,
+      "CA": 520,
+      "SA": 780
+    },
+    "NA": {
+      "NA": 320,
+      "EU": 760,
+      "EA": 1150,
+      "SEA": 1180,
+      "ME": 1100,
+      "OC": 1420,
+      "CA": 1050,
+      "SA": 1250
+    },
+    "LA": {
+      "NA": 680,
+      "EU": 980,
+      "EA": 1550,
+      "SEA": 1600,
+      "ME": 1320,
+      "OC": 1580,
+      "CA": 1350,
+      "SA": 1450
+    },
+    "OC": {
+      "NA": 1380,
+      "EU": 1380,
+      "EA": 750,
+      "SEA": 560,
+      "ME": 1150,
+      "OC": 320,
+      "CA": 1250,
+      "SA": 950
+    },
+    "CA": {
+      "NA": 1150,
+      "EU": 520,
+      "EA": 680,
+      "SEA": 760,
+      "ME": 540,
+      "OC": 1250,
+      "CA": 280,
+      "SA": 580
+    }
+  },
+  "destRegionMap": {
+    "US": "NA",
+    "CA": "NA",
+    "GB": "EU",
+    "CH": "EU",
+    "DE": "EU",
+    "FR": "EU",
+    "NL": "EU",
+    "SE": "EU",
+    "DK": "EU",
+    "NO": "EU",
+    "FI": "EU",
+    "BE": "EU",
+    "AT": "EU",
+    "IE": "EU",
+    "IT": "EU",
+    "ES": "EU",
+    "LU": "EU",
+    "SG": "SEA",
+    "JP": "EA",
+    "TW": "EA",
+    "KR": "EA",
+    "CN": "EA",
+    "AU": "OC",
+    "NZ": "OC",
+    "SA": "ME",
+    "AE": "ME",
+    "QA": "ME",
+    "IN": "SA",
+    "RU": "CA"
+  }
+}

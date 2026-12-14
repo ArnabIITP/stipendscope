@@ -1338,22 +1338,22 @@
       ]
     },
     "SG": {
-      "shortTermMonths": 6,
+      "shortTermMonths": 3,
       "shortVisa": {
-        "name": "Training Employment Pass (TEP) / Work Holiday Pass",
+        "name": "MOM Training Employment Pass (TEP \u2014 Strictly \u22643 Months, Non-Renewable)",
         "govFeeUSD": 78,
-        "extraFeeLabel": "MOM Pass Issuance S$105 (~$78) + Entry Visa (~$22 for India/China)",
-        "extraFeeUSD": 22,
+        "extraFeeLabel": "MOM S$105 Application (~$78) + S$225 Issuance (~$168) + S$30 MJV if needed (~$22) = S$330\u2013S$360",
+        "extraFeeUSD": 190,
         "processingDays": "14\u201321 days",
-        "notes": "Citizenship equalizer: ALL foreign interns at NUS/NTU need MOM TEP or ICA Student's Pass regardless of passport (only the ~$22 entry visa varies)."
+        "notes": "Verified MOM Singapore rule: TEP is valid for UP TO 3 MONTHS ONLY and is NOT renewable. Used for short training/research attachments (requires acceptable university enrollment OR fixed monthly salary >= S$3,000). Note: If enrolled as a Non-Graduating Research student at NUS/NTU even for 2\u20133 months, the university may instead sponsor an ICA Student's Pass (S$90\u2013S$120)."
       },
       "longVisa": {
-        "name": "ICA Student's Pass (SOLAR) / TEP (>6 Months)",
-        "govFeeUSD": 67,
-        "extraFeeLabel": "ICA Processing S$30 + Issuance S$60 (~$67)",
-        "extraFeeUSD": 0,
+        "name": "ICA Student's Pass (STP via SOLAR \u2014 Non-Graduating Research >3 Months)",
+        "govFeeUSD": 22,
+        "extraFeeLabel": "ICA S$30 Processing (~$22) + S$60 Issuance (~$45) + S$30 Entry Visa if applicable (~$22) = S$90\u2013S$120",
+        "extraFeeUSD": 67,
         "processingDays": "14\u201328 days",
-        "notes": "Standard pass for non-graduating visiting research students at NUS/NTU."
+        "notes": "Verified NUS Registrar & ICA rule: For research stays longer than 3 months (e.g., 4\u201312 months), MOM TEP is NOT permitted. You must enroll as a Non-Graduating (NG) Research Student and hold an ICA Student's Pass (STP). Note: NUS also charges semester Miscellaneous Student Fees (MSF ~S$190\u2013S$260)."
       },
       "exemptCitizens": []
     },

@@ -1006,11 +1006,11 @@
     "qsRank": 0,
     "countryCode": "CH",
     "cityId": "geneva-ch",
-    "defaultStipendMonthly": 3450,
+    "defaultStipendMonthly": 3486,
     "defaultCurrency": "CHF",
     "stipendType": "international_org",
     "housingIncludedDefault": false,
-    "programNote": "CERN Technical / Summer / Openlab Student (100% Swiss Tax-Exempt)",
+    "programNote": "CERN Technical/Admin Studentship (CHF 3,486/mo Net of Tax; Doctoral CHF 3,907/mo)",
     "transit": {
       "internalShuttle": "Free CERN Internal Shuttle Circuits (1, 2, 3 & Airport) connect Meyrin, Pr\u00e9vessin & LHC sites.",
       "externalTransit": "Geneva TPG Unireso Monthly Pass CHF 70 (~$79/mo; Youth <25 CHF 45 / ~$51/mo) via Tram 18 right to CERN gate.",

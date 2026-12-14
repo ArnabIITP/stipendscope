@@ -1,0 +1,754 @@
+{
+  "version": "2026.12",
+  "countryPolicies": {
+    "US": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Most US landlords require First Month + Security Deposit (1 mo). Boston/Cambridge off-campus leases often also require Last Month or a broker fee.",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Watch for university Visiting Student admin fees (e.g., MIT Visiting Student Monthly Fee includes J-1 health plan), SSN/ITIN delay on first payroll, and 6.25%\u201310% sales tax at checkout.",
+      "sources": [
+        {
+          "category": "Tax Law (PDF)",
+          "title": "IRS Publication 519 \u2014 U.S. Tax Guide for Aliens (Official PDF)",
+          "url": "https://www.irs.gov/pub/irs-pdf/p519.pdf"
+        },
+        {
+          "category": "Tax Withholding",
+          "title": "IRS Nonresident Alien 14% J-1/F-1 Scholarship Withholding",
+          "url": "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"
+        },
+        {
+          "category": "MIT Official",
+          "title": "MIT ISO \u2014 Visiting Students FAQ, J-1 Sponsorship & 51% Funding Rule",
+          "url": "https://iso.mit.edu/getting-started/visiting-students-faq/"
+        },
+        {
+          "category": "Visa Fees",
+          "title": "U.S. Dept. of State \u2014 Official Nonimmigrant Visa Portal",
+          "url": "https://travel.state.gov"
+        }
+      ]
+    },
+    "SG": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Singapore private rooms require 1 month refundable deposit + 1st month advance + IRAS stamp duty (0.4% of lease).",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "NUS/NTU Non-Graduating Research students pay Mandatory Miscellaneous Student Fees (MSF ~S$190\u2013S$260/sem covering Student & Health Service fees), and non-exchange visitors may owe semester Research Fees unless waived or lab-funded.",
+      "sources": [
+        {
+          "category": "Short Visa (<=3 mo)",
+          "title": "MOM Singapore \u2014 Training Employment Pass (TEP) Eligibility (Max 3 Mo, Non-Renewable)",
+          "url": "https://www.mom.gov.sg/passes-and-permits/training-employment-pass/eligibility"
+        },
+        {
+          "category": "TEP Fees",
+          "title": "MOM Singapore \u2014 Apply for TEP (S$105 Application + S$225 Issuance)",
+          "url": "https://www.mom.gov.sg/passes-and-permits/training-employment-pass/apply-for-a-pass"
+        },
+        {
+          "category": "Long Visa (>3 mo)",
+          "title": "ICA Singapore \u2014 Student's Pass (STP) Application & SOLAR",
+          "url": "https://www.ica.gov.sg/reside/STP/apply"
+        },
+        {
+          "category": "NUS Official",
+          "title": "NUS Office of the University Registrar \u2014 Non-Graduating Research & MSF",
+          "url": "https://www.nus.edu.sg/registrar/prospective-students/non-graduating/research"
+        },
+        {
+          "category": "Tax Law",
+          "title": "IRAS Singapore \u2014 Individual Income Tax Portal",
+          "url": "https://www.iras.gov.sg"
+        }
+      ]
+    },
+    "DE": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.5,
+      "depositNote": "German landlords legally charge up to 3x cold rent as Kaution (refundable deposit), payable in 3 monthly installments (Sec. 551 BGB).",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 10,
+      "hiddenFeeSummary": "Mandatory German Broadcasting Fee (Rundfunkbeitrag / GEZ) is \u20ac18.36/month per apartment (~\u20ac9\u2013\u20ac10/mo split in a 2-person WG) + Semesterbeitrag (\u20ac150\u2013\u20ac350/semester if enrolled, bundling the \u20ac37.80/mo Deutschland-Semesterticket).",
+      "sources": [
+        {
+          "category": "Transit 2026",
+          "title": "Germany 2026/27 Deutschlandticket (\u20ac63/mo) & Deutschland-Semesterticket (\u20ac37.80/mo)",
+          "url": "https://www.expatrio.com/about-germany/semester-ticket-germany"
+        },
+        {
+          "category": "Visa Portal",
+          "title": "Make it in Germany \u2014 Official Federal Visa & Researcher Portal",
+          "url": "https://www.make-it-in-germany.com"
+        },
+        {
+          "category": "Tax & Stipends",
+          "title": "DAAD \u2014 Studying & Research Finances in Germany",
+          "url": "https://www.daad.de"
+        },
+        {
+          "category": "Hidden Fee",
+          "title": "Rundfunkbeitrag \u2014 Official \u20ac18.36/mo Broadcasting Contribution",
+          "url": "https://www.rundfunkbeitrag.de"
+        }
+      ]
+    },
+    "GB": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.25,
+      "depositNote": "England tenancy deposits are legally capped at 5 weeks' rent (Tenant Fees Act 2019). Full-time registered students are 100% exempt from UK Council Tax.",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Stays >6 months from TB-listed countries (India, Nigeria, Kenya, China, Pakistan, etc.) require an approved UK Pre-Entry TB Test (~$75). Also watch the IHS 6-month rounding rule (\u00a31,035/yr GAE, \u00a3776/yr Student).",
+      "sources": [
+        {
+          "category": "Visa Fees",
+          "title": "GOV.UK \u2014 Government Authorised Exchange (GAE) Visa",
+          "url": "https://www.gov.uk/government-authorised-exchange"
+        },
+        {
+          "category": "UK ETA",
+          "title": "GOV.UK \u2014 Electronic Travel Authorisation (ETA)",
+          "url": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta"
+        },
+        {
+          "category": "IHS Surcharge",
+          "title": "GOV.UK \u2014 Immigration Health Surcharge (IHS \u00a31,035/yr / \u00a3776/yr)",
+          "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay"
+        },
+        {
+          "category": "TB Test",
+          "title": "GOV.UK \u2014 Tuberculosis (TB) Test Countries (>6 Months)",
+          "url": "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk"
+        }
+      ]
+    },
+    "CH": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Swiss private apartments typically require 2\u20133 months rent in a blocked deposit account (Mietkautionskonto). CERN Hostel / student dorms require little to no deposit.",
+      "firstPaydayLagDays": 25,
+      "hiddenMandatoryMonthlyUSD": 18,
+      "hiddenFeeSummary": "Swiss SERAFE media fee (~CHF 335/yr, split in WGs) + mandatory KVG health insurance (foreign students can apply for exemption via Swisscare ~CHF 95\u2013115/mo instead of CHF 350+ standard KVG).",
+      "sources": [
+        {
+          "category": "CERN Pay",
+          "title": "CERN Careers \u2014 Official 2026 Student Subsistence (CHF 3,486 Tech / CHF 3,907 PhD, Tax-Free)",
+          "url": "https://careers.cern/pay-benefits-and-support/"
+        },
+        {
+          "category": "CERN FAQ",
+          "title": "CERN HR \u2014 Subsistence Allowance & Arrival Payment Schedule",
+          "url": "https://hr.web.cern.ch/faq-topic/the-subsistence-allowance"
+        },
+        {
+          "category": "Swiss Visas",
+          "title": "SEM Switzerland \u2014 Official Entry & Visa Portal",
+          "url": "https://www.sem.admin.ch"
+        },
+        {
+          "category": "ETH Zurich",
+          "title": "ETH Zurich \u2014 Official Research & Visiting Portal",
+          "url": "https://ethz.ch"
+        }
+      ]
+    },
+    "CA": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Ontario/BC landlords typically collect First + Last month's rent (or half-month security deposit in BC). Mandatory provincial/UHIP health coverage applies.",
+      "firstPaydayLagDays": 21,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "IRCC Global Skills Strategy grants a 120-day Work Permit Exemption for university-invited researchers (only TRV CA$100 + biometrics CA$85, or CA$7 eTA for waiver passports).",
+      "sources": [
+        {
+          "category": "Immigration & Tax",
+          "title": "Government of Canada (IRCC & CRA) \u2014 120-Day Researcher Exemption, Fees & Line 13010",
+          "url": "https://www.canada.ca"
+        },
+        {
+          "category": "Mitacs Research",
+          "title": "Mitacs Globalink Research Internship Portal",
+          "url": "https://www.mitacs.ca"
+        }
+      ]
+    },
+    "TW": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Taiwan off-campus rentals require 2 months refundable deposit (legally capped at 2 months). University dorms (CCU, NTHU, NYCU, NCKU) are very affordable (~NT$1,500\u20134,000/mo).",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Taiwan MOE TEEP stipends (typically NT$15,000/mo) are tax-exempt scholarships; stays >6 months qualify for Taiwan's NHI public health insurance (~NT$826/mo).",
+      "sources": [
+        {
+          "category": "TEEP Program",
+          "title": "Taiwan Ministry of Education \u2014 TEEP International Internship Portal",
+          "url": "https://teep.studyintaiwan.org"
+        },
+        {
+          "category": "Visa Fees",
+          "title": "Bureau of Consular Affairs (BOCA) Taiwan \u2014 Official Visa Portal",
+          "url": "https://www.boca.gov.tw"
+        }
+      ]
+    },
+    "JP": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Private Japanese apartments often charge Shikikin (deposit) + Reikin (non-refundable key money) totaling 2\u20134 months upfront. Prefer university guest houses or sharehouses with low deposits.",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Stays >90 days require Certificate of Eligibility (CoE) + Residence Card + enrollment in National Health Insurance (~\u00a52,000\u20133,000/mo for low-income students).",
+      "sources": [
+        {
+          "category": "Visa Rules",
+          "title": "MOFA Japan \u2014 Official Visa Categories, CoE & Fees",
+          "url": "https://www.mofa.go.jp"
+        },
+        {
+          "category": "OIST Intern",
+          "title": "OIST \u2014 Official Research Internship Program",
+          "url": "https://admissions.oist.jp"
+        }
+      ]
+    },
+    "SA": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "KAUST VSRP & KFUPM visiting scholars receive free on-campus furnished accommodation with $0 deposit and $0 utilities.",
+      "firstPaydayLagDays": 25,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "0% personal income tax on all stipends. KAUST VSRP explicitly covers $1,000/mo stipend, private bedroom/bathroom, visa fees, return airfare, and health insurance.",
+      "sources": [
+        {
+          "category": "KAUST Official",
+          "title": "KAUST Admissions \u2014 Visiting Student Research Program (VSRP) Benefits",
+          "url": "https://admissions.kaust.edu.sa/study/internships"
+        },
+        {
+          "category": "Tax Law",
+          "title": "ZATCA Saudi Arabia \u2014 Zero Personal Income Tax Framework",
+          "url": "https://zatca.gov.sa"
+        }
+      ]
+    },
+    "AE": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "UAE off-campus apartments require 5%\u201310% deposit + utility deposit; MBZUAI and NYUAD provide free on-campus housing for visiting interns.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "0% personal income tax across Abu Dhabi, Dubai & Sharjah. University-sponsored ICP entry permits and Emirates IDs are typically handled directly by the host university.",
+      "sources": [
+        {
+          "category": "MBZUAI Official",
+          "title": "MBZUAI \u2014 Undergraduate Research Internship Program (UGRIP)",
+          "url": "https://mbzuai.ac.ae"
+        },
+        {
+          "category": "UAE Visa",
+          "title": "ICP UAE \u2014 Official Entry Permits & Residence Visas",
+          "url": "https://icp.gov.ae"
+        }
+      ]
+    },
+    "QA": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Education City (HBKU / QCRI / CMU-Q) visiting interns typically receive subsidized or free dorm housing with $0 tram commute.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "0% personal income tax in Qatar. Education City Tram is 100% free.",
+      "sources": [
+        {
+          "category": "Qatar Portal",
+          "title": "Hukoomi Qatar \u2014 Official Visas & Residence Permits",
+          "url": "https://hukoomi.gov.qa"
+        },
+        {
+          "category": "HBKU Official",
+          "title": "Hamad Bin Khalifa University / QCRI",
+          "url": "https://www.hbku.edu.qa"
+        }
+      ]
+    },
+    "FR": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.5,
+      "depositNote": "French furnished rentals require up to 2 months deposit (unfurnished 1 mo). Eligible interns in France can claim CAF APL housing subsidy (~\u20ac100\u2013\u20ac200/mo back).",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "French law mandates minimum internship gratification (~\u20ac670+/mo) for stages >2 months (100% tax-free up to annual SMIC) PLUS mandatory 50% employer reimbursement of your monthly public transit pass.",
+      "sources": [
+        {
+          "category": "Stage Law",
+          "title": "Service-Public France \u2014 Official Internship Gratification & Tax Rules",
+          "url": "https://www.service-public.fr"
+        },
+        {
+          "category": "Visa Portal",
+          "title": "France-Visas \u2014 Official Internship (Stagiaire) & Researcher Visas",
+          "url": "https://france-visas.gouv.fr"
+        }
+      ]
+    },
+    "NL": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Dutch landlords legally cap deposits at 2 months basic rent (Good Landlordship Act). Severe student housing shortage in Amsterdam/Delft/Utrecht \u2014 apply 3\u20134 months early.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 12,
+      "hiddenFeeSummary": "Municipal waste/water taxes (~\u20ac10\u2013\u20ac15/mo if off-campus) + mandatory Dutch basic health insurance (~\u20ac145/mo) if on a salaried payroll contract.",
+      "sources": [
+        {
+          "category": "IND Visa",
+          "title": "IND Netherlands \u2014 Researcher & Trainee Residence Permits",
+          "url": "https://ind.nl"
+        },
+        {
+          "category": "Tax Law",
+          "title": "Belastingdienst \u2014 Dutch Payroll Tax & Allowances",
+          "url": "https://www.belastingdienst.nl"
+        }
+      ]
+    },
+    "AU": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Australian rental bond is capped at 4 weeks rent, lodged with the state rental bond authority.",
+      "firstPaydayLagDays": 14,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Subclass 408 (Research Activities) costs ~A$430 \u2014 dramatically cheaper than Student Visa Subclass 500 (A$1,600+). Mandatory OVHC health insurance required.",
+      "sources": [
+        {
+          "category": "Visa 408",
+          "title": "Dept. of Home Affairs Australia \u2014 Subclass 408 Research Activities",
+          "url": "https://immi.homeaffairs.gov.au"
+        },
+        {
+          "category": "Tax Law",
+          "title": "ATO Australia \u2014 Scholarship Tax Exemption & Foreign Resident Rates",
+          "url": "https://www.ato.gov.au"
+        }
+      ]
+    },
+    "IN": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.5,
+      "depositNote": "IITs, IISc, ISI, CMI, and IISERs offer subsidized hostel rooms (\u20b91,500\u2013\u20b94,500/mo) with minimal refundable hostel/mess deposit.",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Academic scholarships are 100% exempt under Income Tax Act Sec. 10(16). Foreign nationals staying >180 days register online on e-FRRO within 14 days of arrival.",
+      "sources": [
+        {
+          "category": "NIRF Rankings",
+          "title": "Ministry of Education India \u2014 Official NIRF Rankings Portal",
+          "url": "https://www.nirfindia.org"
+        },
+        {
+          "category": "Indian Visa",
+          "title": "Ministry of Home Affairs \u2014 e-FRRO Foreign Registration Portal",
+          "url": "https://indianfrro.gov.in"
+        },
+        {
+          "category": "Tax Law",
+          "title": "Income Tax Dept. India \u2014 Sec. 10(16) Scholarship Exemption",
+          "url": "https://www.incometax.gov.in"
+        }
+      ]
+    },
+    "RU": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Russian university dormitories (MSU, MIPT, Skoltech, RUDN, ITMO) cost ~$30\u2013$120/mo with minimal deposit.",
+      "firstPaydayLagDays": 25,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Mandatory biometric/medical checkup within 90 days for long-term visitors (~$65 one-time). Academic stipends are 0% NDFL tax; paid salaries drop from 30% to 13% after 183 days.",
+      "sources": [
+        {
+          "category": "Skoltech",
+          "title": "Skoltech International Students & Visa Support",
+          "url": "https://www.skoltech.ru"
+        },
+        {
+          "category": "Tax Code",
+          "title": "Federal Tax Service of Russia \u2014 NDFL 13% / 30% Rules",
+          "url": "https://www.nalog.gov.ru"
+        }
+      ]
+    },
+    "KR": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Off-campus one-room key money (Bojeunggeum) can be \u20a93M\u2013\u20a95M unless staying in university dorms or low-deposit goshiwon.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Off-campus one-room key money (Bojeunggeum) can be \u20a93M\u2013\u20a95M unless staying in university dorms or low-deposit goshiwon.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Korea Visa Portal (C-3-1 / D-2-6 / E-3)",
+          "url": "https://www.visa.go.kr"
+        },
+        {
+          "category": "Official Tax",
+          "title": "NTS Korea Tax Portal",
+          "url": "https://www.nts.go.kr"
+        }
+      ]
+    },
+    "CN": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.5,
+      "depositNote": "Request university international dorms to avoid quarterly 3-month upfront off-campus rent payments.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Request university international dorms to avoid quarterly 3-month upfront off-campus rent payments.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "CVASC China Visa Portal (X1 / X2)",
+          "url": "https://www.visaforchina.cn"
+        },
+        {
+          "category": "Official Tax",
+          "title": "STA China Individual Income Tax",
+          "url": "https://www.chinatax.gov.cn"
+        }
+      ]
+    },
+    "NZ": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Rental bond is capped at 4 weeks rent. Mandatory NZ$100 IVL conservation levy applies to visitor/short-term visas.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Rental bond is capped at 4 weeks rent. Mandatory NZ$100 IVL conservation levy applies to visitor/short-term visas.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Immigration New Zealand \u2014 Official Visa & IVL Fees",
+          "url": "https://www.immigration.govt.nz"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Inland Revenue NZ Tax Rates",
+          "url": "https://www.ird.govt.nz"
+        }
+      ]
+    },
+    "SE": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Pure educational stipends without employment duties are 0% taxed in Sweden.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Pure educational stipends without employment duties are 0% taxed in Sweden.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Migrationsverket \u2014 Visiting Researcher Permit",
+          "url": "https://www.migrationsverket.se"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Skatteverket \u2014 Tax-Free Stipends & 25% SINK Tax",
+          "url": "https://www.skatteverket.se"
+        }
+      ]
+    },
+    "DK": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.5,
+      "depositNote": "Danish private rentals often require up to 3 months deposit + prepaid last month; apply early for university student housing.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Danish private rentals often require up to 3 months deposit + prepaid last month; apply early for university student housing.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "SIRI New to Denmark \u2014 Guest Researcher Permit",
+          "url": "https://www.nyidanmark.dk"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Skattestyrelsen Denmark Tax Portal",
+          "url": "https://skat.dk"
+        }
+      ]
+    },
+    "NO": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Norwegian landlord deposits are placed in a dedicated joint depositumskonto in your name.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Norwegian landlord deposits are placed in a dedicated joint depositumskonto in your name.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "UDI Norway \u2014 Researcher Residence Permit & Fees",
+          "url": "https://www.udi.no"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Skatteetaten \u2014 25% PAYE Scheme for Foreign Workers",
+          "url": "https://www.skatteetaten.no"
+        }
+      ]
+    },
+    "FI": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.5,
+      "depositNote": "HOAS / AYY student housing in Helsinki/Espoo has low deposits (\u20ac250\u2013\u20ac500).",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "HOAS / AYY student housing in Helsinki/Espoo has low deposits (\u20ac250\u2013\u20ac500).",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Migri Finland \u2014 Researcher Permit & Fast Track",
+          "url": "https://migri.fi"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Vero Finland \u2014 Tax-Free Grant Cap (\u20ac26,671/yr)",
+          "url": "https://www.vero.fi"
+        }
+      ]
+    },
+    "BE": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Belgian student housing (kot) typically requires 2 months deposit in a blocked bank account.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Belgian student housing (kot) typically requires 2 months deposit in a blocked bank account.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Belgian Immigration Office (IBZ) \u2014 Hosting Agreement",
+          "url": "https://dofi.ibz.be"
+        },
+        {
+          "category": "Official Tax",
+          "title": "FPS Finance Belgium \u2014 Research Fellowship Exemption",
+          "url": "https://finance.belgium.be"
+        }
+      ]
+    },
+    "AT": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "OeAD Student Housing offers turnkey rooms with lower deposits than private Viennese apartments.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "OeAD Student Housing offers turnkey rooms with lower deposits than private Viennese apartments.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "OeAD Austria \u2014 Entry, Visa D & Researcher Permits",
+          "url": "https://oead.at"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Austrian Ministry of Finance \u2014 Tax-Free Stipendien",
+          "url": "https://www.bmf.gv.at"
+        }
+      ]
+    },
+    "IE": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.0,
+      "depositNote": "Dublin has a tight rental market; confirm campus accommodation or lab housing leads early.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Dublin has a tight rental market; confirm campus accommodation or lab housing leads early.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Irish Immigration Service \u2014 Hosting Agreement & IRP (\u20ac300)",
+          "url": "https://www.irishimmigration.ie"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Revenue Ireland \u2014 s.193 Scholarship Exemption",
+          "url": "https://www.revenue.ie"
+        }
+      ]
+    },
+    "IT": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Stays >90 days require applying for Permesso di Soggiorno at an Italian Post Office within 8 working days of arrival.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Stays >90 days require applying for Permesso di Soggiorno at an Italian Post Office within 8 working days of arrival.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Italian Ministry of Foreign Affairs \u2014 Visa Portal",
+          "url": "https://vistoperitalia.esteri.it"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Agenzia delle Entrate \u2014 Tax-Exempt Borse di Studio",
+          "url": "https://www.agenziaentrate.gov.it"
+        }
+      ]
+    },
+    "ES": {
+      "lastVerified": "2026-12",
+      "depositMonths": 1.5,
+      "depositNote": "Book your NIE / TIE appointment immediately upon arrival in Barcelona or Madrid.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Book your NIE / TIE appointment immediately upon arrival in Barcelona or Madrid.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Spain MAEC \u2014 National Student / Researcher Visas",
+          "url": "https://www.exteriores.gob.es"
+        },
+        {
+          "category": "Official Tax",
+          "title": "Agencia Tributaria \u2014 Art. 7.j Exempt Research Grants",
+          "url": "https://sede.agenciatributaria.gob.es"
+        }
+      ]
+    },
+    "LU": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "All public transport (trains, trams, buses) across all of Luxembourg is 100% FREE.",
+      "firstPaydayLagDays": 28,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "All public transport (trains, trams, buses) across all of Luxembourg is 100% FREE.",
+      "sources": [
+        {
+          "category": "Official Visa",
+          "title": "Guichet.lu \u2014 Luxembourg Researcher Authorisation",
+          "url": "https://guichet.public.lu"
+        },
+        {
+          "category": "Official Tax",
+          "title": "ACD Luxembourg \u2014 Income Tax Tables",
+          "url": "https://impotsdirects.public.lu"
+        }
+      ]
+    }
+  },
+  "universityPolicies": {
+    "mit": {
+      "officialUrl": "https://iso.mit.edu/getting-started/visiting-students-faq/",
+      "officialLabel": "MIT ISO \u2014 Visiting Students FAQ & DS-2019 Rules",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "MIT ONLY sponsors Visiting Students on J-1 Exchange Visitor (Student Non-Degree) \u2014 MIT does NOT sponsor F-1 for visiting students.",
+        "51% Non-Personal Funding Rule: At least 51% of total cost of attendance must come from non-personal/non-family sources (grant, home uni, or MIT lab).",
+        "MIT invoices a monthly Visiting Student Fee (bundling MIT Student Health Insurance meeting J-1 + Massachusetts rules); verify whether your host lab covers this fee directly.",
+        "Cambridge/Boston off-campus leases frequently require First + Last + Security + Broker Fee (up to 3\u20134x rent upfront) \u2014 check MIT summer dorm/fraternity sublets first."
+      ]
+    },
+    "nus": {
+      "officialUrl": "https://www.nus.edu.sg/registrar/prospective-students/non-graduating/research",
+      "officialLabel": "NUS Office of the University Registrar \u2014 Non-Graduating Research & MSF",
+      "mandatoryUniFeeMonthlyUSD": 40,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "Exact Duration Split: MOM Training Employment Pass (TEP) is strictly capped at <=3 months and is NOT renewable (S$105 application + S$225 issuance). Stays >3 months (e.g., 6-month NUS research) require enrolling as a Non-Graduating (NG) Research student on an ICA Student's Pass (STP via SOLAR, S$90\u2013S$120).",
+        "All NUS Non-Graduating students pay Mandatory Miscellaneous Student Fees (MSF ~S$190\u2013S$260/sem covering Student & Health Service fees, which also funds the free NUS Internal Shuttle Bus).",
+        "Fee-paying Non-Exchange visitors (no MOU between home university and NUS) may owe semester Research Fees unless explicitly waived or sponsored by the NUS lab."
+      ]
+    },
+    "cern": {
+      "officialUrl": "https://careers.cern/pay-benefits-and-support/",
+      "officialLabel": "CERN Careers \u2014 Official 2026 Student Subsistence Allowance & Benefits",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": true,
+      "visaCovered": true,
+      "insiderAlerts": [
+        "Verified Official 2026 Stipends (Net of Swiss & French Income Tax): Technical/Admin Student = CHF 3,486/mo; Doctoral Student = CHF 3,907/mo; Summer Student = CHF 94/day.",
+        "Day-1 Cashflow Advantage: Summer students receive a CHF 2,600 prepaid card advance on Day 1. Technical/Doctoral monthly stipends are paid around the 25th of each month (bring Week 1 cash).",
+        "CERN reimburses arrival & departure travel expenses and provides a Swiss Carte de L\u00e9gitimation (cantonal permit fees waived) + CHIS health insurance."
+      ]
+    },
+    "kaust": {
+      "officialUrl": "https://admissions.kaust.edu.sa/study/internships",
+      "officialLabel": "KAUST Admissions \u2014 Official VSRP Internship Benefits",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": true,
+      "visaCovered": true,
+      "insiderAlerts": [
+        "KAUST VSRP delivers one of the highest net surpluses globally: $1,000/month (0% tax) + FREE private bedroom/bathroom + FREE return airfare + FREE visa fees + FREE health insurance + FREE internal campus buses.",
+        "Upfront Day-1 cash required is minimal (mainly Week 1 groceries before your first disbursement)."
+      ]
+    },
+    "oist": {
+      "officialUrl": "https://admissions.oist.jp",
+      "officialLabel": "OIST \u2014 Official Research Internship Program Support",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": true,
+      "visaCovered": true,
+      "insiderAlerts": [
+        "OIST provides \u00a52,400/working day (tax-free allowance), FREE furnished campus/village housing, FREE round-trip airfare, FREE OIST shuttle buses, and visa support."
+      ]
+    },
+    "tu-darmstadt": {
+      "officialUrl": "https://www.tu-darmstadt.de",
+      "officialLabel": "TU Darmstadt \u2014 Official Portal & Semester Contribution",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "Member of German TU9: Enrolled exchange/visiting students pay the Semesterbeitrag (~\u20ac310/sem) which INCLUDES the Deutschland-Semesterticket (\u20ac37.80/mo) valid across RMV buses/trams to Frankfurt Airport and regional trains nationwide.",
+        "Budget for Germany's mandatory \u20ac18.36/mo Rundfunkbeitrag (GEZ) per apartment (split with WG flatmates) and 2\u20133 months Kaution deposit on private rooms."
+      ]
+    },
+    "ccu-tw": {
+      "officialUrl": "https://teep.studyintaiwan.org",
+      "officialLabel": "Taiwan MOE TEEP & CCU Chiayi Research Internship Portal",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "insiderAlerts": [
+        "CCU's 130-hectare campus sits in Minxiong (~14 km north of Chiayi City): internal mobility is walkable/bikeable/campus-looped, while trips into Chiayi City require external Chiayi Bus Line 106 or 7309 (~32 min).",
+        "Chiayi has one of the lowest living costs in Taiwan (~$180/mo food, very affordable on-campus dorms), making a NT$15,000/mo TEEP scholarship go far."
+      ]
+    },
+    "mbzuai": {
+      "officialUrl": "https://mbzuai.ac.ae",
+      "officialLabel": "MBZUAI \u2014 Official UGRIP Internship & Benefits",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": true,
+      "visaCovered": true,
+      "insiderAlerts": [
+        "0% personal income tax in Abu Dhabi + UGRIP/visiting fellows receive Masdar City on-campus housing, visa sponsorship, and airfare support."
+      ]
+    }
+  },
+  "globalSources": [
+    {
+      "category": "Live FX Rates",
+      "title": "Open Exchange Rates API (Hourly Live Spot Rates)",
+      "url": "https://open.er-api.com/v6/latest/USD"
+    },
+    {
+      "category": "PPP Benchmarks",
+      "title": "World Bank ICP \u2014 Price Level Ratio of PPP Conversion Factor (US = 100)",
+      "url": "https://data.worldbank.org/indicator/PA.NUS.PPPC.RF"
+    },
+    {
+      "category": "Global Rankings",
+      "title": "QS World University Rankings & National Flagship Frameworks",
+      "url": "https://www.topuniversities.com"
+    }
+  ]
+}
