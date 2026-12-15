@@ -26,7 +26,7 @@ export default function PrintDossier({
             {activeTitle}
           </h1>
           <div className="text-xs text-[#44504A] mt-0.5">
-            Corridor: <strong>[{activeOrigin.code}] {activeOrigin.name} → [{selectedCountry.code}] {selectedCity.name}, {selectedCountry.name}</strong> • {planner.durationMonths} months • Arrival: <span className="capitalize">{planner.arrivalSeason}</span>
+            Corridor: <strong>[{activeOrigin.code}] {activeOrigin.name} → [{selectedCountry.code}] {selectedCity.name}, {selectedCountry.name}</strong> • {planner.durationMonths} months • Arrival: <span className="capitalize">{planner.arrivalSeason}</span> • Household: <strong>{planner.accompanyingSpouse ? 'With Spouse/Partner' : 'Solo'}</strong>
           </div>
         </div>
         <div className="text-right font-mono text-[10px] text-[#55605A]">

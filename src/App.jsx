@@ -4,7 +4,7 @@ import {
   Gauge, HeartPulse, Check, RotateCcw, ArrowRight, ArrowLeft, Info,
   LocateFixed, ExternalLink, AlertCircle, Wallet, Coffee, FileText,
   Calendar, Undo2, Redo2, Compass, SlidersHorizontal, ArrowLeftRight,
-  Share2, Printer, Snowflake, Sun, Landmark, ReceiptText, Building2
+  Share2, Printer, Snowflake, Sun, Landmark, ReceiptText, Building2, Users, Briefcase, Flag
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
@@ -19,6 +19,7 @@ import DestinationExplorer from './components/DestinationExplorer';
 import CompareView from './components/CompareView';
 import ReverseCalculatorCard from './components/ReverseCalculatorCard';
 import PrintDossier from './components/PrintDossier';
+import TimelineAndFellowshipsTab from './components/TimelineAndFellowshipsTab';
 import { useHistoryState } from './hooks/useHistoryState';
 import {
   calculateStipendModel,
@@ -27,7 +28,8 @@ import {
   getCurrencyMeta,
   getOriginByCode,
   buildShareableUrl,
-  parseShareableUrl
+  parseShareableUrl,
+  buildPolicyReportUrl
 } from './utils/calculator';
 
 const STORAGE_KEY = 'stipendscope_pinned_v6';
@@ -57,7 +59,8 @@ const INITIAL_PLANNER_STATE = {
   customTelecomUSD: '',
   // Seasonality & Winter Gear
   arrivalSeason: 'summer', // 'winter' | 'spring' | 'summer' | 'autumn'
-  ownsWinterGear: false
+  ownsWinterGear: false,
+  accompanyingSpouse: false
 };
 
 function getBaselineForDestination(countryCode, cityId, uniId, citizenshipCode) {
@@ -92,7 +95,8 @@ function getBaselineForDestination(countryCode, cityId, uniId, citizenshipCode) 
     includeHealthInsurance: true,
     customTelecomUSD: '',
     arrivalSeason: 'summer',
-    ownsWinterGear: origin?.originClimate === 'cold_temperate'
+    ownsWinterGear: origin?.originClimate === 'cold_temperate',
+    accompanyingSpouse: false
   };
 }
 
@@ -309,6 +313,7 @@ export default function App() {
       planner.foodStyle !== base.foodStyle ||
       planner.transitMode !== base.transitMode ||
       planner.arrivalSeason !== base.arrivalSeason ||
+      planner.accompanyingSpouse !== base.accompanyingSpouse ||
       planner.customTelecomUSD !== ''
     );
   }, [hasSelection, planner]);
@@ -437,6 +442,7 @@ export default function App() {
       customTelecomUSD: planner.customTelecomUSD,
       arrivalSeason: planner.arrivalSeason,
       ownsWinterGear: planner.ownsWinterGear,
+      accompanyingSpouse: planner.accompanyingSpouse,
       liveRates
     });
   }, [hasSelection, selectedCountry, selectedCity, selectedUniversity, planner, liveRates]);
@@ -678,7 +684,7 @@ export default function App() {
                 Your research stipend, decoded before departure.
               </h1>
               <p className="text-sm sm:text-base text-[#525E58] max-w-2xl mx-auto leading-relaxed">
-                3-tier housing, bench fees, embassy proof-of-funds gap checks, end-of-year tax refund estimates, seasonal winter gear, reverse break-even stipend targets, and printable PDF dossiers.
+                Built for visiting research interns: 3-tier housing, bench fees, spouse mode, legal work limits, 2026 embassy proof-of-funds, tax refunds, pre-departure timelines, corridor fellowships, and printable PDF dossiers.
               </p>
             </div>
 
@@ -1151,7 +1157,29 @@ export default function App() {
                     </div>
                   </label>
 
-                  <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-2">
+                  {/* Accompanying Spouse / Partner Mode */}
+                  <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-1.5">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={planner.accompanyingSpouse}
+                        onChange={(e) => updatePlanner({ accompanyingSpouse: e.target.checked })}
+                        className="mt-0.5 w-4 h-4 accent-[#0F2922]"
+                      />
+                      <div>
+                        <span className="font-semibold text-[#14221D] flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-[#14533C]" /> Accompanying Spouse / Partner
+                        </span>
+                        <span className="text-[11px] text-[#6B726D] block mt-0.5">
+                          {planner.accompanyingSpouse
+                            ? 'Active: Scales housing to 1BR/couple, food 1.75×, SIM/transit/health 2×, spouse visa & embassy proof-of-funds.'
+                            : 'Solo researcher budget (toggle on to model couple relocation).'}
+                        </span>
+                      </div>
+                    </label>
+                  </div>
+
+                                    <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E4DFD3] space-y-2">
                     <label className="flex items-start gap-2.5 cursor-pointer select-none">
                       <input
                         type="checkbox"
@@ -1260,6 +1288,11 @@ export default function App() {
                       <span className="text-[11px] font-mono text-[#7A756A] capitalize">
                         {planner.durationMonths}m · {planner.arrivalSeason} arrival
                       </span>
+                      {planner.accompanyingSpouse && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#FDF6EA] text-[#9A5B13] border border-[#EBD2A7]">
+                          Couple / Spouse Mode
+                        </span>
+                      )}
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif-display text-[#0F2922] tracking-tight">
                       {activeTitle}
@@ -1323,9 +1356,10 @@ export default function App() {
               {/* Tab Navigation */}
               <div className="flex items-center gap-1 border-b border-[#DED8CA] overflow-x-auto">
                 {[
-                  { id: 'overview', label: 'Overview, Break-Even & Daily' },
-                  { id: 'living', label: 'Living, Season, SIM & Transit' },
-                  { id: 'visa', label: 'Visa, Proof-of-Funds & Tax Refund' },
+                  { id: 'overview', label: 'Overview & Break-Even' },
+                  { id: 'living', label: 'Living, Season & Transit' },
+                  { id: 'visa', label: 'Visa, Funds & Work Rights' },
+                  { id: 'timeline', label: 'Timeline & Fellowships' },
                   { id: 'sources', label: `Official Sources (${result.sources.length})` }
                 ].map(tab => (
                   <button
@@ -1982,7 +2016,41 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Statutory Tax Rule + End-of-Year Tax Refund Estimator */}
+                  {/* Legal Part-Time Work Guardrails & Spouse Work Authorization */}
+                  <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B726D] flex items-center gap-1.5">
+                        <Briefcase className="w-4 h-4 text-[#14533C]" />
+                        Legal Part-Time Work &amp; Spouse Work Rights ({selectedCountry.name})
+                      </h3>
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#FAF8F4] border border-[#E4DFD3] text-[#44504A]">
+                        {planner.accompanyingSpouse ? 'Couple Mode Active' : 'Solo Visa Guardrail'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                        <div className="font-bold text-[#0F2922]">Short-Stay Work Limit</div>
+                        <p className="text-[11px] text-[#4B5751] leading-relaxed">{result.workRights.shortTerm}</p>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                        <div className="font-bold text-[#0F2922]">Long-Stay Work Limit</div>
+                        <p className="text-[11px] text-[#4B5751] leading-relaxed">{result.workRights.longTerm}</p>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#EDF5F0]/70 border border-[#C6E0D1] space-y-1">
+                        <div className="font-bold text-[#14533C]">Spouse / Partner Work Rights</div>
+                        <p className="text-[11px] text-[#2D473B] leading-relaxed">{result.workRights.spouseRights}</p>
+                      </div>
+                    </div>
+
+                    {planner.accompanyingSpouse && result.spousePolicy?.notes && (
+                      <div className="p-3 rounded-xl bg-[#FDF6EA] border border-[#EBD2A7] text-[11px] text-[#7C450B] leading-relaxed">
+                        <strong>Dependent / Spouse Relocation Note:</strong> {result.spousePolicy.notes}
+                      </div>
+                    )}
+                  </div>
+
+                                    {/* Statutory Tax Rule + End-of-Year Tax Refund Estimator */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2031,7 +2099,18 @@ export default function App() {
                 </div>
               )}
 
-              {/* ==================== TAB 4: OFFICIAL SOURCES ==================== */}
+              {/* ==================== TAB 4: TIMELINE & FELLOWSHIPS ==================== */}
+              {activeTab === 'timeline' && (
+                <TimelineAndFellowshipsTab
+                  country={selectedCountry}
+                  university={selectedUniversity}
+                  origin={activeOrigin}
+                  durationMonths={Number(planner.durationMonths) || 1}
+                  timelineSteps={result.timelineSteps}
+                />
+              )}
+
+                            {/* ==================== TAB 4: OFFICIAL SOURCES ==================== */}
               {activeTab === 'sources' && (
                 <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE4] pb-3">
@@ -2044,9 +2123,27 @@ export default function App() {
                         Direct government, tax authority, proof-of-funds, immigration, and university references backing {selectedCountry.name}.
                       </p>
                     </div>
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
-                      Verified {result.policyMeta.lastVerified}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#55605A] border border-[#E4DFD3]">
+                        Verified {result.policyMeta.lastVerified}
+                      </span>
+                      <a
+                        href={buildPolicyReportUrl({
+                          university: selectedUniversity,
+                          country: selectedCountry,
+                          city: selectedCity,
+                          origin: activeOrigin,
+                          durationMonths: planner.durationMonths,
+                          visaName: result.visaInfo.visaName,
+                          policyVersion: POLICIES_DATA.version
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF6EA] hover:bg-[#F8EAD2] border border-[#EBD2A7] text-[11px] font-semibold text-[#9A5B13] transition-colors"
+                      >
+                        <Flag className="w-3 h-3" /> Report Outdated Policy
+                      </a>
+                    </div>
                   </div>
 
                   <div className="divide-y divide-[#F3F0E8]">

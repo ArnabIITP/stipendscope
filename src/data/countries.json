@@ -333,7 +333,7 @@
       },
       {
         "id": "baltimore-md",
-        "name": "Baltimore / College Park",
+        "name": "Baltimore",
         "stateTaxRate": 0.0475,
         "rentStudioUSD": 1520,
         "rentSharedUSD": 880,
@@ -346,7 +346,7 @@
       },
       {
         "id": "durham-nc",
-        "name": "Durham / Chapel Hill (Research Triangle)",
+        "name": "Durham",
         "stateTaxRate": 0.0425,
         "rentStudioUSD": 1420,
         "rentSharedUSD": 820,
@@ -359,7 +359,7 @@
       },
       {
         "id": "santa-barbara-ca",
-        "name": "Santa Barbara / Irvine / Davis",
+        "name": "Santa Barbara",
         "stateTaxRate": 0.06,
         "rentStudioUSD": 2050,
         "rentSharedUSD": 1180,
@@ -398,7 +398,7 @@
       },
       {
         "id": "houston-tx",
-        "name": "Houston / College Station",
+        "name": "Houston",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1350,
         "rentSharedUSD": 780,
@@ -411,7 +411,7 @@
       },
       {
         "id": "providence-ri",
-        "name": "Providence / Hanover",
+        "name": "Providence",
         "stateTaxRate": 0.0475,
         "rentStudioUSD": 1650,
         "rentSharedUSD": 940,
@@ -437,7 +437,7 @@
       },
       {
         "id": "blacksburg-va",
-        "name": "Blacksburg / Charlottesville",
+        "name": "Blacksburg",
         "stateTaxRate": 0.05,
         "rentStudioUSD": 1150,
         "rentSharedUSD": 670,
@@ -460,6 +460,292 @@
         "healthInsUSD": 155,
         "climateZone": "severe_winter",
         "rentDormUSD": 590
+      },
+      {
+        "id": "college-park-md",
+        "name": "College Park (DC Metro)",
+        "stateTaxRate": 0.0475,
+        "rentStudioUSD": 1650,
+        "rentSharedUSD": 960,
+        "rentDormUSD": 690,
+        "foodUSD": 420,
+        "utilitiesUSD": 145,
+        "transitUSD": 85,
+        "healthInsUSD": 155,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "chapel-hill-nc",
+        "name": "Chapel Hill",
+        "stateTaxRate": 0.0425,
+        "rentStudioUSD": 1380,
+        "rentSharedUSD": 790,
+        "rentDormUSD": 570,
+        "foodUSD": 375,
+        "utilitiesUSD": 130,
+        "transitUSD": 35,
+        "healthInsUSD": 150,
+        "climateZone": "mild"
+      },
+      {
+        "id": "raleigh-nc",
+        "name": "Raleigh",
+        "stateTaxRate": 0.0425,
+        "rentStudioUSD": 1380,
+        "rentSharedUSD": 800,
+        "rentDormUSD": 575,
+        "foodUSD": 380,
+        "utilitiesUSD": 130,
+        "transitUSD": 40,
+        "healthInsUSD": 150,
+        "climateZone": "mild"
+      },
+      {
+        "id": "irvine-ca",
+        "name": "Irvine",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 2250,
+        "rentSharedUSD": 1280,
+        "rentDormUSD": 920,
+        "foodUSD": 460,
+        "utilitiesUSD": 145,
+        "transitUSD": 60,
+        "healthInsUSD": 165,
+        "climateZone": "mild"
+      },
+      {
+        "id": "davis-ca",
+        "name": "Davis",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 1750,
+        "rentSharedUSD": 980,
+        "rentDormUSD": 705,
+        "foodUSD": 420,
+        "utilitiesUSD": 135,
+        "transitUSD": 45,
+        "healthInsUSD": 160,
+        "climateZone": "mild"
+      },
+      {
+        "id": "college-station-tx",
+        "name": "College Station",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 620,
+        "rentDormUSD": 445,
+        "foodUSD": 340,
+        "utilitiesUSD": 130,
+        "transitUSD": 25,
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "hanover-nh",
+        "name": "Hanover",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1520,
+        "rentSharedUSD": 880,
+        "rentDormUSD": 635,
+        "foodUSD": 400,
+        "utilitiesUSD": 145,
+        "transitUSD": 30,
+        "healthInsUSD": 155,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "charlottesville-va",
+        "name": "Charlottesville",
+        "stateTaxRate": 0.05,
+        "rentStudioUSD": 1420,
+        "rentSharedUSD": 820,
+        "rentDormUSD": 590,
+        "foodUSD": 380,
+        "utilitiesUSD": 130,
+        "transitUSD": 35,
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "state-college-pa",
+        "name": "State College (Penn State)",
+        "stateTaxRate": 0.0307,
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 680,
+        "rentDormUSD": 490,
+        "foodUSD": 350,
+        "utilitiesUSD": 120,
+        "transitUSD": 45,
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "new-brunswick-nj",
+        "name": "New Brunswick (Rutgers)",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1680,
+        "rentSharedUSD": 960,
+        "rentDormUSD": 690,
+        "foodUSD": 410,
+        "utilitiesUSD": 145,
+        "transitUSD": 80,
+        "healthInsUSD": 155,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "stony-brook-ny",
+        "name": "Stony Brook (Long Island)",
+        "stateTaxRate": 0.055,
+        "rentStudioUSD": 1850,
+        "rentSharedUSD": 1050,
+        "rentDormUSD": 755,
+        "foodUSD": 430,
+        "utilitiesUSD": 150,
+        "transitUSD": 85,
+        "healthInsUSD": 160,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "nashville-tn",
+        "name": "Nashville",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1620,
+        "rentSharedUSD": 920,
+        "rentDormUSD": 660,
+        "foodUSD": 400,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 155,
+        "climateZone": "mild"
+      },
+      {
+        "id": "rochester-ny",
+        "name": "Rochester",
+        "stateTaxRate": 0.055,
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 680,
+        "rentDormUSD": 490,
+        "foodUSD": 360,
+        "utilitiesUSD": 130,
+        "transitUSD": 56,
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "gainesville-fl",
+        "name": "Gainesville",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 700,
+        "rentDormUSD": 505,
+        "foodUSD": 360,
+        "utilitiesUSD": 135,
+        "transitUSD": 35,
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "east-lansing-mi",
+        "name": "East Lansing",
+        "stateTaxRate": 0.0425,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 650,
+        "rentDormUSD": 470,
+        "foodUSD": 350,
+        "utilitiesUSD": 125,
+        "transitUSD": 50,
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "bloomington-in",
+        "name": "Bloomington",
+        "stateTaxRate": 0.0305,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 620,
+        "rentDormUSD": 445,
+        "foodUSD": 340,
+        "utilitiesUSD": 120,
+        "transitUSD": 30,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "salt-lake-city-ut",
+        "name": "Salt Lake City",
+        "stateTaxRate": 0.0455,
+        "rentStudioUSD": 1380,
+        "rentSharedUSD": 790,
+        "rentDormUSD": 570,
+        "foodUSD": 380,
+        "utilitiesUSD": 125,
+        "transitUSD": 65,
+        "healthInsUSD": 150,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "notre-dame-in",
+        "name": "South Bend (Notre Dame)",
+        "stateTaxRate": 0.0305,
+        "rentStudioUSD": 1060,
+        "rentSharedUSD": 610,
+        "rentDormUSD": 440,
+        "foodUSD": 340,
+        "utilitiesUSD": 120,
+        "transitUSD": 35,
+        "healthInsUSD": 145,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "santa-cruz-ca",
+        "name": "Santa Cruz",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 2250,
+        "rentSharedUSD": 1280,
+        "rentDormUSD": 920,
+        "foodUSD": 460,
+        "utilitiesUSD": 145,
+        "transitUSD": 60,
+        "healthInsUSD": 165,
+        "climateZone": "mild"
+      },
+      {
+        "id": "tucson-az",
+        "name": "Tucson",
+        "stateTaxRate": 0.025,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 650,
+        "rentDormUSD": 470,
+        "foodUSD": 350,
+        "utilitiesUSD": 135,
+        "transitUSD": 48,
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "dallas-tx",
+        "name": "Dallas / Richardson",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1420,
+        "rentSharedUSD": 820,
+        "rentDormUSD": 590,
+        "foodUSD": 385,
+        "utilitiesUSD": 140,
+        "transitUSD": 60,
+        "healthInsUSD": 150,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "washington-dc",
+        "name": "Washington, D.C.",
+        "stateTaxRate": 0.06,
+        "rentStudioUSD": 2150,
+        "rentSharedUSD": 1250,
+        "rentDormUSD": 900,
+        "foodUSD": 460,
+        "utilitiesUSD": 150,
+        "transitUSD": 96,
+        "healthInsUSD": 165,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -577,7 +863,7 @@
       },
       {
         "id": "hamilton-on",
-        "name": "Hamilton / Kingston / London ON",
+        "name": "Hamilton",
         "stateTaxRate": 0.0505,
         "rentStudioUSD": 1150,
         "rentSharedUSD": 680,
@@ -603,7 +889,7 @@
       },
       {
         "id": "halifax-ns",
-        "name": "Halifax / Victoria",
+        "name": "Halifax",
         "stateTaxRate": 0.0879,
         "rentStudioUSD": 1220,
         "rentSharedUSD": 730,
@@ -613,6 +899,84 @@
         "healthInsUSD": 60,
         "climateZone": "severe_winter",
         "rentDormUSD": 510
+      },
+      {
+        "id": "kingston-on",
+        "name": "Kingston",
+        "stateTaxRate": 0.0505,
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 720,
+        "rentDormUSD": 505,
+        "foodUSD": 325,
+        "utilitiesUSD": 105,
+        "transitUSD": 55,
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "london-on",
+        "name": "London, Ontario",
+        "stateTaxRate": 0.0505,
+        "rentStudioUSD": 1140,
+        "rentSharedUSD": 670,
+        "rentDormUSD": 470,
+        "foodUSD": 315,
+        "utilitiesUSD": 105,
+        "transitUSD": 68,
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "victoria-bc",
+        "name": "Victoria",
+        "stateTaxRate": 0.0506,
+        "rentStudioUSD": 1450,
+        "rentSharedUSD": 860,
+        "rentDormUSD": 600,
+        "foodUSD": 350,
+        "utilitiesUSD": 95,
+        "transitUSD": 62,
+        "healthInsUSD": 60,
+        "climateZone": "mild"
+      },
+      {
+        "id": "quebec-city-qc",
+        "name": "Qu\u00e9bec City",
+        "stateTaxRate": 0.14,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 550,
+        "rentDormUSD": 385,
+        "foodUSD": 310,
+        "utilitiesUSD": 90,
+        "transitUSD": 44,
+        "healthInsUSD": 65,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "saskatoon-sk",
+        "name": "Saskatoon",
+        "stateTaxRate": 0.105,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 540,
+        "rentDormUSD": 380,
+        "foodUSD": 310,
+        "utilitiesUSD": 105,
+        "transitUSD": 60,
+        "healthInsUSD": 55,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "winnipeg-mb",
+        "name": "Winnipeg",
+        "stateTaxRate": 0.108,
+        "rentStudioUSD": 940,
+        "rentSharedUSD": 560,
+        "rentDormUSD": 390,
+        "foodUSD": 310,
+        "utilitiesUSD": 100,
+        "transitUSD": 62,
+        "healthInsUSD": 55,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -678,7 +1042,7 @@
       },
       {
         "id": "darmstadt-de",
-        "name": "Darmstadt / Frankfurt",
+        "name": "Darmstadt",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1020,
         "rentSharedUSD": 610,
@@ -834,7 +1198,7 @@
       },
       {
         "id": "erlangen-de",
-        "name": "Erlangen / Nuremberg",
+        "name": "Erlangen",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 820,
         "rentSharedUSD": 490,
@@ -873,7 +1237,7 @@
       },
       {
         "id": "cologne-de",
-        "name": "Cologne / M\u00fcnster",
+        "name": "Cologne",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 960,
         "rentSharedUSD": 570,
@@ -896,6 +1260,84 @@
         "healthInsUSD": 145,
         "climateZone": "cold_winter",
         "rentDormUSD": 315
+      },
+      {
+        "id": "muenster-de",
+        "name": "M\u00fcnster",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 520,
+        "rentDormUSD": 290,
+        "foodUSD": 275,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "frankfurt-de",
+        "name": "Frankfurt am Main",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 690,
+        "rentDormUSD": 385,
+        "foodUSD": 300,
+        "utilitiesUSD": 125,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "bochum-de",
+        "name": "Bochum / Dortmund (Ruhr)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 720,
+        "rentSharedUSD": 435,
+        "rentDormUSD": 245,
+        "foodUSD": 265,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "leipzig-de",
+        "name": "Leipzig",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 445,
+        "rentDormUSD": 250,
+        "foodUSD": 265,
+        "utilitiesUSD": 110,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "wuerzburg-de",
+        "name": "W\u00fcrzburg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 475,
+        "rentDormUSD": 265,
+        "foodUSD": 270,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "ulm-de",
+        "name": "Ulm / Konstanz",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 830,
+        "rentSharedUSD": 495,
+        "rentDormUSD": 275,
+        "foodUSD": 275,
+        "utilitiesUSD": 115,
+        "transitUSD": 68,
+        "healthInsUSD": 145,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.72
@@ -1000,7 +1442,7 @@
       },
       {
         "id": "bern-ch",
-        "name": "Bern / Villigen (PSI)",
+        "name": "Bern",
         "stateTaxRate": 0.048,
         "rentStudioUSD": 1450,
         "rentSharedUSD": 870,
@@ -1023,6 +1465,45 @@
         "healthInsUSD": 115,
         "climateZone": "severe_winter",
         "rentDormUSD": 490
+      },
+      {
+        "id": "villigen-ch",
+        "name": "Villigen / Brugg (PSI)",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1350,
+        "rentSharedUSD": 810,
+        "rentDormUSD": 500,
+        "foodUSD": 485,
+        "utilitiesUSD": 130,
+        "transitUSD": 78,
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "martigny-ch",
+        "name": "Martigny (Idiap)",
+        "stateTaxRate": 0.045,
+        "rentStudioUSD": 1220,
+        "rentSharedUSD": 740,
+        "rentDormUSD": 460,
+        "foodUSD": 465,
+        "utilitiesUSD": 130,
+        "transitUSD": 68,
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "fribourg-ch",
+        "name": "Fribourg / Neuch\u00e2tel",
+        "stateTaxRate": 0.048,
+        "rentStudioUSD": 1280,
+        "rentSharedUSD": 770,
+        "rentDormUSD": 475,
+        "foodUSD": 475,
+        "utilitiesUSD": 130,
+        "transitUSD": 70,
+        "healthInsUSD": 115,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1192,7 +1673,7 @@
       },
       {
         "id": "durham-uk",
-        "name": "Durham / Newcastle",
+        "name": "Durham",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 950,
         "rentSharedUSD": 570,
@@ -1205,7 +1686,7 @@
       },
       {
         "id": "birmingham-uk",
-        "name": "Birmingham / Nottingham",
+        "name": "Birmingham",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1050,
         "rentSharedUSD": 630,
@@ -1218,7 +1699,7 @@
       },
       {
         "id": "leeds-uk",
-        "name": "Leeds / Sheffield / York",
+        "name": "Leeds",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1020,
         "rentSharedUSD": 610,
@@ -1231,7 +1712,7 @@
       },
       {
         "id": "southampton-uk",
-        "name": "Southampton / Exeter",
+        "name": "Southampton",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1100,
         "rentSharedUSD": 660,
@@ -1244,7 +1725,7 @@
       },
       {
         "id": "cardiff-uk",
-        "name": "Cardiff / Belfast",
+        "name": "Cardiff",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 960,
         "rentSharedUSD": 580,
@@ -1254,6 +1735,110 @@
         "healthInsUSD": 0,
         "climateZone": "cold_winter",
         "rentDormUSD": 450
+      },
+      {
+        "id": "nottingham-uk",
+        "name": "Nottingham",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1020,
+        "rentSharedUSD": 610,
+        "rentDormUSD": 475,
+        "foodUSD": 295,
+        "utilitiesUSD": 135,
+        "transitUSD": 66,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "sheffield-uk",
+        "name": "Sheffield",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 980,
+        "rentSharedUSD": 585,
+        "rentDormUSD": 455,
+        "foodUSD": 290,
+        "utilitiesUSD": 135,
+        "transitUSD": 64,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "york-uk",
+        "name": "York",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1060,
+        "rentSharedUSD": 635,
+        "rentDormUSD": 495,
+        "foodUSD": 295,
+        "utilitiesUSD": 135,
+        "transitUSD": 61,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "newcastle-uk",
+        "name": "Newcastle upon Tyne",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 950,
+        "rentSharedUSD": 565,
+        "rentDormUSD": 440,
+        "foodUSD": 285,
+        "utilitiesUSD": 135,
+        "transitUSD": 62,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "exeter-uk",
+        "name": "Exeter",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 670,
+        "rentDormUSD": 525,
+        "foodUSD": 305,
+        "utilitiesUSD": 135,
+        "transitUSD": 64,
+        "healthInsUSD": 0,
+        "climateZone": "mild"
+      },
+      {
+        "id": "belfast-uk",
+        "name": "Belfast",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 920,
+        "rentSharedUSD": 550,
+        "rentDormUSD": 430,
+        "foodUSD": 285,
+        "utilitiesUSD": 130,
+        "transitUSD": 58,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "liverpool-uk",
+        "name": "Liverpool",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 960,
+        "rentSharedUSD": 575,
+        "rentDormUSD": 450,
+        "foodUSD": 290,
+        "utilitiesUSD": 135,
+        "transitUSD": 64,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "st-andrews-uk",
+        "name": "St Andrews",
+        "stateTaxRate": 0.01,
+        "rentStudioUSD": 1180,
+        "rentSharedUSD": 710,
+        "rentDormUSD": 555,
+        "foodUSD": 310,
+        "utilitiesUSD": 140,
+        "transitUSD": 45,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1358,7 +1943,7 @@
       },
       {
         "id": "strasbourg-fr",
-        "name": "Strasbourg / Bordeaux",
+        "name": "Strasbourg",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 790,
         "rentSharedUSD": 490,
@@ -1368,6 +1953,84 @@
         "healthInsUSD": 45,
         "climateZone": "cold_winter",
         "rentDormUSD": 255
+      },
+      {
+        "id": "bordeaux-fr",
+        "name": "Bordeaux",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 820,
+        "rentSharedUSD": 500,
+        "rentDormUSD": 260,
+        "foodUSD": 290,
+        "utilitiesUSD": 100,
+        "transitUSD": 28,
+        "healthInsUSD": 45,
+        "climateZone": "mild"
+      },
+      {
+        "id": "lille-fr",
+        "name": "Lille",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 455,
+        "rentDormUSD": 235,
+        "foodUSD": 280,
+        "utilitiesUSD": 100,
+        "transitUSD": 28,
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "rennes-fr",
+        "name": "Rennes",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 710,
+        "rentSharedUSD": 440,
+        "rentDormUSD": 230,
+        "foodUSD": 275,
+        "utilitiesUSD": 98,
+        "transitUSD": 26,
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "marseille-fr",
+        "name": "Marseille / Aix-en-Provence",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 485,
+        "rentDormUSD": 250,
+        "foodUSD": 285,
+        "utilitiesUSD": 100,
+        "transitUSD": 26,
+        "healthInsUSD": 45,
+        "climateZone": "mild"
+      },
+      {
+        "id": "nancy-fr",
+        "name": "Nancy / Lorraine",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 640,
+        "rentSharedUSD": 395,
+        "rentDormUSD": 205,
+        "foodUSD": 265,
+        "utilitiesUSD": 95,
+        "transitUSD": 22,
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "montpellier-fr",
+        "name": "Montpellier",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 750,
+        "rentSharedUSD": 460,
+        "rentDormUSD": 240,
+        "foodUSD": 280,
+        "utilitiesUSD": 98,
+        "transitUSD": 0,
+        "healthInsUSD": 45,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.68
@@ -1459,7 +2122,7 @@
       },
       {
         "id": "enschede-nl",
-        "name": "Enschede / Wageningen",
+        "name": "Enschede",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 880,
         "rentSharedUSD": 530,
@@ -1472,7 +2135,7 @@
       },
       {
         "id": "leiden-nl",
-        "name": "Leiden / Rotterdam",
+        "name": "Leiden",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1240,
         "rentSharedUSD": 740,
@@ -1485,7 +2148,7 @@
       },
       {
         "id": "groningen-nl",
-        "name": "Groningen / Nijmegen / Maastricht",
+        "name": "Groningen",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 950,
         "rentSharedUSD": 570,
@@ -1495,6 +2158,58 @@
         "healthInsUSD": 150,
         "climateZone": "cold_winter",
         "rentDormUSD": 390
+      },
+      {
+        "id": "wageningen-nl",
+        "name": "Wageningen",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 510,
+        "rentDormUSD": 345,
+        "foodUSD": 295,
+        "utilitiesUSD": 120,
+        "transitUSD": 48,
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "rotterdam-nl",
+        "name": "Rotterdam",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1260,
+        "rentSharedUSD": 750,
+        "rentDormUSD": 510,
+        "foodUSD": 315,
+        "utilitiesUSD": 135,
+        "transitUSD": 65,
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "nijmegen-nl",
+        "name": "Nijmegen",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 960,
+        "rentSharedUSD": 575,
+        "rentDormUSD": 390,
+        "foodUSD": 300,
+        "utilitiesUSD": 125,
+        "transitUSD": 52,
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "maastricht-nl",
+        "name": "Maastricht",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 990,
+        "rentSharedUSD": 595,
+        "rentDormUSD": 405,
+        "foodUSD": 300,
+        "utilitiesUSD": 125,
+        "transitUSD": 52,
+        "healthInsUSD": 150,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1573,7 +2288,7 @@
       },
       {
         "id": "linkoping-se",
-        "name": "Link\u00f6ping / Ume\u00e5",
+        "name": "Link\u00f6ping",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 780,
         "rentSharedUSD": 470,
@@ -1583,6 +2298,19 @@
         "healthInsUSD": 50,
         "climateZone": "severe_winter",
         "rentDormUSD": 305
+      },
+      {
+        "id": "umea-se",
+        "name": "Ume\u00e5",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 455,
+        "rentDormUSD": 295,
+        "foodUSD": 305,
+        "utilitiesUSD": 88,
+        "transitUSD": 48,
+        "healthInsUSD": 50,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1644,7 +2372,7 @@
       },
       {
         "id": "aalborg-dk",
-        "name": "Aalborg / Odense",
+        "name": "Aalborg",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 860,
         "rentSharedUSD": 520,
@@ -1654,6 +2382,19 @@
         "healthInsUSD": 0,
         "climateZone": "cold_winter",
         "rentDormUSD": 340
+      },
+      {
+        "id": "odense-dk",
+        "name": "Odense",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 880,
+        "rentSharedUSD": 535,
+        "rentDormUSD": 350,
+        "foodUSD": 330,
+        "utilitiesUSD": 105,
+        "transitUSD": 50,
+        "healthInsUSD": 0,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1706,7 +2447,7 @@
       },
       {
         "id": "bergen-no",
-        "name": "Bergen / Troms\u00f8",
+        "name": "Bergen",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1080,
         "rentSharedUSD": 650,
@@ -1716,6 +2457,19 @@
         "healthInsUSD": 0,
         "climateZone": "severe_winter",
         "rentDormUSD": 405
+      },
+      {
+        "id": "tromso-no",
+        "name": "Troms\u00f8",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1090,
+        "rentSharedUSD": 660,
+        "rentDormUSD": 410,
+        "foodUSD": 395,
+        "utilitiesUSD": 105,
+        "transitUSD": 48,
+        "healthInsUSD": 0,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1777,7 +2531,7 @@
       },
       {
         "id": "oulu-fi",
-        "name": "Oulu / Turku",
+        "name": "Oulu",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 710,
         "rentSharedUSD": 430,
@@ -1787,6 +2541,19 @@
         "healthInsUSD": 45,
         "climateZone": "severe_winter",
         "rentDormUSD": 260
+      },
+      {
+        "id": "turku-fi",
+        "name": "Turku",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 450,
+        "rentDormUSD": 270,
+        "foodUSD": 300,
+        "utilitiesUSD": 82,
+        "transitUSD": 40,
+        "healthInsUSD": 45,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1862,6 +2629,19 @@
         "healthInsUSD": 40,
         "climateZone": "cold_winter",
         "rentDormUSD": 315
+      },
+      {
+        "id": "louvain-la-neuve-be",
+        "name": "Louvain-la-Neuve / Li\u00e8ge",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 790,
+        "rentSharedUSD": 480,
+        "rentDormUSD": 300,
+        "foodUSD": 300,
+        "utilitiesUSD": 115,
+        "transitUSD": 22,
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -1927,7 +2707,7 @@
       },
       {
         "id": "innsbruck-at",
-        "name": "Innsbruck / Linz / Klosterneuburg (ISTA)",
+        "name": "Klosterneuburg (Vienna Metro)",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 840,
         "rentSharedUSD": 510,
@@ -1937,6 +2717,32 @@
         "healthInsUSD": 75,
         "climateZone": "severe_winter",
         "rentDormUSD": 305
+      },
+      {
+        "id": "innsbruck-city-at",
+        "name": "Innsbruck",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 890,
+        "rentSharedUSD": 540,
+        "rentDormUSD": 325,
+        "foodUSD": 300,
+        "utilitiesUSD": 115,
+        "transitUSD": 32,
+        "healthInsUSD": 75,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "linz-at",
+        "name": "Linz",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 760,
+        "rentSharedUSD": 460,
+        "rentDormUSD": 275,
+        "foodUSD": 285,
+        "utilitiesUSD": 110,
+        "transitUSD": 30,
+        "healthInsUSD": 75,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.75
@@ -1985,7 +2791,7 @@
       },
       {
         "id": "galway-ie",
-        "name": "Galway / Cork / Limerick",
+        "name": "Galway",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1250,
         "rentSharedUSD": 750,
@@ -1995,6 +2801,32 @@
         "healthInsUSD": 55,
         "climateZone": "cold_winter",
         "rentDormUSD": 570
+      },
+      {
+        "id": "cork-ie",
+        "name": "Cork",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1260,
+        "rentSharedUSD": 760,
+        "rentDormUSD": 580,
+        "foodUSD": 325,
+        "utilitiesUSD": 135,
+        "transitUSD": 55,
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "limerick-ie",
+        "name": "Limerick",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1120,
+        "rentSharedUSD": 680,
+        "rentDormUSD": 515,
+        "foodUSD": 315,
+        "utilitiesUSD": 130,
+        "transitUSD": 50,
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -2086,7 +2918,7 @@
       },
       {
         "id": "padua-it",
-        "name": "Padua / Trento / Pisa / Genoa",
+        "name": "Padua",
         "stateTaxRate": 0.015,
         "rentStudioUSD": 790,
         "rentSharedUSD": 480,
@@ -2096,6 +2928,58 @@
         "healthInsUSD": 40,
         "climateZone": "cold_winter",
         "rentDormUSD": 280
+      },
+      {
+        "id": "trento-it",
+        "name": "Trento",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 780,
+        "rentSharedUSD": 470,
+        "rentDormUSD": 275,
+        "foodUSD": 265,
+        "utilitiesUSD": 105,
+        "transitUSD": 16,
+        "healthInsUSD": 40,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "genoa-it",
+        "name": "Genoa",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 740,
+        "rentSharedUSD": 450,
+        "rentDormUSD": 260,
+        "foodUSD": 260,
+        "utilitiesUSD": 105,
+        "transitUSD": 26,
+        "healthInsUSD": 40,
+        "climateZone": "mild"
+      },
+      {
+        "id": "pisa-it",
+        "name": "Pisa",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 730,
+        "rentSharedUSD": 440,
+        "rentDormUSD": 255,
+        "foodUSD": 255,
+        "utilitiesUSD": 100,
+        "transitUSD": 22,
+        "healthInsUSD": 40,
+        "climateZone": "mild"
+      },
+      {
+        "id": "trieste-it",
+        "name": "Trieste",
+        "stateTaxRate": 0.015,
+        "rentStudioUSD": 720,
+        "rentSharedUSD": 435,
+        "rentDormUSD": 250,
+        "foodUSD": 255,
+        "utilitiesUSD": 100,
+        "transitUSD": 24,
+        "healthInsUSD": 40,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.72
@@ -2148,7 +3032,7 @@
       },
       {
         "id": "valencia-es",
-        "name": "Valencia / Granada",
+        "name": "Valencia",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 790,
         "rentSharedUSD": 470,
@@ -2158,6 +3042,32 @@
         "healthInsUSD": 55,
         "climateZone": "mild",
         "rentDormUSD": 290
+      },
+      {
+        "id": "granada-es",
+        "name": "Granada",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 640,
+        "rentSharedUSD": 385,
+        "rentDormUSD": 240,
+        "foodUSD": 235,
+        "utilitiesUSD": 95,
+        "transitUSD": 18,
+        "healthInsUSD": 55,
+        "climateZone": "mild"
+      },
+      {
+        "id": "bilbao-es",
+        "name": "Bilbao / San Sebasti\u00e1n",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 860,
+        "rentSharedUSD": 515,
+        "rentDormUSD": 320,
+        "foodUSD": 260,
+        "utilitiesUSD": 105,
+        "transitUSD": 22,
+        "healthInsUSD": 55,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -2347,7 +3257,7 @@
       },
       {
         "id": "nagoya-jp",
-        "name": "Nagoya / Kobe / Nara",
+        "name": "Nagoya",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 560,
         "rentSharedUSD": 360,
@@ -2360,7 +3270,7 @@
       },
       {
         "id": "fukuoka-jp",
-        "name": "Fukuoka / Sapporo",
+        "name": "Fukuoka",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 500,
         "rentSharedUSD": 325,
@@ -2370,6 +3280,45 @@
         "healthInsUSD": 22,
         "climateZone": "severe_winter",
         "rentDormUSD": 155
+      },
+      {
+        "id": "nara-jp",
+        "name": "Nara / Ikoma (NAIST)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 480,
+        "rentSharedUSD": 310,
+        "rentDormUSD": 150,
+        "foodUSD": 255,
+        "utilitiesUSD": 78,
+        "transitUSD": 44,
+        "healthInsUSD": 22,
+        "climateZone": "mild"
+      },
+      {
+        "id": "kobe-jp",
+        "name": "Kobe",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 580,
+        "rentSharedUSD": 365,
+        "rentDormUSD": 175,
+        "foodUSD": 275,
+        "utilitiesUSD": 82,
+        "transitUSD": 52,
+        "healthInsUSD": 22,
+        "climateZone": "mild"
+      },
+      {
+        "id": "sapporo-jp",
+        "name": "Sapporo",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 490,
+        "rentSharedUSD": 315,
+        "rentDormUSD": 150,
+        "foodUSD": 260,
+        "utilitiesUSD": 88,
+        "transitUSD": 44,
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.75
@@ -2461,7 +3410,7 @@
       },
       {
         "id": "taichung-tw",
-        "name": "Taichung / Taoyuan (Zhongli)",
+        "name": "Taichung",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 380,
         "rentSharedUSD": 240,
@@ -2471,6 +3420,19 @@
         "healthInsUSD": 26,
         "climateZone": "mild",
         "rentDormUSD": 100
+      },
+      {
+        "id": "taoyuan-tw",
+        "name": "Taoyuan / Zhongli (NCU)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 390,
+        "rentSharedUSD": 245,
+        "rentDormUSD": 105,
+        "foodUSD": 210,
+        "utilitiesUSD": 52,
+        "transitUSD": 22,
+        "healthInsUSD": 26,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.7
@@ -2549,7 +3511,7 @@
       },
       {
         "id": "ulsan-kr",
-        "name": "Ulsan / Gwangju / Daegu (UNIST/GIST/DGIST)",
+        "name": "Ulsan",
         "stateTaxRate": 0.006,
         "rentStudioUSD": 440,
         "rentSharedUSD": 280,
@@ -2559,6 +3521,32 @@
         "healthInsUSD": 55,
         "climateZone": "cold_winter",
         "rentDormUSD": 130
+      },
+      {
+        "id": "gwangju-kr",
+        "name": "Gwangju (GIST)",
+        "stateTaxRate": 0.006,
+        "rentStudioUSD": 420,
+        "rentSharedUSD": 265,
+        "rentDormUSD": 120,
+        "foodUSD": 240,
+        "utilitiesUSD": 70,
+        "transitUSD": 33,
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "daegu-kr",
+        "name": "Daegu (DGIST)",
+        "stateTaxRate": 0.006,
+        "rentStudioUSD": 430,
+        "rentSharedUSD": 270,
+        "rentDormUSD": 125,
+        "foodUSD": 240,
+        "utilitiesUSD": 70,
+        "transitUSD": 33,
+        "healthInsUSD": 55,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.7
@@ -2663,7 +3651,7 @@
       },
       {
         "id": "hefei-cn",
-        "name": "Hefei / Nanjing (USTC / NJU)",
+        "name": "Hefei",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 460,
         "rentSharedUSD": 275,
@@ -2676,7 +3664,7 @@
       },
       {
         "id": "xian-cn",
-        "name": "Xi'an / Harbin (XJTU / HIT)",
+        "name": "Xi'an",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 420,
         "rentSharedUSD": 250,
@@ -2686,6 +3674,71 @@
         "healthInsUSD": 28,
         "climateZone": "severe_winter",
         "rentDormUSD": 100
+      },
+      {
+        "id": "nanjing-cn",
+        "name": "Nanjing",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 510,
+        "rentSharedUSD": 300,
+        "rentDormUSD": 120,
+        "foodUSD": 195,
+        "utilitiesUSD": 48,
+        "transitUSD": 21,
+        "healthInsUSD": 28,
+        "climateZone": "mild"
+      },
+      {
+        "id": "harbin-cn",
+        "name": "Harbin",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 390,
+        "rentSharedUSD": 235,
+        "rentDormUSD": 95,
+        "foodUSD": 175,
+        "utilitiesUSD": 52,
+        "transitUSD": 18,
+        "healthInsUSD": 28,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "wuhan-cn",
+        "name": "Wuhan",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 440,
+        "rentSharedUSD": 265,
+        "rentDormUSD": 105,
+        "foodUSD": 185,
+        "utilitiesUSD": 48,
+        "transitUSD": 20,
+        "healthInsUSD": 28,
+        "climateZone": "mild"
+      },
+      {
+        "id": "tianjin-cn",
+        "name": "Tianjin",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 480,
+        "rentSharedUSD": 285,
+        "rentDormUSD": 115,
+        "foodUSD": 190,
+        "utilitiesUSD": 50,
+        "transitUSD": 22,
+        "healthInsUSD": 28,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "chengdu-cn",
+        "name": "Chengdu",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 450,
+        "rentSharedUSD": 270,
+        "rentDormUSD": 110,
+        "foodUSD": 185,
+        "utilitiesUSD": 46,
+        "transitUSD": 20,
+        "healthInsUSD": 28,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.65
@@ -2764,7 +3817,7 @@
       },
       {
         "id": "perth-au",
-        "name": "Perth / Adelaide",
+        "name": "Perth",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 1150,
         "rentSharedUSD": 700,
@@ -2774,6 +3827,19 @@
         "healthInsUSD": 55,
         "climateZone": "hot_tropical",
         "rentDormUSD": 530
+      },
+      {
+        "id": "adelaide-au",
+        "name": "Adelaide",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1080,
+        "rentSharedUSD": 660,
+        "rentDormUSD": 500,
+        "foodUSD": 330,
+        "utilitiesUSD": 120,
+        "transitUSD": 62,
+        "healthInsUSD": 55,
+        "climateZone": "mild"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -2839,7 +3905,7 @@
       },
       {
         "id": "dunedin-nz",
-        "name": "Dunedin / Christchurch",
+        "name": "Dunedin",
         "stateTaxRate": 0.016,
         "rentStudioUSD": 950,
         "rentSharedUSD": 580,
@@ -2849,6 +3915,19 @@
         "healthInsUSD": 45,
         "climateZone": "mild",
         "rentDormUSD": 430
+      },
+      {
+        "id": "christchurch-nz",
+        "name": "Christchurch",
+        "stateTaxRate": 0.016,
+        "rentStudioUSD": 980,
+        "rentSharedUSD": 600,
+        "rentDormUSD": 445,
+        "foodUSD": 320,
+        "utilitiesUSD": 115,
+        "transitUSD": 62,
+        "healthInsUSD": 45,
+        "climateZone": "cold_winter"
       }
     ],
     "mealSubsidyFactor": 0.78
@@ -2874,7 +3953,7 @@
     "cities": [
       {
         "id": "thuwal-sa",
-        "name": "Thuwal / Jeddah (KAUST)",
+        "name": "Thuwal (KAUST)",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 820,
         "rentSharedUSD": 500,
@@ -2910,6 +3989,19 @@
         "healthInsUSD": 40,
         "climateZone": "hot_tropical",
         "rentDormUSD": 230
+      },
+      {
+        "id": "jeddah-sa",
+        "name": "Jeddah",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 820,
+        "rentSharedUSD": 500,
+        "rentDormUSD": 200,
+        "foodUSD": 275,
+        "utilitiesUSD": 78,
+        "transitUSD": 35,
+        "healthInsUSD": 40,
+        "climateZone": "hot_tropical"
       }
     ],
     "mealSubsidyFactor": 0.7
@@ -2961,7 +4053,7 @@
       },
       {
         "id": "sharjah-ae",
-        "name": "Sharjah / Al Ain",
+        "name": "Sharjah",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 920,
         "rentSharedUSD": 560,
@@ -2971,6 +4063,19 @@
         "healthInsUSD": 50,
         "climateZone": "hot_tropical",
         "rentDormUSD": 250
+      },
+      {
+        "id": "al-ain-ae",
+        "name": "Al Ain",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 840,
+        "rentSharedUSD": 510,
+        "rentDormUSD": 230,
+        "foodUSD": 280,
+        "utilitiesUSD": 90,
+        "transitUSD": 30,
+        "healthInsUSD": 50,
+        "climateZone": "hot_tropical"
       }
     ],
     "mealSubsidyFactor": 0.75
@@ -3045,7 +4150,7 @@
     "cities": [
       {
         "id": "bengaluru-in",
-        "name": "Bengaluru (IISc / IIIT-B)",
+        "name": "Bengaluru",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 260,
         "rentSharedUSD": 150,
@@ -3058,7 +4163,7 @@
       },
       {
         "id": "mumbai-in",
-        "name": "Mumbai (IIT Bombay / TIFR)",
+        "name": "Mumbai",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 340,
         "rentSharedUSD": 195,
@@ -3071,7 +4176,7 @@
       },
       {
         "id": "delhi-in",
-        "name": "New Delhi (IIT Delhi / IIIT-D)",
+        "name": "New Delhi",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 245,
         "rentSharedUSD": 145,
@@ -3084,7 +4189,7 @@
       },
       {
         "id": "chennai-in",
-        "name": "Chennai (IIT Madras)",
+        "name": "Chennai",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 215,
         "rentSharedUSD": 130,
@@ -3097,7 +4202,7 @@
       },
       {
         "id": "kanpur-in",
-        "name": "Kanpur (IIT Kanpur)",
+        "name": "Kanpur",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 140,
         "rentSharedUSD": 85,
@@ -3110,7 +4215,7 @@
       },
       {
         "id": "hyderabad-in",
-        "name": "Hyderabad (IIIT-H / IIT-H)",
+        "name": "Hyderabad",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 220,
         "rentSharedUSD": 130,
@@ -3123,7 +4228,7 @@
       },
       {
         "id": "kharagpur-in",
-        "name": "Kharagpur / Kolkata (IIT KGP / ISI)",
+        "name": "Kharagpur",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 150,
         "rentSharedUSD": 90,
@@ -3136,7 +4241,7 @@
       },
       {
         "id": "kolkata-in",
-        "name": "Kolkata (ISI / IIM-C / IISER-K)",
+        "name": "Kolkata",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 165,
         "rentSharedUSD": 100,
@@ -3149,7 +4254,7 @@
       },
       {
         "id": "pune-in",
-        "name": "Pune (IISER Pune)",
+        "name": "Pune",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 225,
         "rentSharedUSD": 135,
@@ -3162,7 +4267,7 @@
       },
       {
         "id": "roorkee-in",
-        "name": "Roorkee / Mandi (IIT Roorkee / IIT Mandi)",
+        "name": "Roorkee",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 125,
         "rentSharedUSD": 80,
@@ -3175,7 +4280,7 @@
       },
       {
         "id": "guwahati-in",
-        "name": "Guwahati (IIT Guwahati)",
+        "name": "Guwahati",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 145,
         "rentSharedUSD": 90,
@@ -3188,7 +4293,7 @@
       },
       {
         "id": "varanasi-in",
-        "name": "Varanasi / Patna (IIT BHU / IIT Patna)",
+        "name": "Varanasi",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 135,
         "rentSharedUSD": 85,
@@ -3201,7 +4306,7 @@
       },
       {
         "id": "indore-in",
-        "name": "Indore / Gandhinagar / Ahmedabad",
+        "name": "Indore",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 175,
         "rentSharedUSD": 105,
@@ -3214,7 +4319,7 @@
       },
       {
         "id": "mohali-in",
-        "name": "Mohali / Rupnagar / Pilani (IISER-M / IIT Ropar / BITS)",
+        "name": "Mohali",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 150,
         "rentSharedUSD": 92,
@@ -3227,7 +4332,7 @@
       },
       {
         "id": "bhubaneswar-in",
-        "name": "Bhubaneswar (NISER / IIT BBS)",
+        "name": "Bhubaneswar",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 140,
         "rentSharedUSD": 85,
@@ -3237,6 +4342,227 @@
         "healthInsUSD": 12,
         "climateZone": "hot_tropical",
         "rentDormUSD": 25
+      },
+      {
+        "id": "patna-in",
+        "name": "Patna",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 130,
+        "rentSharedUSD": 82,
+        "rentDormUSD": 25,
+        "foodUSD": 78,
+        "utilitiesUSD": 22,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "mandi-in",
+        "name": "Mandi (Himachal)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 115,
+        "rentSharedUSD": 72,
+        "rentDormUSD": 25,
+        "foodUSD": 78,
+        "utilitiesUSD": 22,
+        "transitUSD": 10,
+        "healthInsUSD": 12,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "gandhinagar-in",
+        "name": "Gandhinagar",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 165,
+        "rentSharedUSD": 100,
+        "rentDormUSD": 30,
+        "foodUSD": 90,
+        "utilitiesUSD": 26,
+        "transitUSD": 13,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "ahmedabad-in",
+        "name": "Ahmedabad",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 185,
+        "rentSharedUSD": 112,
+        "rentDormUSD": 35,
+        "foodUSD": 95,
+        "utilitiesUSD": 28,
+        "transitUSD": 14,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "rupnagar-in",
+        "name": "Rupnagar (Ropar)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 125,
+        "rentSharedUSD": 78,
+        "rentDormUSD": 25,
+        "foodUSD": 82,
+        "utilitiesUSD": 22,
+        "transitUSD": 11,
+        "healthInsUSD": 12,
+        "climateZone": "mild"
+      },
+      {
+        "id": "pilani-in",
+        "name": "Pilani",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 115,
+        "rentSharedUSD": 72,
+        "rentDormUSD": 25,
+        "foodUSD": 78,
+        "utilitiesUSD": 22,
+        "transitUSD": 10,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "jodhpur-in",
+        "name": "Jodhpur",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 135,
+        "rentSharedUSD": 85,
+        "rentDormUSD": 25,
+        "foodUSD": 82,
+        "utilitiesUSD": 24,
+        "transitUSD": 11,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "dhanbad-in",
+        "name": "Dhanbad",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 115,
+        "rentSharedUSD": 72,
+        "rentDormUSD": 25,
+        "foodUSD": 76,
+        "utilitiesUSD": 20,
+        "transitUSD": 10,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "bhopal-in",
+        "name": "Bhopal",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 140,
+        "rentSharedUSD": 86,
+        "rentDormUSD": 25,
+        "foodUSD": 84,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "thiruvananthapuram-in",
+        "name": "Thiruvananthapuram",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 155,
+        "rentSharedUSD": 95,
+        "rentDormUSD": 30,
+        "foodUSD": 88,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "lucknow-in",
+        "name": "Lucknow",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 150,
+        "rentSharedUSD": 92,
+        "rentDormUSD": 30,
+        "foodUSD": 85,
+        "utilitiesUSD": 24,
+        "transitUSD": 13,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "kozhikode-in",
+        "name": "Kozhikode",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 145,
+        "rentSharedUSD": 88,
+        "rentDormUSD": 25,
+        "foodUSD": 86,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "shillong-in",
+        "name": "Shillong",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 140,
+        "rentSharedUSD": 86,
+        "rentDormUSD": 25,
+        "foodUSD": 86,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "cold_winter"
+      },
+      {
+        "id": "udaipur-in",
+        "name": "Udaipur",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 145,
+        "rentSharedUSD": 88,
+        "rentDormUSD": 25,
+        "foodUSD": 85,
+        "utilitiesUSD": 24,
+        "transitUSD": 12,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "trichy-in",
+        "name": "Tiruchirappalli (Trichy)",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 130,
+        "rentSharedUSD": 80,
+        "rentDormUSD": 25,
+        "foodUSD": 82,
+        "utilitiesUSD": 22,
+        "transitUSD": 11,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "raipur-in",
+        "name": "Raipur",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 130,
+        "rentSharedUSD": 80,
+        "rentDormUSD": 25,
+        "foodUSD": 80,
+        "utilitiesUSD": 22,
+        "transitUSD": 11,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
+      },
+      {
+        "id": "ranchi-in",
+        "name": "Ranchi",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 130,
+        "rentSharedUSD": 80,
+        "rentDormUSD": 25,
+        "foodUSD": 80,
+        "utilitiesUSD": 22,
+        "transitUSD": 11,
+        "healthInsUSD": 12,
+        "climateZone": "hot_tropical"
       }
     ],
     "mealSubsidyFactor": 0.55
@@ -3263,7 +4589,7 @@
     "cities": [
       {
         "id": "moscow-ru",
-        "name": "Moscow (MIPT / Skoltech / MSU / HSE)",
+        "name": "Moscow",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 600,
         "rentSharedUSD": 350,
@@ -3276,7 +4602,7 @@
       },
       {
         "id": "st-petersburg-ru",
-        "name": "Saint Petersburg (ITMO / SPbSU)",
+        "name": "Saint Petersburg",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 470,
         "rentSharedUSD": 270,
@@ -3289,7 +4615,7 @@
       },
       {
         "id": "novosibirsk-ru",
-        "name": "Novosibirsk (NSU Akademgorodok)",
+        "name": "Novosibirsk",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 360,
         "rentSharedUSD": 210,
@@ -3302,7 +4628,7 @@
       },
       {
         "id": "kazan-ru",
-        "name": "Kazan / Tomsk / Yekaterinburg",
+        "name": "Kazan",
         "stateTaxRate": 0.0,
         "rentStudioUSD": 350,
         "rentSharedUSD": 205,
@@ -3312,6 +4638,32 @@
         "healthInsUSD": 22,
         "climateZone": "severe_winter",
         "rentDormUSD": 50
+      },
+      {
+        "id": "tomsk-ru",
+        "name": "Tomsk",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 320,
+        "rentSharedUSD": 190,
+        "rentDormUSD": 50,
+        "foodUSD": 160,
+        "utilitiesUSD": 50,
+        "transitUSD": 15,
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter"
+      },
+      {
+        "id": "yekaterinburg-ru",
+        "name": "Yekaterinburg",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 360,
+        "rentSharedUSD": 215,
+        "rentDormUSD": 55,
+        "foodUSD": 170,
+        "utilitiesUSD": 50,
+        "transitUSD": 16,
+        "healthInsUSD": 22,
+        "climateZone": "severe_winter"
       }
     ],
     "mealSubsidyFactor": 0.65

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "countryPolicies": {
     "US": {
       "lastVerified": "2026-12",
@@ -44,7 +44,49 @@
         "eligible": true,
         "form": "IRS Form 1040-NR + Form 8843 (Filed by April 15)",
         "note": "Salaried J-1/F-1 interns staying <12 months often get over-withheld because payroll annualizes each paycheck into higher 12%\u201322% brackets. Filing Form 1040-NR recovers excess progressive withholding (note: flat 14% non-treaty scholarship withholding is generally not reduced unless treaty-exempt)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "J-1 Research Scholar / Student Intern: Work ONLY at the sponsoring US lab listed on DS-2019 (0 outside freelancing or off-campus jobs without formal RO authorization).",
+        "longTerm": "F-1 Visiting Student: Up to 20 hrs/wk on-campus only; J-1 Scholar: strictly limited to host lab program activities.",
+        "spouseRights": "Major Advantage: J-2 Dependents (spouses of J-1 researchers) CAN apply to USCIS for an Employment Authorization Document (EAD, Form I-765) for unrestricted full-time US work!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 650,
+        "visaExtraFeeUSD": 185,
+        "notes": "Spouse enters on J-2 visa ($185 MRV; no extra SEVIS fee). Universities typically require +$600\u2013$800/mo extra financial proof + mandatory J-2 health insurance (~$180\u2013$350/mo)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -120,
+          "phase": "Paperwork",
+          "title": "Request DS-2019 & Lab Offer Letter",
+          "detail": "Submit passport, CV, English proof, and funding verification to host university ISO (note MIT's 51% non-personal funding rule)."
+        },
+        {
+          "offsetDays": -90,
+          "phase": "Fees & Slot",
+          "title": "Pay SEVIS I-901 ($220) & Book US Embassy J-1 Interview",
+          "detail": "Complete DS-160 ($185 MRV) and book your earliest consulate slot (India/China/Africa wait times can stretch 30\u201360+ days)."
+        },
+        {
+          "offsetDays": -45,
+          "phase": "Housing",
+          "title": "Lock Sublet/Dorm & Verify J-1 Health Insurance",
+          "detail": "Arrange housing before landing (watch Boston/NYC/SF deposits) and confirm J-1 evacuation/repatriation medical cover."
+        },
+        {
+          "offsetDays": -14,
+          "phase": "Pre-Flight",
+          "title": "Print DS-2019, SEVIS Receipt & Carry Week-1 Cash",
+          "detail": "Keep signed DS-2019 and offer letter in carry-on luggage for US CBP Port-of-Entry inspection."
+        },
+        {
+          "offsetDays": 5,
+          "phase": "On Arrival",
+          "title": "SEVIS Check-In, US SIM (Mint/Tello) & SSN Application",
+          "detail": "Complete ISO SEVIS check-in first, wait ~10 days for I-94 sync, then apply for Social Security Number (SSN) & US bank account."
+        }
+      ]
     },
     "SG": {
       "lastVerified": "2026-12",
@@ -94,7 +136,43 @@
         "eligible": false,
         "form": "IRAS Non-Resident 15% (<183 Days)",
         "note": "Short-term non-resident employment (<183 days) is taxed at flat 15% without resident reliefs (student scholarships are 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "MOM TEP (<=3 mo): Strictly 0 outside jobs \u2014 limited to sponsoring lab.",
+        "longTerm": "ICA Student's Pass (NUS/NTU): Up to 16 hrs/wk during term (full-time during vacation).",
+        "spouseRights": "TEP and Student's Pass holders CANNOT sponsor a Dependant's Pass; spouse must enter separately on a Short-Term Visit Pass (no work rights)."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 700,
+        "visaExtraFeeUSD": 30,
+        "notes": "No Dependant's Pass on TEP or Student's Pass; spouse needs separate visitor entry/LTVP and private health cover."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -90,
+          "phase": "Paperwork",
+          "title": "Choose Track: MOM TEP (<=3 mo) vs NUS/NTU NG Student's Pass (>3 mo)",
+          "detail": "MOM TEP is strictly capped at 3 months non-renewable; >3 months requires ICA SOLAR Student's Pass registration."
+        },
+        {
+          "offsetDays": -60,
+          "phase": "Visa",
+          "title": "Receive IPA Letter (In-Principle Approval)",
+          "detail": "Pay MOM TEP (S$105+S$225) or ICA STP (S$30+S$60) fees and download your IPA letter for Singapore entry."
+        },
+        {
+          "offsetDays": -35,
+          "phase": "Housing",
+          "title": "Book On-Campus Hall (UTown/PGP) or HDB/Condo Room",
+          "detail": "Prepare 1-month refundable deposit + 0.4% IRAS stamp duty if renting privately."
+        },
+        {
+          "offsetDays": 3,
+          "phase": "On Arrival",
+          "title": "Complete MOM/ICA Biometrics, Medical Check & SIMBA SIM",
+          "detail": "Collect physical pass card, pay NUS/NTU Miscellaneous Student Fees (MSF), and activate SIMBA S$10 5G SIM + SimplyGo."
+        }
+      ]
     },
     "DE": {
       "lastVerified": "2026-12",
@@ -139,7 +217,49 @@
         "eligible": true,
         "form": "ELSTER Einkommensteuererkl\u00e4rung (German Income Tax Return)",
         "note": "German monthly payroll withholds as if you earn that salary for all 12 months. If your actual calendar-year German taxable income stays below \u20ac12,096 (Grundfreibetrag), you can file ELSTER next spring and recover up to 100% of withheld Lohnsteuer!"
-      }
+      },
+      "workRights": {
+        "shortTerm": "Schengen Type C / ZAV Internship (<=90d): Strictly restricted to the approved host university internship.",
+        "longTerm": "German Student / Sec. 16e / Sec. 18d Permits: Enrolled students may work up to 140 full days (or 280 half days) per year; Sec. 18d researchers work on their host lab contract.",
+        "spouseRights": "Spouses accompanying Sec. 18d Researchers (or long-term students on family reunification) receive full unrestricted German work authorization upon residence permit issuance."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 650,
+        "visaExtraFeeUSD": 189,
+        "notes": "German embassies require additional proof of living means (~\u20ac600\u2013\u20ac992/mo) + adequate apartment size (>=24 sqm for a couple) + spouse health insurance (family cover may be \u20ac0 extra under public GKV if spouse has low income)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -110,
+          "phase": "Paperwork",
+          "title": "Obtain Hosting Agreement / ZAV Internship Approval",
+          "detail": "Host German professor/HR files ZAV Einvernehmen (takes 2\u20136 weeks) or issues a Sec. 18d Hosting Agreement."
+        },
+        {
+          "offsetDays": -85,
+          "phase": "Finances",
+          "title": "Open German Sperrkonto (if Stipend < \u20ac992/mo) & Book VFS/Embassy",
+          "detail": "Fund any gap below \u20ac992/mo via Expatrio/Fintiba blocked account; book German Mission National Type D visa slot."
+        },
+        {
+          "offsetDays": -45,
+          "phase": "Housing",
+          "title": "Secure WG Room / Studierendenwerk Dorm & Health Insurance",
+          "detail": "Arrange public GKV (TK/AOK) or incoming Mawista/Dr-Walter coverage + Kaution deposit transfer."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Confirm Arrival Address & Deutschlandticket Activation",
+          "detail": "Activate Deutschlandticket before month start; carry printed rental contract (Wohnungsgeberbest\u00e4tigung)."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "City Registration (Anmeldung), Tax ID, ALDI TALK SIM & Bank",
+          "detail": "Register at B\u00fcrgeramt within 14 days to receive your Steuer-ID (needed for payroll) and watch for the Rundfunkbeitrag (GEZ) letter."
+        }
+      ]
     },
     "GB": {
       "lastVerified": "2026-12",
@@ -190,7 +310,43 @@
         "eligible": true,
         "form": "HMRC Form P85 (Leaving the UK) / Self Assessment",
         "note": "UK PAYE splits your \u00a312,570 annual Personal Allowance across 12 months. Short-term interns leaving mid-tax-year (before 5 April) can file Form P85 online with HMRC to reclaim over-withheld Income Tax (National Insurance is non-refundable)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "UK Standard Visitor / ETA (<=6 mo): Strictly 0 hrs/wk paid employment \u2014 academic research/unpaid visiting study only.",
+        "longTerm": "GAE Visa: Host research only + up to 20 hrs/wk supplementary work in eligible roles; Student Visa: up to 20 hrs/wk during term.",
+        "spouseRights": "Taught Master's students cannot bring dependants; ONLY PhD / Research-based postgraduate students and GAE / Skilled Worker visa holders can bring a spouse (who receives full UK work rights!)."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 845,
+        "visaExtraFeeUSD": 1089,
+        "notes": "UKVI requires +\u00a3845/mo (London) or +\u00a3680/mo (outside London) for a partner + separate \u00a3340 GAE visa + \u00a31,035/yr IHS surcharge."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Obtain Certificate of Sponsorship (GAE) or Academic Invitation",
+          "detail": "Confirm whether your stay uses UK Visitor/ETA (<=6 mo unpaid) or GAE Temporary Work (>6 mo or UK-paid)."
+        },
+        {
+          "offsetDays": -80,
+          "phase": "Finances",
+          "title": "Start 28-Day Consecutive Bank Holding Window & Book TB Test",
+          "detail": "Personal UKVI funds (\u00a31,570 London / \u00a31,203 outside) must sit untouched for 28 consecutive days. Book approved TB clinic if >6 mo from TB-listed country."
+        },
+        {
+          "offsetDays": -55,
+          "phase": "Visa",
+          "title": "Submit GOV.UK Application + Pay IHS (\u00a31,035/yr if >6 mo)",
+          "detail": "Complete biometrics at VFS/TLScontact (~15 working days standard turnaround)."
+        },
+        {
+          "offsetDays": 5,
+          "phase": "On Arrival",
+          "title": "Activate UKVI eVisa, Lebara/Giffgaff SIM & Council Tax Exemption",
+          "detail": "Request a Student Status letter from your university to claim 100% UK Council Tax exemption and open a UK bank account."
+        }
+      ]
     },
     "CH": {
       "lastVerified": "2026-12",
@@ -235,7 +391,49 @@
         "eligible": false,
         "form": "Cantonal Quellensteuer (Withholding at Source)",
         "note": "Swiss cantonal withholding for short stays is generally final (CERN and academic scholarships are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Short-stay research authorization (<=90d): Strictly limited to host Swiss university/CERN.",
+        "longTerm": "Student Permit: Up to 15 hrs/wk during semester ONLY after first 6 months in Switzerland; CERN/Research L/B permit: host lab only.",
+        "spouseRights": "Spouses of B-permit researchers (and CERN Carte de L\u00e9gitimation holders via Ci permit) are eligible for Swiss labor market access."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 950,
+        "visaExtraFeeUSD": 205,
+        "notes": "Cantonal migration requires additional proof of funds (~CHF 900\u20131,000/mo) + separate mandatory Swiss health insurance."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "CA": {
       "lastVerified": "2026-12",
@@ -270,7 +468,49 @@
         "eligible": true,
         "form": "CRA T1 Non-Resident Income Tax Return",
         "note": "If Canadian payroll withheld tax assuming a full year of earnings, filing a CRA T1 return in spring recovers excess federal/provincial tax under the Basic Personal Amount (subject to 90% Canadian-source income rule for non-residents)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "120-Day Work-Permit-Exempt Researcher: Strictly limited to the inviting Canadian university lab (0 outside jobs).",
+        "longTerm": "C44 Research Work Permit: Employer-specific to host university. Study Permit holders: up to 24 hrs/wk off-campus during term.",
+        "spouseRights": "Spouses of eligible graduate/doctoral/research permit holders may qualify for a Spousal Open Work Permit (SOWP, CA$255) depending on IRCC TEER eligibility."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 550,
+        "visaExtraFeeUSD": 190,
+        "notes": "2026 IRCC 2-person proof-of-funds rises from CA$23,448/yr to ~CA$29,189/yr (+CA$478\u2013$550/mo) plus spousal visa/biometrics."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "TW": {
       "lastVerified": "2026-12",
@@ -305,7 +545,49 @@
         "eligible": false,
         "form": "NTBT Non-Resident Withholding (<183 Days)",
         "note": "Flat 6%/18% withholding under 183 days is final; staying \u2265183 days in a calendar year switches you to progressive resident filing with a refund!"
-      }
+      },
+      "workRights": {
+        "shortTerm": "TEEP Visitor Visa: Strictly limited to host research internship (0 outside work).",
+        "longTerm": "Resident Visa / ARC: Enrolled degree students can apply for up to 20 hrs/wk work permit; short-term TEEP interns cannot work off-campus.",
+        "spouseRights": "Short-term visitor/TEEP interns cannot sponsor work-authorized dependent ARCs; spouses enter on visitor visas."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 10000,
+        "visaExtraFeeUSD": 50,
+        "notes": "Additional ~NT$10,000/mo living buffer + separate visitor visa ($50)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "JP": {
       "lastVerified": "2026-12",
@@ -340,7 +622,49 @@
         "eligible": false,
         "form": "NTA Art. 212 Non-Resident Withholding (20.42% Final)",
         "note": "Japan's 20.42% flat non-resident withholding (<1 year) is generally final with no standard personal deduction refund (MEXT/OIST/NII fellowships are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Temporary Visitor (<=90d): Strictly 0 hrs/wk paid employment.",
+        "longTerm": "College Student Visa (>90d): Up to 28 hrs/wk with Immigration 'Permission to Engage in Activity Other Than That Permitted' stamp.",
+        "spouseRights": "Dependent Visa (Kazoku Taizai) spouses can also apply for permission to work up to 28 hrs/wk in Japan!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 60000,
+        "visaExtraFeeUSD": 30,
+        "notes": "Requires additional ~\u00a550,000\u2013\u00a570,000/mo financial proof for CoE + National Health Insurance enrollment."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "SA": {
       "lastVerified": "2026-12",
@@ -375,7 +699,49 @@
         "eligible": false,
         "form": "0% Personal Income Tax",
         "note": "Saudi Arabia levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Educational/Visiting Visa (e.g. KAUST VSRP): Strictly host university research only (0 external jobs).",
+        "longTerm": "University-sponsored Iqama: Strictly host university research.",
+        "spouseRights": "Short-term VSRP (<6 mo) is single-occupancy; multi-year Iqama holders can sponsor family residence visas."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 1500,
+        "visaExtraFeeUSD": 115,
+        "notes": "KAUST VSRP provides single-person housing; family accompaniment is typically supported only on multi-year MS/PhD or Postdoc contracts."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "AE": {
       "lastVerified": "2026-12",
@@ -410,7 +776,49 @@
         "eligible": false,
         "form": "0% Personal Income Tax",
         "note": "UAE levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
-      }
+      },
+      "workRights": {
+        "shortTerm": "University Entry Permit (MBZUAI/NYUAD): Strictly host research lab only.",
+        "longTerm": "UAE Student/Research Residence Visa: Part-time work requires MOHRE Student Work Permit.",
+        "spouseRights": "Short-term interns cannot sponsor family visas; spouse visits on visit visa unless employed independently."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 2000,
+        "visaExtraFeeUSD": 110,
+        "notes": "On-campus UGRIP/visiting dorms are single-occupancy; couples need off-campus apartments in Abu Dhabi/Dubai."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "QA": {
       "lastVerified": "2026-12",
@@ -445,7 +853,49 @@
         "eligible": false,
         "form": "0% Personal Income Tax",
         "note": "Qatar levies 0% personal income tax \u2014 zero tax withheld, zero filing needed."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Qatar Educational Entry Permit: Strictly host research only.",
+        "longTerm": "QID Research Permit: Host institution only.",
+        "spouseRights": "Family sponsorship requires minimum salary threshold on long-term QID contracts."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 2000,
+        "visaExtraFeeUSD": 70,
+        "notes": "Short-term Education City dorms are single-occupancy."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "FR": {
       "lastVerified": "2026-12",
@@ -480,7 +930,49 @@
         "eligible": true,
         "form": "Impots.gouv Non-Resident Annual Return",
         "note": "Only applies if paid above the tax-free SMIC internship cap and monthly withholding exceeded actual calendar-year bracket."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Convention de Stage (<=90d): Strictly limited to your host lab internship.",
+        "longTerm": "VLS-TS Student: Up to 964 hrs/year (~20 hrs/wk); VLS-TS Stagiaire: host internship only; Passeport Talent Chercheur: host research contract.",
+        "spouseRights": "Major Advantage: Spouses of Passeport Talent Chercheur holders receive a 'Passeport Talent Famille' residence permit granting immediate unrestricted work rights in France!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 550,
+        "visaExtraFeeUSD": 323,
+        "notes": "Additional living proof (~\u20ac500\u2013\u20ac650/mo) + separate VLS-TS & OFII validation stamp (\u20ac99 + \u20ac200)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "NL": {
       "lastVerified": "2026-12",
@@ -520,7 +1012,49 @@
         "eligible": true,
         "form": "Belastingdienst M-Form (Migration Year Return)",
         "note": "Interns working part of a calendar year in the Netherlands frequently qualify for a significant payroll tax refund by filing the Belastingdienst M-form next year."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Short-stay TWV internship: Strictly limited to sponsoring Dutch university.",
+        "longTerm": "Student Permit: Max 16 hrs/wk (requires employer TWV); Researcher Permit (EU Directive 2016/801): host research role.",
+        "spouseRights": "Spouses of Scientific Researchers (EU 2016/801) receive unrestricted Dutch labor market access ('Arbeid vrij toegestaan')!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 650,
+        "visaExtraFeeUSD": 246,
+        "notes": "IND partner income requirement + separate \u20ac228 IND application fee + mandatory Dutch health insurance (~\u20ac145/mo per adult)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "AU": {
       "lastVerified": "2026-12",
@@ -555,7 +1089,49 @@
         "eligible": false,
         "form": "ATO Foreign Resident Tax (No $18,200 Threshold)",
         "note": "Foreign residents (<6 months) do not receive Australia's A$18,200 tax-free threshold, so 30% withholding is final (full-time student scholarships are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Subclass 408 Research: Strictly limited to the sponsoring Australian university research program.",
+        "longTerm": "Subclass 408: Host research only; Subclass 500 Student: up to 48 hrs/fortnight (unlimited for Master's by Research / PhD).",
+        "spouseRights": "Spouses accompanying Subclass 408 Research or PhD/Master's-by-Research visa holders receive UNRESTRICTED full-time Australian work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 866,
+        "visaExtraFeeUSD": 280,
+        "notes": "Home Affairs requires +35% partner living cost (~AUD 10,394/yr = AUD 866/mo) + Subclass 408 secondary applicant fee + Couples OVHC."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "IN": {
       "lastVerified": "2026-12",
@@ -595,7 +1171,49 @@
         "eligible": true,
         "form": "Income Tax Portal ITR-1 / ITR-2",
         "note": "Any TDS deducted on paid internships below the \u20b94L/\u20b912L New Regime limit is 100% refundable by filing an ITR in July."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Indian Student / Research Visa: Strictly academic research at host IIT/IISc/IIM (0 commercial employment).",
+        "longTerm": "R-Visa: Strictly approved institutional research.",
+        "spouseRights": "Spouse enters on Entry (X) Visa without Indian commercial work rights."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 10000,
+        "visaExtraFeeUSD": 80,
+        "notes": "Married scholar hostel flats are limited; budget for off-campus 1BHK near IIT/IISc."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "RU": {
       "lastVerified": "2026-12",
@@ -630,7 +1248,49 @@
         "eligible": false,
         "form": "FTS 30% Non-Resident NDFL (<183 Days)",
         "note": "30% non-resident NDFL is non-refundable unless you stay \u2265183 days in a 12-month window (at which point rate recalculates to 13%!)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Scientific / Study Visa (<=90d): Strictly host university research.",
+        "longTerm": "Full-time Russian Study Visa: Students can work part-time in the same region without a separate work permit!",
+        "spouseRights": "Accompanying family visas do not automatically include work authorization."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 20000,
+        "visaExtraFeeUSD": 115,
+        "notes": "Additional visa invitation + mandatory medical/biometrics (~$65) if staying >90 days."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "KR": {
       "lastVerified": "2026-12",
@@ -665,7 +1325,49 @@
         "eligible": true,
         "form": "Hometax Year-End Settlement (\uc5f0\ub9d0\uc815\uc0b0)",
         "note": "Paid research wages over-withheld during part-year stays can be reconciled in February/May via NTS Hometax."
-      }
+      },
+      "workRights": {
+        "shortTerm": "C-3-1 Visa (<=90d): Strictly 0 hrs/wk paid side work.",
+        "longTerm": "D-2-6 Exchange / Visiting: Part-time work requires 6 months residency + TOPIK score; E-3 Researcher: host institute only.",
+        "spouseRights": "F-3 Dependent spouses cannot work without changing visa status or obtaining individual immigration permission."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 600000,
+        "visaExtraFeeUSD": 85,
+        "notes": "Additional ~KRW 600k/mo financial proof + F-3 visa & ARC fees + NHIS health insurance."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "CN": {
       "lastVerified": "2026-12",
@@ -700,7 +1402,49 @@
         "eligible": true,
         "form": "China IIT App Annual Reconciliation",
         "note": "Excess monthly withholding above the \u00a55,000/mo deduction can be reconciled if resident >183 days; CSC scholarships are already 0% taxed."
-      }
+      },
+      "workRights": {
+        "shortTerm": "X2 Visa (<=180d): Strictly 0 hrs/wk off-campus employment.",
+        "longTerm": "X1 Residence Permit: On-campus/approved internship only with PSB annotation; strictly no unauthorized off-campus work.",
+        "spouseRights": "S1/S2 family visas allow accompaniment without work authorization."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 2000,
+        "visaExtraFeeUSD": 110,
+        "notes": "Requires S1/S2 visa + PSB residence permit fee (CNY 400) if >180 days."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "NZ": {
       "lastVerified": "2026-12",
@@ -735,7 +1479,49 @@
         "eligible": true,
         "form": "IRD myIR End-of-Year Auto-Assessment",
         "note": "Part-year paid interns in New Zealand often receive automatic PAYE over-withholding refunds after 31 March via myIR."
-      }
+      },
+      "workRights": {
+        "shortTerm": "Academic Visitor (<=3 mo): Strictly 0 hrs/wk outside employment.",
+        "longTerm": "Specific Purpose Work Visa: Sponsoring university only; PhD Student Visa: unrestricted work rights.",
+        "spouseRights": "Partners of PhD students and eligible research work visa holders can apply for a Partner Open Work Visa."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 700,
+        "visaExtraFeeUSD": 260,
+        "notes": "Additional NZ$700/mo maintenance + separate partner visa + NZ$100 IVL levy."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "SE": {
       "lastVerified": "2026-12",
@@ -770,7 +1556,49 @@
         "eligible": false,
         "form": "Skatteverket SINK (Final 25% Tax)",
         "note": "Sweden's 25% SINK non-resident tax (<6 months) is a final flat tax with zero deductions and no end-of-year refund (pure scholarships are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Visiting Researcher / Student Permit: No fixed hour cap on Swedish student permits (must maintain study progress).",
+        "spouseRights": "Spouses of Swedish Researcher/Student permits receive FULL unrestricted Swedish work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 4500,
+        "visaExtraFeeUSD": 143,
+        "notes": "Additional partner proof-of-funds (~4,500/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "DK": {
       "lastVerified": "2026-12",
@@ -805,7 +1633,49 @@
         "eligible": true,
         "form": "Skat.dk Annual Assessment (\u00c5rsopg\u00f8relse)",
         "note": "Salaried interns can reconcile unused personal allowance (DKK 51,600/yr) on Skat.dk after year-end."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 20 hrs/wk during term (full-time Jun\u2013Aug); Guest Researcher: host lab.",
+        "spouseRights": "Accompanying spouses of Danish researchers receive full unrestricted work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 4000,
+        "visaExtraFeeUSD": 340,
+        "notes": "Additional partner proof-of-funds (~4,000/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "NO": {
       "lastVerified": "2026-12",
@@ -840,7 +1710,49 @@
         "eligible": false,
         "form": "Skatteetaten 25% PAYE Scheme (Final Tax)",
         "note": "Norway's simplified 25% PAYE scheme is final with no tax return or refund \u2014 though you can opt out to ordinary tax if total annual income is very low."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 20 hrs/wk; Researcher Permit: host institution.",
+        "spouseRights": "Spouses of Norwegian researcher permit holders receive full work rights."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 7500,
+        "visaExtraFeeUSD": 585,
+        "notes": "Additional partner proof-of-funds (~7,500/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "FI": {
       "lastVerified": "2026-12",
@@ -875,7 +1787,49 @@
         "eligible": false,
         "form": "Vero Tax-at-Source Card (<6 Mo Final Tax)",
         "note": "For stays under 6 months, Finland's 35% tax-at-source is normally final unless you explicitly apply for progressive non-resident taxation at Vero."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 30 hrs/wk average; Researcher Permit: host research.",
+        "spouseRights": "Spouses of Finnish Researcher/Student permits receive UNRESTRICTED work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 600,
+        "visaExtraFeeUSD": 410,
+        "notes": "Additional partner proof-of-funds (~600/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "BE": {
       "lastVerified": "2026-12",
@@ -910,7 +1864,49 @@
         "eligible": true,
         "form": "Tax-on-Web Non-Resident Return (BNI)",
         "note": "Excess withholding on paid internships under \u20ac10,910/yr may be recovered if qualifying for Belgian personal allowance."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 20 hrs/wk; Hosting Agreement Researcher: host university.",
+        "spouseRights": "Spouses of Belgian Hosting Agreement researchers receive unrestricted work rights."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 550,
+        "visaExtraFeeUSD": 195,
+        "notes": "Additional partner proof-of-funds (~550/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "AT": {
       "lastVerified": "2026-12",
@@ -945,7 +1941,49 @@
         "eligible": true,
         "form": "FinanzOnline Arbeitnehmerveranlagung (L1)",
         "note": "Paid contracts taxed monthly can reclaim over-withheld Lohnsteuer via FinanzOnline if total Austrian calendar-year income falls below \u20ac13,308."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 20 hrs/wk (employer permit needed); Settlement Researcher: host lab.",
+        "spouseRights": "Spouses of Settlement Permit Researchers receive free labor market access (Red-White-Red Card Plus)."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 550,
+        "visaExtraFeeUSD": 162,
+        "notes": "Additional partner proof-of-funds (~550/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "IE": {
       "lastVerified": "2026-12",
@@ -980,7 +2018,49 @@
         "eligible": true,
         "form": "Revenue myAccount \u2014 Form P50 (Leaving Ireland)",
         "note": "Unused annual tax credits (\u20ac4,000 personal + employee credit) create an automatic refund when you claim Form P50 on Revenue myAccount."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Stamp 2 Student: 20 hrs/wk term / 40 hrs holidays; Hosting Agreement (Stamp 1): host research.",
+        "spouseRights": "Spouses of Irish Hosting Agreement researchers receive Stamp 1G \u2014 UNRESTRICTED full-time work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 550,
+        "visaExtraFeeUSD": 389,
+        "notes": "Additional partner proof-of-funds (~550/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "IT": {
       "lastVerified": "2026-12",
@@ -1015,7 +2095,49 @@
         "eligible": true,
         "form": "Agenzia delle Entrate Modello 730 / Redditi",
         "note": "Paid non-exempt contracts below \u20ac8,500/yr can recover withheld IRPEF (borse di studio are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 20 hrs/wk (max 1,040 hrs/yr); Art. 27-ter Researcher: host lab.",
+        "spouseRights": "Spouses on Italian family reunification permits receive full work rights."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 400,
+        "visaExtraFeeUSD": 250,
+        "notes": "Additional partner proof-of-funds (~400/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "ES": {
       "lastVerified": "2026-12",
@@ -1050,7 +2172,49 @@
         "eligible": false,
         "form": "AEAT Form 210 (IRNR 24% Final)",
         "note": "Spain's 24% non-resident IRNR (<183 days) has no personal allowance refund (academic becas are already 0% taxed)."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Spanish Student Visa: Up to 30 hrs/wk automatically allowed; Researcher Visa: host lab.",
+        "spouseRights": "Spouses of Spanish Researcher Visa holders receive automatic work authorization."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 450,
+        "visaExtraFeeUSD": 104,
+        "notes": "Additional partner proof-of-funds (~450/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     },
     "LU": {
       "lastVerified": "2026-12",
@@ -1085,7 +2249,49 @@
         "eligible": true,
         "form": "ACD Luxembourg Annual Tax Adjustment",
         "note": "Part-year paid interns can file Form 163 (D\u00e9compte annuel) to recover excess withholding below \u20ac13,230/yr."
-      }
+      },
+      "workRights": {
+        "shortTerm": "<=90d: Host lab only.",
+        "longTerm": "Student Permit: Up to 15 hrs/wk average; Researcher Permit: host lab.",
+        "spouseRights": "Spouses of Luxembourg researcher permits receive full labor market access."
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 650,
+        "visaExtraFeeUSD": 172,
+        "notes": "Additional partner proof-of-funds (~650/mo local) + spouse residence permit fee + partner health coverage."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -105,
+          "phase": "Paperwork",
+          "title": "Secure Formal Invitation / Hosting Agreement / CoE",
+          "detail": "Request official signed offer letter stating exact monthly stipend, dates, and housing/insurance perks."
+        },
+        {
+          "offsetDays": -75,
+          "phase": "Visa & Funds",
+          "title": "Assemble Proof-of-Funds & Submit Embassy/VFS Visa",
+          "detail": "Verify bank statements/scholarship letter satisfy the 2026 statutory monthly floor before your consular appointment."
+        },
+        {
+          "offsetDays": -40,
+          "phase": "Housing",
+          "title": "Confirm University Dorm or Private Lease & Insurance",
+          "detail": "Apply early for subsidized student dorms (saves 35%\u201360% vs private market) and prepare refundable security deposit."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Check Seasonal Gear, Currency & Arrival Documents",
+          "detail": "Pack printed invitation, visa approval, insurance proof, and winter clothing if arriving in autumn/winter to a cold city."
+        },
+        {
+          "offsetDays": 7,
+          "phase": "On Arrival",
+          "title": "Local Residency Registration, Best-Value SIM & Bank Account",
+          "detail": "Complete municipal/police/FRRO/ARC registration within legal deadline, activate budget prepaid SIM, and grab student transit pass."
+        }
+      ]
     }
   },
   "universityPolicies": {
@@ -1211,6 +2417,430 @@
       "insiderAlerts": [
         "Confirm upfront in writing whether your Cambridge department/PI waives or covers the weekly visiting student bench fee.",
         "Universal 'U' bus costs just \u00a31 per ride with a Cambridge University card, and cycling is the fastest way across town."
+      ]
+    },
+    "stanford": {
+      "officialUrl": "https://www.stanford.edu",
+      "officialLabel": "Stanford University \u2014 Bechtel J-1 Visiting Student Researcher (VSR)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 1525,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Stanford charges Visiting Student Researchers (VSR) a monthly VSR fee (~$1,525/mo in 2026/27) PLUS Cardinal Care health insurance unless explicitly paid by your Stanford PI's grant.",
+      "insiderAlerts": [
+        "Verify in writing that your Stanford faculty host's grant covers the monthly VSR fee (~$1,525/mo) and Cardinal Care.",
+        "Free Stanford Marguerite Shuttle covers campus and Palo Alto Caltrain; Silicon Valley shared rooms average ~$1,550/mo."
+      ]
+    },
+    "harvard": {
+      "officialUrl": "https://www.harvard.edu",
+      "officialLabel": "Harvard University \u2014 International Office Visiting Scholars",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 400,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Harvard schools (SEAS/GSAS) charge Visiting Fellow/Student fees (~$350\u2013$450/mo) unless covered by the hosting faculty lab.",
+      "insiderAlerts": [
+        "Boston/Cambridge landlords frequently require First + Last + Security + Broker fee; check Harvard Summer Housing or sublets early.",
+        "Free Harvard Shuttle connects Harvard Yard, Allston SEAS engineering campus, and Longwood Medical."
+      ]
+    },
+    "cmu": {
+      "officialUrl": "https://www.cmu.edu",
+      "officialLabel": "Carnegie Mellon University \u2014 OIE J-1 Scholars & Robotics RISS",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "CMU Robotics Institute (RISS) and sponsored visiting scholars typically have no tuition fee; verify J-1 health insurance requirements.",
+      "insiderAlerts": [
+        "Pittsburgh has one of the lowest living costs among US Top-5 CS hubs (shared rooms ~$750/mo).",
+        "CMU Escort & Shuttle are free; confirm whether your visiting CMU ID unlocks free Pittsburgh PRT buses."
+      ]
+    },
+    "upenn": {
+      "officialUrl": "https://www.upenn.edu",
+      "officialLabel": "University of Pennsylvania \u2014 ISSS J-1 Visiting Scholar Guide",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "UPenn J-1 Short-Term Scholars/Student Interns verify minimum living funds (~$2,400+/mo) and J-1 compliant health insurance.",
+      "insiderAlerts": [
+        "Free Penn Transit fixed-route buses and on-demand evening shuttles cover University City & West Philadelphia.",
+        "Pennsylvania flat state income tax is 3.07% (plus Philadelphia city wage tax if on salaried payroll)."
+      ]
+    },
+    "uc-berkeley": {
+      "officialUrl": "https://www.berkeley.edu",
+      "officialLabel": "UC Berkeley \u2014 Visiting Student Researcher (VSR) & VSPA",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "UC Berkeley VSRs pay a VSPA registration fee (~$500\u2013$1,000 one-time) + Gallagher J-1 health plan unless lab-paid.",
+      "insiderAlerts": [
+        "Berkeley/Bay Area rooms average ~$1,350/mo shared; check Berkeley Student Cooperative (BSC) for subsidized rooms."
+      ]
+    },
+    "caltech": {
+      "officialUrl": "https://www.caltech.edu",
+      "officialLabel": "Caltech \u2014 SURF & Visiting Student Research",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Caltech SURF provides a structured summer award (~$7,500+ for 10 weeks) with optional on-campus summer housing.",
+      "insiderAlerts": [
+        "Pasadena is compact and walkable; Caltech shuttle runs to JPL and nearby facilities."
+      ]
+    },
+    "eth-zurich": {
+      "officialUrl": "https://ethz.ch",
+      "officialLabel": "ETH Zurich \u2014 Student Summer Research Fellowship (SSRF) & Visiting",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "ETH SSRF covers CHF 4,000 for 2 months + housing & travel. Independent semester visiting students pay minimal student union fees (~CHF 74/sem).",
+      "insiderAlerts": [
+        "Foreign visiting students in Zurich can apply for Swiss KVG exemption via Swisscare (~CHF 95\u2013115/mo instead of CHF 350+ standard Swiss insurance).",
+        "Free ETH Link shuttle runs every 10\u201315 min between Zentrum and H\u00f6nggerberg Science City."
+      ]
+    },
+    "epfl": {
+      "officialUrl": "https://www.epfl.ch",
+      "officialLabel": "EPFL \u2014 Summer@EPFL & E3 International Research Internships",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Summer@EPFL and E3 provide ~CHF 1,800/month living allowance + travel reimbursement; zero bench fee for accepted fellows.",
+      "insiderAlerts": [
+        "Lausanne M1 Metro runs directly through EPFL campus; Youth (<25) Mobilis transit pass is ~CHF 55/mo."
+      ]
+    },
+    "imperial": {
+      "officialUrl": "https://www.imperial.ac.uk",
+      "officialLabel": "Imperial College London \u2014 Visiting Research Students & Bench Fees",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 350,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Imperial visiting research students staying >1 month may face departmental visiting fees unless waived under an exchange or host PI grant.",
+      "insiderAlerts": [
+        "London UKVI maintenance floor (effective Nov 30, 2026): \u00a31,570/month (28-day bank statement rule).",
+        "Free Imperial Inter-Campus Shuttle links South Kensington, White City & Hammersmith."
+      ]
+    },
+    "ucl": {
+      "officialUrl": "https://www.ucl.ac.uk",
+      "officialLabel": "UCL \u2014 Visiting Research Student Fees & Visa Track",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 400,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "UCL charges a pro-rated Visiting Research Student fee for stays >3 months unless covered by an institutional waiver.",
+      "insiderAlerts": [
+        "Central Bloomsbury campus is walkable; London UKVI proof-of-funds floor is \u00a31,570/mo (Nov 2026)."
+      ]
+    },
+    "edinburgh": {
+      "officialUrl": "https://www.ed.ac.uk",
+      "officialLabel": "University of Edinburgh \u2014 Visiting Research Students",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 200,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Edinburgh charges a modest visiting research fee for stays >12 weeks unless waived; under-22 residents get FREE Scotland bus travel.",
+      "insiderAlerts": [
+        "Outside-London UKVI maintenance floor is \u00a31,203/mo (Nov 2026) \u2014 \u00a3367/mo lower than London."
+      ]
+    },
+    "tum": {
+      "officialUrl": "https://www.tum.de",
+      "officialLabel": "TUM \u2014 Practical Research Experience Program (PREP) & Visiting Scholars",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Zero tuition fees at TUM; enrolled visiting students pay only the Semesterbeitrag (~\u20ac85\u2013\u20ac150/sem) + Bavaria Student Deutschlandticket (\u20ac43/mo).",
+      "insiderAlerts": [
+        "Munich has Germany's highest rents (~\u20ac750\u2013\u20ac850/mo shared WG); apply early to Studentenwerk M\u00fcnchen dorms (~\u20ac380\u2013\u20ac450/mo).",
+        "German Sperrkonto floor is \u20ac992/mo unless covered by your TUM/DAAD stipend letter."
+      ]
+    },
+    "rwth-aachen": {
+      "officialUrl": "https://www.rwth-aachen.de",
+      "officialLabel": "RWTH Aachen \u2014 UROP International & Visiting Research",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Zero tuition fees; Semesterbeitrag (~\u20ac315/sem) bundles the nationwide Deutschland-Semesterticket (\u20ac37.80/mo).",
+      "insiderAlerts": [
+        "Aachen is one of the most affordable TU9 cities (~\u20ac440/mo shared WG) on the Dutch/Belgian border."
+      ]
+    },
+    "kit": {
+      "officialUrl": "https://www.kit.edu",
+      "officialLabel": "KIT Karlsruhe \u2014 International Visiting Research & Helmholtz Labs",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Zero tuition for visiting research interns; free KIT Shuttle connects Campus South & Campus North (Helmholtz).",
+      "insiderAlerts": [
+        "Studierendenwerk Karlsruhe dorms average ~\u20ac300\u2013\u20ac380/mo with better availability than Munich."
+      ]
+    },
+    "tuebingen-mpi": {
+      "officialUrl": "https://www.mpg.de",
+      "officialLabel": "Max Planck Society (MPI-IS T\u00fcbingen) \u2014 Tax-Free Research Internships",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Max Planck fellowships are tax-free German Stipendien under Sec. 3 Nr. 44 EStG with zero bench fees.",
+      "insiderAlerts": [
+        "Stipends from MPI-IS (~\u20ac1,150\u2013\u20ac1,400/mo) comfortably exceed Germany's \u20ac992/mo embassy Sperrkonto floor."
+      ]
+    },
+    "ntu-sg": {
+      "officialUrl": "https://www.ntu.edu.sg",
+      "officialLabel": "NTU Singapore \u2014 NTU-India Connect & Non-Graduating Research",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 35,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "NTU-India Connect provides S$300\u2013S$1,500/mo + subsidized campus hall; independent NG visitors pay semester MSF.",
+      "insiderAlerts": [
+        "Same MOM Singapore duration split as NUS: <=3 mo uses MOM TEP (non-renewable); >3 mo requires ICA Student's Pass (SOLAR).",
+        "Free NTU Campus Loop & Campus Rider shuttles connect directly to Pioneer MRT."
+      ]
+    },
+    "astar": {
+      "officialUrl": "https://www.a-star.edu.sg",
+      "officialLabel": "A*STAR Singapore \u2014 SIPGA (S$2,000/mo Research Attachment)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "A*STAR SIPGA pays S$2,000/month for 2\u20136 month research attachments with zero university bench fees.",
+      "insiderAlerts": [
+        "Fusionopolis & Biopolis sit directly above One-North & Buona Vista MRT; SIMBA S$10/mo SIM covers 500GB 5G."
+      ]
+    },
+    "utokyo": {
+      "officialUrl": "https://www.u-tokyo.ac.jp",
+      "officialLabel": "The University of Tokyo \u2014 UTRIP & Special Research Student",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "UTRIP covers scholarship + accommodation; independent Special Research Students may pay modest monthly audit fees (~\u00a529,700/mo) unless waived via MOU.",
+      "insiderAlerts": [
+        "Stays >90 days require a university-sponsored Certificate of Eligibility (CoE, takes 4\u20136 weeks)."
+      ]
+    },
+    "nii-tokyo": {
+      "officialUrl": "https://www.nii.ac.jp",
+      "officialLabel": "NII Tokyo \u2014 International Internship Program (\u00a5171,000/mo Tax-Free)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "NII International Internship provides \u00a5171,000/month (~$1,145/mo) tax-free living allowance with zero bench fees.",
+      "insiderAlerts": [
+        "Located in central Chiyoda-ku right above Takebashi Metro; look for sharehouses to avoid Japanese apartment key money (Reikin)."
+      ]
+    },
+    "kaist": {
+      "officialUrl": "https://www.kaist.ac.kr",
+      "officialLabel": "KAIST \u2014 Visiting Student Research Program",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "KAIST Daejeon provides subsidized on-campus dormitories (~$120\u2013$180/mo) and zero bench fees for visiting research students.",
+      "insiderAlerts": [
+        "Free KAIST electric OLEV campus shuttle loops dorms and E3 CS/AI buildings; Daejeon living costs are ~30% cheaper than Seoul."
+      ]
+    },
+    "tsinghua": {
+      "officialUrl": "https://www.tsinghua.edu.cn",
+      "officialLabel": "Tsinghua University \u2014 International Visiting Research Student",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Subsidized Tsinghua international dorms (~\u00a51,200\u2013\u00a52,400/mo) and ultra-affordable campus canteens (~$4\u2013$6/day).",
+      "insiderAlerts": [
+        "X2 visa covers <=180 days; >180 days requires X1 visa + PSB Residence Permit conversion within 30 days."
+      ]
+    },
+    "utoronto": {
+      "officialUrl": "https://www.utoronto.ca",
+      "officialLabel": "University of Toronto \u2014 IVGS & Mitacs Globalink",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "IVGS students pay mandatory UHIP health insurance (~CA$63/mo); Mitacs Globalink interns receive CA$6,000+/12 weeks with fees waived.",
+      "insiderAlerts": [
+        "Stays <=120 consecutive days qualify for IRCC's Work-Permit-Exempt Researcher stream (TRV CA$100 + biometrics CA$85, or CA$7 eTA)."
+      ]
+    },
+    "mcgill": {
+      "officialUrl": "https://www.mcgill.ca",
+      "officialLabel": "McGill University / Mila \u2014 Graduate Research Trainee (GRT)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "McGill GRTs pay zero tuition fees (only mandatory International Health Insurance ~CA$80/mo).",
+      "insiderAlerts": [
+        "Montreal is the most affordable major Canadian AI hub (Mila + McGill + UdeM) with CA$60/mo STM student metro pass."
+      ]
+    },
+    "ubc": {
+      "officialUrl": "https://www.ubc.ca",
+      "officialLabel": "UBC \u2014 Visiting International Research Student (VIRS)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "UBC VIRS charges a one-time CA$430 admin fee (waived for Mitacs/partner programs) and zero tuition.",
+      "insiderAlerts": [
+        "Remember IRCC 120-day work permit exemption for <=4 month research stays vs LMIA-exempt C44 Work Permit for >4 months."
+      ]
+    },
+    "ista-at": {
+      "officialUrl": "https://ista.ac.at",
+      "officialLabel": "ISTA Austria \u2014 ISTernship Fully Funded Research Fellowship",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": true,
+      "visaCovered": true,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "ISTernship pays ~\u20ac1,150\u2013\u20ac1,250/month tax-free + subsidized campus housing + travel allowance + free ISTA shuttle to Vienna U4 Metro.",
+      "insiderAlerts": [
+        "Klosterneuburg campus sits 25 min from Vienna on the free ISTA Shuttle; Austrian Type D visa handles 3\u20136 mo stays without a separate card."
+      ]
+    },
+    "academia-sinica": {
+      "officialUrl": "https://www.sinica.edu.tw",
+      "officialLabel": "Academia Sinica Taiwan \u2014 TIGP-IIP (NT$30,000/mo + 50% Dorm Subsidy)",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "TIGP-IIP pays NT$30,000/month (~$930/mo tax-free) + 50% subsidized campus housing in Nangang, Taipei \u2014 zero bench fees.",
+      "insiderAlerts": [
+        "Taipei TPASS NT$1,200/mo (~$37) covers unlimited Taipei MRT, buses, and YouBike."
+      ]
+    },
+    "iisc": {
+      "officialUrl": "https://iisc.ac.in",
+      "officialLabel": "IISc Bengaluru \u2014 International & Visiting Research Programmes",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Subsidized IISc campus hostels (~\u20b92,500\u2013\u20b94,500/mo) and mess (~\u20b94,000/mo); zero tuition/bench fee for sponsored visiting interns.",
+      "insiderAlerts": [
+        "Scholarships are 100% tax-exempt under India Income Tax Act Sec. 10(16); foreign stays >180d register on e-FRRO within 14 days."
+      ]
+    },
+    "iitb": {
+      "officialUrl": "https://www.iitb.ac.in",
+      "officialLabel": "IIT Bombay \u2014 Office of International Relations & Research Internships",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Highly subsidized Powai campus hostel & mess (~\u20b96,000\u2013\u20b98,000/mo combined); zero bench fees for accepted research interns.",
+      "insiderAlerts": [
+        "Free/subsidized IITB campus electric buses (Tum-Tums) connect hostels, departments, and Main Gate."
+      ]
+    },
+    "iitd": {
+      "officialUrl": "https://home.iitd.ac.in",
+      "officialLabel": "IIT Delhi \u2014 International Programmes & Visiting Research",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Subsidized Hauz Khas hostel & mess; IIT Delhi Metro Gate sits directly outside campus.",
+      "insiderAlerts": [
+        "Foreign interns staying >180 days complete online e-FRRO registration within 14 days of arrival."
+      ]
+    },
+    "iitm": {
+      "officialUrl": "https://www.iitm.ac.in",
+      "officialLabel": "IIT Madras \u2014 Office of Global Engagement & Visiting Research",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Subsidized Guindy campus hostel & mess + free IITM internal electric campus buses.",
+      "insiderAlerts": [
+        "Home to RBCDSAI and major international research collaborations with zero institutional bench fee."
+      ]
+    },
+    "iitp": {
+      "officialUrl": "https://www.iitp.ac.in",
+      "officialLabel": "IIT Patna \u2014 Academic & Visiting Research Portal",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "Subsidized Bihta campus hostel & mess (~\u20b95,000\u2013\u20b97,000/mo combined); free campus shuttle & scheduled buses to Patna.",
+      "insiderAlerts": [
+        "Affordable cost of living in Bihar makes standard \u20b912,000\u2013\u20b915,000/mo research stipends comfortably surplus-positive."
+      ]
+    },
+    "skoltech": {
+      "officialUrl": "https://www.skoltech.ru",
+      "officialLabel": "Skoltech Moscow \u2014 English-Taught Visiting Research & MVD Visa Support",
+      "mandatoryUniFeeMonthlyUSD": 0,
+      "flightsCovered": false,
+      "visaCovered": false,
+      "benchFeeMonthlyUSD": 0,
+      "benchFeeBundlesHealthIns": false,
+      "benchFeeNote": "100% English-working campus with subsidized dorms, free Skolkovo shuttle buses, and 0% NDFL tax on academic stipends.",
+      "insiderAlerts": [
+        "Skoltech International Office issues electronic MVD visa invitations and handles in-country multi-entry visa extension."
       ]
     }
   },

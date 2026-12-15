@@ -3,6 +3,7 @@ import VISA_DATA from '../data/visas.json';
 import CURRENCY_DATA from '../data/currencies.json';
 import ORIGINS_DATA from '../data/origins.json';
 import POLICIES_DATA from '../data/policies.json';
+import FELLOWSHIPS from '../data/fellowships.json';
 
 const VISA_RULES = VISA_DATA.visaRules;
 const WORLD_CURRENCIES = CURRENCY_DATA.currencies;
@@ -139,6 +140,7 @@ export function calculateStipendModel({
   // Seasonality & Winter Gear
   arrivalSeason = 'summer', // 'winter' | 'spring' | 'summer' | 'autumn'
   ownsWinterGear = false,
+  accompanyingSpouse = false,
   liveRates = null
 }) {
   const origin = getOriginByCode(citizenshipCode);
@@ -209,11 +211,13 @@ export function calculateStipendModel({
   // 1. 3-Tier Accommodation
   const dormRentUSD = city.rentDormUSD || Math.round(city.rentSharedUSD * 0.6);
   const privateDefaultRentUSD = housingType === 'studio' ? city.rentStudioUSD : city.rentSharedUSD;
+  const effectivePrivateRentUSD = accompanyingSpouse ? city.rentStudioUSD : privateDefaultRentUSD;
+  const effectiveDormRentUSD = accompanyingSpouse ? Math.round(dormRentUSD * 1.55) : dormRentUSD;
   const defaultRentUSD = housingTier === 'provided'
     ? 0
     : housingTier === 'subsidized'
-      ? dormRentUSD
-      : privateDefaultRentUSD;
+      ? effectiveDormRentUSD
+      : effectivePrivateRentUSD;
 
   const monthlyRentUSD = housingTier === 'provided'
     ? 0
@@ -236,7 +240,7 @@ export function calculateStipendModel({
     seasonalUtilityLabel = '+20% summer air-conditioning surge';
   }
 
-  const baseUtilitiesUSD = Math.round((city.utilitiesUSD || 0) * seasonalUtilityMultiplier);
+  const baseUtilitiesUSD = Math.round((city.utilitiesUSD || 0) * seasonalUtilityMultiplier * (accompanyingSpouse ? 1.25 : 1.0));
   const monthlyUtilitiesUSD = (housingTier === 'provided' || housingTier === 'subsidized' || utilitiesIncluded)
     ? 0
     : baseUtilitiesUSD;
@@ -262,7 +266,7 @@ export function calculateStipendModel({
       ];
     }
   }
-  const winterGearOutOfPocketUSD = ownsWinterGear ? 0 : recommendedWinterGearUSD;
+  const winterGearOutOfPocketUSD = ownsWinterGear ? 0 : Math.round(recommendedWinterGearUSD * (accompanyingSpouse ? 1.85 : 1.0));
 
   // 3. Institutional Bench / Visiting Student Fees (Verified MIT $625/mo, Oxford £1,243/mo, Cambridge £345/mo, NUS $40/mo)
   const defaultBenchFeeUSD = uniPolicy?.benchFeeMonthlyUSD || 0;
@@ -275,31 +279,36 @@ export function calculateStipendModel({
   // 4. Meals / Fooding Perk Matrix
   const foodMultiplier = foodStyle === 'frugal' ? 0.8 : foodStyle === 'dining' ? 1.45 : 1.0;
   const mealSubsidyFactor = country.mealSubsidyFactor || 0.78;
+  const spouseFoodScale = accompanyingSpouse ? 1.75 : 1.0;
   const monthlyFoodUSD = mealPerk === 'included'
-    ? 0
+    ? (accompanyingSpouse ? Math.round((city.foodUSD || 0) * 0.75) : 0)
     : mealPerk === 'subsidized_mess'
-      ? Math.round((city.foodUSD || 0) * mealSubsidyFactor)
-      : Math.round((city.foodUSD || 0) * foodMultiplier);
+      ? Math.round((city.foodUSD || 0) * mealSubsidyFactor * spouseFoodScale)
+      : Math.round((city.foodUSD || 0) * foodMultiplier * spouseFoodScale);
 
   // 5. Mobile SIM Recharge
   const defaultTelecomUSD = country.telecom?.usdMonthly || 15;
-  const monthlyTelecomUSD = (customTelecomUSD !== '' && customTelecomUSD !== null && !Number.isNaN(Number(customTelecomUSD)))
+  const singleTelecomUSD = (customTelecomUSD !== '' && customTelecomUSD !== null && !Number.isNaN(Number(customTelecomUSD)))
     ? Number(customTelecomUSD)
     : defaultTelecomUSD;
+  const monthlyTelecomUSD = accompanyingSpouse ? Math.round(singleTelecomUSD * 2) : singleTelecomUSD;
 
   // 6. External Public Transport
   const studentTransitUSD = university?.transit?.studentPassMonthlyUSD ?? Math.round((city.transitUSD || 0) * 0.8);
   const standardTransitUSD = city.transitUSD || 0;
-  const monthlyTransitUSD = transitMode === 'campus_only'
+  const singleTransitUSD = transitMode === 'campus_only'
     ? 0
     : transitMode === 'student_pass'
       ? studentTransitUSD
       : standardTransitUSD;
+  const monthlyTransitUSD = accompanyingSpouse ? Math.round(singleTransitUSD * 2) : singleTransitUSD;
 
   // 7. Health Insurance (Prevent double-counting if bundled in MIT Visiting Fee or Covered by Host!)
-  const monthlyHealthUSD = (insuranceCovered || benchBundlesInsurance || !includeHealthInsurance)
+  const singleHealthUSD = (insuranceCovered || benchBundlesInsurance || !includeHealthInsurance)
     ? 0
     : (city.healthInsUSD || 0);
+  const spouseExtraHealthUSD = (accompanyingSpouse && includeHealthInsurance) ? (city.healthInsUSD || 0) : 0;
+  const monthlyHealthUSD = singleHealthUSD + spouseExtraHealthUSD;
 
   // 8. Mandatory Hidden Local Fees (e.g., Germany GEZ, Swiss SERAFE — $0 if in free/dorm housing)
   const hiddenLocalMonthlyUSD = (housingTier === 'provided' || housingTier === 'subsidized')
@@ -334,7 +343,9 @@ export function calculateStipendModel({
   // Upfront "Day-1 Cash Needed Before First Paycheck" — NO TENTATIVE AIRFARE GUESS!
   const flightsCoveredByUni = Boolean(uniPolicy?.flightsCovered);
   const visaCoveredByUni = Boolean(uniPolicy?.visaCovered);
-  const upfrontVisaUSD = visaCoveredByUni ? 0 : visaInfo.totalFeeUSD;
+  const spousePolicy = countryPolicy.spousePolicy || { pofExtraMonthlyLocal: 0, visaExtraFeeUSD: 0, notes: '' };
+  const spouseVisaExtraUSD = (accompanyingSpouse && !visaInfo.isExempt) ? (spousePolicy.visaExtraFeeUSD || 0) : 0;
+  const upfrontVisaUSD = (visaCoveredByUni ? 0 : visaInfo.totalFeeUSD) + spouseVisaExtraUSD;
 
   const depositMonths = housingTier === 'provided'
     ? 0
@@ -356,9 +367,11 @@ export function calculateStipendModel({
     const pofUsdRate = getUsdRate(pof.currency, country, liveRates);
     const isLondon = city.id === 'london-uk';
     let requiredMonthlyLocal = (isLondon && pof.londonMonthlyLocal) ? pof.londonMonthlyLocal : pof.monthlyLocal;
-    // Apply statutory housing reduction (e.g. Finland halves €800 -> €400 if free housing provided!)
     if (housingTier === 'provided' && pof.housingReductionPct > 0) {
       requiredMonthlyLocal = requiredMonthlyLocal * (1 - pof.housingReductionPct);
+    }
+    if (accompanyingSpouse && spousePolicy.pofExtraMonthlyLocal > 0) {
+      requiredMonthlyLocal += spousePolicy.pofExtraMonthlyLocal;
     }
     const cappedMonths = Math.min(durationMonths, pof.maxMonths || 12);
     // Ireland special rule: €833/mo for <=8 mo (max €6,665), or €10,000 flat for >8 mo
@@ -519,10 +532,28 @@ export function calculateStipendModel({
       stipendAdequacyRatio
     },
     visaInfo,
+    workRights: countryPolicy.workRights || {
+      shortTerm: 'Restricted to host university research internship.',
+      longTerm: 'Check host country student/researcher permit limits.',
+      spouseRights: 'Verify dependent work eligibility with local immigration.'
+    },
+    spousePolicy: {
+      ...spousePolicy,
+      active: accompanyingSpouse,
+      extraVisaUSD: spouseVisaExtraUSD
+    },
+    timelineSteps: countryPolicy.timelineSteps || [],
     policyMeta: {
       lastVerified: countryPolicy.lastVerified || '2026-12',
+      hasHandResearchedPack: Boolean(uniPolicy),
       hiddenFeeSummary: countryPolicy.hiddenFeeSummary,
-      insiderAlerts: uniPolicy?.insiderAlerts || []
+      insiderAlerts: uniPolicy?.insiderAlerts?.length > 0
+        ? uniPolicy.insiderAlerts
+        : [
+            `${university ? university.shortName : city.name} follows ${country.name}'s national visiting-researcher framework (${visaInfo.visaName}).`,
+            `Campus Mobility: ${university?.transit?.internalShuttle || 'Verify internal university shuttles.'}`,
+            `Typical Housing Deposit in ${country.name}: ${countryPolicy.depositMonths}× monthly rent (${countryPolicy.depositNote})`
+          ]
     },
     sources,
     totals: {
@@ -784,6 +815,7 @@ export function buildShareableUrl(planner, displayCurrency) {
   params.set('meal', planner.mealPerk);
   params.set('season', planner.arrivalSeason);
   if (planner.ownsWinterGear) params.set('gear', '1');
+  if (planner.accompanyingSpouse) params.set('sp', '1');
   if (planner.stipendType && planner.stipendType !== 'auto') params.set('stype', planner.stipendType);
   if (displayCurrency) params.set('vc', displayCurrency);
   return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
@@ -830,8 +862,60 @@ export function parseShareableUrl(searchString, universities, countries) {
       mealPerk: ['included', 'subsidized_mess', 'self_funded'].includes(params.get('meal')) ? params.get('meal') : 'self_funded',
       arrivalSeason: ['winter', 'spring', 'summer', 'autumn'].includes(params.get('season')) ? params.get('season') : 'summer',
       ownsWinterGear: params.get('gear') === '1',
+      accompanyingSpouse: params.get('sp') === '1',
       stipendType: params.get('stype') || 'auto'
     },
     viewCurrency: params.get('vc') || null
   };
+}
+
+export function getMatchedFellowships(originCode, destCountryCode) {
+  const matched = FELLOWSHIPS.filter(f => {
+    const destOk = f.destCountries.includes(destCountryCode);
+    const origOk = f.originCountries.includes('ALL') || f.originCountries.includes(originCode);
+    return destOk && origOk;
+  });
+  return matched.sort((a, b) => {
+    const aExact = !a.originCountries.includes('ALL') ? 0 : 1;
+    const bExact = !b.originCountries.includes('ALL') ? 0 : 1;
+    return aExact - bExact;
+  });
+}
+
+export function buildPreDepartureTimeline(steps, startDateStr) {
+  const base = startDateStr ? new Date(startDateStr + 'T00:00:00') : new Date(Date.now() + 120 * 86400000);
+  const validBase = Number.isNaN(base.getTime()) ? new Date(Date.now() + 120 * 86400000) : base;
+  return (steps || []).map(step => {
+    const d = new Date(validBase.getTime() + step.offsetDays * 86400000);
+    const label = step.offsetDays < 0
+      ? `T${step.offsetDays}d`
+      : step.offsetDays === 0
+        ? 'Day 1'
+        : `T+${step.offsetDays}d`;
+    return {
+      ...step,
+      marker: label,
+      dateFormatted: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      isPast: d.getTime() < Date.now()
+    };
+  });
+}
+
+export function buildPolicyReportUrl({ university, country, city, origin, durationMonths, visaName, policyVersion }) {
+  const target = university ? `${university.name} (${country.name})` : `${city.name}, ${country.name}`;
+  const title = `[Policy Update] ${target} — ${country.code} (v${policyVersion})`;
+  const body = [
+    '### Policy / Data Correction Report',
+    `- **Corridor:** ${origin.name} (${origin.code}) -> ${target}`,
+    `- **Duration Checked:** ${durationMonths} months`,
+    `- **Displayed Visa Track:** ${visaName}`,
+    `- **Policy Registry Version:** v${policyVersion}`,
+    '',
+    '### What changed or needs updating?',
+    '(Describe the updated visa fee, proof-of-funds floor, bench fee, semester ticket, or tax rule and paste the official link/PDF below.)',
+    '',
+    '- **Official Source URL / PDF:** '
+  ].join('\n');
+  const base = ['https:', '', 'github.com', 'ArnabIITP', 'stipendscope', 'issues', 'new'].join('/');
+  return `${base}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=policy-update`;
 }

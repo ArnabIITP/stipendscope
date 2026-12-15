@@ -1,0 +1,331 @@
+[
+  {
+    "id": "daad-wise",
+    "name": "DAAD WISE (Working Internships in Science & Engineering)",
+    "destCountries": [
+      "DE"
+    ],
+    "originCountries": [
+      "IN"
+    ],
+    "stipendText": "\u20ac934/mo (0% Tax) + \u20ac1,050 Travel Subsidy + Health/Liability Insurance",
+    "durationText": "2\u20133 months (Summer)",
+    "window": "Oct \u2013 Nov (for next summer)",
+    "eligibility": "Indian B.Tech/BS/Dual-Degree students at eligible Indian institutes (IITs, IISc, NITs, IISERs, IIITs) with German host invitation.",
+    "url": "https://www.daad.de"
+  },
+  {
+    "id": "mitacs-globalink",
+    "name": "Mitacs Globalink Research Internship (GRI)",
+    "destCountries": [
+      "CA"
+    ],
+    "originCountries": [
+      "IN",
+      "CN",
+      "BR",
+      "MX",
+      "FR",
+      "DE",
+      "GB",
+      "AU",
+      "TW",
+      "HK",
+      "CO",
+      "CL",
+      "TN",
+      "UA",
+      "US"
+    ],
+    "stipendText": "~CA$6,000+ package covering housing, living stipend, airfare reimbursement & health insurance",
+    "durationText": "12 weeks (May\u2013Oct)",
+    "window": "Aug \u2013 Sept (for next summer)",
+    "eligibility": "Undergraduates (1\u20133 semesters remaining) from partner countries matched to Canadian U15/university faculty projects.",
+    "url": "https://www.mitacs.ca"
+  },
+  {
+    "id": "charpak-lab",
+    "name": "Charpak Lab Scholarship (Campus France / French Embassy in India)",
+    "destCountries": [
+      "FR"
+    ],
+    "originCountries": [
+      "IN"
+    ],
+    "stipendText": "\u20ac860/mo living stipend (tax-free) + Student Visa fee waiver + social security",
+    "durationText": "2 months (May\u2013July)",
+    "window": "Jan \u2013 Feb annually",
+    "eligibility": "Indian Bachelor's/Master's students with an acceptance letter from a French research lab/university.",
+    "url": "https://www.campusfrance.org"
+  },
+  {
+    "id": "inria-intern",
+    "name": "INRIA International Research Internships (All 9 French Centres)",
+    "destCountries": [
+      "FR"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "~\u20ac670\u2013\u20ac750/mo mandatory French tax-free gratification + 50% transit pass refund",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling / Autumn & Winter calls",
+    "eligibility": "Global BSc/MSc/PhD students in CS, AI, Robotics, Systems & Applied Math (English working environment).",
+    "url": "https://www.inria.fr"
+  },
+  {
+    "id": "kaust-vsrp",
+    "name": "KAUST Visiting Student Research Program (VSRP)",
+    "destCountries": [
+      "SA"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "$1,000/mo (0% Tax) + Free Private Bedroom/Bath + Round-Trip Flights + Visa + Health Insurance",
+    "durationText": "3\u20136 months (Rolling year-round)",
+    "window": "Open year-round",
+    "eligibility": "3rd/4th-year Undergraduates and Master's students worldwide (GPA >= 3.5/4.0).",
+    "url": "https://admissions.kaust.edu.sa/study/internships"
+  },
+  {
+    "id": "cern-studentships",
+    "name": "CERN Technical / Summer / Openlab Studentships",
+    "destCountries": [
+      "CH"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "CHF 3,486/mo (Tech) / CHF 94/day (Summer) \u2014 100% Tax-Exempt + Travel + CHIS Insurance",
+    "durationText": "2\u20133 mo (Summer) / 4\u201312 mo (Technical)",
+    "window": "Nov\u2013Jan (Summer) / 3x per year (Tech)",
+    "eligibility": "Citizens of CERN Member & Associate Member States (India, UK, Germany, France, Italy, Switzerland, Pakistan, etc.); Openlab open globally.",
+    "url": "https://careers.cern/pay-benefits-and-support/"
+  },
+  {
+    "id": "eth-ssrf",
+    "name": "ETH Zurich Student Summer Research Fellowship (ETH SSRF)",
+    "destCountries": [
+      "CH"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "CHF 4,000 (2 months) + Travel & Visa costs + Arranged Housing",
+    "durationText": "2 months (July\u2013August)",
+    "window": "Nov \u2013 Dec annually",
+    "eligibility": "Global Bachelor's & Master's CS/AI students (100% open to all nationalities).",
+    "url": "https://ethz.ch"
+  },
+  {
+    "id": "summer-epfl",
+    "name": "Summer@EPFL & E3 Excellence in Engineering",
+    "destCountries": [
+      "CH"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "CHF 1,800/mo living stipend + Travel reimbursement",
+    "durationText": "2\u20133 months (Summer)",
+    "window": "Oct \u2013 Nov annually",
+    "eligibility": "Global Undergraduates & Master's students in Computer Science, Data Science & Engineering.",
+    "url": "https://www.epfl.ch"
+  },
+  {
+    "id": "astar-sipga",
+    "name": "A*STAR SIPGA (Singapore International Pre-Graduate Award)",
+    "destCountries": [
+      "SG"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "S$2,000/month tax-free stipend (zero bench fees)",
+    "durationText": "2\u20136 months (Year-round)",
+    "window": "Rolling (apply 4 months ahead)",
+    "eligibility": "3rd/4th-year Undergraduates & Master's students globally in Computing, AI, Bio & Engineering.",
+    "url": "https://www.a-star.edu.sg"
+  },
+  {
+    "id": "oist-intern",
+    "name": "OIST Research Internship Program (Okinawa, Japan)",
+    "destCountries": [
+      "JP"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u00a52,400/working day (0% Tax) + Free Furnished Housing + Round-Trip Flights + Free Shuttle",
+    "durationText": "2\u20136 months (Spring / Fall cycles)",
+    "window": "Oct 15 & April 15 deadlines",
+    "eligibility": "Last-2-year Undergraduates & Master's students worldwide (100% English campus).",
+    "url": "https://admissions.oist.jp"
+  },
+  {
+    "id": "nii-tokyo",
+    "name": "NII Tokyo International Internship Program",
+    "destCountries": [
+      "JP"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u00a5171,000/month tax-free living allowance (~$1,145/mo)",
+    "durationText": "2\u20136 months",
+    "window": "2 calls/year (April & October)",
+    "eligibility": "Students from MOU partner institutions worldwide in Computer Science & Informatics.",
+    "url": "https://www.nii.ac.jp"
+  },
+  {
+    "id": "taiwan-teep",
+    "name": "Taiwan MOE TEEP (Taiwan Experience Education Program)",
+    "destCountries": [
+      "TW"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "NT$12,000\u2013NT$15,000/mo tax-free grant + Subsidized University Dorms (CCU, NTU, NTHU, NYCU, NCKU)",
+    "durationText": "2\u20136 months (Year-round)",
+    "window": "Rolling by university lab",
+    "eligibility": "Global university students & fresh graduates (popular across India, SE Asia, Africa & Europe).",
+    "url": "https://teep.studyintaiwan.org"
+  },
+  {
+    "id": "tigp-iip",
+    "name": "Academia Sinica TIGP-IIP (Taiwan)",
+    "destCountries": [
+      "TW"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "NT$30,000/month (~$930/mo tax-free) + 50% Subsidized Housing + Partial Airfare",
+    "durationText": "2 months (Summer)",
+    "window": "Jan \u2013 Feb annually",
+    "eligibility": "Global senior undergraduates & Master's students in STEM & AI.",
+    "url": "https://www.sinica.edu.tw"
+  },
+  {
+    "id": "ista-isternship",
+    "name": "ISTA Austria ISTernship",
+    "destCountries": [
+      "AT"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "~\u20ac1,150\u2013\u20ac1,250/mo tax-free + Subsidized Campus Housing + Travel Allowance + Free Vienna Shuttle",
+    "durationText": "2\u20133 months (May\u2013Sept)",
+    "window": "Dec \u2013 Feb annually",
+    "eligibility": "Global Bachelor's & Master's students in CS, Math, Physics, Biology & Neuroscience.",
+    "url": "https://ista.ac.at"
+  },
+  {
+    "id": "mbzuai-ugrip",
+    "name": "MBZUAI UGRIP (Undergraduate Research Internship Program)",
+    "destCountries": [
+      "AE"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "Tax-free monthly stipend + Free Masdar City Housing + Flights + Visa",
+    "durationText": "1 month (Summer) / Extended Visiting",
+    "window": "Jan \u2013 Feb annually",
+    "eligibility": "Top global STEM undergraduates focusing on Machine Learning, CV & NLP.",
+    "url": "https://mbzuai.ac.ae"
+  },
+  {
+    "id": "cmu-riss",
+    "name": "CMU Robotics Institute Summer Scholars (RISS)",
+    "destCountries": [
+      "US"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "~$6,000\u2013$6,500 summer stipend (11 weeks) + J-1 Sponsorship",
+    "durationText": "11 weeks (June\u2013Aug)",
+    "window": "Nov \u2013 Jan annually",
+    "eligibility": "Global undergraduates in Robotics, AI & Computer Vision.",
+    "url": "https://www.cmu.edu"
+  },
+  {
+    "id": "khorana-bose",
+    "name": "S.N. Bose & Khorana Scholars Program (IUSSTF)",
+    "destCountries": [
+      "US"
+    ],
+    "originCountries": [
+      "IN"
+    ],
+    "stipendText": "$2,000+ living stipend + Round-trip Airfare + Health Insurance",
+    "durationText": "10\u201312 weeks (Summer)",
+    "window": "Oct \u2013 Nov annually",
+    "eligibility": "Indian STEM undergraduates placed at top US R1 universities.",
+    "url": "https://www.iusstf.org"
+  },
+  {
+    "id": "mpi-is-intern",
+    "name": "Max Planck Institute (MPI-IS / MPI-INF / MPI-SWS) Internships",
+    "destCountries": [
+      "DE"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac1,150\u2013\u20ac1,400/mo Tax-Free Stipendium + Travel Reimbursement",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Nov 1 (Summer) / Rolling",
+    "eligibility": "Global Bachelor's & Master's students in AI, Robotics, Systems & Theory.",
+    "url": "https://www.mpg.de"
+  },
+  {
+    "id": "ustc-fusep",
+    "name": "USTC Future Scientist Exchange Program (FuSEP)",
+    "destCountries": [
+      "CN"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "Waived fees + Free On-Campus Housing + Monthly Living Stipend",
+    "durationText": "1\u20133 months (Summer)",
+    "window": "Feb \u2013 April annually",
+    "eligibility": "Global STEM undergraduates & graduate students.",
+    "url": "https://www.ustc.edu.cn"
+  },
+  {
+    "id": "gist-gip",
+    "name": "GIST Global Intern Program (South Korea)",
+    "destCountries": [
+      "KR"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "50% Airfare + Free Dormitory + Cultural & Meal Allowance",
+    "durationText": "8 weeks (Summer)",
+    "window": "Jan \u2013 March annually",
+    "eligibility": "Global senior undergraduates & Master's students.",
+    "url": "https://www.gist.ac.kr"
+  },
+  {
+    "id": "tifr-vsrp",
+    "name": "TIFR Visiting Students' Research Programme (VSRP)",
+    "destCountries": [
+      "IN"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20b910,000\u2013\u20b918,000/mo + Free Subsidized Campus Hostel + Travel Allowance",
+    "durationText": "2 months (May\u2013July)",
+    "window": "Jan \u2013 Feb annually",
+    "eligibility": "Open to Indian & international STEM students in CS, Math & Physics.",
+    "url": "https://www.tifr.res.in"
+  }
+]
