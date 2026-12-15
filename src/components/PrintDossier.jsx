@@ -61,29 +61,7 @@ export default function PrintDossier({
         </div>
       </div>
 
-      {/* Individual Corridor Eligibility & Government Exception Advisory */}
-      {result.corridorPolicy && (
-        <div className={`p-2.5 border rounded-lg space-y-1 ${
-          result.corridorPolicy.tier === 'RESTRICTED'
-            ? 'border-[#C97A7A] bg-[#FDF2F2]'
-            : result.corridorPolicy.tier === 'SCREENING'
-              ? 'border-[#DFB97C] bg-[#FDF6EA]'
-              : 'border-[#B8D8C6] bg-[#FAFDFB]'
-        }`}>
-          <div className="flex items-center justify-between">
-            <span className="font-bold uppercase text-[10px] tracking-wider text-[#0F2922]">
-              Corridor Eligibility &amp; Exception Advisory — {result.corridorPolicy.badgeLabel}
-            </span>
-            <span className="font-mono text-[9px] text-[#55605A]">
-              {activeOrigin.code} → {selectedCountry.code}
-            </span>
-          </div>
-          <div className="font-semibold text-[11px]">{result.corridorPolicy.headline}</div>
-          <div className="text-[10px] text-[#2D3833]">{result.corridorPolicy.normalVsExceptionNote}</div>
-        </div>
-      )}
-
-            {/* Perks Matrix & Break-Even Summary */}
+      {/* Perks Matrix & Break-Even Summary */}
       <div className="grid grid-cols-2 gap-3">
         <div className="p-3 border border-[#DED8CA] rounded-lg space-y-1">
           <div className="font-bold uppercase text-[10px] tracking-wider text-[#0F2922]">Offer Perks Configured</div>
@@ -148,18 +126,7 @@ export default function PrintDossier({
         )}
       </div>
 
-      {/* Local City Municipal Policy */}
-      {result.cityPolicy && (
-        <div className="p-2.5 border border-[#DED8CA] rounded-lg space-y-0.5 text-[10px]">
-          <div className="font-bold uppercase text-[9px] tracking-wider text-[#0F2922]">
-            Local City Policy ({selectedCity.name})
-          </div>
-          <div><strong>Registration:</strong> {result.cityPolicy.registrationRule}</div>
-          <div><strong>Housing Law:</strong> {result.cityPolicy.housingLaw}</div>
-        </div>
-      )}
-
-            {/* Bilateral Corridor Eligibility, Sovereign Override & City Municipal Policy */}
+      {/* Bilateral Corridor Eligibility, Sovereign Override & City Municipal Policy */}
       {result.bilateral && (
         <div className="p-3 border border-[#DED8CA] rounded-lg bg-[#FAF8F4] space-y-1.5">
           <div className="flex items-center justify-between">

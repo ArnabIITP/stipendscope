@@ -643,6 +643,7 @@ export function calculateStipendModel({
       stipendAdequacyRatio
     },
     visaInfo,
+    bilateral,
     corridorPolicy,
     cityPolicy: corridorPolicy.cityPolicy,
     workRights: countryPolicy.workRights || {

@@ -1319,21 +1319,21 @@ export default function App() {
                           {selectedUniversity.nationalBadge}
                         </span>
                       )}
-                      {result.corridorPolicy && (
+                      {result.bilateral && (
                         <button
                           type="button"
                           onClick={() => setActiveTab('visa')}
                           className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border transition-colors ${
-                            result.corridorPolicy.tier === 'RESTRICTED'
+                            result.bilateral.statusLevel === 'critical'
                               ? 'bg-[#FDF2F2] text-[#9F2B2B] border-[#E7B8B8] hover:bg-[#FCE4E4]'
-                              : result.corridorPolicy.tier === 'SCREENING'
+                              : result.bilateral.statusLevel === 'warning'
                                 ? 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7] hover:bg-[#F9EBD3]'
-                                : result.corridorPolicy.tier === 'FAST_TRACK'
+                                : result.bilateral.statusLevel === 'advantage'
                                   ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6] hover:bg-[#DFEDE5]'
                                   : 'bg-[#FAF8F4] text-[#44504A] border-[#E4DFD3] hover:bg-[#EFECE4]'
                           }`}
                         >
-                          {result.corridorPolicy.badgeLabel}
+                          {result.bilateral.statusBadge}
                         </button>
                       )}
                                             {result.proofOfFunds && (
@@ -1443,25 +1443,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {result.corridorPolicy && (result.corridorPolicy.tier === 'RESTRICTED' || result.corridorPolicy.tier === 'SCREENING') && (
-                    <div className={`px-3.5 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
-                      result.corridorPolicy.tier === 'RESTRICTED'
-                        ? 'bg-[#FDF2F2] border-[#E7B8B8] text-[#7D1D1D]'
-                        : 'bg-[#FDF6EA] border-[#EBD2A7] text-[#7C450B]'
-                    }`}>
-                      <span className="flex items-center gap-2 font-semibold">
-                        <ShieldAlert className="w-4 h-4 shrink-0" />
-                        <span>{result.corridorPolicy.headline}</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab('visa')}
-                        className="font-bold underline underline-offset-2 shrink-0 hover:opacity-80"
-                      >
-                        Read Policy &amp; Exceptions →
-                      </button>
-                    </div>
-                  )}
+
                 </div>
               </div>
 
@@ -2015,81 +1997,7 @@ export default function App() {
                     university={selectedUniversity}
                   />
 
-                  {/* Corridor Eligibility, Sovereignty & Exception Dossier */}
-                  {result.corridorPolicy && (
-                    <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
-                      result.corridorPolicy.tier === 'RESTRICTED'
-                        ? 'bg-[#FFFBFB] border-[#E7B8B8]'
-                        : result.corridorPolicy.tier === 'SCREENING'
-                          ? 'bg-[#FFFDF8] border-[#EBD2A7]'
-                          : result.corridorPolicy.tier === 'FAST_TRACK'
-                            ? 'bg-[#FAFDFB] border-[#B8D8C6]'
-                            : 'bg-white/95 border-[#DED8CA]'
-                    }`}>
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                          <div className="text-[11px] font-mono text-[#6B726D]">
-                            Individual Case Policy: [{activeOrigin.code}] {activeOrigin.name} → {selectedUniversity ? selectedUniversity.shortName : selectedCity.name} ({selectedCountry.code})
-                          </div>
-                          <h2 className="text-sm font-bold text-[#0F2922] mt-0.5 flex items-center gap-2">
-                            <ShieldAlert className={`w-4 h-4 shrink-0 ${
-                              result.corridorPolicy.tier === 'RESTRICTED'
-                                ? 'text-[#9F2B2B]'
-                                : result.corridorPolicy.tier === 'SCREENING'
-                                  ? 'text-[#9A5B13]'
-                                  : 'text-[#14533C]'
-                            }`} />
-                            {result.corridorPolicy.headline}
-                          </h2>
-                        </div>
-                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${
-                          result.corridorPolicy.tier === 'RESTRICTED'
-                            ? 'bg-[#FDF2F2] text-[#9F2B2B] border-[#E7B8B8]'
-                            : result.corridorPolicy.tier === 'SCREENING'
-                              ? 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7]'
-                              : result.corridorPolicy.tier === 'FAST_TRACK'
-                                ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6]'
-                                : 'bg-[#FAF8F4] text-[#44504A] border-[#E4DFD3]'
-                        }`}>
-                          {result.corridorPolicy.badgeLabel}
-                        </span>
-                      </div>
-
-                      <div className="p-3.5 rounded-xl bg-white/80 border border-[#E7E2D6] text-xs text-[#2D3833] leading-relaxed">
-                        <strong className="text-[#0F2922]">Normal Policy &amp; Exceptions: </strong>
-                        {result.corridorPolicy.normalVsExceptionNote}
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-2">
-                        {result.corridorPolicy.gateChecks.map((gc, idx) => (
-                          <div key={idx} className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] flex items-start justify-between gap-3 text-xs">
-                            <div className="space-y-0.5">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#EFECE4] text-[#44504A]">
-                                  {gc.gate}
-                                </span>
-                                <span className="font-bold text-[#14221D]">{gc.title}</span>
-                              </div>
-                              <p className="text-[11px] text-[#4B5751] leading-relaxed">{gc.detail}</p>
-                            </div>
-                            <span className={`shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                              gc.status === 'RESTRICTED'
-                                ? 'bg-[#FDF2F2] text-[#9F2B2B]'
-                                : gc.status === 'CAUTION'
-                                  ? 'bg-[#FDF6EA] text-[#9A5B13]'
-                                  : gc.status === 'PASS'
-                                    ? 'bg-[#EDF5F0] text-[#14533C]'
-                                    : 'bg-[#EFECE4] text-[#44504A]'
-                            }`}>
-                              {gc.status}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                                    {/* Embassy Proof-of-Funds / Blocked Account Gap Checker */}
+                  {/* Embassy Proof-of-Funds / Blocked Account Gap Checker */}
                   {result.proofOfFunds && (
                     <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
                       result.proofOfFunds.passes
