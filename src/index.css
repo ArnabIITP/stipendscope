@@ -70,6 +70,40 @@
   animation: modalPopIn 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+
+/* Prevent horizontal bleed on ultra-narrow / flip-phone screens without breaking position: sticky */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 639px) {
+  .modal-panel-anim {
+    animation: sheetSlideUp 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
 @media print {
   @page {
     size: A4 portrait;

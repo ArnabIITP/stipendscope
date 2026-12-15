@@ -52,7 +52,7 @@ export default function TimelineAndFellowshipsTab({
               type="date"
               value={targetStartDate}
               onChange={(e) => setTargetStartDate(e.target.value)}
-              className="px-2.5 py-1.5 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-xs font-mono font-semibold text-[#14221D] focus:outline-none"
+              className="px-2.5 py-1.5 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-base sm:text-xs font-mono font-semibold text-[#14221D] focus:outline-none"
             />
           </div>
         </div>

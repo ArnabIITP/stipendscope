@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useDeferredValue, useCallback, useRef, useEffect } from 'react';
-import { Search, X, Building2, MapPin, ChevronRight, PlusCircle } from 'lucide-react';
+import { Search, X, Building2, MapPin, ChevronRight, ChevronLeft, PlusCircle } from 'lucide-react';
 import COUNTRIES from '../data/countries.json';
 import UNIVERSITIES from '../data/universities.json';
 
@@ -38,18 +38,19 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
 
-  // 3-Column Cascading Atlas state
+  // Desktop 3-Column Atlas & Mobile 3-Step Drill-Down state
   const [browseCountryCode, setBrowseCountryCode] = useState('US');
   const [browseCityId, setBrowseCityId] = useState('cambridge-ma');
+  const [mobileAtlasStep, setMobileAtlasStep] = useState(1); // 1=Country, 2=City, 3=Institute
   const [customLabInput, setCustomLabInput] = useState('');
 
-  // Virtualized scroll state for search results
+  // Virtualized scroll state
   const [scrollTop, setScrollTop] = useState(0);
   const listRef = useRef(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (autoFocusSearch && mode === 'search') {
+    if (autoFocusSearch && mode === 'search' && window.innerWidth >= 640) {
       const id = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
       return () => cancelAnimationFrame(id);
     }
@@ -60,12 +61,12 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
     return COUNTRIES.filter(c => c.region === regionFilter);
   }, [regionFilter]);
 
-  // Keep selected browse country synced when region changes
   useEffect(() => {
     if (!filteredCountries.some(c => c.code === browseCountryCode) && filteredCountries.length > 0) {
       const nextCountry = filteredCountries[0];
       setBrowseCountryCode(nextCountry.code);
       setBrowseCityId(nextCountry.cities[0]?.id || '');
+      setMobileAtlasStep(1);
     }
   }, [filteredCountries, browseCountryCode]);
 
@@ -106,36 +107,40 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
 
   return (
     <div className="space-y-3.5">
-      {/* Mode Switch + Region Filter Row */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex p-1 bg-[#EFECE4] rounded-xl border border-[#E2DCCE]">
+      {/* Mode Switch + Region Filter Row (Adapts cleanly down to 280px flip phones!) */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+        <div className="grid grid-cols-2 sm:inline-flex p-1 bg-[#EFECE4] rounded-xl border border-[#E2DCCE] w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setMode('search')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'search' ? 'bg-white text-[#0F2922] shadow-xs' : 'text-[#5A655F] hover:text-[#14221D]'
             }`}
           >
-            <Building2 className="w-3.5 h-3.5" /> Quick University Search
+            <Building2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="sm:hidden">Search Unis</span>
+            <span className="hidden sm:inline">Quick University Search</span>
           </button>
           <button
             type="button"
-            onClick={() => setMode('atlas')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            onClick={() => { setMode('atlas'); setMobileAtlasStep(1); }}
+            className={`flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'atlas' ? 'bg-white text-[#0F2922] shadow-xs' : 'text-[#5A655F] hover:text-[#14221D]'
             }`}
           >
-            <MapPin className="w-3.5 h-3.5" /> 3-Column Atlas (Country → City → Uni)
+            <MapPin className="w-3.5 h-3.5 shrink-0" />
+            <span className="sm:hidden">Country Atlas</span>
+            <span className="hidden sm:inline">3-Column Atlas (Country → City → Uni)</span>
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1">
+        <div className="flex items-center gap-1 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5 sm:pb-0">
           {REGIONS.map(reg => (
             <button
               key={reg}
               type="button"
               onClick={() => setRegionFilter(reg)}
-              className={`text-[11px] font-medium px-2.5 py-1 rounded-full border transition-colors ${
+              className={`shrink-0 text-[11px] font-medium px-2.5 py-1.5 sm:py-1 rounded-full border transition-colors ${
                 regionFilter === reg
                   ? 'bg-[#0F2922] text-[#F4F1EA] border-[#0F2922]'
                   : 'bg-[#FAF8F4] text-[#55605A] border-[#DED8CA] hover:border-[#0F2922]'
@@ -149,7 +154,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
 
       {mode === 'search' ? (
         <div className="space-y-2.5">
-          {/* Search Input */}
+          {/* Search Input (16px on mobile prevents iOS Safari zoom!) */}
           <div className="relative">
             <Search className="w-4 h-4 text-[#8A8478] absolute left-3.5 top-3.5 pointer-events-none" />
             <input
@@ -157,44 +162,45 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search MIT, NUS, CERN, KAUST, TU9, CCU Chiayi, Minnesota, ISI Kolkata, CMI..."
-              className="w-full pl-10 pr-10 py-3 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-sm text-[#14221D] placeholder-[#8A8478] focus:outline-none transition-colors"
+              placeholder="Search MIT, NUS, CERN, KAUST, TU9, CCU, ISI..."
+              className="w-full pl-10 pr-10 py-3 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-base sm:text-sm text-[#14221D] placeholder-[#8A8478] focus:outline-none transition-colors"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-3.5 top-3.5 text-[#8A8478] hover:text-[#14221D]"
+                aria-label="Clear search"
+                className="absolute right-2.5 top-2.5 p-1 text-[#8A8478] hover:text-[#14221D]"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Virtualized Results Box — Always cleanly framed, never overflowing page */}
+          {/* Virtualized Results Box */}
           <div className="border border-[#E4DFD3] rounded-xl bg-white overflow-hidden">
-            <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] flex items-center justify-between text-[11px] text-[#6B726D]">
+            <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B726D]">
               <span>
                 Showing <strong className="font-mono text-[#14221D]">{filteredUnis.length}</strong> flagship institutions
               </span>
               <button
                 type="button"
-                onClick={() => setMode('atlas')}
+                onClick={() => { setMode('atlas'); setMobileAtlasStep(1); }}
                 className="text-[#14533C] font-semibold hover:underline"
               >
-                Can't find your lab? Open 3-Column Atlas →
+                Can't find your lab? Open Atlas →
               </button>
             </div>
 
             {filteredUnis.length === 0 ? (
               <div className="p-6 text-center space-y-2">
                 <p className="text-xs text-[#6B726D]">
-                  No direct match in our {UNIVERSITIES.length} pre-mapped hubs. Use the <strong>3-Column Atlas</strong> to pick any city and enter a custom institute.
+                  No direct match in our {UNIVERSITIES.length} pre-mapped hubs. Use the <strong>Country Atlas</strong> to pick any city and enter a custom institute.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setMode('atlas')}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#0F2922] text-[#F4F1EA] text-xs font-semibold"
+                  onClick={() => { setMode('atlas'); setMobileAtlasStep(1); }}
+                  className="px-3.5 py-2 rounded-lg bg-[#0F2922] text-[#F4F1EA] text-xs font-semibold"
                 >
                   Browse Country → City Atlas
                 </button>
@@ -204,7 +210,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
                 ref={listRef}
                 onScroll={handleScroll}
                 style={{ height: Math.min(VIEWPORT_HEIGHT, totalHeight), overflowY: 'auto', willChange: 'scroll-position' }}
-                className="relative"
+                className="relative touch-scroll"
               >
                 <div style={{ height: totalHeight, position: 'relative' }}>
                   {visibleUnis.map((u, idx) => {
@@ -221,13 +227,11 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
                           right: 0,
                           height: ROW_HEIGHT
                         }}
-                        className="w-full text-left px-4 border-b border-[#F3F0E8] hover:bg-[#FAF8F4] flex items-center justify-between gap-3 group"
+                        className="w-full text-left px-3.5 sm:px-4 border-b border-[#F3F0E8] hover:bg-[#FAF8F4] active:bg-[#EFECE4] flex items-center justify-between gap-2.5 group"
                       >
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-semibold text-[#14221D] group-hover:text-[#14533C] truncate">
-                              {u.name}
-                            </span>
+                          <div className="text-sm font-semibold text-[#14221D] group-hover:text-[#14533C] truncate">
+                            {u.name}
                           </div>
                           <div className="text-xs text-[#6B726D] truncate mt-0.5">
                             {u._cityName}, {u._countryName} • <span className="text-[#4B5751]">{u.programNote}</span>
@@ -250,17 +254,51 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
           </div>
         </div>
       ) : (
-        /* ================= 3-COLUMN CASCADING ATLAS (NO NESTED DROPDOWNS!) ================= */
-        <div className="grid grid-cols-1 md:grid-cols-12 border border-[#DED8CA] rounded-xl bg-white overflow-hidden">
-          {/* Column 1: Countries */}
-          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#EFECE4] flex flex-col">
-            <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
-              1. Country ({filteredCountries.length})
+        <>
+          {/* ================= MOBILE & FLIP-PHONE SINGLE-PANE 3-STEP DRILL-DOWN (<768px) ================= */}
+          <div className="md:hidden border border-[#DED8CA] rounded-xl bg-white overflow-hidden">
+            {/* Breadcrumb Step Bar */}
+            <div className="px-3 py-2.5 bg-[#FAF8F4] border-b border-[#EFECE4] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1 text-[11px] font-semibold overflow-x-auto no-scrollbar">
+                <button
+                  type="button"
+                  onClick={() => setMobileAtlasStep(1)}
+                  className={`px-2 py-1 rounded-md shrink-0 ${mobileAtlasStep === 1 ? 'bg-[#0F2922] text-[#F4F1EA]' : 'text-[#14533C] bg-[#EDF5F0]'}`}
+                >
+                  1. {mobileAtlasStep > 1 ? activeBrowseCountry.code : 'Country'}
+                </button>
+                <ChevronRight className="w-3 h-3 text-[#A39A8A] shrink-0" />
+                <button
+                  type="button"
+                  disabled={mobileAtlasStep < 2}
+                  onClick={() => setMobileAtlasStep(2)}
+                  className={`px-2 py-1 rounded-md shrink-0 truncate max-w-[110px] disabled:opacity-40 ${
+                    mobileAtlasStep === 2 ? 'bg-[#0F2922] text-[#F4F1EA]' : mobileAtlasStep > 2 ? 'text-[#14533C] bg-[#EDF5F0]' : 'text-[#7A756A]'
+                  }`}
+                >
+                  2. {mobileAtlasStep > 2 ? activeBrowseCity?.name : 'City'}
+                </button>
+                <ChevronRight className="w-3 h-3 text-[#A39A8A] shrink-0" />
+                <span className={`px-2 py-1 rounded-md shrink-0 ${mobileAtlasStep === 3 ? 'bg-[#0F2922] text-[#F4F1EA]' : 'text-[#7A756A]'}`}>
+                  3. Uni
+                </span>
+              </div>
+
+              {mobileAtlasStep > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setMobileAtlasStep(s => Math.max(1, s - 1))}
+                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#0F2922] px-2 py-1 rounded-md bg-white border border-[#DED8CA] shrink-0"
+                >
+                  <ChevronLeft className="w-3 h-3" /> Back
+                </button>
+              )}
             </div>
-            <div className="max-h-60 md:max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
-              {filteredCountries.map(c => {
-                const active = c.code === activeBrowseCountry.code;
-                return (
+
+            {/* Step 1: Country List */}
+            {mobileAtlasStep === 1 && (
+              <div className="max-h-[46dvh] overflow-y-auto divide-y divide-[#F5F2EB] touch-scroll">
+                {filteredCountries.map(c => (
                   <button
                     key={c.code}
                     type="button"
@@ -268,113 +306,224 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
                       setBrowseCountryCode(c.code);
                       setBrowseCityId(c.cities[0]?.id || '');
                       setCustomLabInput('');
+                      setMobileAtlasStep(2);
                     }}
-                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between text-xs transition-colors ${
-                      active ? 'bg-[#0F2922] text-[#F4F1EA] font-semibold' : 'text-[#2D3833] hover:bg-[#FAF8F4]'
-                    }`}
+                    className="w-full text-left px-3.5 py-3 flex items-center justify-between text-xs text-[#14221D] hover:bg-[#FAF8F4] active:bg-[#EFECE4]"
                   >
-                    <span className="flex items-center gap-2 truncate">
-                      <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                        active ? 'bg-white/15 text-[#F4F1EA]' : 'bg-[#EFECE4] text-[#55605A]'
-                      }`}>
+                    <span className="flex items-center gap-2.5 truncate">
+                      <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFECE4] text-[#44504A] shrink-0">
                         {c.code}
                       </span>
-                      <span className="truncate">{c.name}</span>
+                      <span className="font-semibold truncate">{c.name}</span>
                     </span>
-                    <span className={`text-[10px] font-mono ${active ? 'text-[#C8D8D0]' : 'text-[#8A8478]'}`}>
-                      {c.cities.length}
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-[#7A756A] shrink-0">
+                      {c.cities.length} cities <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                ))}
+              </div>
+            )}
 
-          {/* Column 2: Cities in Selected Country */}
-          <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#EFECE4] flex flex-col">
-            <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
-              2. City / Hub ({activeBrowseCountry.cities.length})
-            </div>
-            <div className="max-h-60 md:max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
-              {activeBrowseCountry.cities.map(city => {
-                const active = city.id === activeBrowseCity?.id;
-                const count = (UNIS_BY_CITY.get(city.id) || []).length;
-                return (
-                  <button
-                    key={city.id}
-                    type="button"
-                    onClick={() => {
-                      setBrowseCityId(city.id);
-                      setCustomLabInput('');
-                    }}
-                    className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between text-xs transition-colors ${
-                      active ? 'bg-[#EDF5F0] text-[#0F2922] font-semibold' : 'text-[#2D3833] hover:bg-[#FAF8F4]'
-                    }`}
-                  >
-                    <div className="min-w-0 pr-2">
-                      <div className="truncate">{city.name}</div>
-                      <div className="text-[10px] font-mono text-[#7A756A]">
-                        Shared ~${city.rentSharedUSD}/mo
+            {/* Step 2: City List */}
+            {mobileAtlasStep === 2 && (
+              <div className="max-h-[46dvh] overflow-y-auto divide-y divide-[#F5F2EB] touch-scroll">
+                {activeBrowseCountry.cities.map(city => {
+                  const count = (UNIS_BY_CITY.get(city.id) || []).length;
+                  return (
+                    <button
+                      key={city.id}
+                      type="button"
+                      onClick={() => {
+                        setBrowseCityId(city.id);
+                        setCustomLabInput('');
+                        setMobileAtlasStep(3);
+                      }}
+                      className="w-full text-left px-3.5 py-3 flex items-center justify-between text-xs text-[#14221D] hover:bg-[#FAF8F4] active:bg-[#EFECE4]"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="font-semibold truncate">{city.name}</div>
+                        <div className="text-[11px] font-mono text-[#7A756A]">
+                          Shared ~${city.rentSharedUSD}/mo
+                        </div>
                       </div>
+                      <span className="flex items-center gap-1 text-[11px] font-mono text-[#55605A] shrink-0">
+                        {count} uni{count === 1 ? '' : 's'} <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Step 3: Institutes + Custom Lab in City */}
+            {mobileAtlasStep === 3 && (
+              <div className="max-h-[50dvh] overflow-y-auto p-3 space-y-2 touch-scroll bg-[#FDFCFA]">
+                {unisInBrowseCity.map(u => (
+                  <button
+                    key={u.id}
+                    type="button"
+                    onClick={() => onSelectUniversity(u)}
+                    className="w-full text-left p-3 rounded-xl bg-white border border-[#E4DFD3] active:border-[#0F2922] transition"
+                  >
+                    <div className="text-xs font-bold text-[#14221D]">{u.name}</div>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <span className="text-[11px] text-[#6B726D] truncate">{u.nationalBadge}</span>
+                      <span className="text-[11px] font-mono font-semibold text-[#14533C] shrink-0">
+                        {u.defaultCurrency} {u.defaultStipendMonthly.toLocaleString()}/m
+                      </span>
                     </div>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#E4DFD3] text-[#55605A] shrink-0">
-                      {count} uni{count === 1 ? '' : 's'}
-                    </span>
                   </button>
-                );
-              })}
-            </div>
+                ))}
+
+                <div className="p-3 rounded-xl bg-[#FAF8F4] border border-dashed border-[#CFC7B8] space-y-2">
+                  <div className="text-xs font-semibold text-[#44504A] flex items-center gap-1.5">
+                    <PlusCircle className="w-3.5 h-3.5 text-[#B4532A]" />
+                    Other / Custom Lab in {activeBrowseCity?.name}
+                  </div>
+                  <input
+                    type="text"
+                    value={customLabInput}
+                    onChange={(e) => setCustomLabInput(e.target.value)}
+                    placeholder="Optional lab/college name..."
+                    className="w-full px-3 py-2 bg-white border border-[#DED8CA] rounded-lg text-base sm:text-xs text-[#14221D] focus:outline-none focus:border-[#0F2922]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onSelectCityCustom(activeBrowseCountry.code, activeBrowseCity.id, customLabInput.trim())}
+                    className="w-full py-2.5 rounded-lg bg-[#0F2922] text-[#F4F1EA] text-xs font-semibold"
+                  >
+                    Open {activeBrowseCity?.name} Planner →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Column 3: Universities in Selected City + Custom Lab Option */}
-          <div className="md:col-span-4 flex flex-col bg-[#FDFCFA]">
-            <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
-              3. Institute in {activeBrowseCity?.name}
+          {/* ================= TABLET & DESKTOP 3-COLUMN CASCADING ATLAS (md: >=768px) ================= */}
+          <div className="hidden md:grid md:grid-cols-12 border border-[#DED8CA] rounded-xl bg-white overflow-hidden">
+            {/* Column 1: Countries */}
+            <div className="md:col-span-4 border-r border-[#EFECE4] flex flex-col">
+              <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
+                1. Country ({filteredCountries.length})
+              </div>
+              <div className="max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
+                {filteredCountries.map(c => {
+                  const active = c.code === activeBrowseCountry.code;
+                  return (
+                    <button
+                      key={c.code}
+                      type="button"
+                      onClick={() => {
+                        setBrowseCountryCode(c.code);
+                        setBrowseCityId(c.cities[0]?.id || '');
+                        setCustomLabInput('');
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between text-xs transition-colors ${
+                        active ? 'bg-[#0F2922] text-[#F4F1EA] font-semibold' : 'text-[#2D3833] hover:bg-[#FAF8F4]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                          active ? 'bg-white/15 text-[#F4F1EA]' : 'bg-[#EFECE4] text-[#55605A]'
+                        }`}>
+                          {c.code}
+                        </span>
+                        <span className="truncate">{c.name}</span>
+                      </span>
+                      <span className={`text-[10px] font-mono ${active ? 'text-[#C8D8D0]' : 'text-[#8A8478]'}`}>
+                        {c.cities.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="max-h-64 md:max-h-[280px] overflow-y-auto p-2 space-y-1.5 flex-1">
-              {unisInBrowseCity.map(u => (
-                <button
-                  key={u.id}
-                  type="button"
-                  onClick={() => onSelectUniversity(u)}
-                  className="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4DFD3] hover:border-[#0F2922] hover:shadow-xs transition group"
-                >
-                  <div className="text-xs font-semibold text-[#14221D] group-hover:text-[#14533C]">
-                    {u.name}
-                  </div>
-                  <div className="flex items-center justify-between gap-2 mt-1">
-                    <span className="text-[10px] text-[#6B726D] truncate">{u.nationalBadge}</span>
-                    <span className="text-[10px] font-mono font-semibold text-[#14533C] shrink-0">
-                      {u.defaultCurrency} {u.defaultStipendMonthly.toLocaleString()}/m
-                    </span>
-                  </div>
-                </button>
-              ))}
 
-              {/* Custom University / Lab in this City */}
-              <div className="p-2.5 rounded-xl bg-[#FAF8F4] border border-dashed border-[#CFC7B8] space-y-2">
-                <div className="text-[11px] font-semibold text-[#44504A] flex items-center gap-1.5">
-                  <PlusCircle className="w-3.5 h-3.5 text-[#B4532A]" />
-                  Other / Custom Lab in {activeBrowseCity?.name}
+            {/* Column 2: Cities in Selected Country */}
+            <div className="md:col-span-4 border-r border-[#EFECE4] flex flex-col">
+              <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
+                2. City / Hub ({activeBrowseCountry.cities.length})
+              </div>
+              <div className="max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
+                {activeBrowseCountry.cities.map(city => {
+                  const active = city.id === activeBrowseCity?.id;
+                  const count = (UNIS_BY_CITY.get(city.id) || []).length;
+                  return (
+                    <button
+                      key={city.id}
+                      type="button"
+                      onClick={() => {
+                        setBrowseCityId(city.id);
+                        setCustomLabInput('');
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between text-xs transition-colors ${
+                        active ? 'bg-[#EDF5F0] text-[#0F2922] font-semibold' : 'text-[#2D3833] hover:bg-[#FAF8F4]'
+                      }`}
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="truncate">{city.name}</div>
+                        <div className="text-[10px] font-mono text-[#7A756A]">
+                          Shared ~${city.rentSharedUSD}/mo
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#E4DFD3] text-[#55605A] shrink-0">
+                        {count} uni{count === 1 ? '' : 's'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Column 3: Universities in Selected City + Custom Lab Option */}
+            <div className="md:col-span-4 flex flex-col bg-[#FDFCFA]">
+              <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
+                3. Institute in {activeBrowseCity?.name}
+              </div>
+              <div className="max-h-[280px] overflow-y-auto p-2 space-y-1.5 flex-1">
+                {unisInBrowseCity.map(u => (
+                  <button
+                    key={u.id}
+                    type="button"
+                    onClick={() => onSelectUniversity(u)}
+                    className="w-full text-left p-2.5 rounded-xl bg-white border border-[#E4DFD3] hover:border-[#0F2922] hover:shadow-xs transition group"
+                  >
+                    <div className="text-xs font-semibold text-[#14221D] group-hover:text-[#14533C]">
+                      {u.name}
+                    </div>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <span className="text-[10px] text-[#6B726D] truncate">{u.nationalBadge}</span>
+                      <span className="text-[10px] font-mono font-semibold text-[#14533C] shrink-0">
+                        {u.defaultCurrency} {u.defaultStipendMonthly.toLocaleString()}/m
+                      </span>
+                    </div>
+                  </button>
+                ))}
+
+                <div className="p-2.5 rounded-xl bg-[#FAF8F4] border border-dashed border-[#CFC7B8] space-y-2">
+                  <div className="text-[11px] font-semibold text-[#44504A] flex items-center gap-1.5">
+                    <PlusCircle className="w-3.5 h-3.5 text-[#B4532A]" />
+                    Other / Custom Lab in {activeBrowseCity?.name}
+                  </div>
+                  <input
+                    type="text"
+                    value={customLabInput}
+                    onChange={(e) => setCustomLabInput(e.target.value)}
+                    placeholder="Optional lab/college name..."
+                    className="w-full px-2.5 py-1.5 bg-white border border-[#DED8CA] rounded-lg text-xs text-[#14221D] focus:outline-none focus:border-[#0F2922]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onSelectCityCustom(activeBrowseCountry.code, activeBrowseCity.id, customLabInput.trim())}
+                    className="w-full py-1.5 rounded-lg bg-[#0F2922] hover:bg-[#173D33] text-[#F4F1EA] text-xs font-semibold transition-colors"
+                  >
+                    Open {activeBrowseCity?.name} Planner →
+                  </button>
                 </div>
-                <input
-                  type="text"
-                  value={customLabInput}
-                  onChange={(e) => setCustomLabInput(e.target.value)}
-                  placeholder="Optional lab/college name..."
-                  className="w-full px-2.5 py-1.5 bg-white border border-[#DED8CA] rounded-lg text-xs text-[#14221D] focus:outline-none focus:border-[#0F2922]"
-                />
-                <button
-                  type="button"
-                  onClick={() => onSelectCityCustom(activeBrowseCountry.code, activeBrowseCity.id, customLabInput.trim())}
-                  className="w-full py-1.5 rounded-lg bg-[#0F2922] hover:bg-[#173D33] text-[#F4F1EA] text-xs font-semibold transition-colors"
-                >
-                  Open {activeBrowseCity?.name} Planner →
-                </button>
               </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );
