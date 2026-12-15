@@ -116,6 +116,58 @@ function computeAnnualTaxLocal({ country, city, university, origin, annualLocal,
   return { annualTaxLocal, taxStatusBadge, taxExplanation };
 }
 
+// Compute mandatory employee Social Security / Payroll deductions (ONLY for salaried 'employment' contracts; 0% on scholarships & CERN)
+function computeMonthlySocialSecurityLocal({ country, grossMonthlyLocal, effectiveType }) {
+  const ss = country.socialSecurity || { rate: 0, thresholdMonthlyLocal: 0, capAnnualLocal: 0, label: '0% Social Security', note: '' };
+  if (effectiveType !== 'employment' || grossMonthlyLocal <= 0) {
+    return {
+      monthlySocialSecLocal: 0,
+      effectiveSocialSecRate: 0,
+      label: effectiveType === 'employment'
+        ? ss.label
+        : '0% Social Security (Academic Scholarship / Exempt)',
+      note: ss.note || ''
+    };
+  }
+
+  let monthlySS = 0;
+
+  // Germany 2026 special statutory rule: €0 <= €603 Minijob, sliding Gleitzone Midijob €603–€2,000, full ~20.5% above €2,000
+  if (country.code === 'DE') {
+    const mini = ss.minijobMonthlyLocal || 603;
+    const midi = ss.midijobCeilingLocal || 2000;
+    const capMonthly = (ss.capAnnualLocal || 101400) / 12;
+    if (grossMonthlyLocal <= mini) {
+      monthlySS = 0;
+    } else if (grossMonthlyLocal <= midi) {
+      // Smooth Gleitzone progression from ~4% at €604 up to 20.5% at €2,000
+      const frac = (grossMonthlyLocal - mini) / (midi - mini);
+      const effRate = 0.04 + frac * (ss.rate - 0.04);
+      monthlySS = grossMonthlyLocal * effRate;
+    } else {
+      monthlySS = Math.min(grossMonthlyLocal, capMonthly) * ss.rate;
+    }
+  } else if (ss.rate > 0) {
+    const threshold = ss.thresholdMonthlyLocal || 0;
+    const capMonthly = ss.capAnnualLocal > 0 ? ss.capAnnualLocal / 12 : Infinity;
+    if (grossMonthlyLocal > threshold) {
+      // UK/CA/IE apply above threshold; others apply on full capped salary once above marginal threshold
+      const base = ['GB', 'CA', 'IE'].includes(country.code)
+        ? Math.max(0, Math.min(grossMonthlyLocal, capMonthly) - threshold)
+        : Math.min(grossMonthlyLocal, capMonthly);
+      monthlySS = base * ss.rate;
+    }
+  }
+
+  return {
+    monthlySocialSecLocal: monthlySS,
+    effectiveSocialSecRate: grossMonthlyLocal > 0 ? (monthlySS / grossMonthlyLocal) * 100 : 0,
+    label: ss.label,
+    note: ss.note || ''
+  };
+}
+
+
 export function calculateStipendModel({
   country,
   city,
@@ -180,7 +232,14 @@ export function calculateStipendModel({
   const monthlyTaxLocal = annualTaxLocal / 12;
   const monthlyTaxUSD = monthlyTaxLocal * localUsdRate;
   const effectiveTaxRate = grossMonthlyUSD > 0 ? (monthlyTaxUSD / grossMonthlyUSD) * 100 : 0;
-  const netAfterTaxMonthlyUSD = Math.max(0, grossMonthlyUSD - monthlyTaxUSD);
+
+  // Mandatory Employee Social Security (Salaried contracts only; 0% on scholarships & US J-1/F-1 FICA exempt!)
+  const ssResult = computeMonthlySocialSecurityLocal({ country, grossMonthlyLocal, effectiveType });
+  const monthlySocialSecLocal = ssResult.monthlySocialSecLocal;
+  const monthlySocialSecUSD = monthlySocialSecLocal * localUsdRate;
+  const effectiveSocialSecRate = ssResult.effectiveSocialSecRate;
+  const totalDeductionRate = effectiveTaxRate + effectiveSocialSecRate;
+  const netAfterTaxMonthlyUSD = Math.max(0, grossMonthlyUSD - monthlyTaxUSD - monthlySocialSecUSD);
 
   // Country-Specific End-of-Year Tax Refund Estimator (<12 month stays in progressive allowance countries)
   const refundRule = countryPolicy.taxRefundRule || { eligible: false, form: 'N/A', note: '' };
@@ -423,6 +482,7 @@ export function calculateStipendModel({
   // Stay Totals
   const totalGrossUSD = grossMonthlyUSD * durationMonths;
   const totalTaxUSD = monthlyTaxUSD * durationMonths;
+  const totalSocialSecUSD = monthlySocialSecUSD * durationMonths;
   const totalRentUSD = monthlyRentUSD * durationMonths;
   const totalUtilitiesUSD = monthlyUtilitiesUSD * durationMonths;
   const totalFoodUSD = monthlyFoodUSD * durationMonths;
@@ -475,6 +535,12 @@ export function calculateStipendModel({
     monthlyTaxUSD,
     monthlyTaxLocal,
     effectiveTaxRate,
+    monthlySocialSecUSD,
+    monthlySocialSecLocal,
+    effectiveSocialSecRate,
+    totalDeductionRate,
+    socialSecLabel: ssResult.label,
+    socialSecNote: ssResult.note,
     taxStatusBadge,
     taxExplanation,
     treatyNote,
@@ -582,6 +648,7 @@ export function calculateStipendModel({
       durationMonths,
       totalGrossUSD,
       totalTaxUSD,
+      totalSocialSecUSD,
       totalRentUSD,
       totalUtilitiesUSD,
       totalFoodUSD,
@@ -632,10 +699,14 @@ export function solveRequiredGrossStipend({
   for (let i = 0; i < 36; i++) {
     const midUSD = (lo + hi) / 2;
     const midAnnualLocal = (midUSD / localUsdRate) * 12;
+    const midMonthlyLocal = midUSD / localUsdRate;
     const { annualTaxLocal } = computeAnnualTaxLocal({
       country, city, university, origin, annualLocal: midAnnualLocal, effectiveType, durationMonths
     });
-    const netUSD = midUSD - (annualTaxLocal / 12) * localUsdRate;
+    const { monthlySocialSecLocal } = computeMonthlySocialSecurityLocal({
+      country, grossMonthlyLocal: midMonthlyLocal, effectiveType
+    });
+    const netUSD = midUSD - ((annualTaxLocal / 12) + monthlySocialSecLocal) * localUsdRate;
     if (netUSD < requiredNetMonthlyUSD) {
       lo = midUSD;
     } else {
@@ -779,10 +850,19 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
   let extraLabel = tier.extraFeeLabel;
   let tbTestUSD = 0;
 
+  let govFeeOverride = tier.govFeeUSD;
+  let visaNameOverride = tier.name;
   if (destCountryCode === 'GB' && !isShort && tier.ihsAnnualUSD) {
     const halfYears = Math.ceil(durationMonths / 6);
-    extraFee = Math.round((tier.ihsAnnualUSD / 2) * halfYears);
-    extraLabel = `2026 UK IHS (£1,035/yr × ${halfYears * 0.5} yr = ~$${extraFee})`;
+    const isStudentTrack = stipendType === 'scholarship' && Boolean(tier.ihsStudentAnnualUSD);
+    const annualIhsUSD = isStudentTrack ? tier.ihsStudentAnnualUSD : tier.ihsAnnualUSD;
+    const annualIhsGbpLabel = isStudentTrack ? '£776/yr Student Rate' : '£1,035/yr GAE Rate';
+    if (isStudentTrack && tier.studentVisaFeeUSD) {
+      govFeeOverride = tier.studentVisaFeeUSD;
+      visaNameOverride = 'UK Student Visa — Visiting Research Student (>6 Mo)';
+    }
+    extraFee = Math.round((annualIhsUSD / 2) * halfYears);
+    extraLabel = `2026 UK IHS (${annualIhsGbpLabel} × ${halfYears * 0.5} yr = ~$${extraFee})`;
     if (origin.tbUkRequired) {
       tbTestUSD = 75;
       extraLabel += ' + Mandatory UK Pre-Entry TB Test (~$75)';
@@ -801,12 +881,12 @@ export function getVisaBreakdown(origin, destCountryCode, durationMonths, stipen
     isExempt: false,
     tierLabel: isShort ? `Short-Term Track (≤${rule.shortTermMonths} mo)` : `Long-Term Track (>${rule.shortTermMonths} mo)`,
     citizenshipImpact: impactLabel,
-    visaName: tier.name,
-    govFeeUSD: tier.govFeeUSD,
+    visaName: visaNameOverride,
+    govFeeUSD: govFeeOverride,
     extraFeeUSD: extraFee + tbTestUSD,
     tbTestUSD,
     extraFeeLabel: extraLabel,
-    totalFeeUSD: tier.govFeeUSD + extraFee + tbTestUSD,
+    totalFeeUSD: govFeeOverride + extraFee + tbTestUSD,
     processingDays: tier.processingDays,
     notes: tier.notes,
     shortTermMonths: rule.shortTermMonths,

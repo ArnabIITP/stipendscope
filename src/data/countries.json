@@ -16,7 +16,7 @@
     },
     "taxModel": "progressive_nonresident",
     "standardDeductionAnnual": 0,
-    "stipendTaxRule": "Non-resident scholars/interns (J-1/F-1) generally face 14% federal withholding on non-qualified living stipends (tuition exempt) or progressive Form 1040-NR brackets on salaried RAs, plus state income tax (0%\u20138%). Exempt from FICA (7.65%) for first 2 (J-1) or 5 (F-1) calendar years.",
+    "stipendTaxRule": "Non-resident J-1/F-1 living stipends/fellowships face 14% federal withholding unless reduced by an IRS Pub 901 Tax Treaty (e.g., India Art. 21(2) claims the $16,100 2026 standard deduction!). Salaried non-resident J-1/F-1 interns are 0% FICA exempt under IRC \u00a73121(b)(19).",
     "federalBracketsAnnual": [
       {
         "upTo": 11925,
@@ -37,24 +37,144 @@
     ],
     "treatyExemption": {
       "IN": {
-        "exemptAnnual": 0,
-        "note": "US\u2013India Treaty Art. 21(2) allows F-1 students to claim the standard deduction (~$15,000), whereas J-1 research scholars/interns typically face 14% withholding unless under specific teacher/researcher Art. 22 terms."
+        "exemptAnnual": 16100,
+        "note": "US\u2013India Tax Treaty Article 21(2) (2026 IRS Pub 554): Eligible Indian F-1/J-1 students & business apprentices can claim the full 2026 US single Standard Deduction ($16,100) on Form 1040-NR!"
       },
       "CN": {
         "exemptAnnual": 5000,
-        "note": "US\u2013China Treaty Art. 20(c) exempts up to $5,000/yr for students/trainees; Art. 19 exempts qualifying researchers for up to 3 years."
+        "note": "US\u2013China Tax Treaty Article 20(c): $5,000/year federal exemption on earned student/researcher compensation + full exemption on qualifying scholarships/grants (Article 20(b))!"
       },
       "KR": {
         "exemptAnnual": 2000,
-        "note": "US\u2013Korea Treaty Art. 21 exempts up to $2,000/yr for students/trainees."
+        "note": "US\u2013South Korea Tax Treaty Article 21(1): $2,000/year federal exemption for students/trainees (up to 5 years) + full exemption on qualifying grants."
       },
       "DE": {
         "exemptAnnual": 9000,
-        "note": "US\u2013Germany Treaty Art. 20(4) exempts up to $9,000/yr for students/apprentices."
+        "note": "US\u2013Germany Tax Treaty Article 20(4): $9,000/year federal exemption for dependent student services (up to 4 years) + full exemption on qualifying grants (Article 20(3))."
       },
       "FR": {
         "exemptAnnual": 5000,
-        "note": "US\u2013France Treaty Art. 21 exempts up to $5,000/yr for students/trainees."
+        "note": "US\u2013France Tax Treaty Article 21: $5,000/year federal exemption on student/researcher compensation (up to 5 years) + full exemption on qualifying grants."
+      },
+      "PK": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Pakistan Tax Treaty Article XIII(1): $5,000/year federal exemption for visiting students/researchers + full exemption on qualifying grants."
+      },
+      "BD": {
+        "exemptAnnual": 8000,
+        "note": "US\u2013Bangladesh Tax Treaty Article 21(2): $8,000/year federal exemption on student/trainee compensation (up to 2 years) + full exemption on qualifying grants."
+      },
+      "ID": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Indonesia Tax Treaty Article 19(1): $2,000/year federal exemption for students/trainees (up to 5 years) + grant exemption."
+      },
+      "TH": {
+        "exemptAnnual": 3000,
+        "note": "US\u2013Thailand Tax Treaty Article 22(1): $3,000/year federal exemption on student compensation (up to 5 years) + grant exemption."
+      },
+      "PH": {
+        "exemptAnnual": 3000,
+        "note": "US\u2013Philippines Tax Treaty Article 22(1): $3,000/year federal exemption for students/trainees (up to 5 years) + grant exemption."
+      },
+      "EG": {
+        "exemptAnnual": 3000,
+        "note": "US\u2013Egypt Tax Treaty Article 23(1): $3,000/year federal exemption for students/researchers (up to 5 years) + grant exemption."
+      },
+      "MA": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Morocco Tax Treaty Article 18: $2,000/year federal exemption for students/trainees (up to 5 years) + grant exemption."
+      },
+      "NL": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Netherlands Tax Treaty Article 22(1): $2,000/year federal exemption on student services (plus 2-year teacher/researcher exemption under Art. 21)."
+      },
+      "BE": {
+        "exemptAnnual": 9000,
+        "note": "US\u2013Belgium Tax Treaty Article 19(1)(b): $9,000/year federal exemption on student/trainee services (plus 2-year researcher exemption under Art. 19(2))."
+      },
+      "ES": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Spain Tax Treaty Article 22(1): $5,000/year federal exemption for students/trainees (up to 5 years) + grant exemption."
+      },
+      "PT": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Portugal Tax Treaty Article 23(1): $5,000/year federal exemption for students/trainees (up to 5 years) + grant exemption."
+      },
+      "NO": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Norway Tax Treaty Article 16(1): $2,000/year federal exemption for students/trainees (up to 5 years) + 2-year researcher exemption (Art. 15)."
+      },
+      "PL": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Poland Tax Treaty Article 18(1): $2,000/year federal exemption for students/trainees (up to 5 years) + 2-year researcher exemption (Art. 17)."
+      },
+      "CZ": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Czech Republic Tax Treaty Article 21(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "SK": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Slovakia Tax Treaty Article 21(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "RO": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Romania Tax Treaty Article 20(1): $2,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "IL": {
+        "exemptAnnual": 3000,
+        "note": "US\u2013Israel Tax Treaty Article 24(1): $3,000/year federal exemption for students/trainees (up to 5 years) + 2-year researcher exemption (Art. 23)."
+      },
+      "CY": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Cyprus Tax Treaty Article 21(1): $2,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "EE": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Estonia Tax Treaty Article 20(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "LV": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Latvia Tax Treaty Article 20(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "LT": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Lithuania Tax Treaty Article 20(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "SI": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Slovenia Tax Treaty Article 20(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "IS": {
+        "exemptAnnual": 9000,
+        "note": "US\u2013Iceland Tax Treaty Article 19(1): $9,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "BG": {
+        "exemptAnnual": 9000,
+        "note": "US\u2013Bulgaria Tax Treaty Article 19(1): $9,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "TT": {
+        "exemptAnnual": 2000,
+        "note": "US\u2013Trinidad & Tobago Tax Treaty Article 19(1): $2,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "VE": {
+        "exemptAnnual": 5000,
+        "note": "US\u2013Venezuela Tax Treaty Article 21(1): $5,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "TN": {
+        "exemptAnnual": 4000,
+        "note": "US\u2013Tunisia Tax Treaty Article 20: $4,000/year federal exemption for students/trainees (up to 5 years)."
+      },
+      "GB": {
+        "exemptAnnual": 0,
+        "note": "US\u2013UK Tax Treaty Article 20: Exempts payments received from OUTSIDE the US for maintenance/education (no fixed USD deduction on US-source wages; J-1 professors/teachers may qualify under Art. 20A for <=2 yrs)."
+      },
+      "JP": {
+        "exemptAnnual": 0,
+        "note": "US\u2013Japan Tax Treaty Article 20: Exempts foreign-source educational maintenance payments (US-source J-1 student wages taxed normally without standard deduction; 0% FICA still applies)."
+      },
+      "IT": {
+        "exemptAnnual": 0,
+        "note": "US\u2013Italy Tax Treaty Article 20: Exempts foreign-source educational payments + 2-year exemption for visiting university professors/researchers conducting research in the public interest."
       }
     },
     "cities": [
@@ -748,7 +868,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% FICA Exempt (Non-Resident J-1/F-1 under IRC \u00a73121(b)(19))",
+      "note": "Non-resident alien J-1/F-1 researchers (first 2\u20135 calendar years) are legally exempt from 7.65% US Social Security & Medicare (FICA) payroll taxes!"
+    }
   },
   {
     "code": "CA",
@@ -979,7 +1106,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.075,
+      "thresholdMonthlyLocal": 292,
+      "capAnnualLocal": 71300,
+      "label": "Canada CPP + EI (~7.5% above CA$3,500/yr)",
+      "note": "Salaried Canadian research contracts deduct ~5.95% CPP + ~1.64% EI. Academic scholarships/Mitacs fellowships pay 0%."
+    }
   },
   {
     "code": "DE",
@@ -997,20 +1131,24 @@
       "alt": "congstar Prepaid M (\u20ac10 / 33GB Telekom) or Lidl Connect (\u20ac8.99)"
     },
     "taxModel": "progressive_basic_exemption",
-    "standardDeductionAnnual": 12096,
-    "stipendTaxRule": "Public/non-profit fellowships (DAAD, Max Planck, DFG Stipendium) are 100% tax-free under \u00a7 3 Nr. 44 EStG. Paid HiWi/TV\u00f6D contracts above \u20ac12,096/yr Grundfreibetrag pay progressive tax starting at 14% (+ social security if non-exempt).",
+    "standardDeductionAnnual": 12348,
+    "stipendTaxRule": "Tax-free under \u00a7 3 Nr. 44 EStG for academic scholarships (DAAD, Max Planck, university grants). Salaried contracts (HiWi/TV-L) use 2026 \u20ac12,348 Grundfreibetrag, \u20ac603/mo Minijob ceiling, and progressive social security.",
     "federalBracketsAnnual": [
       {
-        "upTo": 17005,
-        "rate": 0.14
+        "upTo": 5451,
+        "rate": 0.19
       },
       {
-        "upTo": 66760,
-        "rate": 0.24
+        "upTo": 57530,
+        "rate": 0.31
+      },
+      {
+        "upTo": 265477,
+        "rate": 0.42
       },
       {
         "upTo": 999999999,
-        "rate": 0.42
+        "rate": 0.45
       }
     ],
     "cities": [
@@ -1340,7 +1478,15 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.72
+    "mealSubsidyFactor": 0.72,
+    "socialSecurity": {
+      "rate": 0.205,
+      "minijobMonthlyLocal": 603,
+      "midijobCeilingLocal": 2000,
+      "capAnnualLocal": 101400,
+      "label": "German Social Security (~20.5% RV/GKV/AV/PV; \u20ac0 \u2264\u20ac603 Minijob, sliding Midijob \u2264\u20ac2,000)",
+      "note": "2026 German statutory rates: \u20ac0 employee social charges up to \u20ac603/mo (Minijob), sliding Gleitzone from \u20ac603\u2013\u20ac2,000/mo, and ~20.5% above \u20ac2,000/mo (9.3% pension + ~8.75% health + 1.3% unemployment + 1.8% care). Scholarships are 0%."
+    }
   },
   {
     "code": "CH",
@@ -1506,7 +1652,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.064,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 148200,
+      "label": "Swiss AHV/IV/EO + ALV (~6.4% employee share)",
+      "note": "Salaried Swiss university contracts deduct 5.3% AHV/IV/EO + 1.1% ALV (plus BVG pension if >CHF 22,680/yr). CERN and scholarships are 0%."
+    }
   },
   {
     "code": "GB",
@@ -1841,7 +1994,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.08,
+      "thresholdMonthlyLocal": 1047.5,
+      "capAnnualLocal": 50270,
+      "label": "UK Class 1 National Insurance (8% above \u00a31,048/mo)",
+      "note": "UK employee National Insurance is 8% on salaried earnings between \u00a312,570 and \u00a350,270/yr (non-refundable even if leaving UK mid-year). Tax-free scholarships pay \u00a30 NI."
+    }
   },
   {
     "code": "FR",
@@ -2033,7 +2193,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.68
+    "mealSubsidyFactor": 0.68,
+    "socialSecurity": {
+      "rate": 0.215,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 48000,
+      "label": "French Cotisations Sociales (~21.5% on salaried contracts)",
+      "note": "Mandatory student stage gratifications up to \u20ac4.35/hr (~\u20ac670/mo) are 0% exempt; full CDD salaried research contracts deduct ~21.5% employee social charges."
+    }
   },
   {
     "code": "NL",
@@ -2212,7 +2379,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.095,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 40000,
+      "label": "Dutch Social Insurance / Pension (~9.5% on salaried contracts)",
+      "note": "Dutch national insurance (volksverzekeringen) is embedded in Box 1 withholding; salaried university contracts also deduct ABP pension (~9.5% above franchise)."
+    }
   },
   {
     "code": "SE",
@@ -2313,7 +2487,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Employee Social Security (Employer-Paid Arbetsgivaravgifter)",
+      "note": "Swedish social security (~31.42%) is paid entirely by the employer on top of gross salary."
+    }
   },
   {
     "code": "DK",
@@ -2397,7 +2578,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.08,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Danish AM-Bidrag (8% Labor Market Contribution)",
+      "note": "All salaried Danish employment income pays an 8% gross AM-Bidrag before income tax (exempt scholarships pay 0%)."
+    }
   },
   {
     "code": "NO",
@@ -2472,7 +2660,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.077,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Norwegian Trygdeavgift (7.7% National Insurance)",
+      "note": "Salaried employment in Norway carries 7.7% Trygdeavgift (included inside the 25% PAYE scheme if opted in)."
+    }
   },
   {
     "code": "FI",
@@ -2556,7 +2751,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.085,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Finnish TyEL Pension + Unemployment (~8.5%)",
+      "note": "Salaried Finnish university contracts deduct ~7.15% TyEL pension + ~1.35% unemployment/health."
+    }
   },
   {
     "code": "BE",
@@ -2644,7 +2846,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.1307,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Belgian ONSS/RSZ Employee Social Security (13.07%)",
+      "note": "Salaried Belgian employment deducts 13.07% ONSS before withholding tax (tax-free PhD/research fellowships pay 0%)."
+    }
   },
   {
     "code": "AT",
@@ -2745,7 +2954,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.75
+    "mealSubsidyFactor": 0.75,
+    "socialSecurity": {
+      "rate": 0.1807,
+      "thresholdMonthlyLocal": 551,
+      "capAnnualLocal": 90300,
+      "label": "Austrian Sozialversicherung (~18.1% above \u20ac551/mo Geringf\u00fcgig)",
+      "note": "Salaried Austrian employment above the ~\u20ac551/mo marginal threshold deducts ~18.07% employee social insurance."
+    }
   },
   {
     "code": "IE",
@@ -2829,7 +3045,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.041,
+      "thresholdMonthlyLocal": 1525,
+      "capAnnualLocal": 0,
+      "label": "Irish PRSI Class A (4.1% above \u20ac352/wk)",
+      "note": "Salaried contracts above \u20ac352/week pay 4.1% PRSI (USC also applies above \u20ac13,000/yr)."
+    }
   },
   {
     "code": "IT",
@@ -2982,7 +3205,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.72
+    "mealSubsidyFactor": 0.72,
+    "socialSecurity": {
+      "rate": 0.0919,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Italian INPS Employee Share (~9.2%)",
+      "note": "Salaried contracts pay ~9.19% INPS (academic borse di studio and assegni are exempt or Gestione Separata)."
+    }
   },
   {
     "code": "ES",
@@ -3070,7 +3300,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.0647,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 58914,
+      "label": "Spanish Seguridad Social (6.47% employee share)",
+      "note": "Salaried research contracts deduct 4.7% common contingencies + 1.55% unemployment + 0.1% training + 0.12% MEI."
+    }
   },
   {
     "code": "LU",
@@ -3119,7 +3356,14 @@
         "rentDormUSD": 550
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.1105,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 155000,
+      "label": "Luxembourg CNS/Pension Social Security (~11.05%)",
+      "note": "Salaried Luxembourg contracts deduct 8% pension + ~3.05% health/dependency."
+    }
   },
   {
     "code": "SG",
@@ -3155,7 +3399,14 @@
         "rentDormUSD": 480
       }
     ],
-    "mealSubsidyFactor": 0.75
+    "mealSubsidyFactor": 0.75,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% CPF (Foreign Work/Student Pass Holders Exempt)",
+      "note": "Foreign nationals in Singapore (TEP, Student's Pass, Employment Pass) are 100% exempt from CPF social security deductions!"
+    }
   },
   {
     "code": "JP",
@@ -3321,7 +3572,14 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.75
+    "mealSubsidyFactor": 0.75,
+    "socialSecurity": {
+      "rate": 0.145,
+      "thresholdMonthlyLocal": 88000,
+      "capAnnualLocal": 0,
+      "label": "Japanese Shakai Hoken (~14.5% on full-time salaried contracts)",
+      "note": "Full-time salaried Japanese contracts deduct ~14.5% health + pension; student scholarships (OIST/NII/MEXT) pay 0% payroll social security."
+    }
   },
   {
     "code": "TW",
@@ -3435,7 +3693,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.7
+    "mealSubsidyFactor": 0.7,
+    "socialSecurity": {
+      "rate": 0.035,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Taiwan Labor & NHI Payroll Share (~3.5%)",
+      "note": "Salaried contracts deduct modest Labor Insurance + NHI shares; TEEP & TIGP scholarships pay 0%."
+    }
   },
   {
     "code": "KR",
@@ -3549,7 +3814,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.7
+    "mealSubsidyFactor": 0.7,
+    "socialSecurity": {
+      "rate": 0.094,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "Korean 4 Major Insurances (~9.4% on salaried contracts)",
+      "note": "Salaried Korean employment deducts ~4.5% pension + ~3.55% NHIS + ~0.9% employment; visiting scholarships pay 0%."
+    }
   },
   {
     "code": "CN",
@@ -3741,7 +4013,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.65
+    "mealSubsidyFactor": 0.65,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Mandatory Social Security (Short-Term Foreign Visitors)",
+      "note": "Short-term visiting student researchers in China generally do not contribute to domestic Chinese social insurance."
+    }
   },
   {
     "code": "AU",
@@ -3842,7 +4121,14 @@
         "climateZone": "mild"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Deducted from Gross (Employer Pays Super on Top; Non-Residents Exempt from 2% Medicare Levy)",
+      "note": "Australian Superannuation (12%) is paid by the employer on top of gross wages, and non-residents ineligible for Medicare are exempt from the 2% Medicare Levy."
+    }
   },
   {
     "code": "NZ",
@@ -3930,7 +4216,14 @@
         "climateZone": "cold_winter"
       }
     ],
-    "mealSubsidyFactor": 0.78
+    "mealSubsidyFactor": 0.78,
+    "socialSecurity": {
+      "rate": 0.016,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 142283,
+      "label": "New Zealand ACC Earners' Levy (1.6%)",
+      "note": "Salaried wages in New Zealand carry the 1.6% ACC Earners' Levy (tax-free scholarships pay 0%)."
+    }
   },
   {
     "code": "SA",
@@ -4004,7 +4297,14 @@
         "climateZone": "hot_tropical"
       }
     ],
-    "mealSubsidyFactor": 0.7
+    "mealSubsidyFactor": 0.7,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Employee GOSI (Expat Foreign Nationals Exempt)",
+      "note": "Foreign nationals in Saudi Arabia pay 0% employee social security deductions."
+    }
   },
   {
     "code": "AE",
@@ -4078,7 +4378,14 @@
         "climateZone": "hot_tropical"
       }
     ],
-    "mealSubsidyFactor": 0.75
+    "mealSubsidyFactor": 0.75,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Social Security (Expat Foreign Nationals Exempt)",
+      "note": "Foreign nationals in the UAE pay 0% social security deductions."
+    }
   },
   {
     "code": "QA",
@@ -4113,7 +4420,14 @@
         "rentDormUSD": 305
       }
     ],
-    "mealSubsidyFactor": 0.75
+    "mealSubsidyFactor": 0.75,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Social Security (Expat Foreign Nationals Exempt)",
+      "note": "Foreign nationals in Qatar pay 0% social security deductions."
+    }
   },
   {
     "code": "IN",
@@ -4565,7 +4879,14 @@
         "climateZone": "hot_tropical"
       }
     ],
-    "mealSubsidyFactor": 0.55
+    "mealSubsidyFactor": 0.55,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% EPF on Academic Internships / Visiting Grants",
+      "note": "Academic research internships & project fellowships at IITs/IISc/IIMs do not deduct employee EPF."
+    }
   },
   {
     "code": "RU",
@@ -4666,6 +4987,13 @@
         "climateZone": "severe_winter"
       }
     ],
-    "mealSubsidyFactor": 0.65
+    "mealSubsidyFactor": 0.65,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% Employee Social Security (Employer-Paid Unified Tariff)",
+      "note": "Russian social insurance contributions are paid exclusively by the employer."
+    }
   }
 ]

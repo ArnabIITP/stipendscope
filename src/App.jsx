@@ -22,6 +22,7 @@ import ReverseCalculatorCard from './components/ReverseCalculatorCard';
 import PrintDossier from './components/PrintDossier';
 import TimelineAndFellowshipsTab from './components/TimelineAndFellowshipsTab';
 import BilateralPolicyCard from './components/BilateralPolicyCard';
+import StipendAllocationBar from './components/StipendAllocationBar';
 import { useHistoryState } from './hooks/useHistoryState';
 import {
   calculateStipendModel,
@@ -522,8 +523,8 @@ export default function App() {
       housingProvided: planner.housingTier === 'provided',
       housingTier: planner.housingTier,
       grossMonthlyUSD: result.grossMonthlyUSD,
-      monthlyTaxUSD: result.monthlyTaxUSD,
-      effectiveTaxRate: result.effectiveTaxRate,
+      monthlyTaxUSD: result.monthlyTaxUSD + (result.monthlySocialSecUSD || 0),
+      effectiveTaxRate: result.totalDeductionRate ?? result.effectiveTaxRate,
       rentAndUtilUSD: result.breakdown.rentUSD + result.breakdown.utilitiesUSD,
       otherLivingUSD: result.breakdown.foodUSD + result.breakdown.telecomUSD + result.breakdown.transitUSD + result.breakdown.healthUSD + result.breakdown.benchFeeUSD + result.breakdown.hiddenLocalMonthlyUSD,
       monthlyNetSavingsUSD: result.monthlyNetSavingsUSD,
@@ -1392,7 +1393,9 @@ export default function App() {
                         {formatMoney(result.netAfterTaxMonthlyUSD)}
                       </div>
                       <div className="text-[11px] text-[#6B726D] mt-0.5">
-                        Tax: <span className="text-[#9F2B2B] font-mono font-semibold">{result.effectiveTaxRate.toFixed(1)}%</span>
+                        {result.effectiveSocialSecRate > 0
+                          ? <>Tax+SS: <span className="text-[#9F2B2B] font-mono font-semibold">{result.totalDeductionRate.toFixed(1)}%</span></>
+                          : <>Tax: <span className="text-[#9F2B2B] font-mono font-semibold">{result.effectiveTaxRate.toFixed(1)}%</span></>}
                       </div>
                     </div>
 
@@ -1592,6 +1595,8 @@ export default function App() {
                         Local gross: {selectedCountry.symbol}{Math.round(result.grossMonthlyLocal).toLocaleString()}/mo
                       </span>
                     </div>
+                    <StipendAllocationBar result={result} formatMoney={formatMoney} />
+
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs text-left border-collapse">
                         <thead>
@@ -1612,6 +1617,13 @@ export default function App() {
                             <td className="py-2.5 text-right text-[#9F2B2B]">{result.monthlyTaxUSD === 0 ? '0' : `-${formatMoney(result.monthlyTaxUSD)}`}</td>
                             <td className="py-2.5 text-right text-[#9F2B2B]">{result.totals.totalTaxUSD === 0 ? '0' : `-${formatMoney(result.totals.totalTaxUSD)}`}</td>
                           </tr>
+                          {result.monthlySocialSecUSD > 0 && (
+                            <tr>
+                              <td className="py-2.5 font-sans text-[#55605A]">Mandatory Social Security ({result.effectiveSocialSecRate.toFixed(1)}%)</td>
+                              <td className="py-2.5 text-right text-[#9F2B2B]">-{formatMoney(result.monthlySocialSecUSD)}</td>
+                              <td className="py-2.5 text-right text-[#9F2B2B]">-{formatMoney(result.totals.totalSocialSecUSD)}</td>
+                            </tr>
+                          )}
                           <tr>
                             <td className="py-2.5 font-sans text-[#55605A]">
                               Accommodation ({planner.housingTier === 'provided' ? 'Free Institute' : planner.housingTier === 'subsidized' ? 'Subsidized Uni Dorm' : `Private ${planner.housingType}`})
@@ -2283,6 +2295,12 @@ export default function App() {
                       </div>
                       <div className="text-xs font-bold text-[#0F2922]">{result.taxStatusBadge}</div>
                       <p className="text-xs text-[#44504A] leading-relaxed">{result.taxExplanation}</p>
+                      {result.socialSecLabel && (
+                        <div className="text-[11px] text-[#2D3833] bg-[#FAF8F4] border border-[#E4DFD3] rounded-xl p-2.5 space-y-0.5">
+                          <div className="font-semibold text-[#0F2922]">Social Security / Payroll: {result.socialSecLabel}</div>
+                          {result.socialSecNote && <p className="text-[#55605A]">{result.socialSecNote}</p>}
+                        </div>
+                      )}
                       {result.treatyNote && (
                         <p className="text-xs text-[#14221D] bg-[#FAF8F4] border border-[#E4DFD3] rounded-xl p-2.5">
                           <strong>Tax Treaty ({activeOrigin.name} → {selectedCountry.name}):</strong> {result.treatyNote}

@@ -559,7 +559,9 @@
         "extraFeeUSD": 657,
         "ihsAnnualUSD": 1314,
         "processingDays": "15\u201325 days",
-        "notes": "Verified Dec 2026 GOV.UK fees: \u00a3340 application + \u00a31,035/yr IHS (grants full NHS access). Applies equally to almost all non-UK/Irish passports (US, EU, India, China) for stays >6 months."
+        "notes": "Verified Dec 2026 GOV.UK fees: GAE Temporary Work Visa = \u00a3340 (~$432) + \u00a31,035/yr IHS (~$1,314/yr); Student Visa (for >6m enrolled visiting students) = \u00a3490 (~$623) + discounted \u00a3776/yr IHS (~$985/yr). IHS grants full NHS access and rounds up to 6-month blocks.",
+        "ihsStudentAnnualUSD": 985,
+        "studentVisaFeeUSD": 623
       },
       "exemptCitizens": [
         "IE"

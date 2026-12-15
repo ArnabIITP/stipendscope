@@ -115,6 +115,9 @@ export default function PrintDossier({
           <tbody className="divide-y divide-[#EFECE4] font-mono text-[10px]">
             <tr><td className="py-1 px-3 font-sans font-semibold">Gross Stipend</td><td className="py-1 px-3 text-right">{formatMoney(result.grossMonthlyUSD)}</td><td className="py-1 px-3 text-right">{formatMoney(result.totals.totalGrossUSD)}</td></tr>
             <tr><td className="py-1 px-3 font-sans">Withholding / Income Tax</td><td className="py-1 px-3 text-right">-{formatMoney(result.monthlyTaxUSD)}</td><td className="py-1 px-3 text-right">-{formatMoney(result.totals.totalTaxUSD)}</td></tr>
+            {result.monthlySocialSecUSD > 0 && (
+              <tr><td className="py-1 px-3 font-sans">Employee Social Security ({result.effectiveSocialSecRate.toFixed(1)}%)</td><td className="py-1 px-3 text-right">-{formatMoney(result.monthlySocialSecUSD)}</td><td className="py-1 px-3 text-right">-{formatMoney(result.totals.totalSocialSecUSD)}</td></tr>
+            )}
             <tr><td className="py-1 px-3 font-sans">Accommodation</td><td className="py-1 px-3 text-right">-{formatMoney(result.breakdown.rentUSD)}</td><td className="py-1 px-3 text-right">-{formatMoney(result.totals.totalRentUSD)}</td></tr>
             <tr><td className="py-1 px-3 font-sans">Utilities ({result.seasonality.seasonalUtilityLabel})</td><td className="py-1 px-3 text-right">-{formatMoney(result.breakdown.utilitiesUSD)}</td><td className="py-1 px-3 text-right">-{formatMoney(result.totals.totalUtilitiesUSD)}</td></tr>
             <tr><td className="py-1 px-3 font-sans">Fooding &amp; Meals</td><td className="py-1 px-3 text-right">-{formatMoney(result.breakdown.foodUSD)}</td><td className="py-1 px-3 text-right">-{formatMoney(result.totals.totalFoodUSD)}</td></tr>
