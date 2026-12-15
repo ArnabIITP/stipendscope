@@ -1,10 +1,10 @@
 {
-  "version": "2026.12.3",
+  "version": "2026.12.4",
   "countryPolicies": {
     "US": {
       "lastVerified": "2026-12",
       "depositMonths": 2.0,
-      "depositNote": "Most US landlords require First Month + Security Deposit (1 mo). Boston/Cambridge off-campus leases often also require Last Month or a broker fee.",
+      "depositNote": "Most US landlords require First Month + Security Deposit (1 mo). Good news for MIT/Harvard/Boston: Under Massachusetts law effective Aug 1, 2025 (mass.gov), landlords who hire a broker MUST pay the broker fee themselves \u2014 tenants cannot be forced to pay it.",
       "firstPaydayLagDays": 30,
       "hiddenMandatoryMonthlyUSD": 0,
       "hiddenFeeSummary": "Watch for university Visiting Student admin fees (e.g., MIT Visiting Student Monthly Fee includes J-1 health plan), SSN/ITIN delay on first payroll, and 6.25%\u201310% sales tax at checkout.",
@@ -293,6 +293,11 @@
           "category": "Proof of Funds (2026)",
           "title": "GOV.UK \u2014 Student Visa Money You Need (\u00a31,570 London / \u00a31,203 Outside, Nov 2026)",
           "url": "https://www.gov.uk/student-visa/money"
+        },
+        {
+          "category": "UK ATAS Security",
+          "title": "GOV.UK \u2014 Academic Technology Approval Scheme (ATAS, Updated Mar 2026)",
+          "url": "https://www.gov.uk/guidance/academic-technology-approval-scheme"
         }
       ],
       "proofOfFunds": {
@@ -375,6 +380,11 @@
           "category": "ETH Zurich",
           "title": "ETH Zurich \u2014 Official Research & Visiting Portal",
           "url": "https://ethz.ch"
+        },
+        {
+          "category": "CERN Eligibility",
+          "title": "CERN Careers \u2014 Official Nationality Eligibility & Article II.5 Ceiling",
+          "url": "https://careers.cern/eligibility-criteria/"
         }
       ],
       "proofOfFunds": {
@@ -2305,7 +2315,7 @@
         "MIT ONLY sponsors Visiting Students on J-1 Exchange Visitor (Student Non-Degree) \u2014 MIT does NOT sponsor F-1 for visiting students.",
         "51% Non-Personal Funding Rule: At least 51% of total cost of attendance must come from non-personal/non-family sources (grant, home uni, or MIT lab).",
         "MIT invoices a monthly Visiting Student Fee (bundling MIT Student Health Insurance meeting J-1 + Massachusetts rules); verify whether your host lab covers this fee directly.",
-        "Cambridge/Boston off-campus leases frequently require First + Last + Security + Broker Fee (up to 3\u20134x rent upfront) \u2014 check MIT summer dorm/fraternity sublets first."
+        "Massachusetts Broker Fee Law (effective Aug 1, 2025): Landlords who hire a broker must pay the broker fee themselves \u2014 do NOT pay a landlord's broker fee! Still budget First + Last + Security Deposit on private Cambridge leases (or check MIT summer dorm sublets)."
       ],
       "benchFeeMonthlyUSD": 625,
       "benchFeeBundlesHealthIns": true,

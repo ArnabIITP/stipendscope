@@ -4,6 +4,7 @@ import CURRENCY_DATA from '../data/currencies.json';
 import ORIGINS_DATA from '../data/origins.json';
 import POLICIES_DATA from '../data/policies.json';
 import FELLOWSHIPS from '../data/fellowships.json';
+import { evaluateCorridorPolicy } from './policyEngine';
 
 const VISA_RULES = VISA_DATA.visaRules;
 const WORLD_CURRENCIES = CURRENCY_DATA.currencies;
@@ -340,6 +341,9 @@ export function calculateStipendModel({
   // Visa breakdown (198 Origins -> 29 Destinations)
   const visaInfo = getVisaBreakdown(origin, country.code, durationMonths, effectiveType, uniPolicy);
 
+  // Deep Corridor, Geopolitical, Institutional & City Municipal Policy Evaluation
+  const corridorPolicy = evaluateCorridorPolicy({ origin, country, city, university, durationMonths, visaInfo });
+
   // Upfront "Day-1 Cash Needed Before First Paycheck" — NO TENTATIVE AIRFARE GUESS!
   const flightsCoveredByUni = Boolean(uniPolicy?.flightsCovered);
   const visaCoveredByUni = Boolean(uniPolicy?.visaCovered);
@@ -532,6 +536,8 @@ export function calculateStipendModel({
       stipendAdequacyRatio
     },
     visaInfo,
+    corridorPolicy,
+    cityPolicy: corridorPolicy.cityPolicy,
     workRights: countryPolicy.workRights || {
       shortTerm: 'Restricted to host university research internship.',
       longTerm: 'Check host country student/researcher permit limits.',

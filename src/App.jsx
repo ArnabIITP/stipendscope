@@ -4,7 +4,7 @@ import {
   Gauge, HeartPulse, Check, RotateCcw, ArrowRight, ArrowLeft, Info,
   LocateFixed, ExternalLink, AlertCircle, Wallet, Coffee, FileText,
   Calendar, Undo2, Redo2, Compass, SlidersHorizontal, ArrowLeftRight,
-  Share2, Printer, Snowflake, Sun, Landmark, ReceiptText, Building2, Users, Briefcase, Flag
+  Share2, Printer, Snowflake, Sun, Landmark, ReceiptText, Building2, Users, Briefcase, Flag, ShieldAlert, MapPin
 } from 'lucide-react';
 import COUNTRIES from './data/countries.json';
 import UNIVERSITIES from './data/universities.json';
@@ -119,7 +119,8 @@ export default function App() {
     canUndo,
     canRedo,
     undoCount,
-    redoCount
+    redoCount,
+    maxHistory
   } = useHistoryState(
     urlBootstrap ? { ...INITIAL_PLANNER_STATE, ...urlBootstrap.patch } : INITIAL_PLANNER_STATE
   );
@@ -157,9 +158,10 @@ export default function App() {
     setTimeout(() => setToast(null), 4000);
   }, []);
 
-  const updatePlanner = useCallback((patch, record = true) => {
+  const updatePlanner = useCallback((patch, options = {}) => {
+    const opts = typeof options === 'boolean' ? { record: options } : options;
     startTransition(() => {
-      setPlanner(prev => ({ ...prev, ...patch }), { record });
+      setPlanner(prev => ({ ...prev, ...patch }), opts);
     });
   }, [setPlanner]);
 
@@ -350,7 +352,6 @@ export default function App() {
   }, [planner.citizenshipCode, setPlanner]);
 
   const handleBackToAtlas = useCallback(() => {
-    // Clean URL params when returning to Atlas
     if (window.location.search) {
       window.history.replaceState({}, '', window.location.pathname);
     }
@@ -361,7 +362,7 @@ export default function App() {
         selectedCityId: '',
         selectedUniId: '',
         customInstituteName: ''
-      }));
+      }), { clearHistory: true });
       setActiveTab('overview');
     });
   }, [setPlanner]);
@@ -591,12 +592,12 @@ export default function App() {
                 type="button"
                 onClick={undo}
                 disabled={!canUndo}
-                title={canUndo ? `Undo (${undoCount} steps • Ctrl+Z)` : 'Nothing to undo'}
+                title={canUndo ? `Undo (${undoCount}/${maxHistory} saved • Ctrl+Z)` : 'At baseline (0 undos)'}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#14221D] hover:bg-[#FAF8F4] disabled:opacity-35 transition-colors"
               >
                 <Undo2 className="w-3.5 h-3.5" />
                 <span className="hidden md:inline">Undo</span>
-                {canUndo && <span className="text-[10px] font-mono text-[#7A756A]">{undoCount}</span>}
+                {canUndo && <span className="text-[10px] font-mono text-[#7A756A]">{undoCount}/{maxHistory}</span>}
               </button>
               <div className="w-px h-4 bg-[#E7E2D6]" />
               <button
@@ -714,7 +715,7 @@ export default function App() {
                       min="1"
                       max="24"
                       value={planner.durationMonths}
-                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) })}
+                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) }, { group: 'duration' })}
                       className="w-full accent-[#0F2922] cursor-pointer"
                     />
                   </div>
@@ -911,7 +912,7 @@ export default function App() {
                       min="0"
                       step="50"
                       value={planner.stipendAmount}
-                      onChange={(e) => updatePlanner({ stipendAmount: e.target.value })}
+                      onChange={(e) => updatePlanner({ stipendAmount: e.target.value }, { group: 'stipend' })}
                       className="flex-1 min-w-0 px-3 py-2 bg-[#FAF8F4] border border-[#DED8CA] focus:bg-white focus:border-[#0F2922] rounded-xl text-sm font-mono font-bold text-[#14221D] focus:outline-none"
                     />
                   </div>
@@ -931,7 +932,7 @@ export default function App() {
                       min="1"
                       max="24"
                       value={planner.durationMonths}
-                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) })}
+                      onChange={(e) => updatePlanner({ durationMonths: Number(e.target.value) }, { group: 'duration' })}
                       className="w-full accent-[#0F2922] cursor-pointer"
                     />
                     <input
@@ -939,7 +940,7 @@ export default function App() {
                       min="1"
                       max="36"
                       value={planner.durationMonths}
-                      onChange={(e) => updatePlanner({ durationMonths: Math.max(1, Number(e.target.value)) })}
+                      onChange={(e) => updatePlanner({ durationMonths: Math.max(1, Number(e.target.value)) }, { group: 'duration' })}
                       className="w-14 px-2 py-1 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-xs font-mono text-center font-bold"
                     />
                   </div>
@@ -1092,7 +1093,7 @@ export default function App() {
                         min="0"
                         placeholder={`Custom rent USD ($${result.breakdown.defaultRentUSD})`}
                         value={planner.customRentUSD}
-                        onChange={(e) => updatePlanner({ customRentUSD: e.target.value })}
+                        onChange={(e) => updatePlanner({ customRentUSD: e.target.value }, { group: 'customRent' })}
                         className="flex-1 px-2.5 py-1.5 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
                       />
                       {planner.customRentUSD !== '' && (
@@ -1209,7 +1210,7 @@ export default function App() {
                             min="0"
                             placeholder={`Fee USD/mo ($${result.breakdown.defaultBenchFeeUSD})`}
                             value={planner.customBenchFeeUSD}
-                            onChange={(e) => updatePlanner({ customBenchFeeUSD: e.target.value })}
+                            onChange={(e) => updatePlanner({ customBenchFeeUSD: e.target.value }, { group: 'customBench' })}
                             className="flex-1 px-2.5 py-1 bg-white border border-[#DED8CA] rounded-lg text-[11px] font-mono text-[#14221D]"
                           />
                           {planner.customBenchFeeUSD !== '' && (
@@ -1274,7 +1275,24 @@ export default function App() {
                           {selectedUniversity.nationalBadge}
                         </span>
                       )}
-                      {result.proofOfFunds && (
+                      {result.corridorPolicy && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('visa')}
+                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border transition-colors ${
+                            result.corridorPolicy.tier === 'RESTRICTED'
+                              ? 'bg-[#FDF2F2] text-[#9F2B2B] border-[#E7B8B8] hover:bg-[#FCE4E4]'
+                              : result.corridorPolicy.tier === 'SCREENING'
+                                ? 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7] hover:bg-[#F9EBD3]'
+                                : result.corridorPolicy.tier === 'FAST_TRACK'
+                                  ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6] hover:bg-[#DFEDE5]'
+                                  : 'bg-[#FAF8F4] text-[#44504A] border-[#E4DFD3] hover:bg-[#EFECE4]'
+                          }`}
+                        >
+                          {result.corridorPolicy.badgeLabel}
+                        </button>
+                      )}
+                                            {result.proofOfFunds && (
                         <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
                           result.proofOfFunds.passes
                             ? 'bg-[#EDF5F0] text-[#14533C] border-[#C6E0D1]'
@@ -1350,6 +1368,26 @@ export default function App() {
                       </div>
                     </div>
                   </div>
+
+                  {result.corridorPolicy && (result.corridorPolicy.tier === 'RESTRICTED' || result.corridorPolicy.tier === 'SCREENING') && (
+                    <div className={`px-3.5 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
+                      result.corridorPolicy.tier === 'RESTRICTED'
+                        ? 'bg-[#FDF2F2] border-[#E7B8B8] text-[#7D1D1D]'
+                        : 'bg-[#FDF6EA] border-[#EBD2A7] text-[#7C450B]'
+                    }`}>
+                      <span className="flex items-center gap-2 font-semibold">
+                        <ShieldAlert className="w-4 h-4 shrink-0" />
+                        <span>{result.corridorPolicy.headline}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('visa')}
+                        className="font-bold underline underline-offset-2 shrink-0 hover:opacity-80"
+                      >
+                        Read Policy &amp; Exceptions →
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -1687,7 +1725,38 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Hidden Fees & Insider Alerts */}
+                  {/* City Municipal Registration & Local Housing Law Card */}
+                  {result.cityPolicy && (
+                    <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-[#14533C]" />
+                          Local City &amp; Municipal Policy ({selectedCity.name}, {selectedCountry.name})
+                        </h2>
+                        {result.cityPolicy.hasCitySpecificLaw && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EDF5F0] text-[#14533C] border border-[#C6E0D1]">
+                            City-Specific Law Verified
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                          <div className="font-bold text-[#0F2922]">Municipal Registration</div>
+                          <p className="text-[11px] text-[#4B5751] leading-relaxed">{result.cityPolicy.registrationRule}</p>
+                        </div>
+                        <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                          <div className="font-bold text-[#0F2922]">Local Rent &amp; Broker Law</div>
+                          <p className="text-[11px] text-[#4B5751] leading-relaxed">{result.cityPolicy.housingLaw}</p>
+                        </div>
+                        <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] space-y-1">
+                          <div className="font-bold text-[#0F2922]">On-the-Ground Local Tip</div>
+                          <p className="text-[11px] text-[#4B5751] leading-relaxed">{result.cityPolicy.localTip}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                                    {/* Hidden Fees & Insider Alerts */}
                   <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-3">
                     <h2 className="text-sm font-bold text-[#0F2922] flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-[#B4532A]" />
@@ -1832,7 +1901,7 @@ export default function App() {
                             min="0"
                             placeholder={`$${selectedCountry.telecom?.usdMonthly}`}
                             value={planner.customTelecomUSD}
-                            onChange={(e) => updatePlanner({ customTelecomUSD: e.target.value })}
+                            onChange={(e) => updatePlanner({ customTelecomUSD: e.target.value }, { group: 'customSim' })}
                             className="w-24 px-2.5 py-1 bg-[#FAF8F4] border border-[#DED8CA] rounded-lg text-xs font-mono text-[#14221D]"
                           />
                           {planner.customTelecomUSD !== '' && (
@@ -1854,7 +1923,81 @@ export default function App() {
               {/* ==================== TAB 3: VISA, EMBASSY PROOF-OF-FUNDS & TAX REFUND ==================== */}
               {activeTab === 'visa' && (
                 <div className="space-y-4">
-                  {/* Embassy Proof-of-Funds / Blocked Account Gap Checker */}
+                  {/* Corridor Eligibility, Sovereignty & Exception Dossier */}
+                  {result.corridorPolicy && (
+                    <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
+                      result.corridorPolicy.tier === 'RESTRICTED'
+                        ? 'bg-[#FFFBFB] border-[#E7B8B8]'
+                        : result.corridorPolicy.tier === 'SCREENING'
+                          ? 'bg-[#FFFDF8] border-[#EBD2A7]'
+                          : result.corridorPolicy.tier === 'FAST_TRACK'
+                            ? 'bg-[#FAFDFB] border-[#B8D8C6]'
+                            : 'bg-white/95 border-[#DED8CA]'
+                    }`}>
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <div className="text-[11px] font-mono text-[#6B726D]">
+                            Individual Case Policy: [{activeOrigin.code}] {activeOrigin.name} → {selectedUniversity ? selectedUniversity.shortName : selectedCity.name} ({selectedCountry.code})
+                          </div>
+                          <h2 className="text-sm font-bold text-[#0F2922] mt-0.5 flex items-center gap-2">
+                            <ShieldAlert className={`w-4 h-4 shrink-0 ${
+                              result.corridorPolicy.tier === 'RESTRICTED'
+                                ? 'text-[#9F2B2B]'
+                                : result.corridorPolicy.tier === 'SCREENING'
+                                  ? 'text-[#9A5B13]'
+                                  : 'text-[#14533C]'
+                            }`} />
+                            {result.corridorPolicy.headline}
+                          </h2>
+                        </div>
+                        <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${
+                          result.corridorPolicy.tier === 'RESTRICTED'
+                            ? 'bg-[#FDF2F2] text-[#9F2B2B] border-[#E7B8B8]'
+                            : result.corridorPolicy.tier === 'SCREENING'
+                              ? 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7]'
+                              : result.corridorPolicy.tier === 'FAST_TRACK'
+                                ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6]'
+                                : 'bg-[#FAF8F4] text-[#44504A] border-[#E4DFD3]'
+                        }`}>
+                          {result.corridorPolicy.badgeLabel}
+                        </span>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-white/80 border border-[#E7E2D6] text-xs text-[#2D3833] leading-relaxed">
+                        <strong className="text-[#0F2922]">Normal Policy &amp; Exceptions: </strong>
+                        {result.corridorPolicy.normalVsExceptionNote}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2">
+                        {result.corridorPolicy.gateChecks.map((gc, idx) => (
+                          <div key={idx} className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6] flex items-start justify-between gap-3 text-xs">
+                            <div className="space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#EFECE4] text-[#44504A]">
+                                  {gc.gate}
+                                </span>
+                                <span className="font-bold text-[#14221D]">{gc.title}</span>
+                              </div>
+                              <p className="text-[11px] text-[#4B5751] leading-relaxed">{gc.detail}</p>
+                            </div>
+                            <span className={`shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                              gc.status === 'RESTRICTED'
+                                ? 'bg-[#FDF2F2] text-[#9F2B2B]'
+                                : gc.status === 'CAUTION'
+                                  ? 'bg-[#FDF6EA] text-[#9A5B13]'
+                                  : gc.status === 'PASS'
+                                    ? 'bg-[#EDF5F0] text-[#14533C]'
+                                    : 'bg-[#EFECE4] text-[#44504A]'
+                            }`}>
+                              {gc.status}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                                    {/* Embassy Proof-of-Funds / Blocked Account Gap Checker */}
                   {result.proofOfFunds && (
                     <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
                       result.proofOfFunds.passes

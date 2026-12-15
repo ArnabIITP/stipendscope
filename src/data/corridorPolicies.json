@@ -1,0 +1,337 @@
+{
+  "usProclamation10998": {
+    "effectiveDate": "2026-01-01",
+    "sourceTitle": "U.S. Proclamation 10998 (Effective Jan 1, 2026) \u2014 Travel Restrictions & Exceptions",
+    "sourceUrl": "https://travel.state.gov",
+    "fullBan": [
+      "AF",
+      "BF",
+      "MM",
+      "TD",
+      "CG",
+      "GQ",
+      "ER",
+      "HT",
+      "IR",
+      "LA",
+      "LY",
+      "ML",
+      "NE",
+      "PS",
+      "SL",
+      "SO",
+      "SS",
+      "SD",
+      "SY",
+      "YE",
+      "KP"
+    ],
+    "partialBanFJ": [
+      "AO",
+      "AG",
+      "BJ",
+      "BI",
+      "CI",
+      "CU",
+      "DM",
+      "GA",
+      "GM",
+      "MW",
+      "MR",
+      "NG",
+      "SN",
+      "TZ",
+      "TG",
+      "TO",
+      "VE",
+      "ZM",
+      "ZW"
+    ],
+    "immigrantOnly": [
+      "TM"
+    ],
+    "talElevated": [
+      "CN",
+      "RU",
+      "BY",
+      "PK",
+      "IN",
+      "IQ",
+      "LB",
+      "EG",
+      "DZ",
+      "BD",
+      "VN",
+      "KZ",
+      "UZ",
+      "UA"
+    ]
+  },
+  "cernEligibility": {
+    "sourceTitle": "CERN Careers \u2014 Official Nationality Eligibility & Article II.5 Associate Ceiling",
+    "sourceUrl": "https://careers.cern/eligibility-criteria/",
+    "memberStates": [
+      "AT",
+      "BE",
+      "BG",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IL",
+      "IT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "RS",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH",
+      "GB"
+    ],
+    "associateActive": [
+      "BR",
+      "CL",
+      "IN",
+      "IE",
+      "UA"
+    ],
+    "associateCeilingReached": [
+      "PK",
+      "LT",
+      "CY",
+      "LV",
+      "HR",
+      "TR"
+    ],
+    "cooperationSuspended": [
+      "RU",
+      "BY"
+    ]
+  },
+  "ukAtas": {
+    "sourceTitle": "GOV.UK \u2014 Academic Technology Approval Scheme (ATAS, Updated Mar 2026)",
+    "sourceUrl": "https://www.gov.uk/guidance/academic-technology-approval-scheme",
+    "exemptNationalities": [
+      "AU",
+      "AT",
+      "BE",
+      "BG",
+      "CA",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IS",
+      "IE",
+      "IT",
+      "JP",
+      "LV",
+      "LI",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "NZ",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SG",
+      "SK",
+      "SI",
+      "KR",
+      "ES",
+      "SE",
+      "CH",
+      "US",
+      "GB"
+    ]
+  },
+  "indiaPrc": {
+    "sourceTitle": "India Ministry of Home Affairs \u2014 Prior Reference Category (PRC) Visa Rules",
+    "sourceUrl": "https://indianfrro.gov.in",
+    "priorReferenceCountries": [
+      "PK",
+      "CN",
+      "AF",
+      "IQ",
+      "SD"
+    ]
+  },
+  "erasmusPlus2026": {
+    "sourceTitle": "European Commission \u2014 Erasmus+ 2026 KA131 Traineeship Grants",
+    "sourceUrl": "https://erasmus-plus.ec.europa.eu",
+    "euEeaProgrammeCountries": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IS",
+      "IE",
+      "IT",
+      "LV",
+      "LI",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "MK",
+      "RS",
+      "TR"
+    ],
+    "group1HighCost": [
+      "AT",
+      "BE",
+      "DK",
+      "FI",
+      "FR",
+      "DE",
+      "IS",
+      "IE",
+      "IT",
+      "LI",
+      "LU",
+      "NL",
+      "NO",
+      "SE"
+    ],
+    "group2MediumCost": [
+      "ES",
+      "CY",
+      "CZ",
+      "EE",
+      "GR",
+      "LV",
+      "MT",
+      "PT",
+      "SK",
+      "SI"
+    ]
+  },
+  "gccStates": [
+    "SA",
+    "AE",
+    "QA",
+    "KW",
+    "BH",
+    "OM"
+  ],
+  "fiveEyes": [
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "NZ"
+  ],
+  "euSanctionsExportControlOrigins": [
+    "RU",
+    "BY",
+    "IR",
+    "KP",
+    "SY"
+  ],
+  "germanyApsCountries": [
+    "IN",
+    "CN",
+    "VN"
+  ],
+  "bilateralHighlights": {
+    "IN->RU": {
+      "tier": "FAST_TRACK",
+      "title": "India\u2013Russia Strategic Scientific & Academic Corridor",
+      "detail": "Strong bilateral ties between India and Russia enable streamlined MVD electronic university invitations, zero tuition/bench fees at Skoltech/MIPT/MSU, and eligibility for Russian Government Quota scholarships. Note: Western Visa/Mastercard cards do not work inside Russia \u2014 carry USD/EUR cash or open a local MIR bank card on Day 1."
+    },
+    "IN->DE": {
+      "tier": "STANDARD",
+      "title": "India\u2013Germany Research Corridor (DAAD WISE & APS Nuance)",
+      "detail": "Strong Indo-German STEM cooperation (DAAD WISE, Max Planck, TU9). Important APS Nuance: While degree-seeking Indian students in Germany MUST obtain an APS India certificate, pure short-term non-degree research interns on ZAV internship approval or \u00a718d Researcher Hosting Agreements are generally exempt from APS \u2014 verify exact VFS checklist for your visa category."
+    },
+    "IN->FR": {
+      "tier": "FAST_TRACK",
+      "title": "India\u2013France Strategic Mobility Corridor (Charpak Lab & 5-Yr Alumni)",
+      "detail": "Indian students benefit from Campus France's Charpak Lab scholarship (\u20ac860/mo + visa fee waiver) and streamlined Campus France / INRIA hosting pipelines."
+    },
+    "IN->JP": {
+      "tier": "STANDARD",
+      "title": "India\u2013Japan Academic Exchange Corridor (LOTUS / OIST / NII)",
+      "detail": "Strong Japan\u2013India academic partnerships (JST Sakura Science, OIST, NII Tokyo, UTokyo UTRIP). Non-degree stays >90 days require a university-sponsored Certificate of Eligibility (CoE, ~4\u20136 weeks)."
+    },
+    "IN->TW": {
+      "tier": "FAST_TRACK",
+      "title": "India\u2013Taiwan TEEP Semiconductor & AI Research Corridor",
+      "detail": "Taiwan actively recruits Indian STEM researchers via MOE TEEP (CCU, NTU, NTHU, NYCU, NCKU) and Academia Sinica TIGP-IIP with straightforward BOCA visa processing."
+    },
+    "CN->TW": {
+      "tier": "RESTRICTED",
+      "title": "Cross-Strait Mainland China (PRC) \u2192 Taiwan Special Permit Rule",
+      "detail": "Mainland China (PRC) passport holders CANNOT apply for a standard BOCA Taiwan Visitor Visa. Entry requires a specialized NIA Exit & Entry Permit sponsored by a Taiwanese university with Mainland Affairs Council review, and many MOE TEEP projects cannot sponsor PRC nationals directly. Exceptions may be granted for formal academic exchanges approved by both authorities."
+    },
+    "IL->SA": {
+      "tier": "RESTRICTED",
+      "title": "Israel \u2192 Saudi Arabia Diplomatic Entry Restriction",
+      "detail": "Israeli passport holders are normally not permitted standard entry or university visa sponsorship in Saudi Arabia (even if invited informally). Entry may only occur in rare cases using a second non-Israeli passport or special government authorization."
+    },
+    "IL->QA": {
+      "tier": "RESTRICTED",
+      "title": "Israel \u2192 Qatar Diplomatic Entry Restriction",
+      "detail": "Israeli passport holders are normally not permitted standard academic/research visa sponsorship in Qatar unless holding a second eligible passport or special authorization."
+    },
+    "CA->US": {
+      "tier": "FAST_TRACK",
+      "title": "Canada\u2013US Bilateral J-1 Visa-Stamp Exemption",
+      "detail": "Canadian citizens do NOT need a US Consulate J-1 visa stamp ($185 MRV waived). Present your DS-2019 and SEVIS I-901 receipt directly at a US Port of Entry / Preclearance."
+    },
+    "AU->NZ": {
+      "tier": "FAST_TRACK",
+      "title": "Trans-Tasman Travel Arrangement (Zero Visa)",
+      "detail": "Australian citizens enjoy automatic visa-free residence and work rights in New Zealand with zero consular fees."
+    },
+    "NZ->AU": {
+      "tier": "FAST_TRACK",
+      "title": "Trans-Tasman Special Category Visa (SCV 444)",
+      "detail": "New Zealand citizens receive an automatic Special Category Visa on arrival in Australia with full work and research rights ($0 fee)."
+    },
+    "GB->IE": {
+      "tier": "FAST_TRACK",
+      "title": "UK\u2013Ireland Common Travel Area (CTA)",
+      "detail": "British citizens enjoy full visa-free living, study, and research work rights in Ireland ($0 visa/IRP fee)."
+    },
+    "IE->GB": {
+      "tier": "FAST_TRACK",
+      "title": "Ireland\u2013UK Common Travel Area (CTA)",
+      "detail": "Irish citizens enjoy full visa-free living, study, and research work rights in the UK ($0 visa, $0 ETA, $0 IHS, and ATAS-exempt)."
+    }
+  }
+}

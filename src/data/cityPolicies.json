@@ -1,0 +1,208 @@
+{
+  "countryMunicipalDefaults": {
+    "US": {
+      "registrationRule": "Complete University ISO SEVIS Check-In within 10\u201315 days of landing; wait ~10 days for I-94 sync before applying for SSN.",
+      "housingLaw": "Most US states require First Month + 1 Month Refundable Security Deposit. Always inspect sublet/lease terms for utility & early-termination clauses.",
+      "localTip": "US prices exclude 5%\u201310% sales tax + 15%\u201320% restaurant tipping."
+    },
+    "DE": {
+      "registrationRule": "Mandatory B\u00fcrgeramt City Registration (Anmeldung) within 14 days of moving in \u2014 requires signed Wohnungsgeberbest\u00e4tigung from your landlord to unlock your Tax ID (Steuer-ID) and bank account.",
+      "housingLaw": "German law (\u00a7 551 BGB) caps refundable deposit (Kaution) at 3\u00d7 cold rent, payable in 3 monthly installments. Watch for the mandatory \u20ac18.36/mo Rundfunkbeitrag (GEZ) per apartment.",
+      "localTip": "Activate your \u20ac37.80/mo Deutschland-Semesterticket or \u20ac63/mo Deutschlandticket before month start."
+    },
+    "GB": {
+      "registrationRule": "Activate your UKVI digital eVisa upon arrival and request an official Student Status Letter from your host university immediately.",
+      "housingLaw": "England/Wales Tenant Fees Act caps deposits at 5 weeks' rent. Full-time registered students are 100% exempt from UK Council Tax (submit university exemption certificate to local council).",
+      "localTip": "Get a 16\u201325 / 26\u201330 Railcard (\u00a335/yr) for 1/3 off UK train fares."
+    },
+    "CH": {
+      "registrationRule": "Register at the local municipality (Einwohnerkontrolle / Contr\u00f4le des habitants) within 14 days of arrival and before starting paid work.",
+      "housingLaw": "Private Swiss rentals require 2\u20133 months deposit in a blocked Mietkautionskonto. Foreign students can apply within 3 months for Swiss KVG exemption using Swisscare (~CHF 95\u2013115/mo instead of CHF 350+).",
+      "localTip": "Buy an SBB Half-Fare Card (Halbtax) if taking intercity Swiss trains."
+    },
+    "FR": {
+      "registrationRule": "Validate your VLS-TS visa online on ANEF within 3 months of arrival (\u20ac200 tax stamp for researchers, \u20ac50 for students).",
+      "housingLaw": "Effective July 1, 2026, non-EU students without employment/work-study/needs grant are no longer eligible for CAF APL housing aid. Employers must reimburse 50% of your monthly public transit pass by law.",
+      "localTip": "Check CROUS student restaurants (Resto U) for subsidized \u20ac3.30 meals."
+    },
+    "SG": {
+      "registrationRule": "Complete MOM (TEP) or ICA (Student's Pass) biometric card issuance upon landing using your In-Principle Approval (IPA) letter.",
+      "housingLaw": "Private rooms require 1 month deposit + 0.4% IRAS lease stamp duty. HDB subletting has strict minimum 6-month stay rules (3 months for private condos).",
+      "localTip": "Eat at campus food courts / hawker centres (S$4\u2013S$6/meal) and grab a SIMBA S$10 5G SIM."
+    },
+    "CA": {
+      "registrationRule": "Apply for a Social Insurance Number (SIN) at Service Canada if on a paid research work permit; enroll in UHIP/provincial health plan immediately.",
+      "housingLaw": "Ontario landlords collect First + Last month rent (no separate damage deposit allowed); BC caps security deposit at 50% of 1 month's rent.",
+      "localTip": "Canadian sticker prices exclude 5%\u201315% GST/HST/PST sales tax."
+    },
+    "NL": {
+      "registrationRule": "Book a municipal BRP appointment upon arrival to receive your BSN (Citizen Service Number) \u2014 required for Dutch bank accounts & payroll.",
+      "housingLaw": "Good Landlordship Act caps deposits at 2 months basic rent. Severe Dutch student housing crunch: never wire rent before verifying the room allows municipal BSN registration!",
+      "localTip": "Buy a secondhand bike (~\u20ac90\u2013\u20ac150) on arrival and sign up for NS Dal Voordeel (40% off off-peak trains)."
+    },
+    "JP": {
+      "registrationRule": "If staying >90 days (Residence Card), register your address (Juminhyo) at the local Ward/City Office within 14 days and enroll in National Health Insurance.",
+      "housingLaw": "Private Japanese leases often charge non-refundable Key Money (Reikin) + Agency Fee (2\u20134\u00d7 rent upfront). Visiting interns should strongly prefer university guest houses or sharehouses (Oakhouse/Sakura House).",
+      "localTip": "Load a mobile Suica / Pasmo / ICOCA transit card on your phone."
+    },
+    "CN": {
+      "registrationRule": "STRICT LAW: Foreigners staying outside a hotel MUST register their address with the local Police Station (PSB) within 24 HOURS of arrival (most cities offer a WeChat mini-program) + complete the free online NIA Arrival Card.",
+      "housingLaw": "Off-campus Chinese apartments often demand 3 months rent upfront + 1 month deposit. University international dormitories eliminate this cash shock.",
+      "localTip": "Link your international Visa/Mastercard inside Alipay & WeChat Pay BEFORE flying \u2014 cash is rarely accepted."
+    },
+    "KR": {
+      "registrationRule": "Stays >90 days require applying for a Residence Card (ARC) at the local Immigration Office within 90 days of arrival.",
+      "housingLaw": "Private Korean one-rooms require high refundable Key Money (Bojeunggeum: \u20a93M\u2013\u20a910M). Short-term visitors should choose university dorms or low-deposit Goshiwon/Sharehouses.",
+      "localTip": "Get a T-money card (or Seoul Climate Card \u20a955k youth pass in Seoul)."
+    },
+    "TW": {
+      "registrationRule": "Stays >180 days on a Resident Visa require applying for an Alien Resident Certificate (ARC) at the National Immigration Agency within 15 days.",
+      "housingLaw": "Taiwan law caps rental security deposits at max 2 months rent. University dormitories (CCU, NTU, NTHU, NYCU, NCKU) cost a fraction of private rentals.",
+      "localTip": "Grab an EasyCard (\u60a0\u904a\u5361) at Taoyuan Airport for MRT, buses, YouBike & convenience stores."
+    },
+    "IN": {
+      "registrationRule": "Foreign nationals holding a visa valid for >180 days MUST register online on the MHA e-FRRO portal within 14 days of arrival in India.",
+      "housingLaw": "IIT, IISc, IISER, ISI, CMI, and IIM hostels provide ultra-subsidized rooms and mess meals for visiting researchers.",
+      "localTip": "Foreign visitors can activate UPI One World at international airports for seamless QR payments across India."
+    },
+    "RU": {
+      "registrationRule": "Migration registration within 7 working days (handled by university dorm/landlord). Stays >90 days require mandatory biometric fingerprinting & medical exam (~$65).",
+      "housingLaw": "University dormitories (Skoltech, MIPT, MSU, ITMO, HSE) offer very low monthly fees (~$30\u2013$120/mo).",
+      "localTip": "Foreign Visa/Mastercard cards do NOT work inside Russia \u2014 bring clean USD/EUR banknotes and open a Russian MIR card (Sber/T-Bank) upon landing."
+    },
+    "IT": {
+      "registrationRule": "Non-EU visitors staying >90 days MUST submit the Permesso di Soggiorno postal kit at Poste Italiane within 8 working days of arrival + obtain a Codice Fiscale.",
+      "housingLaw": "Standard Italian deposits are 2 months rent. Verify your lease is registered (Contratto Registrato) for Permesso compliance.",
+      "localTip": "University Mensa canteens offer subsidized \u20ac3\u2013\u20ac6 full meals."
+    },
+    "ES": {
+      "registrationRule": "Register your local address (Empadronamiento) at the Ayuntamiento and book a TIE card fingerprint appointment (Cita Previa) within 30 days if staying >6 months.",
+      "housingLaw": "Spanish law sets standard deposit (Fianza) at 1 month for unfurnished / up to 2 months for furnished rentals.",
+      "localTip": "Youth (<26 Madrid / <30 Barcelona) transit passes are heavily subsidized (\u20ac10\u2013\u20ac20/mo)."
+    },
+    "AU": {
+      "registrationRule": "Apply for a Tax File Number (TFN) online with ATO once onshore; maintain continuous Overseas Visitor Health Cover (OVHC).",
+      "housingLaw": "Australian rental bond is legally capped at 4 weeks' rent and lodged with the state rental bond board.",
+      "localTip": "Weekly rent quotes are standard in Australia \u2014 multiply weekly rent by 4.33 for monthly budgets."
+    },
+    "NZ": {
+      "registrationRule": "Apply for an IRD tax number online after arrival if receiving taxable wages.",
+      "housingLaw": "Tenancy bond is capped at 4 weeks' rent and lodged with Tenancy Services.",
+      "localTip": "Budget for the mandatory NZ$100 International Visitor Conservation & Tourism Levy (IVL) on eligible visitor visas."
+    },
+    "SE": {
+      "registrationRule": "Stays >=12 months qualify for a Swedish Personnummer (Skatteverket); shorter stays receive a Coordination Number (Samordningsnummer).",
+      "housingLaw": "Apply early to university housing queues (SSSB Stockholm, AF Bost\u00e4der Lund, Boplats Gothenburg).",
+      "localTip": "Sweden is virtually cashless \u2014 use a contactless card or Apple/Google Pay everywhere."
+    },
+    "DK": {
+      "registrationRule": "Register for a Danish CPR number & yellow health card at International House / Borgerservice within 5 days of moving into your address (>3 mo stays).",
+      "housingLaw": "Private Danish leases can require up to 3 months deposit + prepaid rent; prioritize university international housing.",
+      "localTip": "Cycling is king in Copenhagen & Aarhus; rent a Swapfiets monthly bike."
+    },
+    "NO": {
+      "registrationRule": "Attend a Police / SUA appointment after arrival to order your residence card and D-number / national ID.",
+      "housingLaw": "Norwegian landlord deposits must be held in a dedicated joint Depositumskonto in your name (never paid in cash to the landlord).",
+      "localTip": "Student welfare foundations (SiO, Sit, Sammen) offer the cleanest, lowest-deposit housing."
+    },
+    "FI": {
+      "registrationRule": "Register your residence at DVV (Digital and Population Data Services Agency) upon arrival for a Finnish personal identity code.",
+      "housingLaw": "Student housing foundations (HOAS Helsinki, TOAS Tampere, PSOAS Oulu) offer low deposits (\u20ac250\u2013\u20ac500). Free housing halves Finland's \u20ac800/mo Migri proof-of-funds requirement to \u20ac400/mo!",
+      "localTip": "Unicafe / Kela-subsidized student lunches cost just ~\u20ac2.95 for enrolled students."
+    },
+    "BE": {
+      "registrationRule": "Register at the local Commune / Gemeente within 8 working days of arrival to initiate your Belgian residence card.",
+      "housingLaw": "Belgian student kots require up to 2 months deposit in a blocked bank account.",
+      "localTip": "SNCB Youth Multi / Campus train passes make commuting across Belgium very cheap."
+    },
+    "AT": {
+      "registrationRule": "STRICT LAW: Register your residence (Meldezettel) at the Magistrat within 3 WORKING DAYS of moving in!",
+      "housingLaw": "OeAD Student Housing offers turnkey international rooms with much lower upfront friction than private Viennese flats.",
+      "localTip": "Vienna's Klimaticket / Student Semester pass is one of Europe's best transit deals."
+    },
+    "IE": {
+      "registrationRule": "Non-EU stays >90 days must register with Immigration Service Delivery (ISD) for an Irish Residence Permit (IRP, \u20ac300) within 90 days.",
+      "housingLaw": "Severe housing tightness in Dublin/Cork/Galway \u2014 secure verified host-university accommodation leads before booking flights.",
+      "localTip": "Get a Young Adult (19\u201325) or Student TFI Leap Card for 50% off all Irish public transport."
+    },
+    "LU": {
+      "registrationRule": "Declare arrival at your local Commune within 3 working days and complete biometric residence permit formalities.",
+      "housingLaw": "Luxembourg rents are high; apply early for University of Luxembourg student halls in Esch-Belval.",
+      "localTip": "100% of public transport (trains, trams, buses) across the ENTIRE country of Luxembourg is FREE ($0/mo)."
+    },
+    "SA": {
+      "registrationRule": "Host university (KAUST/KFUPM) Government Affairs handles arrival registration, medical check, and Iqama/visiting pass directly.",
+      "housingLaw": "KAUST VSRP provides fully furnished free campus housing with $0 deposit and $0 utilities.",
+      "localTip": "0% personal income tax; download Uber/Careem and local delivery apps (HungerStation/Jahez)."
+    },
+    "AE": {
+      "registrationRule": "Host university coordinates ICP entry permit, medical fitness test, and Emirates ID biometrics.",
+      "housingLaw": "MBZUAI and NYUAD provide free on-campus visiting housing; off-campus UAE flats require Ejari/Tawtheeq registration + utility deposit.",
+      "localTip": "0% personal income tax; Nol Card (Dubai) or Hafilat Card (Abu Dhabi) handles metro & buses."
+    },
+    "QA": {
+      "registrationRule": "Host institution (HBKU/QCRI/CMU-Q/QU) sponsors MOI entry permit and QID processing.",
+      "housingLaw": "Education City dormitories offer turnkey housing; Education City Tram is 100% free.",
+      "localTip": "0% personal income tax; Doha Metro standard ride is just QAR 2 (~$0.55)."
+    }
+  },
+  "cityOverrides": {
+    "cambridge-ma": {
+      "housingLaw": "UPDATED LAW (Aug 1, 2025): Massachusetts BANNED landlord-hired broker fees! Renters in Cambridge & Boston now pay a broker fee ONLY if they personally hired the broker. Still budget for First + Last + Security Deposit on off-campus leases, or use MIT/Harvard summer sublets.",
+      "localTip": "MIT Tech Shuttle, Harvard Shuttle & EZRide are free; MBTA Red Line LinkPass is ~$90/mo (~50% subsidized for eligible affiliates)."
+    },
+    "nyc-ny": {
+      "housingLaw": "UPDATED LAW (June 2025): NYC's FARE Act BANNED landlords from passing broker fees onto tenants! Never pay a broker fee unless you explicitly signed a tenant-representation agreement. Watch out for NYC local city income tax (~3.5% on top of NY State tax) if on salaried W-2 payroll.",
+      "localTip": "OMNY tap-to-pay automatically caps weekly NYC Subway/Bus rides at $34/week (~$132/mo)."
+    },
+    "berlin-de": {
+      "registrationRule": "Berlin B\u00fcrgeramt Anmeldung appointments are notoriously backed up \u2014 check service.berlin.de at 7:30\u20138:30 AM daily for same-day cancellations!",
+      "housingLaw": "Extreme Berlin WG competition & scam risk: never send Kaution before seeing the room or verifying a signed Wohnungsgeberbest\u00e4tigung for Anmeldung."
+    },
+    "munich-de": {
+      "registrationRule": "Register online/in-person at KVR M\u00fcnchen within 14 days of move-in.",
+      "housingLaw": "Munich is Germany's priciest city (~\u20ac750\u2013\u20ac850/mo private WG). Apply immediately for Studentenwerk M\u00fcnchen dorms (~\u20ac380\u2013\u20ac450/mo) and watch Bavaria's \u20ac43/mo Erm\u00e4\u00dfigungsticket."
+    },
+    "london-uk": {
+      "housingLaw": "Higher UKVI Maintenance Floor (Nov 30, 2026): \u00a31,570/month inside London (vs \u00a31,203/mo outside London). Full-time registered students are 100% exempt from London borough Council Tax.",
+      "localTip": "18+ Student Oyster Photocard saves 30% on TfL Tube/Bus Travelcards; Imperial Inter-Campus Shuttle is free."
+    },
+    "zurich-ch": {
+      "registrationRule": "Register at your Zurich Kreisb\u00fcro within 14 days of arrival. Canton of Zurich requires CHF 21,000/yr (CHF 1,750/mo) financial proof for non-EU visas.",
+      "localTip": "Free ETH Link shuttle connects Zentrum & H\u00f6nggerberg; ZVV Youth (<25) pass saves ~25%."
+    },
+    "geneva-ch": {
+      "registrationRule": "CERN students receive a Swiss Carte de L\u00e9gitimation directly via CERN HR (exempting standard cantonal permit fees & Swiss/French income tax!).",
+      "localTip": "Many CERN researchers live across the border in Saint-Genis-Pouilly / Ferney-Voltaire (France) for ~30\u201340% lower rent (check visa cross-border French Carte de S\u00e9jour rules!)."
+    },
+    "philadelphia-pa": {
+      "housingLaw": "Pennsylvania state income tax is a low flat 3.07%, but salaried employees working in Philadelphia also owe Philadelphia City Wage Tax (~3.75%).",
+      "localTip": "Penn Transit buses & evening shuttles are free across University City."
+    },
+    "paris-fr": {
+      "housingLaw": "Paris & Saclay have tight student housing \u2014 apply immediately to Cit\u00e9 Internationale Universitaire de Paris (CIUP) or CROUS residences. Effective July 1, 2026, non-EU non-employed students no longer receive CAF APL.",
+      "localTip": "Navigo monthly pass (\u20ac88.80) is legally 50% reimbursed by your French host lab (~\u20ac44.40/mo net!)."
+    },
+    "amsterdam-nl": {
+      "housingLaw": "Amsterdam has one of Europe's strictest housing crunches \u2014 ask UvA/VU International Office for reserved De Key / DUWO rooms immediately upon admission."
+    },
+    "delft-nl": {
+      "housingLaw": "TU Delft DUWO international student rooms sell out fast; confirm your room allows Gemeente Delft BSN registration before signing any private sublet."
+    },
+    "chiayi-tw": {
+      "localTip": "CCU's 130-hectare campus sits in Minxiong (~14 km north of Chiayi City): live in affordable CCU campus dorms (~NT$2,000\u20133,500/mo) and take Chiayi Bus 106 / 7309 into town."
+    },
+    "thuwal-sa": {
+      "housingLaw": "KAUST is a self-contained Red Sea academic town: VSRP interns receive FREE furnished private bedroom/bathroom housing, $0 utilities, $0 tax, and free internal buses."
+    },
+    "edinburgh-uk": {
+      "localTip": "Under-22 Scottish residents (including eligible international visiting students) qualify for a Young Scot NEC card giving 100% FREE bus travel across all of Scotland!"
+    },
+    "beijing-cn": {
+      "registrationRule": "Register within 24 HOURS of arrival via Beijing PSB online portal (or Tsinghua/PKU international dorm front desk automatically files it for you)."
+    },
+    "shanghai-cn": {
+      "registrationRule": "Register within 24 HOURS via Shanghai PSB Self-Service Registration mini-program; Metro Line 10/15 directly serves SJTU/Fudan/Tongji."
+    }
+  }
+}
