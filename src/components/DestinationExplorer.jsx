@@ -30,7 +30,8 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
   onSelectUniversity,
   onSelectCityCustom,
   initialMode = 'search',
-  autoFocusSearch = false
+  autoFocusSearch = false,
+  listHeight = 256
 }) {
   const [mode, setMode] = useState(initialMode); // 'search' | 'atlas'
   const [regionFilter, setRegionFilter] = useState('ALL');
@@ -95,7 +96,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
   }, []);
 
   const ROW_HEIGHT = 64;
-  const VIEWPORT_HEIGHT = 310;
+  const VIEWPORT_HEIGHT = listHeight;
   const OVERSCAN = 4;
   const totalHeight = filteredUnis.length * ROW_HEIGHT;
   const startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
@@ -188,7 +189,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
             {filteredUnis.length === 0 ? (
               <div className="p-6 text-center space-y-2">
                 <p className="text-xs text-[#6B726D]">
-                  No direct match in our 286 pre-mapped hubs. Use the <strong>3-Column Atlas</strong> to pick any city and enter a custom institute.
+                  No direct match in our {UNIVERSITIES.length} pre-mapped hubs. Use the <strong>3-Column Atlas</strong> to pick any city and enter a custom institute.
                 </p>
                 <button
                   type="button"
@@ -256,7 +257,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
             <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
               1. Country ({filteredCountries.length})
             </div>
-            <div className="max-h-60 md:max-h-[320px] overflow-y-auto divide-y divide-[#F5F2EB]">
+            <div className="max-h-60 md:max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
               {filteredCountries.map(c => {
                 const active = c.code === activeBrowseCountry.code;
                 return (
@@ -294,7 +295,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
             <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
               2. City / Hub ({activeBrowseCountry.cities.length})
             </div>
-            <div className="max-h-60 md:max-h-[320px] overflow-y-auto divide-y divide-[#F5F2EB]">
+            <div className="max-h-60 md:max-h-[280px] overflow-y-auto divide-y divide-[#F5F2EB]">
               {activeBrowseCountry.cities.map(city => {
                 const active = city.id === activeBrowseCity?.id;
                 const count = (UNIS_BY_CITY.get(city.id) || []).length;
@@ -330,7 +331,7 @@ const DestinationExplorer = React.memo(function DestinationExplorer({
             <div className="px-3.5 py-2 bg-[#FAF8F4] border-b border-[#EFECE4] text-[10px] font-bold uppercase tracking-wider text-[#6B726D]">
               3. Institute in {activeBrowseCity?.name}
             </div>
-            <div className="max-h-64 md:max-h-[320px] overflow-y-auto p-2 space-y-1.5 flex-1">
+            <div className="max-h-64 md:max-h-[280px] overflow-y-auto p-2 space-y-1.5 flex-1">
               {unisInBrowseCity.map(u => (
                 <button
                   key={u.id}

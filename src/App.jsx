@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, startTransition } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ShieldCheck, Plane, Scale, RefreshCw, Plus, X, Wifi, Utensils, Bus,
   Gauge, HeartPulse, Check, RotateCcw, ArrowRight, ArrowLeft, Info,
@@ -270,11 +271,16 @@ export default function App() {
 
   useEffect(() => {
     if (!switchModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') setSwitchModalOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [switchModalOpen]);
 
   const selectedCountry = useMemo(
@@ -587,7 +593,8 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Rollback Undo / Redo Cluster */}
+            {/* Rollback Undo / Redo Cluster — clean on first visit, instantly visible when editing or in workspace */}
+            {(hasSelection || canUndo || canRedo) && (
             <div className="inline-flex items-center bg-white border border-[#DED8CA] rounded-xl p-0.5 shadow-[0_1px_2px_rgba(20,34,29,0.03)]">
               <button
                 type="button"
@@ -612,6 +619,7 @@ export default function App() {
                 <span className="hidden md:inline">Redo</span>
               </button>
             </div>
+            )}
 
             {/* Compare Button */}
             <button
@@ -671,9 +679,9 @@ export default function App() {
         </main>
       ) : !hasSelection ? (
         /* ================= LANDING BOARDING-PASS STUDIO ================= */
-        <main className="no-print flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
-          <div className="max-w-4xl w-full space-y-8">
-            <div className="text-center space-y-3.5">
+        <main className="no-print flex-1 relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-9">
+          <div className="max-w-4xl w-full space-y-6">
+            <div className="text-center space-y-2.5">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#14533C] bg-white/90 border border-[#DED8CA] px-3.5 py-1 rounded-full shadow-[0_1px_2px_rgba(20,34,29,0.04)]">
                 <Compass className="w-3.5 h-3.5 text-[#B4532A]" />
                 <span>{ORIGINS_DATA.origins.length} Origin Passports</span>
@@ -682,7 +690,7 @@ export default function App() {
                 <span className="text-[#CFC7B8]">•</span>
                 <span>2026 Proof-of-Funds, Tax Refund &amp; Perks Engine</span>
               </div>
-              <h1 className="text-4xl sm:text-5xl md:text-[54px] font-serif-display text-[#0F2922] tracking-tight leading-[1.05]">
+              <h1 className="text-3xl sm:text-4xl md:text-[46px] font-serif-display text-[#0F2922] tracking-tight leading-[1.06]">
                 Your research stipend, decoded before departure.
               </h1>
               <p className="text-sm sm:text-base text-[#525E58] max-w-2xl mx-auto leading-relaxed">
@@ -691,7 +699,7 @@ export default function App() {
             </div>
 
             {/* Boarding-Pass Journey Builder */}
-            <div className="bg-white/95 backdrop-blur-xs border border-[#DED8CA] rounded-3xl shadow-[0_12px_40px_rgba(15,41,34,0.06)] overflow-hidden">
+            <div className="bg-white border border-[#D8D1C1] rounded-3xl shadow-[0_14px_42px_rgba(15,41,34,0.07)] overflow-hidden">
               <div className="p-5 sm:p-6 bg-[#FAF8F4] grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                 <div className="sm:col-span-5">
                   <label className="block text-[10px] font-bold uppercase tracking-widest text-[#6B726D] mb-1.5">
@@ -763,6 +771,7 @@ export default function App() {
                 <DestinationExplorer
                   onSelectUniversity={handleSelectUniversity}
                   onSelectCityCustom={handleSelectCityCustom}
+                  listHeight={240}
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EFECE4] text-xs text-[#6B726D]">
@@ -867,7 +876,7 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* LEFT RAIL: Corridor + Full Offer Perks Matrix (4 cols) */}
-            <aside className="lg:col-span-4 space-y-4">
+            <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-1">
               {/* Card 1: Corridor, Stipend, Duration & Season */}
               <div className="bg-white/95 border border-[#DED8CA] rounded-2xl p-5 shadow-xs space-y-4">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A756A] flex items-center gap-1.5">
@@ -1420,23 +1429,23 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Tab Navigation */}
-              <div className="flex items-center gap-1 border-b border-[#DED8CA] overflow-x-auto">
+              {/* Segmented Workspace Tab Navigation */}
+              <div className="p-1.5 bg-[#EAE4D7]/85 border border-[#DDD6C6] rounded-2xl flex items-center gap-1 overflow-x-auto">
                 {[
                   { id: 'overview', label: 'Overview & Break-Even' },
                   { id: 'living', label: 'Living, Season & Transit' },
-                  { id: 'visa', label: 'Visa, Funds & Work Rights' },
+                  { id: 'visa', label: 'Visa, Funds & Policy' },
                   { id: 'timeline', label: 'Timeline & Fellowships' },
-                  { id: 'sources', label: `Official Sources (${result.sources.length})` }
+                  { id: 'sources', label: `Sources (${result.sources.length})` }
                 ].map(tab => (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap -mb-[1px] ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                       activeTab === tab.id
-                        ? 'border-[#0F2922] text-[#0F2922]'
-                        : 'border-transparent text-[#6B726D] hover:text-[#14221D]'
+                        ? 'bg-[#0F2922] text-[#F4F1EA] shadow-xs'
+                        : 'text-[#4B5751] hover:text-[#0F2922] hover:bg-white/60'
                     }`}
                   >
                     {tab.label}
@@ -2358,41 +2367,48 @@ export default function App() {
         </main>
       )}
 
-      {/* Switch Destination Modal */}
-      {switchModalOpen && (
+      {/* Switch Destination Modal (Portalized into document.body — zero backdrop-filter clipping!) */}
+      {switchModalOpen && createPortal(
         <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14221D]/45 backdrop-blur-[2px]"
+          className="no-print fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#0F1E19]/55 backdrop-blur-[3px] modal-backdrop-anim"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSwitchModalOpen(false);
           }}
         >
           <div
             role="dialog"
+            aria-modal="true"
             aria-label="Switch Research Destination"
-            className="w-full max-w-4xl bg-white border border-[#DED8CA] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+            className="w-full max-w-4xl bg-white border border-[#D8D1C1] rounded-2xl shadow-[0_24px_70px_rgba(15,30,25,0.28)] overflow-hidden flex flex-col max-h-[88vh] modal-panel-anim"
           >
-            <div className="px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E7E2D6] flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E7E2D6] flex items-center justify-between shrink-0">
               <div>
                 <div className="text-sm font-bold text-[#0F2922]">Switch Research Destination</div>
-                <div className="text-[11px] text-[#6B726D]">Search 286 universities or browse the 3-column Country → City → Institute Atlas</div>
+                <div className="text-[11px] text-[#6B726D]">Search {UNIVERSITIES.length} flagship universities or browse the 3-column Country → City → Institute Atlas</div>
               </div>
-              <button
-                type="button"
-                onClick={() => setSwitchModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6B726D] hover:text-[#14221D] hover:bg-[#EAE5DA]"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#EFECE4] text-[#6B726D]">ESC</span>
+                <button
+                  type="button"
+                  onClick={() => setSwitchModalOpen(false)}
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-lg text-[#6B726D] hover:text-[#14221D] hover:bg-[#EAE5DA] transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
             <div className="p-5 overflow-y-auto">
               <DestinationExplorer
                 onSelectUniversity={handleSelectUniversity}
                 onSelectCityCustom={handleSelectCityCustom}
                 autoFocusSearch
+                listHeight={320}
               />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Toast */}
