@@ -3883,19 +3883,6 @@
         "rentDormUSD": 175
       },
       {
-        "id": "hong-kong-cn",
-        "name": "Hong Kong SAR",
-        "stateTaxRate": 0.0,
-        "rentStudioUSD": 1450,
-        "rentSharedUSD": 850,
-        "foodUSD": 380,
-        "utilitiesUSD": 110,
-        "transitUSD": 55,
-        "healthInsUSD": 45,
-        "climateZone": "hot_tropical",
-        "rentDormUSD": 340
-      },
-      {
         "id": "shenzhen-cn",
         "name": "Shenzhen",
         "stateTaxRate": 0.0,
@@ -4021,6 +4008,71 @@
       "label": "0% Mandatory Social Security (Short-Term Foreign Visitors)",
       "note": "Short-term visiting student researchers in China generally do not contribute to domestic Chinese social insurance."
     }
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong SAR",
+    "region": "Asia-Pacific",
+    "currency": "HKD",
+    "symbol": "HK$",
+    "usdRate": 0.1285,
+    "pppIndex": 78,
+    "telecom": {
+      "operator": "SoSIM / Club SIM (3HK)",
+      "plan": "50GB 4G/5G + Local Calls Prepaid",
+      "localMonthly": 33,
+      "usdMonthly": 5,
+      "alt": "MySIM / Birdie Student (HK$50\u2013HK$90/mo)"
+    },
+    "taxModel": "progressive",
+    "standardDeductionAnnual": 145000,
+    "stipendTaxRule": "2026/27 Hong Kong Salaries Tax: HK$145,000 basic tax-free allowance (raised from HK$132,000 in 2026/27 Budget) + ultra-low progressive rates (2%\u201317%, capped at 15%). University fellowships/scholarships are 0% tax; foreign researchers on <=13m visas are 0% MPF exempt!",
+    "federalBracketsAnnual": [
+      {
+        "upTo": 50000,
+        "rate": 0.02
+      },
+      {
+        "upTo": 100000,
+        "rate": 0.06
+      },
+      {
+        "upTo": 150000,
+        "rate": 0.1
+      },
+      {
+        "upTo": 200000,
+        "rate": 0.14
+      },
+      {
+        "upTo": 999999999,
+        "rate": 0.17
+      }
+    ],
+    "treatyExemption": {},
+    "mealSubsidyFactor": 0.72,
+    "socialSecurity": {
+      "rate": 0.0,
+      "thresholdMonthlyLocal": 0,
+      "capAnnualLocal": 0,
+      "label": "0% MPF Exempt (Foreign Researchers on <=13-Month Visas)",
+      "note": "Under Hong Kong MPFA statutory rules, foreign nationals entering Hong Kong on an employment/training visa for <=13 months (or covered by an overseas scheme) are 100% exempt from 5% MPF deductions!"
+    },
+    "cities": [
+      {
+        "id": "hong-kong-hk",
+        "name": "Hong Kong",
+        "stateTaxRate": 0.0,
+        "rentStudioUSD": 1480,
+        "rentSharedUSD": 860,
+        "rentDormUSD": 320,
+        "foodUSD": 380,
+        "utilitiesUSD": 110,
+        "transitUSD": 55,
+        "healthInsUSD": 45,
+        "climateZone": "hot_tropical"
+      }
+    ]
   },
   {
     "code": "AU",

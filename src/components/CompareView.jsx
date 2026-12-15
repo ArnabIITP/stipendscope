@@ -88,7 +88,7 @@ export default function CompareView({
                               {offer.cityName}, {offer.countryName}
                             </div>
                             <div className="text-[10px] sm:text-[11px] font-mono text-[#7A756A] mt-1">
-                              {offer.durationMonths} mo • {offer.housingProvided ? 'Housing Incl.' : 'Self Rent'}
+                              {offer.durationMonths} mo • {offer.housingProvided ? 'Housing Incl.' : 'Self Rent'}{offer.accompanyingSpouse ? ' • Couple' : ''}
                             </div>
                           </div>
                           <button
@@ -185,6 +185,56 @@ export default function CompareView({
                         </span>
                       </td>
                     ))}
+                  </tr>
+                  <tr>
+                    <td className="sticky left-0 z-10 bg-white shadow-[2px_0_6px_rgba(20,34,29,0.05)] py-3 sm:py-3.5 px-3 sm:px-5 font-medium text-[#5A655F]">Embassy Funds</td>
+                    {pinnedOffers.map(o => (
+                      <td key={o.id} className="py-3 sm:py-3.5 px-3.5 sm:px-5 border-l border-[#F0ECE2]">
+                        {o.proofOfFundsPasses === undefined ? (
+                          <span className="text-[#8A8478]">—</span>
+                        ) : o.proofOfFundsPasses ? (
+                          <span className="inline-block font-semibold px-2 py-0.5 rounded bg-[#EDF5F0] text-[#14533C] border border-[#B8D8C6]">
+                            PASS
+                          </span>
+                        ) : (
+                          <span className="inline-block font-mono font-semibold px-2 py-0.5 rounded bg-[#FDF6EA] text-[#9A5B13] border border-[#EBD2A7]">
+                            Gap: {formatMoney(o.proofOfFundsGapUSD || 0)}
+                          </span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="sticky left-0 z-10 bg-white shadow-[2px_0_6px_rgba(20,34,29,0.05)] py-3 sm:py-3.5 px-3 sm:px-5 font-medium text-[#5A655F]">Est. Tax Refund</td>
+                    {pinnedOffers.map(o => (
+                      <td key={o.id} className="py-3 sm:py-3.5 px-3.5 sm:px-5 font-mono border-l border-[#F0ECE2]">
+                        {(o.estimatedTaxRefundUSD || 0) > 5 ? (
+                          <span className="font-semibold text-[#14533C]">+{formatMoney(o.estimatedTaxRefundUSD)}</span>
+                        ) : (
+                          <span className="text-[#8A8478]">0</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="sticky left-0 z-10 bg-white shadow-[2px_0_6px_rgba(20,34,29,0.05)] py-3 sm:py-3.5 px-3 sm:px-5 font-medium text-[#5A655F]">Corridor Policy</td>
+                    {pinnedOffers.map(o => {
+                      const lvl = o.bilateralLevel || 'clear';
+                      const cls = lvl === 'critical'
+                        ? 'bg-[#FDF2F2] text-[#9F2B2B] border-[#E7B8B8]'
+                        : lvl === 'warning'
+                          ? 'bg-[#FDF6EA] text-[#9A5B13] border-[#EBD2A7]'
+                          : lvl === 'advantage'
+                            ? 'bg-[#EDF5F0] text-[#14533C] border-[#B8D8C6]'
+                            : 'bg-[#FAF8F4] text-[#44504A] border-[#E4DFD3]';
+                      return (
+                        <td key={o.id} className="py-3 sm:py-3.5 px-3.5 sm:px-5 border-l border-[#F0ECE2]">
+                          <span className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded border max-w-[180px] truncate ${cls}`} title={o.bilateralBadge || 'Standard Corridor'}>
+                            {o.bilateralBadge || 'Standard Corridor'}
+                          </span>
+                        </td>
+                      );
+                    })}
                   </tr>
                   <tr className="bg-[#0F2922] text-[#F4F1EA]">
                     <td className="sticky left-0 z-10 bg-[#0F2922] shadow-[2px_0_8px_rgba(0,0,0,0.22)] py-3.5 sm:py-4 px-3 sm:px-5 font-semibold">Full-Stay Net</td>

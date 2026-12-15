@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "countryPolicies": {
     "US": {
       "lastVerified": "2026-12",
@@ -2144,6 +2144,82 @@
           "phase": "On Arrival",
           "title": "Commune Registration Within 3 WORKING DAYS & Enjoy 100% FREE Transit!",
           "detail": "Register at the local Commune within 3 days of arrival, complete medical check, and ride all trains, trams & buses across Luxembourg completely FREE ($0/mo)."
+        }
+      ]
+    },
+    "HK": {
+      "lastVerified": "2026-12",
+      "depositMonths": 2.0,
+      "depositNote": "Private Hong Kong apartments require 2 months refundable deposit + 0.5 month agency fee; university student halls (HK$2,200\u2013HK$3,500/mo) avoid both!",
+      "firstPaydayLagDays": 30,
+      "hiddenMandatoryMonthlyUSD": 0,
+      "hiddenFeeSummary": "Zero VAT/GST sales tax in Hong Kong! Main surprise is tight private room size \u2014 always apply for university student halls early. Stays >180d unlock HKID public hospital care (~HK$180 A&E).",
+      "proofOfFunds": {
+        "currency": "HKD",
+        "monthlyLocal": 10000,
+        "maxMonths": 12,
+        "housingReductionPct": 0.3,
+        "mechanism": "Hong Kong ImmD Financial Proof (Bank Statement or University Stipend Letter)",
+        "notes": "Hong Kong Immigration Department verifies sufficient maintenance (~HK$10,000/mo / HK$120,000/yr) via a university stipend letter or personal/sponsor bank statement \u2014 no blocked account required.",
+        "sourceTitle": "Hong Kong Immigration Department (ImmD) \u2014 Study / Training Entry Visas",
+        "sourceUrl": "https://www.immd.gov.hk"
+      },
+      "taxRefundRule": {
+        "eligible": true,
+        "form": "Hong Kong IRD Tax Return (BIR60)",
+        "note": "Hong Kong does NOT withhold monthly PAYE tax from your paycheck! You receive 100% gross monthly cashflow and settle any Salaries Tax due above the 2026/27 HK$145,000 basic allowance directly with IRD."
+      },
+      "workRights": {
+        "shortTerm": "ImmD Training / Visiting Student Visa: Strictly restricted to your sponsoring Hong Kong university lab.",
+        "longTerm": "Full-time Non-Local Postgraduate/Research Students: Eligible for on-campus research/part-time work and full-time summer internships under ImmD No Objection Letter (NOL).",
+        "spouseRights": "Major Advantage: Spouses entering on a Hong Kong Dependant Visa (accompanying eligible full-time research/employment visa holders) receive UNRESTRICTED Hong Kong work rights!"
+      },
+      "spousePolicy": {
+        "pofExtraMonthlyLocal": 6500,
+        "visaExtraFeeUSD": 30,
+        "notes": "Spouse Dependant e-Visa costs just HK$230 (~$30) and grants unrestricted Hong Kong employment rights once approved (confirm eligibility for short-term visiting tracks)."
+      },
+      "timelineSteps": [
+        {
+          "offsetDays": -95,
+          "phase": "ImmD Sponsor",
+          "title": "Submit Hong Kong ImmD Visa Sponsorship Packet to Host University (HKU/HKUST/CUHK)",
+          "detail": "Hong Kong universities act as your official ImmD sponsor \u2014 completely independent of Mainland China's CVASC/JW202 process. Allow 6\u20138 weeks for ImmD approval."
+        },
+        {
+          "offsetDays": -45,
+          "phase": "e-Visa & Hall",
+          "title": "Pay HK$230 (~$30) ImmD e-Visa Online & Confirm University Hall Allocation",
+          "detail": "Download your electronic ImmD visa PDF and secure subsidized university student residence (saves HK$4,000+/mo vs private rooms)."
+        },
+        {
+          "offsetDays": -10,
+          "phase": "Pre-Flight",
+          "title": "Add Octopus Card to Apple/Android Wallet & Reserve SoSIM HK$33 Prepaid",
+          "detail": "Hong Kong runs on Octopus + standard Visa/Mastercard (no Mainland Alipay-only barrier!)."
+        },
+        {
+          "offsetDays": 5,
+          "phase": "On Arrival",
+          "title": "University Registration, HKID Appointment (>180d) & Student Octopus (50% Off MTR!)",
+          "detail": "Apply for a Personalized Student Octopus for 50% off MTR fares, open an HSBC/BOCHK/ZA Bank account, and book HKID registration if staying >180 days."
+        }
+      ],
+      "sources": [
+        {
+          "category": "Immigration (ImmD)",
+          "title": "Hong Kong Immigration Department \u2014 Entry for Study / Training",
+          "url": "https://www.immd.gov.hk"
+        },
+        {
+          "category": "Tax (IRD 2026/27)",
+          "title": "Hong Kong Inland Revenue Department \u2014 2026/27 Salaries Tax (HK$145,000 Allowance)",
+          "url": "https://www.ird.gov.hk"
+        },
+        {
+          "category": "Social Security (MPFA)",
+          "title": "MPFA Hong Kong \u2014 Expat <=13 Month MPF Exemption",
+          "url": "https://www.mpfa.org.hk"
         }
       ]
     }

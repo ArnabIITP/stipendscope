@@ -488,7 +488,7 @@ export default function App() {
         : `${selectedCity?.name}, ${selectedCountry?.name}`);
 
   const currentOfferKey = hasSelection
-    ? `${planner.selectedUniId || planner.selectedCityId}|${planner.stipendAmount}|${planner.inputCurrency}|${planner.durationMonths}|${planner.housingTier}|${planner.benchFeeCovered}|${planner.citizenshipCode}`
+    ? `${planner.selectedUniId || planner.selectedCityId}|${planner.stipendAmount}|${planner.inputCurrency}|${planner.durationMonths}|${planner.housingTier}|${planner.benchFeeCovered}|${planner.accompanyingSpouse ? 'sp' : 'solo'}|${planner.citizenshipCode}`
     : '';
 
   const isAlreadyPinned = useMemo(
@@ -531,7 +531,13 @@ export default function App() {
       visaName: result.visaInfo.visaName,
       visaFeeUSD: result.upfront.visaUSD,
       totalNetAfterEverythingUSD: result.totals.totalNetAfterEverythingUSD,
-      adequacy: result.ppp.stipendAdequacyRatio
+      adequacy: result.ppp.stipendAdequacyRatio,
+      accompanyingSpouse: planner.accompanyingSpouse,
+      proofOfFundsPasses: result.proofOfFunds ? result.proofOfFunds.passes : true,
+      proofOfFundsGapUSD: result.proofOfFunds ? result.proofOfFunds.gapTotalUSD : 0,
+      estimatedTaxRefundUSD: result.taxRefund?.eligible ? result.taxRefund.estimatedRefundUSD : 0,
+      bilateralLevel: result.bilateral?.statusLevel || 'clear',
+      bilateralBadge: result.bilateral?.statusBadge || 'Standard Corridor'
     };
     setPinnedOffers(prev => [entry, ...prev.slice(0, 4)]);
     showToast(`Pinned "${shortTitle}" to Compare`, true);
@@ -549,7 +555,8 @@ export default function App() {
         inputCurrency: offer.inputCurrency,
         durationMonths: offer.durationMonths,
         housingTier: tier,
-        utilitiesIncluded: tier !== 'private'
+        utilitiesIncluded: tier !== 'private',
+        accompanyingSpouse: Boolean(offer.accompanyingSpouse)
       }));
       setViewMode('planner');
     });
@@ -2116,7 +2123,7 @@ export default function App() {
                       {!result.proofOfFunds.isExempt && (
                         <div className="space-y-1.5">
                           <div className="flex justify-between text-[11px] font-mono text-[#55605A]">
-                            <span>Offer Coverage of Statutory Requirement</span>
+                            <span>Offer Coverage ({result.proofOfFunds.evaluatedBasis || 'stipend'})</span>
                             <span className="font-bold">{Math.round(result.proofOfFunds.stipendCoversPct)}%</span>
                           </div>
                           <div className="h-2.5 w-full rounded-full bg-[#EFECE4] overflow-hidden">

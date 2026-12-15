@@ -1663,6 +1663,28 @@
         "BR",
         "ZA"
       ]
+    },
+    "HK": {
+      "shortTermMonths": 3,
+      "exemptCitizens": [
+        "HK"
+      ],
+      "shortVisa": {
+        "name": "Hong Kong ImmD Training / Student Entry Visa (e-Visa)",
+        "govFeeUSD": 30,
+        "extraFeeUSD": 0,
+        "extraFeeLabel": "ImmD HK$230 (~$30) e-Visa issuance fee (zero CVASC fees!)",
+        "processingDays": "4\u20136 weeks",
+        "notes": "Hong Kong operates an independent immigration regime (ImmD) completely separate from Mainland China's X1/X2 visas. Paid research internships require a university-sponsored ImmD Student or Training e-Visa (HK$230) before arrival."
+      },
+      "longVisa": {
+        "name": "Hong Kong ImmD Student / Research Visa (>3 Mo) + HKID",
+        "govFeeUSD": 30,
+        "extraFeeUSD": 0,
+        "extraFeeLabel": "ImmD HK$230 e-Visa + Free HKID Card (if staying >180 days)",
+        "processingDays": "6\u20138 weeks",
+        "notes": "Host Hong Kong university (HKU/HKUST/CUHK/PolyU/CityU) acts as your official ImmD sponsor. Stays >180 days receive a free Hong Kong Identity Card (HKID) unlocking ultra-cheap HK public hospital care!"
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "usProclamation10998": {
     "fullBan": [
       "AF",
@@ -572,6 +572,20 @@
       "title": "United Kingdom \u2192 France Post-Brexit Research Rules",
       "summary": "UK nationals staying <=90 days unpaid enter Schengen visa-free; stays >90 days require a French VLS-TS Stagiaire/Student visa or Passeport Talent Chercheur via TLScontact UK.",
       "caveat": "From Aug 1, 2026 France's financial floor is \u20ac877.50/mo, and non-EU non-employed students are ineligible for CAF APL housing aid from July 1, 2026."
+    },
+    "IN->HK": {
+      "badge": "Independent HK ImmD Visa \u00b7 0% GST \u00b7 High Surplus",
+      "level": "advantage",
+      "title": "India \u2192 Hong Kong SAR Visiting Research Corridor",
+      "summary": "Hong Kong operates an independent immigration and tax system completely separate from Mainland China (no CVASC/JW202 needed!). Indian researchers receive direct HKU/HKUST/CUHK/PolyU/CityU ImmD sponsorship (HK$230 e-Visa), HK$145,000 tax-free allowance, and 0% MPF.",
+      "caveat": "Note: Indian visitors entering Hong Kong visa-free for short tourism need PAR (Pre-Arrival Registration), whereas funded research internships require a university-sponsored ImmD Student or Training e-Visa BEFORE flying."
+    },
+    "CN->HK": {
+      "badge": "EEP + Hong Kong ImmD Entry Permit Track",
+      "level": "info",
+      "title": "Mainland China \u2192 Hong Kong SAR Research Mobility",
+      "summary": "Mainland Chinese researchers apply via university-sponsored Hong Kong ImmD Student/Training Entry Permits paired with an Exit-Entry Permit (EEP / D-endorsement) from Mainland PSB.",
+      "caveat": "Allow 6\u20138 weeks for both Hong Kong ImmD approval and Mainland Exit-Entry endorsement before departure."
     }
   },
   "cityPolicies": {
@@ -801,7 +815,6 @@
     "ulsan-kr": "Ulsan (South Korea): Subsidized dorms average ~$130/mo vs ~$280/mo shared private rent (typical deposit 2.0\u00d7 rent). Apply for your Residence Card (ARC) at HiKorea / Immigration within 90 days (>90d stays) \u2014 required for Korean bank accounts and postpaid phone plans. Cold winter season \u2014 confirm heating/gas billing terms before signing private leases.",
     "gwangju-kr": "Gwangju (GIST) (South Korea): Subsidized dorms average ~$120/mo vs ~$265/mo shared private rent (typical deposit 2.0\u00d7 rent). Apply for your Residence Card (ARC) at HiKorea / Immigration within 90 days (>90d stays) \u2014 required for Korean bank accounts and postpaid phone plans. Cold winter season \u2014 confirm heating/gas billing terms before signing private leases.",
     "daegu-kr": "Daegu (DGIST) (South Korea): Subsidized dorms average ~$125/mo vs ~$270/mo shared private rent (typical deposit 2.0\u00d7 rent). Apply for your Residence Card (ARC) at HiKorea / Immigration within 90 days (>90d stays) \u2014 required for Korean bank accounts and postpaid phone plans. Cold winter season \u2014 confirm heating/gas billing terms before signing private leases.",
-    "hong-kong-cn": "Hong Kong SAR (China): Subsidized dorms average ~$340/mo vs ~$850/mo shared private rent (typical deposit 1.5\u00d7 rent). Complete mandatory 24-hour local police accommodation registration upon arrival (automatic in university dorms; manual at local PSB station or WeChat if off-campus). Warm/tropical climate \u2014 confirm AC utility metering and prefer ventilated campus dorms.",
     "shenzhen-cn": "Shenzhen (China): Subsidized dorms average ~$150/mo vs ~$370/mo shared private rent (typical deposit 1.5\u00d7 rent). Complete mandatory 24-hour local police accommodation registration upon arrival (automatic in university dorms; manual at local PSB station or WeChat if off-campus). Warm/tropical climate \u2014 confirm AC utility metering and prefer ventilated campus dorms.",
     "hangzhou-cn": "Hangzhou (China): Subsidized dorms average ~$135/mo vs ~$340/mo shared private rent (typical deposit 1.5\u00d7 rent). Complete mandatory 24-hour local police accommodation registration upon arrival (automatic in university dorms; manual at local PSB station or WeChat if off-campus). Mild year-round climate \u2014 cycling and walking are viable across most months.",
     "hefei-cn": "Hefei (China): Subsidized dorms average ~$110/mo vs ~$275/mo shared private rent (typical deposit 1.5\u00d7 rent). Complete mandatory 24-hour local police accommodation registration upon arrival (automatic in university dorms; manual at local PSB station or WeChat if off-campus). Mild year-round climate \u2014 cycling and walking are viable across most months.",
@@ -863,7 +876,8 @@
     "novosibirsk-ru": "Novosibirsk (Russia): Subsidized dorms average ~$50/mo vs ~$210/mo shared private rent (typical deposit 1.0\u00d7 rent). Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup. Severe winter city \u2014 verify lease heating inclusion & thermal insulation for Oct\u2013Apr stays.",
     "kazan-ru": "Kazan (Russia): Subsidized dorms average ~$50/mo vs ~$205/mo shared private rent (typical deposit 1.0\u00d7 rent). Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup. Severe winter city \u2014 verify lease heating inclusion & thermal insulation for Oct\u2013Apr stays.",
     "tomsk-ru": "Tomsk (Russia): Subsidized dorms average ~$50/mo vs ~$190/mo shared private rent (typical deposit 1.0\u00d7 rent). Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup. Severe winter city \u2014 verify lease heating inclusion & thermal insulation for Oct\u2013Apr stays.",
-    "yekaterinburg-ru": "Yekaterinburg (Russia): Subsidized dorms average ~$55/mo vs ~$215/mo shared private rent (typical deposit 1.0\u00d7 rent). Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup. Severe winter city \u2014 verify lease heating inclusion & thermal insulation for Oct\u2013Apr stays."
+    "yekaterinburg-ru": "Yekaterinburg (Russia): Subsidized dorms average ~$55/mo vs ~$215/mo shared private rent (typical deposit 1.0\u00d7 rent). Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup. Severe winter city \u2014 verify lease heating inclusion & thermal insulation for Oct\u2013Apr stays.",
+    "hong-kong-hk": "Hong Kong SAR: Operates under independent Common Law, HKD currency, and ImmD visas (separate from Mainland China!). Zero VAT/GST sales tax, 2026/27 HK$145,000 Salaries Tax basic allowance, 0% MPF for <=13m foreign visas, and 50% off MTR fares with a Student Octopus card. Private rooms (~$860/mo) are tiny \u2014 prioritize HKU/HKUST/CUHK/PolyU/CityU halls (~$320/mo)."
   },
   "countryMunicipalDefaults": {
     "US": "Complete university ISO SEVIS check-in within 10\u201315 days of landing; wait ~10 days for I-94 electronic sync before applying for a Social Security Number (SSN) if on paid payroll.",
@@ -894,6 +908,7 @@
     "AE": "Complete UAE medical fitness test and Emirates ID biometrics via host university PRO office within 30 days of entry.",
     "QA": "Host institution coordinates Qatar ID (QID) medical exam and fingerprinting upon arrival.",
     "IN": "Foreign nationals staying >180 days must register online on e-FRRO (indianfrro.gov.in) within 14 days of arrival; keep host institution Bonafide & Form C ready.",
-    "RU": "Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup."
+    "RU": "Host university registers your migration card within 7 working days; stays >90 days require one-time fingerprinting & medical checkup.",
+    "HK": "Hong Kong SAR: Operates under independent Common Law, HKD currency, and ImmD visas (separate from Mainland China!). Zero VAT/GST sales tax, 2026/27 HK$145,000 Salaries Tax basic allowance, 0% MPF for <=13m foreign visas, and 50% off MTR fares with a Student Octopus card. Private rooms (~$860/mo) are tiny \u2014 prioritize HKU/HKUST/CUHK/PolyU/CityU halls (~$320/mo)."
   }
 }

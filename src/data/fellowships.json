@@ -327,5 +327,261 @@
     "window": "Jan \u2013 Feb annually",
     "eligibility": "Open to Indian & international STEM students in CS, Math & Physics.",
     "url": "https://www.tifr.res.in"
+  },
+  {
+    "id": "hk-ugc-visiting",
+    "name": "Hong Kong UGC Research Internships (HKU / HKUST / CUHK / PolyU / CityU)",
+    "destCountries": [
+      "HK"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "HK$12,000\u2013HK$18,000/mo (0% MPF, HK$145k Tax-Free Allowance) + Subsidized Campus Halls",
+    "durationText": "2\u20136 months (Summer / Rolling)",
+    "window": "Dec \u2013 Feb (Summer) / Rolling",
+    "eligibility": "Global BSc/MSc STEM & CS students applying via faculty labs or official HKU/HKUST/CUHK summer research calls.",
+    "url": "https://www.ugc.edu.hk"
+  },
+  {
+    "id": "anu-frt",
+    "name": "ANU Future Research Talent (FRT) Awards \u2014 India & Indonesia",
+    "destCountries": [
+      "AU"
+    ],
+    "originCountries": [
+      "IN",
+      "ID"
+    ],
+    "stipendText": "AUD $8,500 award covering living expenses, airfare, Subclass 408 visa & OVHC insurance",
+    "durationText": "10\u201312 weeks (May\u2013July)",
+    "window": "Sept \u2013 Nov annually",
+    "eligibility": "High-achieving students & faculty from partner Indian and Indonesian institutions hosted at ANU Canberra.",
+    "url": "https://www.anu.edu.au"
+  },
+  {
+    "id": "unsw-taste",
+    "name": "Australian Go8 Visiting Research Attachments (UniMelb / USYD / UNSW / UQ)",
+    "destCountries": [
+      "AU"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "Faculty-funded Subclass 408 living stipend (AUD $2,200\u2013$2,800/mo) + zero tuition fees",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling (apply 4 months ahead)",
+    "eligibility": "Global undergraduate & Master's students invited by Australian Group of Eight research labs.",
+    "url": "https://www.studyaustralia.gov.au"
+  },
+  {
+    "id": "imperial-irop-uk",
+    "name": "UK University Research Internships (Imperial IROP / Edinburgh / Bristol / Turing)",
+    "destCountries": [
+      "GB"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u00a31,400\u2013\u00a31,800/mo tax-free student bursary (varies by host lab/scheme)",
+    "durationText": "8\u201312 weeks (Summer) / 3\u20136 months",
+    "window": "Nov \u2013 Feb annually",
+    "eligibility": "International undergraduates & Master's students (check ATAS eligibility 6+ weeks ahead for STEM).",
+    "url": "https://www.imperial.ac.uk"
+  },
+  {
+    "id": "imec-be",
+    "name": "imec & KU Leuven / UGent International Research Internships (Belgium)",
+    "destCountries": [
+      "BE"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac1,000\u2013\u20ac1,400/mo living stipend + Belgian public transit & university kot housing support",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling (apply 4 months ahead)",
+    "eligibility": "Global MSc/senior BSc students in semiconductors, AI, robotics, photonics & bioelectronics.",
+    "url": "https://www.imec-int.com"
+  },
+  {
+    "id": "dtu-ku-dk",
+    "name": "Danish University Visiting Research & DTU / SDU Robotics Internships",
+    "destCountries": [
+      "DK"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "DKK 8,500\u201311,000/mo grant or Erasmus+ KA131 top-up + Free Danish Yellow Health Card (>3m)",
+    "durationText": "3\u20136 months (Rolling)",
+    "window": "Rolling (apply 4 months ahead)",
+    "eligibility": "Global MSc & final-year BSc students in Robotics, Energy, CS & Life Sciences.",
+    "url": "https://www.dtu.dk"
+  },
+  {
+    "id": "icfo-bsc-es",
+    "name": "ICFO / BSC / IMDEA / CNIO International Summer Research Fellowships (Spain)",
+    "destCountries": [
+      "ES"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac900\u2013\u20ac1,200/mo tax-free fellowship + Travel allowance (Barcelona & Madrid)",
+    "durationText": "2\u20133 months (Summer) / Rolling",
+    "window": "Jan \u2013 March annually",
+    "eligibility": "Global STEM undergraduates & Master's students in AI, Supercomputing, Photonics & Software.",
+    "url": "https://www.bsc.es"
+  },
+  {
+    "id": "aalto-asci",
+    "name": "Aalto Science Institute (AScI) International Summer Research Programme (Finland)",
+    "destCountries": [
+      "FI"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "~\u20ac1,800\u2013\u20ac2,000/month salary + Travel bonus + Subsidized AYY/HOAS Helsinki housing",
+    "durationText": "12 weeks (June\u2013August)",
+    "window": "Jan 1 \u2013 Jan 31 annually",
+    "eligibility": "100% open to global Bachelor's & Master's students in CS, AI, Math, Physics & Engineering.",
+    "url": "https://www.aalto.fi"
+  },
+  {
+    "id": "insight-ie",
+    "name": "Research Ireland / Insight AI & Tyndall International Internships (Ireland)",
+    "destCountries": [
+      "IE"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac1,200\u2013\u20ac1,500/mo stipend + Fast-Track Irish Hosting Agreement (for eligible contracts)",
+    "durationText": "3\u20136 months",
+    "window": "Jan \u2013 March / Rolling",
+    "eligibility": "Global STEM students at Trinity Dublin, UCD, University of Galway & UCC Tyndall.",
+    "url": "https://www.tcd.ie"
+  },
+  {
+    "id": "iit-sissa-it",
+    "name": "IIT Genoa / SISSA Trieste / ICTP Visiting Research Fellowships (Italy)",
+    "destCountries": [
+      "IT"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac1,000\u2013\u20ac1,300/mo tax-free borsa di studio (English working labs in Robotics, AI & Physics)",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling / Spring calls",
+    "eligibility": "Global BSc/MSc/PhD researchers in Humanoid Robotics (IIT Genoa), Neuroscience & Physics (SISSA/ICTP).",
+    "url": "https://www.iit.it"
+  },
+  {
+    "id": "list-fnr-lu",
+    "name": "LIST / Uni.lu SnT Paid Research Internships (Luxembourg)",
+    "destCountries": [
+      "LU"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "~\u20ac1,400\u2013\u20ac1,650/mo statutory Luxembourg paid internship + 100% FREE nationwide transit",
+    "durationText": "4\u20136 months (Year-round)",
+    "window": "Rolling",
+    "eligibility": "Global Master's & final-year Bachelor's students in AI, FinTech, Space, Cybersecurity & Materials.",
+    "url": "https://www.list.lu"
+  },
+  {
+    "id": "nl-tudelft-cwi",
+    "name": "CWI Amsterdam / TU Delft / Radboud Donders Visiting Research Internships",
+    "destCountries": [
+      "NL"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20ac650\u2013\u20ac1,150/mo internship allowance + IND Recognized Sponsor fast-track visa (2\u20134 wks)",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling (apply 5 months ahead for housing)",
+    "eligibility": "Global BSc/MSc students in CS, Quantum, Robotics & Neuroscience.",
+    "url": "https://www.cwi.nl"
+  },
+  {
+    "id": "simula-no",
+    "name": "Simula Research Lab / UiO / NTNU International Research Internships (Norway)",
+    "destCountries": [
+      "NO"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "NOK 15,000\u201320,000/mo research stipend + SiO/Sit student welfare housing access",
+    "durationText": "2\u20136 months",
+    "window": "Jan \u2013 March / Rolling",
+    "eligibility": "Global STEM students in Scientific Computing, ML, Networking & Energy.",
+    "url": "https://www.simula.no"
+  },
+  {
+    "id": "nz-summer-research",
+    "name": "University of Auckland / Otago / Victoria Summer Research Scholarships (NZ)",
+    "destCountries": [
+      "NZ"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "NZ$6,000\u2013NZ$7,000 tax-free scholarship for 10 weeks (Southern Summer Nov\u2013Feb)",
+    "durationText": "10 weeks (Nov\u2013Feb)",
+    "window": "July \u2013 August annually",
+    "eligibility": "High-achieving undergraduates & Honours students (confirm international track eligibility by faculty).",
+    "url": "https://www.auckland.ac.nz"
+  },
+  {
+    "id": "qcri-qa",
+    "name": "QCRI / HBKU Summer & Visiting Research Internship (Doha, Qatar)",
+    "destCountries": [
+      "QA"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "Tax-free monthly stipend + Furnished Education City Residence Hall + Free QF Tram",
+    "durationText": "8\u201312 weeks (Summer) / Rolling",
+    "window": "Jan \u2013 Feb annually",
+    "eligibility": "Global CS/AI/NLP undergraduates & Master's students in Qatar Foundation Education City.",
+    "url": "https://www.hbku.edu.qa"
+  },
+  {
+    "id": "skoltech-ru",
+    "name": "Skoltech / MIPT / ITMO International Research Internships & Open Doors (Russia)",
+    "destCountries": [
+      "RU"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "\u20bd45,000\u2013\u20bd65,000/mo tax-free stipend + Subsidized Campus Dorms + MVD Visa Sponsorship",
+    "durationText": "2\u20136 months (Year-round)",
+    "window": "Rolling / Autumn & Spring",
+    "eligibility": "Global STEM students (especially warm corridor for India, Asia, Africa & Latin America).",
+    "url": "https://www.skoltech.ru"
+  },
+  {
+    "id": "kth-wasp-se",
+    "name": "KTH / Chalmers / WASP & SciLifeLab International Research Internships (Sweden)",
+    "destCountries": [
+      "SE"
+    ],
+    "originCountries": [
+      "ALL"
+    ],
+    "stipendText": "SEK 11,000\u201314,000/mo tax-free stipend (or Erasmus+ KA131 grant for EU students)",
+    "durationText": "3\u20136 months (Year-round)",
+    "window": "Rolling / Winter calls",
+    "eligibility": "Global BSc/MSc students in Autonomous Systems, AI, Robotics & Life Sciences.",
+    "url": "https://www.kth.se"
   }
 ]

@@ -62,7 +62,7 @@ function computeAnnualTaxLocal({ country, city, university, origin, annualLocal,
     taxStatusBadge = '0% Tax — Zero Personal Income Tax Jurisdiction';
   } else if (
     effectiveType === 'scholarship' &&
-    ['CA', 'CH', 'GB', 'DE', 'FR', 'SE', 'DK', 'NO', 'FI', 'BE', 'AT', 'IE', 'IT', 'ES', 'SG', 'JP', 'KR', 'CN', 'TW', 'AU', 'NZ', 'IN', 'RU'].includes(country.code)
+    ['CA', 'CH', 'GB', 'DE', 'FR', 'SE', 'DK', 'NO', 'FI', 'BE', 'AT', 'IE', 'IT', 'ES', 'SG', 'JP', 'KR', 'CN', 'HK', 'TW', 'AU', 'NZ', 'IN', 'RU'].includes(country.code)
   ) {
     if (country.code === 'FI' && annualLocal > 26671) {
       annualTaxLocal = computeProgressive(annualLocal - 26671, country.federalBracketsAnnual);
@@ -96,19 +96,37 @@ function computeAnnualTaxLocal({ country, city, university, origin, annualLocal,
     } else {
       const deduction = country.standardDeductionAnnual || 0;
       const netTaxable = Math.max(0, taxableLocal - deduction);
-      const fedTax = computeProgressive(netTaxable, country.federalBracketsAnnual || []);
-      const stateTax = netTaxable * (city.stateTaxRate || 0);
+      let fedTax = computeProgressive(netTaxable, country.federalBracketsAnnual || []);
+
+      // Hong Kong Salaries Tax statutory 15% Standard Rate cap (lower of progressive or 15% of net income)
+      if (country.code === 'HK') {
+        fedTax = Math.min(fedTax, annualLocal * 0.15);
+      }
+
+      // US Non-Conforming State Tax Rule: CA, NJ, PA, CT & MD do NOT honor federal US income tax treaties!
+      const isUsNonConformingState = country.code === 'US' && ['-ca', '-nj', '-pa', '-ct', '-md'].some(suf => (city.id || '').endsWith(suf));
+      const stateTaxBase = isUsNonConformingState
+        ? Math.max(0, annualLocal - deduction)
+        : netTaxable;
+      const stateTax = stateTaxBase * (city.stateTaxRate || 0);
       annualTaxLocal = fedTax + stateTax;
 
       if (country.code === 'US' && effectiveType === 'scholarship') {
-        const usTaxable = Math.max(0, annualLocal - treatyExempt);
-        annualTaxLocal = usTaxable * (0.14 + (city.stateTaxRate || 0));
-        taxStatusBadge = `14% Fed + ${(city.stateTaxRate * 100).toFixed(1)}% State (US Non-Resident Stipend)`;
+        const usFedTaxable = Math.max(0, annualLocal - treatyExempt);
+        const usStateTaxable = isUsNonConformingState ? annualLocal : usFedTaxable;
+        annualTaxLocal = (usFedTaxable * 0.14) + (usStateTaxable * (city.stateTaxRate || 0));
+        taxStatusBadge = isUsNonConformingState && treatyExempt > 0
+          ? `14% Fed (Treaty Applied) + ${(city.stateTaxRate * 100).toFixed(1)}% Non-Conforming State`
+          : `14% Fed + ${(city.stateTaxRate * 100).toFixed(1)}% State (US Non-Resident Stipend)`;
       } else {
         const effPct = annualLocal > 0 ? (annualTaxLocal / annualLocal) * 100 : 0;
-        taxStatusBadge = effPct === 0
-          ? '0% Effective Tax (Below Tax-Free Threshold)'
-          : `${effPct.toFixed(1)}% Effective Progressive Tax`;
+        if (isUsNonConformingState && treatyExempt > 0 && city.stateTaxRate > 0) {
+          taxStatusBadge = `${effPct.toFixed(1)}% Eff. Tax (Federal Treaty Only — State Non-Conforming)`;
+        } else {
+          taxStatusBadge = effPct === 0
+            ? '0% Effective Tax (Below Tax-Free Threshold)'
+            : `${effPct.toFixed(1)}% Effective Progressive Tax`;
+        }
       }
     }
   }
@@ -227,7 +245,11 @@ export function calculateStipendModel({
   const { annualTaxLocal, taxStatusBadge, taxExplanation } = computeAnnualTaxLocal({
     country, city, university, origin, annualLocal: annualizedLocal, effectiveType, durationMonths
   });
-  const treatyNote = country.treatyExemption?.[origin.code]?.note || null;
+  const rawTreatyNote = country.treatyExemption?.[origin.code]?.note || null;
+  const isUsNonConforming = country.code === 'US' && ['-ca', '-nj', '-pa', '-ct', '-md'].some(suf => (city.id || '').endsWith(suf));
+  const treatyNote = rawTreatyNote && isUsNonConforming && (city.stateTaxRate || 0) > 0
+    ? `${rawTreatyNote} Note: ${city.name}'s state does NOT conform to federal tax treaties — state income tax (${(city.stateTaxRate * 100).toFixed(2)}%) still applies to treaty-exempt federal income.`
+    : rawTreatyNote;
 
   const monthlyTaxLocal = annualTaxLocal / 12;
   const monthlyTaxUSD = monthlyTaxLocal * localUsdRate;
@@ -447,12 +469,15 @@ export function calculateStipendModel({
     const requiredTotalUSD = requiredTotalLocal * pofUsdRate;
     const isVisaExemptCitizen = visaInfo.isExempt;
 
-    const stipendTotalForPofUSD = grossMonthlyUSD * cappedMonths;
-    const gapMonthlyUSD = isVisaExemptCitizen ? 0 : Math.max(0, requiredMonthlyUSD - grossMonthlyUSD);
+    // Immigration authorities evaluate disposable net income (after tax & social security) on salaried contracts!
+    const pofMonthlyAvailableUSD = effectiveType === 'employment' ? netAfterTaxMonthlyUSD : grossMonthlyUSD;
+    const stipendTotalForPofUSD = pofMonthlyAvailableUSD * cappedMonths;
+    const gapMonthlyUSD = isVisaExemptCitizen ? 0 : Math.max(0, requiredMonthlyUSD - pofMonthlyAvailableUSD);
     const gapTotalUSD = isVisaExemptCitizen ? 0 : Math.max(0, requiredTotalUSD - stipendTotalForPofUSD);
 
     proofOfFunds = {
       isExempt: isVisaExemptCitizen,
+      evaluatedBasis: effectiveType === 'employment' ? 'net take-home (after tax & social security)' : 'stipend award',
       currency: pof.currency,
       mechanism: pof.mechanism,
       notes: pof.notes,
