@@ -4,6 +4,7 @@ import CURRENCY_DATA from '../data/currencies.json';
 import ORIGINS_DATA from '../data/origins.json';
 import POLICIES_DATA from '../data/policies.json';
 import FELLOWSHIPS from '../data/fellowships.json';
+import { evaluateBilateralPolicy } from './bilateralEngine';
 import { evaluateCorridorPolicy } from './policyEngine';
 
 const VISA_RULES = VISA_DATA.visaRules;
@@ -434,19 +435,34 @@ export function calculateStipendModel({
   const totalNetAfterEverythingUSD = (monthlyNetSavingsUSD * durationMonths) - upfrontVisaUSD - winterGearOutOfPocketUSD;
   const totalNetIncludingRefundUSD = totalNetAfterEverythingUSD + estimatedTaxRefundUSD;
 
-  // Assemble Clickable Official Sources
+  // Evaluate 198-Passport x 29-Country x 289-City x 380-University Bilateral & Sovereign Policy
+  const bilateral = evaluateBilateralPolicy({
+    origin,
+    country,
+    city,
+    university,
+    durationMonths,
+    stipendType: effectiveType
+  });
+
+  // Assemble Clickable Official Sources (deduplicated by URL)
   const sources = [];
+  const seenUrls = new Set();
+  const pushSource = (s) => {
+    if (!s || !s.url || seenUrls.has(s.url)) return;
+    seenUrls.add(s.url);
+    sources.push(s);
+  };
   if (uniPolicy?.officialUrl) {
-    sources.push({
+    pushSource({
       category: `${university.shortName} Official`,
       title: uniPolicy.officialLabel,
       url: uniPolicy.officialUrl
     });
   }
-  if (countryPolicy.sources) {
-    sources.push(...countryPolicy.sources);
-  }
-  sources.push(...GLOBAL_SOURCES);
+  if (bilateral.extraSources) bilateral.extraSources.forEach(pushSource);
+  if (countryPolicy.sources) countryPolicy.sources.forEach(pushSource);
+  GLOBAL_SOURCES.forEach(pushSource);
 
   return {
     origin,

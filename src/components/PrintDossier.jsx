@@ -156,7 +156,26 @@ export default function PrintDossier({
         </div>
       )}
 
-            {/* Official Sources */}
+            {/* Bilateral Corridor Eligibility, Sovereign Override & City Municipal Policy */}
+      {result.bilateral && (
+        <div className="p-3 border border-[#DED8CA] rounded-lg bg-[#FAF8F4] space-y-1.5">
+          <div className="flex items-center justify-between">
+            <div className="font-bold uppercase text-[10px] tracking-wider text-[#0F2922]">
+              Bilateral Corridor Policy &amp; Sovereign Override ({activeOrigin.name} → {selectedCountry.name})
+            </div>
+            <span className="font-mono font-bold text-[10px] text-[#14221D]">
+              [{result.bilateral.statusBadge}]
+            </span>
+          </div>
+          <div className="text-[10px] text-[#14221D]"><strong>Corridor Verdict:</strong> {result.bilateral.headline}</div>
+          <div className="text-[10px] text-[#44504A]"><strong>Government vs. University Authority:</strong> {result.bilateral.sovereignOverrideRule}</div>
+          {result.bilateral.cityMunicipalPolicy && (
+            <div className="text-[10px] text-[#44504A]"><strong>City Policy ({selectedCity.name}):</strong> {result.bilateral.cityMunicipalPolicy}</div>
+          )}
+        </div>
+      )}
+
+      {/* Official Sources */}
       <div className="border-t border-[#DED8CA] pt-2 text-[9px] text-[#55605A]">
         <strong className="text-[#14221D]">Verified Official Sources:</strong>{' '}
         {result.sources.slice(0, 5).map(s => `${s.title} (${s.url})`).join(' · ')}

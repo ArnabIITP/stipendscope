@@ -20,6 +20,7 @@ import CompareView from './components/CompareView';
 import ReverseCalculatorCard from './components/ReverseCalculatorCard';
 import PrintDossier from './components/PrintDossier';
 import TimelineAndFellowshipsTab from './components/TimelineAndFellowshipsTab';
+import BilateralPolicyCard from './components/BilateralPolicyCard';
 import { useHistoryState } from './hooks/useHistoryState';
 import {
   calculateStipendModel,
@@ -1320,6 +1321,34 @@ export default function App() {
                     )}
                   </div>
 
+                  {/* Compact Corridor Eligibility & Sovereign Clearance Strip (High-signal, zero clutter) */}
+                  {result.bilateral && (result.bilateral.statusLevel === 'critical' || result.bilateral.statusLevel === 'warning' || result.bilateral.statusLevel === 'advantage') && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('visa')}
+                      className={`w-full text-left p-3 rounded-xl border text-xs flex items-start justify-between gap-3 transition-colors ${
+                        result.bilateral.statusLevel === 'critical'
+                          ? 'bg-[#FDF2F2] border-[#E7B8B8] text-[#7A1D1D] hover:bg-[#FCE8E8]'
+                          : result.bilateral.statusLevel === 'warning'
+                            ? 'bg-[#FDF6EA] border-[#EBD2A7] text-[#7C450B] hover:bg-[#FAF0DC]'
+                            : 'bg-[#EDF5F0] border-[#B8D8C6] text-[#144734] hover:bg-[#E2F0E8]'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        {result.bilateral.statusLevel === 'advantage'
+                          ? <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#14533C]" />
+                          : <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />}
+                        <div className="min-w-0">
+                          <span className="font-bold">{result.bilateral.statusBadge}: </span>
+                          <span className="opacity-95">{result.bilateral.headline}</span>
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-semibold underline underline-offset-2 shrink-0">
+                        Policy Details →
+                      </span>
+                    </button>
+                  )}
+
                   {/* 4 Headline KPIs */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#EFECE4]">
                     <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E7E2D6]">
@@ -1923,6 +1952,15 @@ export default function App() {
               {/* ==================== TAB 3: VISA, EMBASSY PROOF-OF-FUNDS & TAX REFUND ==================== */}
               {activeTab === 'visa' && (
                 <div className="space-y-4">
+                  {/* Bilateral Corridor, Sovereign Override & City Municipal Policy */}
+                  <BilateralPolicyCard
+                    bilateral={result.bilateral}
+                    origin={activeOrigin}
+                    country={selectedCountry}
+                    city={selectedCity}
+                    university={selectedUniversity}
+                  />
+
                   {/* Corridor Eligibility, Sovereignty & Exception Dossier */}
                   {result.corridorPolicy && (
                     <div className={`border rounded-2xl p-5 shadow-xs space-y-3.5 ${
